@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946838;
-	b=AqlcQgM7Bpq0Jdp0Gsq4jzGHvdF2UMxDy6hPG6SdYn6S3M7FIh2fAk9a5QTbolrAE95N
-	 B8cbzNTT+yVmK/yJ89jkYMGEVdpJBMFg2O6u6tNcZ2/w93t37Du8JRNyUwJCpbtwv4NVa
-	 meg3u0baAfHwXHRmVpYEaudr/lIdSoGg+J3iCiI3YncR29CGMn6EWDZeXw5/6kFDkkGQ6
-	 apRGqmZZsXigjemVKrV0OFzrMSoiq4W6hJmjDPGj8EghY666oQgkYLptAYN+oObS9DpWx
-	 xJewn6IJGk5M47+L7o5eo+r1jtMFkWDFjRYhjYfNvPYZ5BVMteCNmhU3fcAv10cyrSg==
+	t=1795946857;
+	b=lcJajz/ntOX+JgK3cs7XYYsnSt6irhpYXZd0BxJIxOYGYE2ytDFICsH8uHNpprPyJ8fz
+	 nNtiq4deEcIof966hT8I95PasLZxy6cfG3RWNbTZLu/UDlUyeEn3Z2lAc5k/3FRBh2yJN
+	 48PzWQMFJQ0Ff4f1xaKHr4CvNi3ypARpwWgN1i8/KX7wRP2rNnYftYusVR8eDidTb2JDB
+	 AHvZXIM8WvHCQFF++N1AbNT/LdapTbXiZJFm3e+EMgWm6rbSJfsOX0eRu52mZynEtSHFT
+	 bWxFZn8qZijIADNttXNNrf75cgCbNBxBjYOVB2qUNYauUrw700lIy6Qc+idxOSz40oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946857;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZyJH1WYiA6kFmRfcWOxojPnW62gqYp97bfOje+XT3hE=;
-	b=s+JShodueRub6TmHF4nzcAvzs+f+sF8Q+cVb7h8q6HOA2Y4LPjuJkzb8A4vkfxG9wu9x
-	 A0kSnQlL5kl4D9fVDIlP0ZOoDMLP8hZBWHemej4MBtE1PN6mDwmJLmlmY6YSxkUfUpKQG
-	 A32FLDxDV+wzv5LajlYgAKJoRh7PkW1NBwJItoqf9hw005JELlw10fI+9+7xDooz54Peq
-	 t9SBEIpD0jEREeS3s1Tw4gdwb5aejkd8yTsPdJrkdhA4vrQJAjDohzMPADVI/kpD7G8Eo
-	 HKYDzeE734XmACOE4wFh9I3yvxNgIWCQUAs0JJW75dVpx+p1SBto7uCcNZAI5/wwJPw==
+	bh=Jm+Ol1bBa++QrSLg19j5zaV3MHS4aeLMJ17A+c+JM1I=;
+	b=y1yUTZENOvhk52ZCaH6TRqWiciIDVTXQaitR+07S2649snilIP2evGar1ohcyz/rnBOC
+	 hQ+Fh2mqfGrunnbxoOP1O6rCzDT1CNDew3wrhOc8iDSBBP3Rtvr6NSS1ZiDub2cubZLJ1
+	 JbN7YmFhPMb0z+jy6o0JHivqg82w51b+6cvnZOHn8ngPoNOz+y4fXGxJOv38QfriP9ACJ
+	 GDKX8MM89Rl+dsZhhaVmL783s/mXat6gxstOhJ5v/4DahI6f9pYopzr+1f1Xct3+WMC0d
+	 HOD2aBnsZBynFqAjSYZh+JNCegf120DBslXHTbS/ykQ4kMXJQHVliq7Ccf3D4vGec0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQETh8qb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUxNqiBz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D35606A323;
-	Sun, 29 Nov 2026 10:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB5A606A31C;
+	Sun, 29 Nov 2026 10:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQETh8qb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1E81F00923;
-	Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUxNqiBz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A75C1F00899;
+	Sun, 29 Nov 2026 10:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946837;
-	bh=ZyJH1WYiA6kFmRfcWOxojPnW62gqYp97bfOje+XT3hE=;
+	s=k20260515; t=1795946856;
+	bh=Jm+Ol1bBa++QrSLg19j5zaV3MHS4aeLMJ17A+c+JM1I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SQETh8qb3eHCob/9TwAxdQwpIit3ct2e+hB/ck869pLEr8N8b7gFDUaBa8skbubUX
-	 l9oWzqfCX23F7ns/nuFlchqxK6DPojPA1VnRsE/GLyCDx5pIHIAb2/w3SDWtXCBhV1
-	 iYuegks/Xmceob3boIMK1qGJeobFlvwUeVelRbO7+ssqa4rXmvhRvYPeB2SFToIUC6
-	 uwbDPZEzWC8k6DMhnp8p1k1+jSeH01SWU579Gyqf/rBLGrY97EytFgyu8NSxeth4vw
-	 QDJlm0RHibkgsjLIah/Ct2/B8+5kIwG2seM8ptRQQdWEESqeMIoornEf6VQ7xIZy02
-	 h8i47Jswx1xTw==
+	b=XUxNqiBzBpx2U0hVL71vusvdKHun5LgM4sR5yRhu5O6b+mTZvcm66RUpeSl5PsQtq
+	 9090M182QBLcwZnTWK+qtcrCHGvhTORe8NhHuZhOfnu91dnsZefw8B2rg4FeMeE0yK
+	 5K3DRYAAZdcCQZ4KNG/HwelCczyX3M1tK22bhsGD7S/BgQJZ1SsNZWelTXdf3vktB2
+	 IXVmsq0osI414pK0Xo4imqwapztI0ViTcl3leGm3I2LrXIxaBBuKOXJoBcLtuGHprt
+	 aen0sOCY+es2QZx4uHykLZrKKuJYo/8ZK2fUSv5DGgjwK6mR9rCThbMrEX4rYoSMEi
+	 fmuEgRs4fBzgw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:32 +0100
-Subject: [PATCH 01/32] mm/shmem: count only the swapped pages in the
- requested range
+Date: Sun, 29 Nov 2026 11:06:33 +0100
+Subject: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
+ when punching holes
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -103,82 +103,113 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2214; i=david@kernel.org;
- h=from:subject:message-id; bh=ZCU7/y7MvLJpu4yd6uwekoywpa5Ayt40GV9BCRjTR/E=;
- b=kA0DAAgWx+nLGEVVu3kByyZiAGsL+Sug2w9wKWldAr8ewxQF4/SqsgnhtXbhPrS9iQryF7Wv1
- Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsL+SsACgkQx+nLGEVVu3n9qAD9H43t
- 3VoilWSxMawjj1slHrlTfZjkDD45Bd4U2j/O6ZwA/2JCR5yAizje3lZ0RbDfDkSWPrWp6x6segx
- aeT6HRb8F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3735; i=david@kernel.org;
+ h=from:subject:message-id; bh=bL0sU3NVfylGHblWAIivnvSTQG1e6ulxfwxrLvrgp5Y=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2pPW7JiU+KhR81zhPqv15yVm7NlgVDytEzNA1w/j
+ KITQgXyO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIV0NGhtd2prfzDl2J4zwY
+ nMt+xrdtmtBTRRsWq4ObuS9Kz1IVfsfw3/fn/WPbfn1K61jRclC0uOWAR2TdKdPDPMsLTDVVWzZ
+ qsgMA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-shmem_partial_swap_usage() counts whole swap entries even when only part
-of an entry falls within the requested range. Further, when a walk
-starts inside a large entry, xas_pause() can resume beyond its end and
-skip subsequent entries.
+The final loop in shmem_undo_range() looks up a batch of entries and
+calls shmem_free_swap() for each swap entry. Concurrently swapping in a
+folio that is smaller than the swap entry splits the entry. The first
+piece keeps the value of the original entry, so shmem_free_swap() only
+frees that piece and reports success. The loop then continues with the
+next entry of the batch, skipping the remaining pieces:
 
-Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
-smaps_rollup, especially for private writable mappings where the
-function can be called once per empty PTE, but we can also undercount
-it.
+    hole punch                        read()
+    ==========                        ======
+    find_get_entries()
+      index 192: swap, order 6
+      index 256: swap, order 6
+                                      shmem_swapin_folio(), index 200
+                                        shmem_split_large_entry()
+    shmem_free_swap(), index 192
+      order 0 by now: frees 1 page
+    shmem_free_swap(), index 256
+      /* 193 to 255 are left behind */
 
-Let's fix it by clamping each entry to the remaining range and advancing
-"start" to avoid counting pages twice, and by using xas_set() to resume
-at the first uncounted index after cond_resched_rcu().
+While truncate scans again until nothing is left, a hole punch only
+makes a single pass and does not revisit these entries.
 
-This has low urgency, as it only affects the "Swap" statistics in
-/proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+Consequently, punching a hole into a shmem/tmpfs file with large swap
+entries can leave old data behind if it races with a read of that range:
+fallocate() succeeds, but later reads return the old data instead of
+zeroes, and the swap space stays in use.
 
-Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+Let's fix it by letting shmem_free_swap() return the number of pages the
+swap entry covered, and looking up the remaining entries again starting
+at the first index that was not freed.
+
+As the first loop in shmem_undo_range() already frees all swap entries
+within the range, these additional lookups are rare.
+
+This has low urgency, as the race is hard to hit.
+
+Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ mm/shmem.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 99374b6729a4d..fca7c1f6c8574 100644
+index fca7c1f6c8574..afe6c80b6f48c 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -1255,14 +1255,32 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+@@ -1206,9 +1206,11 @@ static void shmem_delete_from_page_cache(struct folio *folio, void *radswap)
  
- 	rcu_read_lock();
- 	xas_for_each(&xas, folio, max) {
-+		unsigned long nr_pages;
-+		pgoff_t first, last;
-+
- 		if (xas_retry(&xas, folio))
- 			continue;
-+
-+		/* Obtain the range of the spanned entry. */
-+		nr_pages = 1UL << xas_get_order(&xas);
-+		first = round_down(xas.xa_index, nr_pages);
-+		last = first + nr_pages - 1;
-+
-+		/* Clamp to the remaining range of interest. */
-+		first = max(first, start);
-+		last = min(last, max);
-+		if (first > last)
-+			continue;
-+
-+		/* Account only clamped range as swapped. */
- 		if (xa_is_value(folio))
--			swapped += 1 << xas_get_order(&xas);
--		if (xas.xa_index == max)
-+			swapped += last - first + 1;
-+		if (last == max)
- 			break;
-+		start = last + 1;
- 		if (need_resched()) {
--			xas_pause(&xas);
-+			/* Resume at the first index that is not counted yet. */
-+			xas_set(&xas, start);
- 			cond_resched_rcu();
- 		}
- 	}
+ /*
+  * Remove a swap entry or swapin-error marker wholly within [index, end].
+- * Return whether it was removed, counting freed swap pages in nr_swaps_freed.
++ * Return the number of pages the entry covered, or 0 if it was not removed.
++ * Only a swap entry holds swap slots: their number is added to
++ * nr_swaps_freed.
+  */
+-static bool shmem_free_swap(struct address_space *mapping,
++static unsigned int shmem_free_swap(struct address_space *mapping,
+ 		pgoff_t index, pgoff_t end, void *radswap, long *nr_swaps_freed)
+ {
+ 	XA_STATE(xas, &mapping->i_pages, index);
+@@ -1473,12 +1475,15 @@ static void shmem_undo_range(struct inode *inode, loff_t lstart, uoff_t lend,
+ 			folio = fbatch.folios[i];
+ 
+ 			if (xa_is_value(folio)) {
++				unsigned int nr_pages;
+ 				int order;
+ 
+ 				if (unfalloc)
+ 					continue;
+-				if (!shmem_free_swap(mapping, indices[i], end - 1,
+-						     folio, &nr_swaps_freed)) {
++				nr_pages = shmem_free_swap(mapping, indices[i],
++							   end - 1, folio,
++							   &nr_swaps_freed);
++				if (!nr_pages) {
+ 					pgoff_t base = indices[i];
+ 
+ 					order = shmem_confirm_swap(mapping, indices[i],
+@@ -1499,7 +1504,13 @@ static void shmem_undo_range(struct inode *inode, loff_t lstart, uoff_t lend,
+ 					index = base;
+ 					break;
+ 				}
+-				continue;
++				/*
++				 * A swapin may have split the entry after the
++				 * lookup, so only a part of it might have been
++				 * removed. Look up the rest.
++				 */
++				index = indices[i] + nr_pages;
++				break;
+ 			}
+ 
+ 			folio_lock(folio);
 
 -- 
 2.56.1
