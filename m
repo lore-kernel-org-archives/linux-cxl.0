@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946875;
-	b=v98KUD1AKSu7iTXA435SZgO0kZxcXwRuQqsg+zxpVtKo7AORa0OqGQ48w0ImX2oq6EE9
-	 Y8JUlQC/NFXm/TtK1puBS2gaRvbvLE6y58e2Z6xJXoyvFx7gE01M6NNKDlVFtR4AZ+KBo
-	 SeMOrR87dQDnTmlXCG6bXXPTxuVjkDz3ZVQae1e0WRH+SltZ3HHg0eo1tyi0dV2yxkeAF
-	 oD7WO1PV9H8d/qHE4mjhb/JAOOazb75INCL+JSadanvky2OUJE9hyvioAqbL1cFDXfZQH
-	 x7exeEeSGIO5mS7FCVc0J84YKzjR3O56r1pgZpf1KXNXU524wjH5FJ0JLV2yx8W7nkg==
+	t=1795946894;
+	b=NC95r17Rhh5fT/jaCPhBMyaeqJHXTvaCoEeKxBnna0zaoVE2MK5s8X91MfjkEy8O4T6i
+	 vHNEtlIUxcIpUdaI+eJWNeZARwZI8E0ldjH0stHDs5Glahs6ENgTS3OcVI9yZfLEiFiyW
+	 vFjyuuNO3satcQaLcBcazEvYcht9qO6Sh8YaLxSf8KvvWVZGYNqP+/vA15RqOEPEIMPt8
+	 8DnTE1+ZO27ETgLBONtJadvMKvEN7+rFbea8bAvB/5MZKwQpDp9mrmlCinUE4GJou6F/2
+	 d1W/DvgymnqMLZDea4GA91SEtCk5LZosIv21CvWyTzOKlpXHI2Q3v2vNRkRaEiNGyMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946894;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OXhOiBnowivr3XeVpnspLxYF8fdQ8gjGG2CiHXeq8qg=;
-	b=VjO5FO8BouTpF4+8tYiFT+IwqTB8JxMJG1bfm5Fz4qSe+HnKwpGh7h+kB/zNMVLNGYgb
-	 6KB8Ald2lvwdiBo4EFQneHLWqQK84rceUAnwIpPU8YJQZS3xzBL6q8UIIGOxXJgSsE22J
-	 jeBc7nyowueo7AAtsCLH+Gtu6KPmHpA5xQJV/aorMl5xv+C+EXCUW0ZK+llPirh+ibAu5
-	 J4mvva15JtFzBOjB5G9e/1Vo30ySO2tyHROBcgC/880zByhWYpyl8/rs+1x2VmnGYv7Rt
-	 TDeJy2PUdIIqrdaYRgyW0Gl3ZdWS3RcFSZu7c7YmSapqBT1DmBE+iRKh4f9EBnvSDqg==
+	bh=w78osjBxjO/MJxGNbEVhjjmtBmqyuAbpA5Q01c9jMBs=;
+	b=pbhOnt4CRzOKW1v86EJLDB61rTAWjA4Buyv4CNweODZ2f9UIkD/8CwhesPABi8Qu0HnO
+	 mTqisofFCSdPAYntyYK7PF2uxHnvuZrZVRQ4TLQEItR1kB+CdJ4e2+A034clcJgyzIzfQ
+	 lFVqRe6B3OTy6OOpd9/YfHfdYmdNd1gL4B0A9YFYcNvH+Onavy+5HxAskBRMNk7WgdmSw
+	 MOCx27iQTro47Zg7SHPtft00aOYuD36yB4bPka2JT5VcboJLzyPHwSxdVZwTWlvR755BS
+	 3EsGn52Dgzv2QzgpSLwC3qiW52fQnXyq1sWiYMzu+Cc6cphtll5UY/fd/IJ4PZPKpKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtBU94D6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6OODRnl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521CA606A31C;
-	Sun, 29 Nov 2026 10:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101EF606A32C;
+	Sun, 29 Nov 2026 10:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtBU94D6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E6B1F000C1;
-	Sun, 29 Nov 2026 10:07:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6OODRnl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2891F00926;
+	Sun, 29 Nov 2026 10:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946875;
-	bh=OXhOiBnowivr3XeVpnspLxYF8fdQ8gjGG2CiHXeq8qg=;
+	s=k20260515; t=1795946893;
+	bh=w78osjBxjO/MJxGNbEVhjjmtBmqyuAbpA5Q01c9jMBs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gtBU94D6H8qcwLtrah77DZx2Xtjxy4vk009UWMxGwnRDMkS283J2DWWtcBDebsWPI
-	 RDfiFdhT8X4g5CjNUGiEuaVNxpNyjHoq72witBHvERqJmjgfHAxTBPebGkK8ORcJwL
-	 myscAvX+BKIfo9BW4InneA4KODD966jBhwZ/bjCDpNbCA6qbZUfd3T9QbWYTCDREtF
-	 ljDzR4Hj82kjfWySpyX8xxq9UUMCRsmaDo8H/UF3nHPtLHex+h8Jrcf3XxRJUIIcDg
-	 2NokArTj4uxOTFFT7NlruQnO78q+k7i6BAwNf1tF91ElI8ZuUIQau3QJQOAgX3y/lK
-	 8ogP+cTTP01nw==
+	b=E6OODRnl5hGMYDzSs2/Aeo82XpuorBaJjqwnx2BNnX7xAC/gN850RN1yfkzTuUlfo
+	 YmP2HPMQib/p5cTi/R2UFQzKN6qOUBXcX0z6ICtnt2t7B9DA9pepAzN9HvUh61D5fF
+	 UfsnqZ2eByYU7IQT4f/FFz3H6QQ1uIZPgMQOgl1kA7TNWITwlCrTzC5eyMAn0Xjsyx
+	 xG5SODeuzfSZAYZ1+gOi9Aq/lPyRPHOM7LaZVs3dXq1xHXQxH6vvBw3RGJcjz4Wvmo
+	 k5wH+QJNN6RyUNtMfc3txdl/y5i4Sd5UeYYefm/B0ZG+lxH/e7nZtoKRBcSeI2t3tR
+	 jDfKP5+aUO9ew==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:34 +0100
-Subject: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole punch
+Date: Sun, 29 Nov 2026 11:06:35 +0100
+Subject: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
+ shmem sizes
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -105,144 +106,60 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4798; i=david@kernel.org;
- h=from:subject:message-id; bh=kW6nRfaXqmGoknq1NzAMrN6k8zYTJH+Jwkh4q9hv5Lw=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2o3bI8/emF6eqb+hiqvn1ZOGrts3+ue3Te/+sNuw
- 4jt8n45HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzEbx7D/0S+/YJ/vuY4Pn/i
- z8uWrbXy/2qBlLZLytv0k7YeZ/k8052RYVLt3SeZsSsO/FF2vn3qwefni3P7j0b9WcPxq+zUyZu
- f9NkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1899; i=david@kernel.org;
+ h=from:subject:message-id; bh=4CRTYX5aqebyINZ+d8EqjPtyseW5oPC3V2MdXfkZoBM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2pPD2Db4r3hmJjxtMt7GgwM3iafeLFclnnmoZRVJ
+ zct6vjc1lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBETn5g+GcgJ5LJE/V/e+2P
+ M+cObdXX5cz/XfsqpsQ7Qa1E1ez8lIOMDP8FYv9N3K/sf7XSc1P6PtNnvQczZssoPpLM9Pt+v7X
+ RmR8A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-While punching a shmem/tmpfs hole, regular page faults in the range wait
-for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
-UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
-repeatedly walk the file's VMAs to unmap these pages, while holding
-i_rwsem.
+VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
 
-Consequently, punching a hole can become very slow if userfaultfd keeps
-filling the range, blocking other writers. Any user that can read the
-file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+With the default shmmax and shmall, userspace can trigger this through
+shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
 
-Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
-return -EAGAIN when faults in the range are blocked, so user space can
-retry, instead of waiting in the uffd code.
+Consequently, the resulting negative count makes __vm_enough_memory()
+succeed and lowers vm_committed_as such that it will go negative. This
+effectively disables the commit limit with vm.overcommit_memory = 2 for
+as long as the shmem file exists.
 
-Returning -EAGAIN simplifies the implementation. These ioctls already
-return -EAGAIN, including before making any progress: for example,
-UFFDIO_CONTINUE can encounter this when khugepaged removes a shmem page
-table concurrently.
+Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+which cannot overflow. We now reject such problematic sizes with ENOMEM,
+like any other size above the limit.
 
-QEMU, for example, prevents concurrent RAM discards and page placement
-during incoming postcopy entirely. Applications that allow concurrent
-hole punching and do not handle -EAGAIN could be affected, although
-existing races would already require proper -EAGAIN handling.
+On 32-bit, VM_ACCT() can still return numbers that don't fit into
+the long that __vm_enough_memory() consumes. However, only ftruncate()
+to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
 
-The existing uffd code already handles partial progress and wakes
-resolved faults properly.
+This has low urgency, as it only affects systems with
+vm.overcommit_memory = 2.
 
-Share the range check with shmem_falloc_wait() and preserve -EAGAIN from
-the filesystem in the UFFDIO_CONTINUE path.
-
-This has medium urgency, as unprivileged users can make a hole punch,
-and writers of the file, stall for minutes.
-
-Fixes: 4c27fe4c4c84 ("userfaultfd: shmem: add shmem_mcopy_atomic_pte for userfaultfd support")
+Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c       | 34 ++++++++++++++++++++++++++++++----
- mm/userfaultfd.c |  3 +++
- 2 files changed, 33 insertions(+), 4 deletions(-)
+ mm/shmem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index afe6c80b6f48c..ce8f8b5f00ed7 100644
+index ce8f8b5f00ed7..0bdbbdcac4aee 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2971,6 +2971,16 @@ static int synchronous_wake_function(wait_queue_entry_t *wait,
- 	return ret;
- }
+@@ -88,7 +88,7 @@ static struct vfsmount *shm_mnt __ro_after_init;
  
-+/* Disallow placing folios while hole-punch or a pin scan is in progress. */
-+static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
-+{
-+	struct shmem_falloc *falloc = inode->i_private;
-+
-+	lockdep_assert_held(&inode->i_lock);
-+	return falloc && falloc->waitq &&
-+	       pgoff >= falloc->start && pgoff < falloc->next;
-+}
-+
- /*
-  * Trinity finds that probing a hole which tmpfs is punching can
-  * prevent the hole-punch from ever completing: which in turn
-@@ -2996,10 +3006,7 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
+ #include "internal.h"
  
- 	spin_lock(&inode->i_lock);
- 	shmem_falloc = inode->i_private;
--	if (shmem_falloc &&
--	    shmem_falloc->waitq &&
--	    vmf->pgoff >= shmem_falloc->start &&
--	    vmf->pgoff < shmem_falloc->next) {
-+	if (__shmem_faults_blocked(inode, vmf->pgoff)) {
- 		wait_queue_head_t *shmem_falloc_waitq;
- 		DEFINE_WAIT_FUNC(shmem_fault_wait, synchronous_wake_function);
+-#define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
++#define VM_ACCT(size)    DIV_ROUND_UP_POW2(size, PAGE_SIZE)
  
-@@ -3490,6 +3497,19 @@ static struct folio *shmem_mfill_folio_alloc(struct vm_area_struct *vma,
- 	return folio;
- }
- 
-+static bool shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
-+{
-+	bool blocked;
-+
-+	if (likely(!READ_ONCE(inode->i_private)))
-+		return false;
-+
-+	spin_lock(&inode->i_lock);
-+	blocked = __shmem_faults_blocked(inode, pgoff);
-+	spin_unlock(&inode->i_lock);
-+	return blocked;
-+}
-+
- static int shmem_mfill_filemap_add(struct folio *folio,
- 				   struct vm_area_struct *vma,
- 				   unsigned long addr)
-@@ -3500,6 +3520,9 @@ static int shmem_mfill_filemap_add(struct folio *folio,
- 	gfp_t gfp = mapping_gfp_mask(mapping);
- 	int err;
- 
-+	if (shmem_faults_blocked(inode, pgoff))
-+		return -EAGAIN;
-+
- 	__folio_set_locked(folio);
- 	__folio_set_swapbacked(folio);
- 
-@@ -3539,6 +3562,9 @@ static struct folio *shmem_get_folio_noalloc(struct inode *inode, pgoff_t pgoff)
- 	struct folio *folio;
- 	int err;
- 
-+	if (shmem_faults_blocked(inode, pgoff))
-+		return ERR_PTR(-EAGAIN);
-+
- 	err = shmem_get_folio(inode, pgoff, 0, &folio, SGP_NOALLOC);
- 	if (err)
- 		return ERR_PTR(err);
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 15ad69ec2fc01..8ee1c7eb10d59 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -683,6 +683,9 @@ static int mfill_atomic_pte_continue(struct mfill_state *state)
- 	}
- 
- 	folio = ops->get_folio_noalloc(inode, pgoff);
-+	/* Preserve retry requests from the filesystem. */
-+	if (IS_ERR(folio) && PTR_ERR(folio) == -EAGAIN)
-+		return -EAGAIN;
- 	/* Our caller expects us to return -EFAULT if we failed to find folio */
- 	if (IS_ERR_OR_NULL(folio))
- 		return -EFAULT;
+ /* Pretend that each entry is of this size in directory's i_size */
+ #define BOGO_DIRENT_SIZE 20
 
 -- 
 2.56.1
