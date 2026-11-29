@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946894;
-	b=NC95r17Rhh5fT/jaCPhBMyaeqJHXTvaCoEeKxBnna0zaoVE2MK5s8X91MfjkEy8O4T6i
-	 vHNEtlIUxcIpUdaI+eJWNeZARwZI8E0ldjH0stHDs5Glahs6ENgTS3OcVI9yZfLEiFiyW
-	 vFjyuuNO3satcQaLcBcazEvYcht9qO6Sh8YaLxSf8KvvWVZGYNqP+/vA15RqOEPEIMPt8
-	 8DnTE1+ZO27ETgLBONtJadvMKvEN7+rFbea8bAvB/5MZKwQpDp9mrmlCinUE4GJou6F/2
-	 d1W/DvgymnqMLZDea4GA91SEtCk5LZosIv21CvWyTzOKlpXHI2Q3v2vNRkRaEiNGyMQ==
+	t=1795946913;
+	b=nJd5FDyykaAU0UT15whdjYbI5Ja832vLotNjfbUA4v/jU9jT8HG6VNf6DynHyLkGdEiP
+	 JqLpSVdtpDITbWS7Kue2sluu1KahfgXL8WXWWwZN9Ri7LynVa9w80Z0ZZEJ8eMAh6yVkl
+	 CsTjK7oJga0ziUDB18oq3+gfRvFGipX61M/gl1akGweBH8IJ6Z0pAfCzf1U3Xd6aoPSJ5
+	 FNOqlF7N62g2leAQKf5kI7OMrPTPmz5+9bfZOQ6GTNmyVeS5btC+eg1S/uRauo81TD52E
+	 oalogFs1e5ZzcD67mi3x6aA/akSUsv5hWLsY2/5saW0jc5THHHSGRDkAcLK/gUwC0FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946913;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=w78osjBxjO/MJxGNbEVhjjmtBmqyuAbpA5Q01c9jMBs=;
-	b=pbhOnt4CRzOKW1v86EJLDB61rTAWjA4Buyv4CNweODZ2f9UIkD/8CwhesPABi8Qu0HnO
-	 mTqisofFCSdPAYntyYK7PF2uxHnvuZrZVRQ4TLQEItR1kB+CdJ4e2+A034clcJgyzIzfQ
-	 lFVqRe6B3OTy6OOpd9/YfHfdYmdNd1gL4B0A9YFYcNvH+Onavy+5HxAskBRMNk7WgdmSw
-	 MOCx27iQTro47Zg7SHPtft00aOYuD36yB4bPka2JT5VcboJLzyPHwSxdVZwTWlvR755BS
-	 3EsGn52Dgzv2QzgpSLwC3qiW52fQnXyq1sWiYMzu+Cc6cphtll5UY/fd/IJ4PZPKpKA==
+	bh=9TlfolG4b33U7RHUsfXdEJpMnbQ1yH33ThSBUjMHxoU=;
+	b=DA2TRx8P/n4xdmLm+OMfsOgb8vZVMde7Qos37ruitkuUmF/QrRCfhKGqSbgXGnOMCeNA
+	 8Wqw211ehqv5bkTkpk4jGvjVZDCJSyC+8O1yQxYDcwORPL/z/8QO0H7d7ZCWky1w5Xu1z
+	 R66A+V7BbyZTs1ow29A/BmCzZifRoqOEVPFI6wEfQlQLPhN4OO7YTlDAxl4pPrt9+F9kW
+	 vt2JTalOU4kbGoTnv231Ggo8iiHl1LILc3xO3OP1iC+xsHWZCIgqI5js6Q6ue1C2DRWUe
+	 4WInRJw4WMlEfCm7aOWRZmjpjDP+wEFHNws4NBoFHnza0csb58fmxyyGGx/kIruq76A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6OODRnl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMPSh0EN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101EF606A32C;
-	Sun, 29 Nov 2026 10:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1E2606A31C;
+	Sun, 29 Nov 2026 10:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6OODRnl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2891F00926;
-	Sun, 29 Nov 2026 10:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMPSh0EN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88BCF1F0089B;
+	Sun, 29 Nov 2026 10:08:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946893;
-	bh=w78osjBxjO/MJxGNbEVhjjmtBmqyuAbpA5Q01c9jMBs=;
+	s=k20260515; t=1795946912;
+	bh=9TlfolG4b33U7RHUsfXdEJpMnbQ1yH33ThSBUjMHxoU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=E6OODRnl5hGMYDzSs2/Aeo82XpuorBaJjqwnx2BNnX7xAC/gN850RN1yfkzTuUlfo
-	 YmP2HPMQib/p5cTi/R2UFQzKN6qOUBXcX0z6ICtnt2t7B9DA9pepAzN9HvUh61D5fF
-	 UfsnqZ2eByYU7IQT4f/FFz3H6QQ1uIZPgMQOgl1kA7TNWITwlCrTzC5eyMAn0Xjsyx
-	 xG5SODeuzfSZAYZ1+gOi9Aq/lPyRPHOM7LaZVs3dXq1xHXQxH6vvBw3RGJcjz4Wvmo
-	 k5wH+QJNN6RyUNtMfc3txdl/y5i4Sd5UeYYefm/B0ZG+lxH/e7nZtoKRBcSeI2t3tR
-	 jDfKP5+aUO9ew==
+	b=eMPSh0ENWd3CAzIcBNZWcfELNb87hAF0v6YX5/eefwQ430OP66skcQbWyx9SQxN1t
+	 MFxqffqUlkKQSlLPAT2w2REysaivkGN1JNf1kS+f/lSnNqXYWZaiK7v7ZjjL3siNND
+	 qh42Kh3f817xY44QxEZyw+EHtos+WousHC1wp2JZMy+40IAJbe+//oN83+ndhhPbT7
+	 m5afzDUWCwwrSrzwZ542Qo/uBx94eXItzKcskOnIFdhAGPwulOe5nvwfHwCeRLdwJ0
+	 yqznFxpQ2eJ+DA7Liwp9pajJO9rwfdzlbkf6ZoZLz2LCVtyjVMUfumrnWkfw3jpoXW
+	 h/r7iBnK+hmeQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:35 +0100
-Subject: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
- shmem sizes
+Date: Sun, 29 Nov 2026 11:06:36 +0100
+Subject: [PATCH 05/32] mm/shmem: don't pin inodes with eviction held off in
+ the huge shrinker
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -106,60 +106,81 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1899; i=david@kernel.org;
- h=from:subject:message-id; bh=4CRTYX5aqebyINZ+d8EqjPtyseW5oPC3V2MdXfkZoBM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2pPD2Db4r3hmJjxtMt7GgwM3iafeLFclnnmoZRVJ
- zct6vjc1lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBETn5g+GcgJ5LJE/V/e+2P
- M+cObdXX5cz/XfsqpsQ7Qa1E1ez8lIOMDP8FYv9N3K/sf7XSc1P6PtNnvQczZssoPpLM9Pt+v7X
- RmR8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2418; i=david@kernel.org;
+ h=from:subject:message-id; bh=5zZ9d/bAjNDgFGcU6Ep+YG5G5jjv8sUUdCpEjeAF2YE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2rvv7PyacDyvdP0mvdm3fj6fLvGovMBTmVz1ja0X
+ RFcfjVta0cpC4MYB4OsmCJLUPB9g5cv19VWu/Exw8xhZQIZwsDFKQATiXJkZDhut/LeTk8BNpH0
+ Aw97tjDniPPd/cfWFXD3fDPnLv1o9jcMf4XWW5lNnqC1VeGgq06N+6U5N1o/Vx65lmL5/OCtbb1
+ 9M9kA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+shmem_unuse() disallows eviction of an inode while swapping in its
+pages, and shmem_evict_inode() waits until eviction is allowed again.
 
-With the default shmmax and shmall, userspace can trigger this through
-shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+However, swapping in folios will end up allocating memory with __GFP_FS,
+possibly triggering direct reclaim, where the superblock shrinkers can
+drop the last reference to that very inode.
 
-Consequently, the resulting negative count makes __vm_enough_memory()
-succeed and lowers vm_committed_as such that it will go negative. This
-effectively disables the commit limit with vm.overcommit_memory = 2 for
-as long as the shmem file exists.
+For example, shmem_unused_huge_shrink() takes and drops an inode reference
+to split large folios beyond i_size:
 
-Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-which cannot overflow. We now reject such problematic sizes with ENOMEM,
-like any other size above the limit.
+    swapoff                             another task
+    =======                             ============
+    shmem_unuse()
+      shmem_disallow_eviction()
+      shmem_swapin_folio()
+        direct reclaim
+          shmem_unused_huge_shrink()
+            igrab()
+                                        unlink(), close()
+            iput()
+              shmem_evict_inode()
+                waits for eviction to be allowed
 
-On 32-bit, VM_ACCT() can still return numbers that don't fit into
-the long that __vm_enough_memory() consumes. However, only ftruncate()
-to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+Consequently, swapoff can deadlock against itself.
 
-This has low urgency, as it only affects systems with
-vm.overcommit_memory = 2.
+Let's fix it by not pinning inodes whose eviction is disallowed in
+shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
+Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
+takes and drops a temporary reference to a shmem inode.
 
-Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+We could also avoid the deadlock by swapping in under NOFS scope in
+shmem_unuse().  However, allocating a lot of folios under NOFS does not
+sound like the right approach.
+
+This has low urgency, as the race is hard to hit and swapoff is
+privileged.
+
+Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/shmem.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index ce8f8b5f00ed7..0bdbbdcac4aee 100644
+index 0bdbbdcac4aee..eb224ee26c685 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -88,7 +88,7 @@ static struct vfsmount *shm_mnt __ro_after_init;
+@@ -883,6 +883,16 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+ 	if (!spin_trylock(&info->lock))
+ 		return LRU_SKIP;
  
- #include "internal.h"
- 
--#define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
-+#define VM_ACCT(size)    DIV_ROUND_UP_POW2(size, PAGE_SIZE)
- 
- /* Pretend that each entry is of this size in directory's i_size */
- #define BOGO_DIRENT_SIZE 20
++	/*
++	 * Do not grab temporary inode references if eviction is disallowed, as
++	 * we might later put the last remaining one and deadlock (e.g.,
++	 * swapoff).
++	 */
++	if (atomic_read(&info->stop_eviction)) {
++		spin_unlock(&info->lock);
++		return LRU_SKIP;
++	}
++
+ 	/* pin the inode */
+ 	inode = igrab(&info->vfs_inode);
+ 	/* inode is about to be evicted */
 
 -- 
 2.56.1
