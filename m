@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946951;
-	b=5uGi3Ke9tpxPMkK+ER8dwVnMaPrEca2Db9rXm3P/4J7/ylgk5863em3+RXXnp8sZIgId
-	 JyYUQItnQ0fZG00ZQUYYvPFLwitCAmpCV2shpMQ0XVJJduUmoy7yJ1K3HWQCI9XoWAdn4
-	 cWN6t5zfLj3lJ7T1w7Uwgot0cez1hLh0jaQd88mpfc6ivzAanRTmBpbPMPiSK/zjHT002
-	 IZjNlQURUJN6scSKEi92H0pWw1hc/cBMf9cCufEE8DbhGQNz7DiTb8ipNr9gjkx0Mto7F
-	 MSqdZcMuknTMQBkzhcfm2NcKgSDsaZBPyfSa2UyFvUOTaz1sUiKxgy7h7xIrd92flKg==
+	t=1795946969;
+	b=IzLaNPrrq2Cv/I63w/fOFP8wLsxYNp+++42ikH9xncda0T3xxiMFqyxJ0NL2E8IAyHYe
+	 jI/qp2BDu0aUk5l9tOZ8RU+zxCHsnANbcGOPMIzTNV+CLp3pzc87vL9wKXK7RmRqPJOIo
+	 5rgQVQcC4IZFuLhyJWyJShq8G8DiSQR3ElLvkHBxLrnWCDC9MVstpP3/UA0c9vWrcut9d
+	 azmOpYqVqBsu2Gge3nUY/GEyUfKZJVBhxK5f0vGf22jS8adHOwvA+F+UA69ap9FfjRP8L
+	 1vakZ0Wkl9EYVDFWwZXYlYy3jZDk1f26P0LGXCfN/6gsLyJ5DpzLpN18uVlEUw0wgag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946969;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qbCQ5R6PbV/EsJLtswhQf92fs5tltMDUfu4hdVUAz5w=;
-	b=H4hAeuSIuTbz/0o/yTui6lO31Gwx8+XljI3BPoaCNO7BxqkSSbg2S0T8ajYRwle63xQJ
-	 LDlvD0Qm8xxyDC2WZ+9Co5JXUP0AxPNfWdSESKdF25IZgaSuQx1kknDg/LBf2OJAZZwS6
-	 fw8Q+D7enLlLuLWut3JLk8nzQn26WiM6I37dvLB67lart0ybo6Tahl0ZanyPeRgGBWdz7
-	 YJg1X2/cibf7KEAyZd/t54iczrJbVUvzH/x38SJ/TjmO951vlBH1vh4GP65/0zNbt2eei
-	 +vI9D2iB7HXS0cfKYkjmNWP+oAnOerrtz3DSFYfGUUez4pjmJFd8jxZFuHO4VcxSJqA==
+	bh=2P1rpGaTp6YlmnufSrY9sCDjESpfRlPPOb9JHMdN4OE=;
+	b=o0yZzWX1RPd6hfqETCVJk3YZtTeUUNhvrc3wEr3gNzyPsbsP5uEhgXYVQg1bgGkSaFJJ
+	 Ke1kRI6bp9Z9ofXR2dlBKsHG5g1RhgWv5dNOmv5HWQ9dc03d9R9ebvYBNC5qEZqlqckj1
+	 gFXk/ZHPGk6H/9QUwPP85rvxWAHVqXHFbzVzOWWxUB5mu25kuEwMBWj5Aj44cEcBES2yM
+	 nPRkvBELlUDyjxLI6/MELS8ofWNEgTLKxOIFmV1Cct2GoSxshcN4GsWv1fiD2rA3H0prj
+	 6LzbLiD6fygYN2ym+gdC32FzBG3JO4Jq4PuMsmYwLBvibfL5kmGRSSaNguAcz8H1U/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8udjvDS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCFHYSpH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92835606A323;
-	Sun, 29 Nov 2026 10:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955CF606A323;
+	Sun, 29 Nov 2026 10:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8udjvDS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C70F01F0093B;
-	Sun, 29 Nov 2026 10:08:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCFHYSpH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B651F0089A;
+	Sun, 29 Nov 2026 10:09:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946950;
-	bh=qbCQ5R6PbV/EsJLtswhQf92fs5tltMDUfu4hdVUAz5w=;
+	s=k20260515; t=1795946969;
+	bh=2P1rpGaTp6YlmnufSrY9sCDjESpfRlPPOb9JHMdN4OE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=A8udjvDSzcKbNuRJoLshJEgChVlZlLfn6UC6VxgBdbO1YxlSPmWhAfPmYUzDrkE7K
-	 Qfv1fJ6JnyqNw5skJAYb8C+L5zPzkdzi7cuRX8sSU4NSb+M1xnKm2tsDoIn0JIiHdq
-	 4JwcT3Tb7bIdpXaBuhcr6zuDM2KzSByk6duWICrpWzhVoWwSJSFMUcjxLDLina6JXM
-	 llCwwkhzHtqiwZPVMeTU9DzX0ItUczIiKqmzwZpPMq6IOR78Q51ki6fCD2dr52exXa
-	 EoN2dHX+naAJmlK+XPyBOWeaAK4NZ83iS13YznVcRakJ33YqUsrLc2d7MUm37+jbjB
-	 +8LlaYZjWNYHw==
+	b=aCFHYSpHiIIKpwBHrskPyciOwI+PHpbHF1pql4nWSkNL9Yx0ADJ9TKXDuQ7lz/iAh
+	 TpZZfQX9TpOPpi+chrwcelk6OwEmNqHIo/gqFcSCyVjAsBzHaBmLm8cei/M6HILNks
+	 pMYN39wBJnGdPzfOhVdk4zzyI17sRq+7HxN2JJvnkUYq9Iw13FA6D/rCpcPdIBPwS9
+	 qa1PEXZUv3FKdomiIrrIcW16ljwdSF3OHfpBakmZi2m8K813VCiyDXYJWVn+tY0Roi
+	 hWeWyjrUpThPNp9os96iRg0GGKWzpBcpMhoVgXc24nFaXOOl/sIFPFwa6D3VNC0wEh
+	 tu2DEKnZc4m9g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:38 +0100
-Subject: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
+Date: Sun, 29 Nov 2026 11:06:39 +0100
+Subject: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
+ collapse_file()
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -103,99 +103,80 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2939; i=david@kernel.org;
- h=from:subject:message-id; bh=v18LjUKX2xXVMC/ffVr+r77098g5DslESQaba6SkGTk=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2ovu7ebtW/+KbvAEK6wuqgs8+QvmuE/3385dXLmz
- euuiYZfOkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIAlOGP3zKHFycwty+33rm
- iQQUvYxLW9nNVNKxXH596pHDvQ3XAxkZHtW5xBR3SJ6fz5pQrz7d1U0jk3dWN28A85erP6LZzIW
- 5AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2482; i=david@kernel.org;
+ h=from:subject:message-id; bh=jICKWjwihzllWX8cjqXBG/GHJkggykKycyHwALxdUd0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+q4XLz6R3atmEzfozlezvqaD01enreN/iTEeWVZH
+ Pc8Xl6PjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACby/BQjw4TNMXxM+706Ji1+
+ tyxg8eqmw/NZT9rXPV8n+O1k51/2tAaG//7mB6tCF85Jnd13R41tZYNO1vWwR1NNfmspbGSM3PJ
+ PnRcA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-through find_pmd_or_thp_or_none() before verifying that the VMA is still
-as expected.
+From: Chris Mason <mason@kernel.org>
 
-Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-(hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-a pointer to a PMD table.
+collapse_file() calls filemap_flush() when it encounters a dirty folio in
+a file that is not open for writing. At that point, source folios earlier
+in the range are still locked. The writable-open check is racy: a writer
+can open the file after the check.
 
-Consequently, we can end up interpreting the memory mapped by a PUD leaf
-as a PMD table.
+On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
+takes a journal handle before locking folios, and a journal commit blocks
+new handles while waiting for existing handles to be released.
 
-Let's fix it by performing the thp_vma_allowable_order() check before
-the page table walk.
+Consequently, we can deadlock: collapse_file() waits for a handle, the
+commit waits for extent movement to finish, and extent movement waits for
+a source folio lock.
 
-Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-by rejecting any pgd/p4d/pud leaves.
+Let's fix it by deferring filemap_flush() until rollback has unlocked all
+source folios.
 
-This has high urgency, as unprivileged users can trigger it, although
-getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-in most setups.
+This has medium urgency, as it can deadlock ext4 in some scenarios.
 
-Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: rework code; simplify comments and description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 10 +++++-----
- mm/rmap.c       |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ mm/khugepaged.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 93d4a6f159e81..b133c378dac72 100644
+index b133c378dac72..7296673378c72 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1894,11 +1894,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
- 	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
- 		return SCAN_VMA_CHECK;
+@@ -2272,6 +2272,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	int nr_none = 0;
+ 	bool do_readahead = false;
+ 	bool readahead_done = false;
++	bool any_non_shmem_dirty = false;
  
--	/* Fast check before locking page if already PMD-mapped */
--	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
--	if (result == SCAN_PMD_MAPPED)
--		return result;
--
  	/*
- 	 * If we are here, we've succeeded in replacing all the native pages
- 	 * in the page cache with a single hugepage. If a mm were to fault-in
-@@ -1909,6 +1904,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
- 	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
- 		return SCAN_VMA_CHECK;
- 
-+	/* Quick check if already PMD-mapped before locking the folio. */
-+	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
-+	if (result == SCAN_PMD_MAPPED)
-+		return result;
+ 	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
+@@ -2376,8 +2377,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 				 * forcing writeback in loop.
+ 				 */
+ 				xas_unlock_irq(&xas);
+-				if (!inode_is_open_for_write(mapping->host))
+-					filemap_flush(mapping);
++				any_non_shmem_dirty = true;
+ 				result = SCAN_PAGE_DIRTY_OR_WRITEBACK;
+ 				goto xa_unlocked;
+ 			} else if (folio_test_writeback(folio)) {
+@@ -2711,6 +2711,10 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	}
+ out_put:
+ 	folio_put(new_folio);
 +
- 	/*
- 	 * Keep pmd pgtable while the uffd bit is in use; see comment in
- 	 * retract_page_tables().
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 81a97b94ca4b9..e7e2a0df1780b 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -883,15 +883,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
- 	pmd_t *pmd = NULL;
- 
- 	pgd = pgd_offset(mm, address);
--	if (!pgd_present(*pgd))
-+	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
- 		goto out;
- 
- 	p4d = p4d_offset(pgd, address);
--	if (!p4d_present(*p4d))
-+	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
- 		goto out;
- 
- 	pud = pud_offset(p4d, address);
--	if (!pud_present(*pud))
-+	if (!pud_present(*pud) || pud_leaf(*pud))
- 		goto out;
- 
- 	pmd = pmd_offset(pud, address);
++	/* Flush after unlocking all folios. */
++	if (any_non_shmem_dirty && !inode_is_open_for_write(mapping->host))
++		filemap_flush(mapping);
+ out:
+ 	VM_BUG_ON(!list_empty(&pagelist));
+ 	trace_mm_khugepaged_collapse_file(mm, new_pfn, index, addr, is_shmem, file, HPAGE_PMD_NR, result);
 
 -- 
 2.56.1
