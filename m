@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947121;
-	b=Fij0LL9n/0sODe4CN0DT5EjUCzYxykTIqHbjk1vq77EpazFz4IkqHK/ScT+ExyLzgori
-	 0+oLQFRexsFnLpDTPNXWrZgAwfUDCDcpJ+o+cWs4bAD6v5SSmP/rOMbOV7vrk7rwU1Fmc
-	 XkJKnyCgnvpZxD3ZMGmJp+IDdHuDUUtvc02LudfuGk8WLn7gHaCm357Uj569E6Fk+EgoN
-	 Ro6Mz+nCsFj4p5HMphqq1NrBYidq7P+70WUdXTPtioYYHD/JphyWlJ8ic7zCZ8izELRSQ
-	 0RFEInJ3gPyFRYgYskM3zCyAyNthPvk29a0shoeaIuXcgKx6dgMOgrhCi7KR1LF6emg==
+	t=1795947139;
+	b=fMd1zCvkOfF0oHV5OISYb9kLdGzEzFYw4n62gJnGF0dBR1SV44G7vxQyvSDqEZT7CXuS
+	 4iq3lDfsoKCnrvgcDSaYIr2jbZ6u2COopip5ojqWAI6nStYu8zHYJAMJdkrWgrxQGcFks
+	 P7C3CjQcYXh+FcmU9TwgI9IyPoojp22dtwnbL3A1WoCLlT28ZJWDMabpBySuMWPSoSySI
+	 QGgSJepzFKzalSVbUkFzjvXYNFWUPUteYuHQ6YJHps7vgzoGo5AIfQkUqwEOImvo1303a
+	 ZtcnsGU6mgAZRGKKmRcIQaPsRg1NdqSmvCZhle5Lq73YhvzqxHEg6cnwAxIV8XmeRbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947139;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fCR6fS/9Y7qQo9I0JsECFDTPN4KqQMkt1bgO0Jnpov8=;
-	b=UIqr5rX0bbGK8Bp3dAJQKi82Tlf6J8x8M5WfYo6hRXMUq3Nc73SA+8FIYoQIQhyZKJZv
-	 OcQA230OMy5hja23hd0Q1iw1Y0DDqvsFS/FH0Si5dXKrd3+3K34bu2VAdHZ6XbxgBk2vE
-	 oXp28PB8Rke1PIcJkwluZckY7gZnQBPEAKInk4kAFK38eNovH2rk8U8YAKO4a8wjPt6Wk
-	 9BmBDYTI/lBuXzbtcM+Y/lWiBKuiL7Rs0HZWHo0iNkzgrp71bCRzxQnihzU3tUpCQ6PcG
-	 mQMd0fsvY4P5mxTGn5N1vTHjzmuTOfF6oWA0xBAIzb+qWX2fHCweupOAYLpPA0qo86Q==
+	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
+	b=O+zIHC/ouqbL1HkhBGB/hXmbM+19Gs5oezYNoqVVQlD/83EczOmIs3UW3P62YaY3Sidp
+	 N98WirfgvWIOBU85e5FJLn8QzoG74Cjap6nsLNsoRk7fHcJXcuM9WG9F1SJOPoAcMr6bD
+	 EiU2sBXUiR3ne+e3n6Cpm4pTBv46vFeQ7TDW4hguaj9xSNVXVh1Yj9x5OfCRCIC/VDL3m
+	 0j3EUCokOlqz6JllCZWxO6yZIgxZoZFPxI+lPClVbtvnb3rGWExpVSHeWehoTJ5TxjW9f
+	 BYgQlXpQ2HaCELaFE36l85nyuzAwukZcIqE9Nvbe7ENVh7uZDKKP+soCuOo3eTK20Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss5R7G5Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vwtx+0aL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1CD606A31C;
-	Sun, 29 Nov 2026 10:12:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE01B606A323;
+	Sun, 29 Nov 2026 10:12:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss5R7G5Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF411F000C1;
-	Sun, 29 Nov 2026 10:11:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vwtx+0aL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B381F000C1;
+	Sun, 29 Nov 2026 10:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947120;
-	bh=fCR6fS/9Y7qQo9I0JsECFDTPN4KqQMkt1bgO0Jnpov8=;
+	s=k20260515; t=1795947139;
+	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ss5R7G5ZROnXEVKVYTdlI36XLTia5qQb4MnpQHHeGjO5Ev5wLHwfSSG/FIU30+SpT
-	 wU0TpAsBWzeIwrDZ2r2S4nYCn0fszXDx7nUp3SzneTygXBv/Orzne63HOnuwoXmWXX
-	 QnA2JFYOiOvGW2rKIsH0aitlWOqkZ8XI4Dv/p6o9tNomuqUB4hZsDhphDZVRQL1YQs
-	 XYZgbRaZ6OIy7eo+IK/px8V7gSqN96lm4ixJOCF5eu3pGMlsxj/vOd4PdUNRfZkc8Z
-	 kiUcTqGn1q/mdFBOPTOc891PMmFNbR8NBGLJrSWWljxGv/rQIa+8y1/6OGa932aK+A
-	 BzCDH95kIczOQ==
+	b=Vwtx+0aLXsRdjaPXPz1RiasgY3HyTdVsTkRSnF9qcTQLIQJZfyF/hl+gSFlbgrSzo
+	 77fSDqtwv6JOr58MRKd+GkB9K763XFLQBjCnKubWp2Qn1x+jQ1u5lAZkUbPbBvAIb/
+	 wGIMQSaE1QOZxsc4w6wsObt3DPc9SZxWQ79okGpkrjr3FYz+PhtIuryZdYfzAC827O
+	 UfBdl/tZ8JIMaO5Fblsv1U2F0qH2GFH1/1vYUX/kL1it+mnloPwBOEuzIpJsq1gvPz
+	 LeJ4eAAFKtVp1XkiqwORDs/tIHSAZl1F3y4MZpNZ7cQR8UYowlYfF/Lfa628KAqnUt
+	 FMAcm79rYxxHA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:47 +0100
-Subject: [PATCH 16/32] mm/memory: don't clear a PUD leaf as bad in a zap
+Date: Sun, 29 Nov 2026 11:06:48 +0100
+Subject: [PATCH 17/32] mm/memory: drop the swap device ref before
+ do_wp_page()
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-16-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -102,101 +103,76 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3153; i=david@kernel.org;
- h=from:subject:message-id; bh=tw6Hu2YOA/LjUWBgVDflzZMkDhW1sm1csIu0xTFNfb0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+ruS8hdUGu3be1sk91aT4xWMGgs1nUqebJ/w9O9O
- aIVXnGyHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzE/hAjw6v6+1uWad1SefLY
- bKny/B9vWiyLI19L/wvyOb5y/5/Fl6IZ/gd8+3D3xLqa645vCuR/dp4/Ia/6Y1fN/sfnJsR3/RT
- +q8IGAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=david@kernel.org;
+ h=from:subject:message-id; bh=MTLGBXanUSVC3PzrdOQiV4ZpcxuUxV4/HQOR484hz6U=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oW9W03lHv+x/msTtR3Vq0P53N/rDt+b/LBWlfNm
+ 32/Qip1O0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjITS2G/56NeU1zFIwlZ6cx
+ RR/qWzcljC92vkmnW4+pSvK9Q1snpTIyzKhn+6qq9Fzx4cXttnwvy64LJjfujniZP4FHQCJ75t3
+ HzAA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-A zap can race with a page fault that installs a PUD leaf, for example
-with device-dax or VFIO huge pfnmaps: MADV_DONTNEED only holds the VMA
-lock in read mode, and unmap_mapping_range() only the i_mmap_rwsem in
-read mode.
+From: Chris Mason <mason@kernel.org>
 
-zap_pud_range() reads the PUD entry multiple times without holding the
-PUD lock. If it first observes an empty entry, but a concurrent fault
-installs a leaf before pud_none_or_clear_bad(), pud_bad() will be true
-for the leaf, and pud_clear_bad() will clear it:
+swapoff kills si->users and waits for the last put_swap_device() with
+wait_for_completion(). do_swap_page() currently holds its reference to the
+swap device until it returns to the caller. If it ends up calling into
+do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
+until the user space handler has processed the event and woken up the
+thread:
 
-    zap_pud_range()                   __handle_mm_fault()
-    ===============                   ===================
-    pud_trans_huge(*pud) is false
-                                      create_huge_pud()
-                                        insert_pud()
-                                          set_pud_at()
-    pud_none_or_clear_bad()
-      pud_bad(*pud) is true
-      pud_clear_bad()
+    do_swap_page()                 swapoff
+    ==============                 =======
+    get_swap_device()
+    set_ptes()
+    folio_unlock()
+    do_wp_page()
+      handle_userfault()
+        schedule()
+                                   try_to_unuse() returns 0
+                                   percpu_ref_kill(&p->users)
+                                   wait_for_completion(&p->comp)
+    put_swap_device()
 
-Consequently, this leaves a stale TLB entry behind, leaks the folio
-reference, etc. Worse, a concurrent zap_huge_pud() or __split_huge_pud()
-can then read the cleared entry, and drop the mapcount and a reference
-of an unrelated folio.
+Consequently, swapoff hangs until the user space handler resolves the
+fault.
 
-Let's fix it by reading the PUD entry once, and by reading it again only
-after we split the leaf or failed to zap it. Skip a PUD leaf just like an
-empty entry.
+Let's fix it by dropping the swap device reference before calling
+do_wp_page().
 
-Note that, in contrast to zap_pmd_range(), there is no need to retry if
-we find a PUD leaf after we split the leaf or failed to zap it: there is
-no collapse that could move mapped PTEs into a PUD leaf, so such a leaf
-was installed by a concurrent fault.
+This has medium urgency, as an unprivileged process can make swapoff hang
+for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
 
-Keep falling through after splitting a PUD leaf, so we would zap any
-page table that a split might install in the future.
-
-This has medium urgency, as it can result in a use-after-free, but
-requires PUD mappings, such as device-dax or VFIO huge pfnmaps.
-
-Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
+Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: minor code cleanups, adjust comment and description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memory.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/memory.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/mm/memory.c b/mm/memory.c
-index dfa307a9228c1..1bc450cc359ca 100644
+index 1bc450cc359ca..7b0aeb102eff7 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -2144,21 +2144,27 @@ static inline unsigned long zap_pud_range(struct mmu_gather *tlb,
- 				unsigned long addr, unsigned long end,
- 				struct zap_details *details)
- {
--	pud_t *pud;
-+	pud_t *pud, pudval;
- 	unsigned long next;
+@@ -5390,10 +5390,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+ 	 * drop the marker for a non-exclusive page.
+ 	 */
+ 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
++		/* do_wp_page() may wait for uffd, clean up first. */
++		put_swap_device(si);
+ 		ret |= do_wp_page(vmf);
+ 		if (ret & VM_FAULT_ERROR)
+ 			ret &= VM_FAULT_ERROR;
+-		goto out;
++		return ret;
+ 	}
  
- 	pud = pud_offset(p4d, addr);
- 	do {
- 		next = pud_addr_end(addr, end);
--		if (pud_trans_huge(*pud)) {
-+		pudval = pudp_get(pud);
-+		if (pud_trans_huge(pudval)) {
- 			if (next - addr != HPAGE_PUD_SIZE)
- 				split_huge_pud(vma, pud, addr);
- 			else if (zap_huge_pud(tlb, vma, pud, addr))
- 				goto next;
-+			pudval = pudp_get(pud);
- 			/* fall through */
- 		}
--		if (pud_none_or_clear_bad(pud))
-+		if (pud_none(pudval) || pud_trans_huge(pudval))
- 			continue;
-+		if (unlikely(pud_bad(pudval))) {
-+			pud_clear_bad(pud);
-+			continue;
-+		}
- 		next = zap_pmd_range(tlb, vma, pud, addr, next, details);
- next:
- 		cond_resched();
+ 	/* No need to invalidate - it was non-present before */
 
 -- 
 2.56.1
