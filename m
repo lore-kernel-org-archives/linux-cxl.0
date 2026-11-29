@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938873;
-	b=taYwdx1XF0B2+1AMW3XIeSiWcmGQp2dTI0ko030psxOMJ1zAoycFtfBlA8gFBjzXiej1
-	 8gGMfkznUR9OgKvzn0E4EGhQNbYTAdXuCssSR7Z5o4BUYNSH6oKfJZ/7mV+CCpsb+FfRG
-	 Cp3zHTgZoX50H9bKN7KXY5Q0zA4uoO/uG8o9hOQS6UDwtw/yEAEr86VOoeOe16JgJyf3A
-	 Rz5SFDe2Dz/tJo+vguR3lY4XqKwBrL0bKS7tQlIcgVgFXYIM7KPPzaOf5eFxXYlSLLknj
-	 4+smw6mcGch1cO5am3KN1+cTgBOtJPJC2XvoX5pm27Lt52DN1Ks0s3RM4uRMy3QxvxA==
+	t=1795946819;
+	b=b97MYlJJuZWUsfdAhCnbaAbWgWaRRRRg7OGXv/dM5FAQ5imGEJCEWCSGgk03Cjsoew5t
+	 NHvUvwDLm5r2JPyFlol5F54ieBorPb8lLjYf94kH4k2xkZpbyEDXDUEqtk+ZXa7eNwrk+
+	 DPaGINsiqqIu7VP415OYfbgcSJB7nTjApSMdhsGp95zvUgsSmNFa+3yxywxje2gceMOfs
+	 3z2xJouC4Ek0zX06zVwR5j3UMd9Eo0oOIfojxkejxFmNU0ViuUEJS6wkzcMi+JOERQR8z
+	 hrfLnIx40J139KD85c2YKZssxeDh9jl0xqcpBK9ywCZTQKnR2TT6anFmjWkGmMnFvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938873;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=1yS/pXx2hfWnlmrevAZLAptTpupzxtseZOF2ozM5nE4=;
-	b=43F+WgwlVIECwL4s80JjXxUe91tdHFIu6Ci7aWyRS9a7+zqR87HgI8d1NeVoNTDhnG8z
-	 CL7i8536U704szfmHON9pfFqEYPF3/JoS7BcXNYCWR6i8EsoHVuHbqMJogMv9ULxRepqj
-	 VYPDhgdLQioNhnPiiOYEJq7Hbs6W9k5EdZdXyc+pLfYM2vdszjXAXSTwjizFFKHqKAU/m
-	 i4FIHzfa7lHXUXmIqTcWbsKq+EabbxzAww0zbNR1addAIWENoJ+T7muNnNa6lTsSdUQmc
-	 rza0Y7TJS5JoHCU0kiVVAzqOe4DWqPgZWQCqlXmW8MXaQ/hur5pVIXw/SX08rFdMH0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946819;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	b=BLDeFoZwJE+1Coc+6MMh1Sn121Glmb6mjQi6ziU9lPV9dnJLR1CvrbVW+sNxv8Nwq6i8
+	 3sZ3QWOL5JGozrG3uhnD/oJqDjqcknlIXb0pURmGHhQkz/xXQj+YqMhv9SVK1CA9DidCl
+	 lXobMs/SwN1g3PO7DP/XBXF1u0mGe92Cv3U19s13QTcODDAHspQIL0PufaUE9IaEvO6/9
+	 NMpGl01gakA1W64Lkjg+ZJ8NuAuHiMd8TPQzy/cI/oOb6BhgPL5TbUMx5amNPL8w/1+G8
+	 AfwZZNEibTNXajo/ts0K1FlENMctIO26FDpacXfhPdI5bMlmi+7s1lLjWk+vQVOv7Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMOKUO6J;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C508606A31C
-	for <linux-cxl@vger.kernel.org>; Sun, 29 Nov 2026 07:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C508606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF6E606A31C;
+	Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMOKUO6J
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a06e79e152so4499794b3a.0
-        for <linux-cxl@vger.kernel.org>; Sat, 28 Nov 2026 23:54:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795938872; x=1796543672; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1yS/pXx2hfWnlmrevAZLAptTpupzxtseZOF2ozM5nE4=;
-        b=uMOKUO6JTY02yes0h71DfnweH3wZllqp6m2ghJZqIUsrl1TJaJaeCuKrRM+8bBVOJU
-         pbm+vmUOyw0QNX05B9/OJvhOrBOQoUQxCR59tUmQzam3m56ak5LzuQEsTdkTZkaK5rXW
-         Yctz804QOVqxnZ+hnhKTMQQZqcHvMSPGRtLEJOwb4+tCMxcb86fIZBqDrDaTCkZ7BaW4
-         0Sd/1Yf/tSzrPf25RvPxkIe0vXiB7pQsxufrBbvVe/5lq0sqOYg4GpxepPIWtv9uhWj8
-         N114jG6X8k86GGeVUbHebiLSFAgLF+A81IiLREvkZdNMYsH6kuZbcZItCR4DdVA4Ijjc
-         ofZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795938872; x=1796543672;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1yS/pXx2hfWnlmrevAZLAptTpupzxtseZOF2ozM5nE4=;
-        b=f9oyPAdCmBVTp9aFNOzUQN3VfjiHerQW5SxafwEHAxFl7B/tBZ8QTBk4VDavIf4rhK
-         Ac2wAADtWR8effN4W/gGFAQt9P63ev7keGmI7oHLvSJXo7Lk82o3jXLCUiTx6RfS4kSF
-         XiuJupVzD6mwWDSx0AtbzKdanoXU5UF+KSm5TBK+lTHqxJ+TLhR+vlk9NxfOEF2BC8Jj
-         ByS5og6nwmBS+BPs+AtotrpSnl2eb4b0+8vBsJiMZBdfgEosaCLTDbnx18R7c6dy7shg
-         8guLB0A5c9m0qBkuu5yPZzm2B2QGlVjkOpPPbJybic6LPG6ILeRKJspWP1TChJoQminM
-         N/Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHsbb2L5VTRV1qWSTepOuTC6Lp7UF+Ds6NAMaXMS08WEi5R9Y/nizYFHWAF8zWdpObFPA+tUPpLpPw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r/DpJT44OFZuQj9HOmfuGmq2nGdbZ02Bp1k3KlkpBH+cTWYWI
-	w6LvpFuqNUOKLg8fCmKF9iSSvAGvtRX6eXyW39MFF39K5Gu2bx9xaqPv
-X-Gm-Gg: AZFdTZcX0Vru4jn8ABkxpYH8MdOpxu/ZGtoPRCRqLMqf6zwArMqScAJO/NOL/V7bG/O
-	UC7F1WyGTWXZNDNcuhUkd+a99xFtC6hCzduLwaukWL3ZhVFrlZZvggsOlqFq7Lc4QIKxep/qZRS
-	LBWW/IcsBJ2DgzIykP/bjXl7JUS3mBEcliWo9J8RkwlApMxPF2yMX9fcGxy0ZUj4TECOeYacLWl
-	UK2fxefN6u6tsVsEe7qr/BeuPiuZhutmVCy3kbn5N7c4J3gmjZ7Pq3fPNgt/TAvZHLMWN+ei5So
-	O+yQHv+zLrRE3vidp/+NfJQ5IM5OfC76jNWADcGIFTc83LJshA/rXUwhrE1cLHmjHT3EZHk0Z31
-	VhEIrFXvF1IaC2DhtjLRf7NK3eSgrxTZfCMFaqeHDxX5bnKl8WJlF2l3xywUyEhzHFeaIJ4L7zZ
-	6gl14/C6iBvIyEVg71xi8cmwrEP19DKRSq2XR2rq7J8bebrVIWL/wQs+Qt6t8H239hpobhbzv6R
-	3CgQ/6YeB0/2KqTjlzP+uwNOaz1wqR7mfvM7nammjuafqmb8QKQuYFiklJ+iShdN2Y45GNMYlWa
-	gZl91N3dz5hotlrnxJ574C2wkJvRIiFJfsuoL1NxxGMs1iMZcf0cAL3JqcMPsqff/mA6JSUQ5lm
-	GVPK3aUQe+bfD9+TqQUmq1/TTRIfEalE=
-X-Received: by 2002:a05:6a20:2451:b0:3eb:a7b1:70aa with SMTP id adf61e73a8af0-4014dd60248mr27996968637.70.1795938872481;
-        Sat, 28 Nov 2026 23:54:32 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org. [2605:bc80:3010:104:21e:67ff:fefd:7034])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1e2f3sm15027454b3a.54.2026.11.28.23.54.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 23:54:31 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Sun, 29 Nov 2026 07:54:24 +0000
-Subject: [PATCH] hw/cxl/switch-mailbox-cci: Convert to Resettable interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690F11F00899;
+	Sun, 29 Nov 2026 10:06:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795946818;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	h=From:Subject:Date:To:Cc;
+	b=J+ia5mW5otAU7MyPzod8/bA5dsLr5kr8wByQpFjIfLb2268Yo+FhqRv5a3RlkMukL
+	 zC38WNh+daOhPhTmBotadGioCH2Chry0ySzZknhVZSSdZHNkHqp0htTHLxr6pLiuz1
+	 zo7DwyQ9Zb96DFyGyHH/5A8fWSWyUdXDzfDE3mqcYQl0ckXYriyPhwvvzSCySSAeFx
+	 GX3w/ae3qqcE2YC7SSGSz3VP21v3jQsA2Ar8FIcn9ATI8yzKPy8nHi5YZ50t+XHWqa
+	 uFUVOlQc5m9t+hUnzBhXtPAS+eih0G2zlhVHuG3vqAsJUjgQc+IOjXpk2KjNSRUOPd
+	 VQL3Fa6fSqA6g==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 00/32] mm: various (urgent?) fixes, part 3
+Date: Sun, 29 Nov 2026 11:06:31 +0100
+Message-Id: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -92,64 +54,187 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261129-cxl-resettable-v1-1-590dac4d72fa@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrA2YEAP2KuLCxL91iqhk0iKId
- zfq8lu8t5MgMoRexU4RfxZe5gxdFhTGfv5A8ZBNpjJOa9OosE0qQpBS7yeoYCtvnTWuqUE5WiP
- evN3DtnssP/9FSNeFjuMEUFVkI3IAAAA=
-X-Change-ID: 20261129-cxl-resettable-c40b4642695e
-To: qemu-devel@nongnu.org
-Cc: Jonathan Cameron <jic23@kernel.org>, Junjie Cao <junjie.cao@linux.dev>, 
- Anisa Su <anisa.su@samsung.com>, linux-cxl@vger.kernel.org, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4asM/9pAJqUKuYqIpMm0nS5UMioF8
+ e6l7fLxwTtgUlUMkQ5U2dV0nhCJG0J+pukhTgsiIfjQMrN3d32LjXmuMl5c5znlcC1t6QIawlL
+ l54jUD/+27faSvH4fOM8PETI3DnAAAAA=
+X-Change-ID: 20261110-fixes_core_3-701ac25d6d72
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ Oleg Nesterov <oleg@redhat.com>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5601; i=david@kernel.org;
+ h=from:subject:message-id; bh=RkWNuf9kjvb3RhG8rxHT33CNZ/Egi2UyQmrt5tqJe70=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2rPSJocO+dmy22Vq5GFH5nfZh/LjnziMym4TaGpU
+ 3olV6dFRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP5HMzI0DdJTyJr2wGW6CN1
+ X39cMhc1SHvz/t7S0kOVL1REs1uF1jJ8j58Ze/vg4t8TpNY2n9sxVfsR54YTmpa6a1m1HISVNk1
+ kAQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Replace the deprecated device_class_set_legacy_reset() with the three-phase ResettableClass interface by setting phases.hold directly, as TYPE_PCI_DEVICE does not implement a parent reset method.
+Hi,
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+this is actually part 3. I didn't indicate part 2 properly, and it
+caused confusion for people monitoring these fixes :)
+
+So, here is another set of fixes for core MM that I will pick up once
+reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+KSM things.
+
+Mostly AI-reported fixes, with some fixes found while redoing some of
+them properly.
+
+1 fix has high urgency, 12 have medium urgency and 19 have low urgency.
+
+The last patch is not a fix; for a while I thought it would be one. It's
+all confusing. But it's a reasonable locking consistency change in
+migration code.
+
+The really critical ones IMHO are:
+
+- "mm/khugepaged: check the VMA before walking page tables when
+   collapsing" (high)
+- "mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE" (medium)
+- "mm/ksm: don't convert a shared anon folio into a KSM folio" (medium)
+- "mm/memory: don't clear a PUD leaf as bad in a zap" (medium)
+- "mm/migrate_device: don't collect KSM folios" (medium)
+
+I might pick these early to send them to Linus before the merge window.
+OTOH, the merge window is just around the corner ... and the KSM things
+require systems with KSM enabled.
+
+Most fixes are fairly simple, but I consider the following more involved
+and would appreciate some extra careful eyes:
+
+- "mm/ksm: don't convert a shared anon folio into a KSM folio"
+- "mm: taint device sections before setting subsections valid"
+- "mm/khugepaged: check for uffd outside the i_pages lock"
+
+And I am not 100% sure about the following uffd one. It closes a hole
+where UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE behave differently
+than page faults while a hole is punched. But I don't see a more elegant
+solution than just letting these ioctls fail with -EAGAIN, and I am not
+sure about the real impact of the bug and the change:
+
+- "mm/shmem: reject userfaultfd fills during hole punch"
+
+This is based on mm-core/for-next. I did a bunch of testing (selftests,
+some targeted reproducers/tests), but more testing will be highly
+appreciated.
+
+Again, thanks to everyone helping out with moving the flood of fixes
+forward :)
+
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- hw/cxl/switch-mailbox-cci.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Chris Mason (10):
+      mm/khugepaged: flush file after unlocking folios in collapse_file()
+      mm/khugepaged: store new folio before adding it to LRU
+      mm/khugepaged: check PMD support with the folios locked
+      mm/memory: drop the swap device ref before do_wp_page()
+      mm/migrate_device: don't collect secretmem pages
+      mm/mempolicy: check access under exec_update_lock
+      mm/mempolicy: reject an empty set of allowed nodes
+      mm/ksm: look up the folio again in cmp_and_merge_page()
+      mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
+      mm/migrate_device: don't collect KSM folios
 
-diff --git a/hw/cxl/switch-mailbox-cci.c b/hw/cxl/switch-mailbox-cci.c
-index 5ba587b..9f99c23 100644
---- a/hw/cxl/switch-mailbox-cci.c
-+++ b/hw/cxl/switch-mailbox-cci.c
-@@ -19,9 +19,9 @@
- 
- #define CXL_SWCCI_MSIX_MBOX 3
- 
--static void cswmbcci_reset(DeviceState *dev)
-+static void cswmbcci_reset_hold(Object *obj, ResetType type)
- {
--    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(dev);
-+    CSWMBCCIDev *cswmb = CXL_SWITCH_MAILBOX_CCI(obj);
-     cxl_device_register_init_swcci(cswmb, CXL_SWCCI_MSIX_MBOX);
- }
- 
-@@ -76,6 +76,7 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
-     PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
- 
-     pc->realize = cswbcci_realize;
-     pc->exit = cswmbcci_exit;
-@@ -90,7 +91,7 @@ static void cswmbcci_class_init(ObjectClass *oc, const void *data)
-     pc->device_id = 0xa123;
-     pc->revision = 0;
-     dc->desc = "CXL Switch Mailbox CCI";
--    device_class_set_legacy_reset(dc, cswmbcci_reset);
-+    rc->phases.hold = cswmbcci_reset_hold;
-     device_class_set_props(dc, cxl_switch_cci_props);
- }
- 
+David Hildenbrand (Arm) (22):
+      mm/shmem: count only the swapped pages in the requested range
+      mm/shmem: don't skip parts of a split swap entry when punching holes
+      mm/shmem: reject userfaultfd fills during hole punch
+      mm/shmem: fix commit limit bypass with very large shmem sizes
+      mm/shmem: don't pin inodes with eviction held off in the huge shrinker
+      mm/shmem: seal the size of SysV and shared anon files
+      mm/khugepaged: check the VMA before walking page tables when collapsing
+      mm/khugepaged: check for uffd outside the i_pages lock
+      mm/khugepaged: don't wait for userfaultfd
+      mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+      mm/huge_memory: split huge zero PMDs on unshare faults
+      mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
+      mm/memory: don't clear a PUD leaf as bad in a zap
+      mm: consistently check MMF_UNSTABLE when populating in CoW mappings
+      mm/gup: check for fatal signals in memfd_pin_folios()
+      mm/migrate_device: mark folios leaving device memory dirty
+      mm: taint device sections before setting subsections valid
+      mm/mempolicy: don't wait for mems_allowed_seq in kmalloc_nolock()
+      mm/ksm: don't convert a shared anon folio into a KSM folio
+      mm/ksm: use a migration counter to detect KSM folio migration
+      mm/migrate: fix KSM oddity by checking expected refcount without mappings
+      mm/migrate: use consistent folio locking logic
 
+ include/linux/mempolicy.h |   2 +-
+ include/linux/mm.h        |  62 ++++++++++++--------
+ include/linux/mmzone.h    |   9 +++
+ include/linux/oom.h       |  48 ++++++++++++----
+ include/linux/shmem_fs.h  |  11 ++++
+ ipc/shm.c                 |   2 +
+ mm/filemap.c              |   9 +++
+ mm/gup.c                  |   5 ++
+ mm/huge_memory.c          |  34 ++++++++++-
+ mm/khugepaged.c           | 124 ++++++++++++++++++++++++++--------------
+ mm/ksm.c                  | 143 ++++++++++++++++++++++++++++++++++++----------
+ mm/memory.c               |  46 ++++++++++-----
+ mm/memory_hotplug.c       |  34 +++--------
+ mm/mempolicy.c            |  38 ++++++++----
+ mm/migrate.c              |  73 ++++++++++++-----------
+ mm/migrate_device.c       |  34 ++++++++++-
+ mm/rmap.c                 |   6 +-
+ mm/shmem.c                |  97 ++++++++++++++++++++++++++-----
+ mm/slub.c                 |  15 +++--
+ mm/sparse-vmemmap.c       |  39 +++++++++----
+ mm/userfaultfd.c          |  37 ++++++++++++
+ 21 files changed, 635 insertions(+), 233 deletions(-)
 ---
-base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
-change-id: 20261129-cxl-resettable-c40b4642695e
+base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
+change-id: 20261110-fixes_core_3-701ac25d6d72
 
 Best regards,
 --  
-Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+David Hildenbrand (Arm) <david@kernel.org>
 
