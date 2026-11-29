@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947177;
-	b=dgQ2IOovRtLtt7VBocTLnVHPH1KubR9b5zTtrjCCecEF9YRV2q5RdURX0xNna7uLjJ5Z
-	 pcDD0sIcMM6O7UlSDZrdze5qpCvo5HnUlI7x4XQxD+Hkteymwbl0NnvBdIqUk9qYbjmg4
-	 QidRhOJXFwYNayE0aPNm6v+hLEzbh8NAZNKjPi3lVc05Qtl6KuYRAaoYACz8vumKDZEsb
-	 GfgSiPR8yx4sNPIkst2QdbcXZ2GMJjHCl79mHq5kUtMEn75rwcRscq47hGqeaXT/gGwuh
-	 VPhsoglnaFMMhmCkwHmSSiGLnpr03+EzgvVYNB3LeEQ95oWZ3aJ4JM6tBZgXzNN6hTA==
+	t=1795947196;
+	b=J49Wf/5nJLtJmTZTR2Zok21TC8j7zYL7yIBi8NaiwCZL0Zj1glUgijinK9OIY+Px4ask
+	 ZlnVcAHf3UMm/j2mIDKTsQLne3W4DI05KON5Ib2QWysTnNhVR1PxCOSa1fzJuTo8lv9Uf
+	 W6KPBC3dYRLzs0xzPtwfnf1+vaEt+IbK1/Ub8xvE8ckDkSxqJ5iR5pYwk5Gz3y8j1OQ5d
+	 ngHVKyl0USFEqVmPZiwwYL7Xty1n0sPUwnIclVzS/CPtc9gRSoMvfYmQYBR4y0o3BUQt0
+	 pMb3mNo9Xlz2/+xv5qBnkL1agiqkMr2IkbfA/quBNTIRrI2/Xrm1DotKq8s/8bi/XKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947196;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aadtOgrxt2eFu7Gz3d19rKKke4D1dE+gUQmCL+XP+7U=;
-	b=MLXz4UfQPWkR5qHmSCiJWSrxMTCZ4dr7epDKF08ZADtr6toPYzQkBiwWEnrN/FR6ZtIV
-	 tfk1fnNUdfeVSI1C3/WKpY9R46g/isnmaTx3lUr4YJv3hizXgr5nuYTyhmhX7+15vywJF
-	 TK2zkXHCkPKlZUJrqtReAdhHIA4lYhoK/I+PrGndS0xVWeopmPNDF46JI1OG4RyQFAY6N
-	 4lvwFuT2W4i9ROv+LBDs8CpPZDRTsUcIs+yncDln6AIx+WeYD0Am2SddHrc6tiR+5f3HF
-	 +VY7s2IGjaY87K0BtvgQ0qCTjdxIBd3qSC1Gz0+Ldv3gXGgx1diL3dvyLlLmy5harlg==
+	bh=lhyTgs/C2vqFHqH68iAOPo5LmGKMUoZK0V3XXkRaDBQ=;
+	b=0Aji2MNuxCtL9e4T1/mzeR+jlbqtr/3X0hsl3rnChIA0Ibhjg0rbVJPYn6UBovBMcHhd
+	 xfdgBj9vXzx4GXnwl7kqrxJzpcJ+TJ2GAQCCv0yNA5r5xDsCsZggpvXy1N6gsjSrKkTuk
+	 iIUwoa7tck0JZkD5J44YaxOvfztYnIgjHBS071bNnuCeakFuzjZvm1xq381KZwQgL+PAe
+	 dxqPSyDqUJC2tTsp1+/+LURJv6lsY7fjKQ5mtSqRm+SwaILx6AmY54zk9Gi+x21P6+k10
+	 CUVBct3Z+dlLYuUOcIxCx308xFRWMR8HYrAgOEKqfZ8mCDRXZF3diS0HiFeV3+YOCsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXYJXtbp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+3l4mg1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021BC606A31C;
-	Sun, 29 Nov 2026 10:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE1606A31C;
+	Sun, 29 Nov 2026 10:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXYJXtbp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178CE1F0089B;
-	Sun, 29 Nov 2026 10:12:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+3l4mg1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533C11F0089A;
+	Sun, 29 Nov 2026 10:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947176;
-	bh=aadtOgrxt2eFu7Gz3d19rKKke4D1dE+gUQmCL+XP+7U=;
+	s=k20260515; t=1795947196;
+	bh=lhyTgs/C2vqFHqH68iAOPo5LmGKMUoZK0V3XXkRaDBQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oXYJXtbp1lYWo0Tt4eNHY91wYriNzp6R++O7X+CSvnFiaRBbFNYus5K2AEAA10T32
-	 i0ugXw5G8q9/qp5wRypS1msMEZ4HAWzWvhif7pBDSkmOkfeMIx5XJOjSJITkxYeBVe
-	 ohyCvVvp6Ds8cUxOicAz2DJUovXOrcK0g/S69fBnbNXl4loG9/nzi+ZS1xMQdALTOJ
-	 sE+bPZAoFL1uD6seiWjmD579um8M4+35WhFQRyQdsbbZtrIVOwl04wFiqClBiYSiDA
-	 LyABgQb5ce51YrV678KkwHz0qod8U4XhZIzpR7slexFcZ/RP8KEirzBuh4doCAVlWH
-	 93EJl1AQogGsA==
+	b=b+3l4mg1C/z5lwanRTJeQkD96QfDJw3j9jFdL0Ip0rx30lbHqiYl/TXoLh+ffIYU1
+	 sMm3cGXJA8qtQ117Ws/2Ya7bnDFVkN2CTYbwkKNzCzq/M7mUb+YGPBq4ViuTUevPoj
+	 dOuECGzrqqou8CyD3OGcdA7oj4F2HPB4dQisGhhFQT6haVBQRSvAcpWrsUqfXj9Z9b
+	 D4X+ZRu7jOpVm3PMtUW9bECa+A9LZbNGXXByViKHaIFIUa43BXOTJDbFlJxJRRfH5A
+	 PyDLXO45FkmZ5gsWKQ3a6p4AYvCsZsRCgRlPeM2E0mDqfZPoB5SqG7ug+1jDbvyHnL
+	 SbMZuJm8CwAAw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:50 +0100
-Subject: [PATCH 19/32] mm/gup: check for fatal signals in
- memfd_pin_folios()
+Date: Sun, 29 Nov 2026 11:06:51 +0100
+Subject: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-19-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -103,55 +102,74 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=david@kernel.org;
- h=from:subject:message-id; bh=tgaCcWQKkyOYBMB4xQ1eBC3YeojWwmM77ORnOwGzNUY=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rWmgQnyPJUpay1i9QXffI15VC0tNqF2tpy++y1p
- 6bKfM3sKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCKZOQx/ZcqWf+O9tk5pv3Hu
- rHnpuUefF+6X3D/96Zw1e6bbM0oeOMTI0Lmn8NKlY13a4mXyt1pz58tv5Nzwz0W4+efVg9PVmyb
- YcwIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2025; i=david@kernel.org;
+ h=from:subject:message-id; bh=3jqtcM0SeQ8dvg8nBeJ0cO9lIPeX2oSVMc3OqLS4Z7o=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+pyTjVXnnMu4cbmq0b+J8Tm78iVcN9981Woh7Cd5
+ bYwGYdHHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEyEaT/Df59uk18z2yznyArn
+ 336s4fnbSG5e6YEL0f7KzJ29V8+ERjL8D2I4mmNd/WnzZZNV4Vfj3B+5TNh++J/oiqOWD3z/RAW
+ nswMA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-memfd_pin_folios() retries on -EAGAIN until it can isolate all folios
-that are not longterm pinnable, which can take an unbounded time.
+From: Chris Mason <mason@kernel.org>
 
-Consequently, as it never checks for fatal signals, UDMABUF_CREATE, for
-example, cannot be killed while it holds the inode lock of the memfd,
-blocking a fallocate() of the file.
+secretmem folios are removed from the directmap. GUP refuses secretmem
+VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
+to drivers.
 
-Let's fix it by checking for fatal signals before each attempt, like
-__get_user_pages() does for __gup_longterm_locked().
+Consequently, drivers that are not aware of this might access these
+folios through the directmap, resulting in a kernel page fault. For
+example, test_hmm copies the folio content using copy_highpage(), and
+nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
+reads the folio through the directmap.
 
-This has medium urgency, as permanently failing isolation, as recently
-seen with hugetlb, makes the task hang forever.
+Note that migrate_vma_pages() refuses to migrate file folios to device
+memory, but only after the driver already copied the folio content.
 
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
+Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
+just like GUP refuses them.
+
+This has low urgency, as it requires a driver to migrate secretmem to
+device memory.
+
+Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust description and comment ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/gup.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ mm/migrate_device.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/mm/gup.c b/mm/gup.c
-index ec0bc99202169..a50463672f803 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3623,6 +3623,11 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 	flags = memalloc_pin_save();
- 	do {
- 		nr_folios = 0;
-+		if (fatal_signal_pending(current)) {
-+			ret = -EINTR;
-+			goto err;
-+		}
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index a953e7acbea61..4d1b2067b60aa 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -13,6 +13,7 @@
+ #include <linux/oom.h>
+ #include <linux/pagewalk.h>
+ #include <linux/rmap.h>
++#include <linux/secretmem.h>
+ #include <linux/leafops.h>
+ #include <linux/pgalloc.h>
+ #include <asm/tlbflush.h>
+@@ -244,6 +245,13 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+ 	struct folio *fault_folio;
+ 	pte_t *ptep;
+ 
++	/*
++	 * secretmem folios have no directmap and drivers are not aware of
++	 * that; don't collect them, just like GUP refuses them.
++	 */
++	if (vma_is_secretmem(vma))
++		return migrate_vma_collect_skip(start, end, walk);
 +
- 		start_idx = start >> pgshift;
- 		end_idx = end >> pgshift;
- 		if (is_file_hugepages(memfd)) {
+ again:
+ 	/* The fault page is in another folio once its folio has been split */
+ 	fault_folio = migrate->fault_page ?
 
 -- 
 2.56.1
