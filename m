@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947345;
-	b=hlko+kjfQBpa771A/jM2ZItRqeAQ3GR/IQ6EXmb6/SK3+gMheqYDSYyJh0BzPTgOMSr7
-	 +khKMGJnSkzDE4A6o4R9l1x+ZrtJs1KlXUVJadN2XGTdIqn96eystFFrr8CWVFfiysSUi
-	 sMQzS7Nx95pebhZLUgvIzSQGXLmUkPTQf+/ZDagODUk58oCpj45cRSuMfI8Zv9+yO4DLG
-	 eNWS79SghwbZyeEUeMKIbO6JjbVGe90MySl8MXHx/lOixygxjFetuodRhJyr94t7SrrYA
-	 Zq9cD5HCQikHscc7iPwihcMzWusBXDJlYY7SqpibvsmeGPF+CGr+8n2PcdAB1f1Epag==
+	t=1795947363;
+	b=qtDijm7uCyhlsG+3gJdQlV5zfx3hLOUu//b2bDa85zGwEg4b0KDINxyvG5GBeN8DuY7L
+	 E0fkpm2qlvI+HVduIKCjq4iO7GTTD3yS8qFxMa/Yub1oJfERjCHAEFcrPKSN0DHt5XBYE
+	 NnLrs6itO0PT48SXWDqtA+muu4f7clZuOL3wF5t4n1tmwdoeN0MyxlaFfOEQ7vSJ8n+p4
+	 +AxSe9/2hCB7l3bxlOxYnhDJWdd6dSoqCFiaLdO0fL7YLEcVWJs9Iou8X11A/K0GGOdx9
+	 LVc8N1megKYkrqdLcVh3f5XgVi/G14/4R7j1fN4K5WEDsj/I52Pzumo7znH0zUBJNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947363;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Algu8cur6K3C1RNoeVFgQyiwsQO60lszN/7QII21fnE=;
-	b=05NTou5TPq4seeOvhSg2IM3BRa4IMRQG/bNGZhxW4bt8nXQHn9dShRwjH+S2wsOJwfOv
-	 iv0HadYSDLDyuyOf7p4wLt4HHAqozm9QxzcEujs1BRhw0Uy43kDV0LNOcr1eSyBxPlATS
-	 CW61rUeEqZp4xr50fFKAQ1KdSw+00JX2nFvNPyorIEBj/A7zKmAR9qjelWI0AVDGAUJ4i
-	 T/FIr0iiZUzprk+RsO0+k2ClT327qktCIRSuhCMp2Be1gtDyh5FOiAv69jcei9WjJbwzS
-	 Qljbxugl82Z/azygNOTe/dRTqrG9MrF5QOQhCd5nY+wWdqg1k37Oc5nzUlFbSTO0khA==
+	bh=/eg8mNw56N1hj+G1sIrGq8Cfns6XWk5OsAThZMtj++0=;
+	b=5IPMGRV/Qb+uXWc1/9u+CYr7kZMJYfOuj0RR0frKwRPDtYkTx72V3Ft8UW5SKFNGKTcA
+	 YNxlQ10j+E2MTmhJvBHMvz4H5yb1mxalEddkJ6hIx5lBQSqMlCtmJ9g4XNvpOvuBirxmb
+	 w7UHZeqVNuIZt1RDpHdOhhyW1VppZPl2/n7kcavcC9jGOGXojkDyDiQWAqh7g/E4nodS7
+	 a+tjuW+8ka5osqyDUUum0SxszNP+Pa7apWR//gX7Uo32IlJsM1Xf7T4ZAxGgN6xrsKu3a
+	 Qs8Ur0TF8UUINe/rWgAmNlYvlOsof98LdfR5Vt33IsT3iZukVtRNuvYxRjt76PwxscA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRK91tAM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhfnDTyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12A2606A31C;
-	Sun, 29 Nov 2026 10:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38404606A323;
+	Sun, 29 Nov 2026 10:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRK91tAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46571F00898;
-	Sun, 29 Nov 2026 10:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhfnDTyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AAA1F00897;
+	Sun, 29 Nov 2026 10:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947344;
-	bh=Algu8cur6K3C1RNoeVFgQyiwsQO60lszN/7QII21fnE=;
+	s=k20260515; t=1795947362;
+	bh=/eg8mNw56N1hj+G1sIrGq8Cfns6XWk5OsAThZMtj++0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JRK91tAMcQsVCdklfT7DWtwoyd63MENJbC5jGlfoWnSvKfksw4uWcYVGdwtHabZXI
-	 xi619TBsI4wjf/rX5p8AqGTJ6LT/3TUG/iAULI4SzZeVN/bedfxa1zZZ3LDk50+541
-	 4i8kdGQGb/ilcPjiCpb26wamlnOBsk/u+dQn+zRaNFxCoueY6vWZkTw0A54SCxO3EO
-	 Nu20Pdn1tpbpWnX/jnj4aXqjxwaM+LfVsHHXK3OUl3Ur9bvAW5WSI/OdP+o8ct0t3r
-	 uzBODlr5ZvZt/ktv8nuTM2vgdAfjilDR262ITdehRIc/ygMN6skGrzo5uALDB1X9jL
-	 bKvVyXycG5wOA==
+	b=BhfnDTyGkAoW8vwEj4DhZDt80QKS+mzKgj6fXLHw+0SI6iUdYPbGcawhkPVAdnDaq
+	 gZUi/jjMw4GaosjmwNSKxEShkdez3of3OVRLdnIRRbxzM0//rFFNmKSDImXIwjCZjg
+	 s0g9HkURgBvr8yboZrR8J8NA7+49E1/pV3qUntPn/XA9TbpkgIunLNOmPS3oouu4UI
+	 4kC4ceD+gn0XLdc8YjNExd9jpd41lpzL7fMTuaLlGrQ2Dn1x6dJmRm9AKkh7SwxZZQ
+	 V6h1F9EoaNBpcECUv5kwK0jpoI+sQhKtxGLCLz74ad4gXtdE2MzHYd6u3O3X0knbHP
+	 YELeWOhEdMmFg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:59 +0100
-Subject: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a KSM
- folio
+Date: Sun, 29 Nov 2026 11:07:00 +0100
+Subject: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM folio
+ migration
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -103,185 +103,272 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7356; i=david@kernel.org;
- h=from:subject:message-id; bh=cJ2B91thaeMFoQjMJ8GL3ZTy4vgZtdEylDMDaJgnL00=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+pViE54cLpR4W6Wz+akbTZ1+xSaOxc3LNZtl+7+J
- 81dqLKoo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIn8s2Vk+PLLVf79+3sOr/fa
- nfF8c/fvqzcN917fuCZ3ZW9794q9a5oZ/hmtncg+7dnHs9cjdr5z/uddKCK4eoH+g7iD8/Y1pnu
- lVLAAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10339; i=david@kernel.org;
+ h=from:subject:message-id; bh=HLsXX6Bh6MBDX9xEn63MUd5Gn0Meo68w9b3xc71QM+s=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qtV/sp8MTAxP/b1tgWc24f3i111h0aLyKWvLzMv
+ /W93xSvjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACaySpaR4eWNlRbn56hODVM5
+ L+Gf7OTy3a37ot6GF7y3mApcHy5XimVkWMx4q53r9Iy1yT9PHFutuTh/7//wD1Oe2V9+eueq2eZ
+ Of34A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-So far we were under the assumption that only VM_MERGEABLE VMAs may
-contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
-KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
-rmap walks) relies on related properties: for example that a KSM folio
-is always mapped at rmap_item->address, also in child processes.
+ksm_get_folio() holds no reference on the folio referenced by
+stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
+folio, it was either freed or migrated. When freed, we can drop the
+stable node; when migrated, we have to look again for the migrated
+folio.
 
-We ignored one scenario: turning a COW-shared folio into a KSM folio in
-one process will make all processes mapping it suddenly see a KSM
-folio, even if VM_MERGEABLE is not set for them.
+However, a second migration might have migrated the KSM folio back to
+the very same page in the meantime: stable_node->kpfn would be
+effectively unchanged and the KSM folio is still alive.
 
-Consequently, rmap walks can miss such folio mappings, resulting in
-the KSM folio no longer being reclaimable or migratable.
+Consequently, we might remove the stable node of a KSM folio that is
+still mapped, resulting in a use-after-free of the stable node, for
+example, in rmap_walk_ksm().
 
-Worse, if such a process calls mremap() while the kernel is migrating a
-KSM folio, mremap() moves the migration entry that try_to_migrate()
-installed, and remove_migration_ptes() will not find it at its new
-address. Once migration frees the source folio, the moved PTE still
-holds a migration entry that refers to the freed, and possibly already
-reused, folio: the next access through that PTE will hang, or worse.
+Let's fix it by storing a migration counter in the upper bits of
+stable_node->kpfn, incremented on each migration of the KSM folio. The
+existing check whether the value changed will then also detect a KSM
+folio that migrated back, and a freed KSM folio will still be detected
+as such.
 
-Further, if ksmd scans the child, rmap walks will not even find the
-parent's VMA: the child's rmap_item references the child's anon_vma,
-which the parent's VMA is not linked into.
+As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
+stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
+least 12) for the counter. A wrap-around would require 4096 migrations
+of the KSM folio while ksmd is between two reads in ksm_get_folio():
+not relevant in practice, because even two migrations back and forth
+would be hard to hit.
 
-Let's fix it all by refusing to convert a folio into a KSM folio if it
-might be shared with another mm. When merging two folios that are not
-KSM folios yet, try both directions: as long as one folio is not shared,
-we can merge.
+This change doesn't grow the size of a stable node on 64-bit, which is
+what we care about. We don't care about 32-bit and likely we should make
+KSM 64-bit-only soon.
 
-Shared folios can still be merged into an existing KSM folio, the shared
-zeropage or an identical folio that is not shared. Only identical folios
-that are all shared will no longer be merged, which should be fine for
-the known use cases.
+Note that on 32-bit, the pfn will always reside in the lower 32 bits,
+and every update changes the upper 32 bits, which hold the counter. So
+even if we read a value torn by a concurrent update (2x32-bit accesses),
+the pfn will be valid, and due to the existing barriers, the value
+cannot look unchanged after a migration.
 
-Note that other processes might only hold a swap entry for the folio,
-and map it after swapping it in. As the previous commit only copies KSM
-folios at swap-in into VMAs without VM_MERGEABLE, also refuse to convert
-a folio that is in the swap cache, unless we can free the swap entry.
+Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
+and add helpers to access the pfn.
 
-This has medium urgency, as an unprivileged process can trigger a
-use-after-free if KSM is enabled.
+This has low urgency, as it should be extremely hard to hit in practice.
+As this was not reproducible and wasn't reported so far, and the change
+is not trivial to backport, let's not CC stable.
 
-Fixes: 80e148226028 ("ksm: share anon page without allocating")
-Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-process server scalability issue")
-Cc: stable@vger.kernel.org
+Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/ksm.c | 47 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 42 insertions(+), 5 deletions(-)
+ mm/ksm.c | 89 +++++++++++++++++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 66 insertions(+), 23 deletions(-)
 
 diff --git a/mm/ksm.c b/mm/ksm.c
-index 509bd78156583..fe7b3b60540db 100644
+index fe7b3b60540db..33c270aae3285 100644
 --- a/mm/ksm.c
 +++ b/mm/ksm.c
-@@ -1494,7 +1494,9 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
-  * @kpage: the KSM page that we want to map instead of page,
-  *         or NULL the first time when we want to use page as kpage.
-  *
-- * This function returns 0 if the pages were merged, -EFAULT otherwise.
-+ * This function returns 0 if the pages were merged, -EBUSY if page must not be
-+ * turned into a KSM folio because another mm maps it or can still swap it in,
-+ * -EFAULT otherwise.
+@@ -152,10 +152,11 @@ struct ksm_scan {
+  * @hlist_dup: linked into the stable_node->hlist with a stable_node chain
+  * @list: linked into migrate_nodes, pending placement in the proper node tree
+  * @hlist: hlist head of rmap_items using this ksm page
+- * @kpfn: page frame number of this ksm page (perhaps temporarily on wrong nid)
++ * @kpfn_seq: page frame number of this ksm page (perhaps temporarily on wrong
++ *	      nid), with a migration counter in the upper bits
+  * @chain_prune_time: time of the last full garbage collection
+  * @rmap_hlist_len: number of rmap_item entries in hlist or STABLE_NODE_CHAIN
+- * @nid: NUMA node id of stable tree in which linked (may not match kpfn)
++ * @nid: NUMA node id of stable tree in which linked (may not match the pfn)
   */
- static int try_to_merge_one_page(struct vm_area_struct *vma,
- 		unsigned long addr, struct page *page, struct page *kpage)
-@@ -1509,6 +1511,12 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
- 	if (!folio_test_anon(folio) || folio_test_ksm(folio))
- 		goto out;
- 
-+	/* Avoid lock+split if the folio is obviously shared. */
-+	if (!kpage && folio_maybe_mapped_shared(folio)) {
-+		err = -EBUSY;
-+		goto out;
-+	}
-+
+ struct ksm_stable_node {
+ 	union {
+@@ -170,7 +171,7 @@ struct ksm_stable_node {
+ 	};
+ 	struct hlist_head hlist;
+ 	union {
+-		unsigned long kpfn;
++		u64 kpfn_seq;
+ 		unsigned long chain_prune_time;
+ 	};
  	/*
- 	 * We need the folio lock to read a stable swapcache flag in
- 	 * write_protect_page().  We trylock because we don't want to wait
-@@ -1524,6 +1532,18 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
- 		folio = page_folio(page);
- 	}
+@@ -844,6 +845,39 @@ static struct page *get_mergeable_page(struct ksm_rmap_item *rmap_item)
+ 	return page;
+ }
  
-+	/*
-+	 * Turning a folio that is shared with other processes, or that other
-+	 * processes could still swap in, into a KSM folio can result in KSM
-+	 * folios showing up in VMAs that never had KSM enabled, or in VMAs that
-+	 * rmap walks cannot find. So just deny on any sign of sharing.
-+	 */
-+	if (!kpage && (folio_maybe_mapped_shared(folio) ||
-+		       (folio_test_swapcache(folio) && !folio_free_swap(folio)))) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
++/*
++ * The upper bits of stable_node->kpfn_seq count migrations of the ksm page, so
++ * ksm_get_folio() can detect a ksm page that migrated back to the same pfn.
++ */
++#define KSM_KPFN_SEQ_SHIFT	(64 - PAGE_SHIFT)
++#define KSM_KPFN_PFN_MASK	((1ULL << KSM_KPFN_SEQ_SHIFT) - 1)
 +
- 	/*
- 	 * If this anonymous page is mapped only here, its pte may need
- 	 * to be write-protected.  If it's mapped elsewhere, all of its
-@@ -1598,7 +1618,9 @@ static int try_to_merge_with_zero_page(struct ksm_rmap_item *rmap_item,
-  * try_to_merge_with_ksm_page - like try_to_merge_two_pages,
-  * but no new kernel page is allocated: kpage must already be a ksm page.
-  *
-- * This function returns 0 if the pages were merged, -EFAULT otherwise.
-+ * This function returns 0 if the pages were merged, -EBUSY if page must not be
-+ * turned into a KSM folio because another mm maps it or can still swap it in,
-+ * -EFAULT otherwise.
-  */
- static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
- 				      struct page *page, struct page *kpage)
-@@ -1642,7 +1664,8 @@ static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
-  * to be merged into one page.
-  *
-  * This function returns the kpage if we successfully merged two identical
-- * pages into one ksm page, NULL otherwise.
-+ * pages into one ksm page, ERR_PTR(-EBUSY) if page must not be turned into a
-+ * ksm page, NULL otherwise.
-  *
-  * Note that this function upgrades page to ksm page: if one of the pages
-  * is already a ksm page, try_to_merge_with_ksm_page should be used.
-@@ -1655,6 +1678,8 @@ static struct folio *try_to_merge_two_pages(struct ksm_rmap_item *rmap_item,
- 	int err;
- 
- 	err = try_to_merge_with_ksm_page(rmap_item, page, NULL);
-+	if (err == -EBUSY)
-+		return ERR_PTR(-EBUSY);
- 	if (!err) {
- 		err = try_to_merge_with_ksm_page(tree_rmap_item,
- 							tree_page, page);
-@@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 		struct folio *tree_folio;
- 		bool split;
- 
-+		/*
-+		 * Try merging in both directions: if one folio is shared but
-+		 * the other isn't, one direction will work. Merging will fail
-+		 * if both folios are shared.
-+		 */
- 		kfolio = try_to_merge_two_pages(rmap_item, page,
- 						tree_rmap_item, tree_page);
-+		if (kfolio == ERR_PTR(-EBUSY))
-+			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
-+							rmap_item, page);
-+		if (IS_ERR(kfolio))
-+			kfolio = NULL;
++static inline unsigned long ksm_kpfn_pfn(u64 kpfn_seq)
++{
++	return kpfn_seq & KSM_KPFN_PFN_MASK;
++}
 +
- 		/* We might have split the folio. */
- 		folio = page_folio(page);
- 		tree_folio = page_folio(tree_page);
-@@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 		 * split_huge_page should succeed.
- 		 */
- 		split = folio == tree_folio;
--		folio_put(tree_folio);
- 		if (kfolio) {
- 			/*
- 			 * The pages were successfully merged: insert new
-@@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 				break_cow(tree_rmap_item);
- 				break_cow(rmap_item);
++static inline unsigned long stable_node_pfn(const struct ksm_stable_node *node)
++{
++	return ksm_kpfn_pfn(READ_ONCE(node->kpfn_seq));
++}
++
++static inline void stable_node_init_pfn(struct ksm_stable_node *node,
++		unsigned long pfn)
++{
++	node->kpfn_seq = pfn;
++}
++
++static inline void stable_node_migrate_pfn(struct ksm_stable_node *node,
++		unsigned long pfn)
++{
++	u64 kpfn_seq = node->kpfn_seq;
++
++	kpfn_seq &= ~KSM_KPFN_PFN_MASK;
++	kpfn_seq += 1ULL << KSM_KPFN_SEQ_SHIFT;
++	WRITE_ONCE(node->kpfn_seq, kpfn_seq | pfn);
++}
++
+ /*
+  * This helper is used for getting right index into array of tree roots.
+  * When merge_across_nodes knob is set to 1, there are only two rb-trees for
+@@ -855,6 +889,11 @@ static inline int get_kpfn_nid(unsigned long kpfn)
+ 	return ksm_merge_across_nodes ? 0 : NUMA(pfn_to_nid(kpfn));
+ }
+ 
++static inline bool stable_node_nid_consistent(const struct ksm_stable_node *node)
++{
++	return get_kpfn_nid(stable_node_pfn(node)) == NUMA(node->nid);
++}
++
+ static struct ksm_stable_node *alloc_stable_node_chain(struct ksm_stable_node *dup,
+ 						   struct rb_root *root)
+ {
+@@ -906,7 +945,8 @@ static void remove_node_from_stable_tree(struct ksm_stable_node *stable_node)
+ 	hlist_for_each_entry(rmap_item, &stable_node->hlist, hlist) {
+ 		if (rmap_item->hlist.next) {
+ 			ksm_pages_sharing--;
+-			trace_ksm_remove_rmap_item(stable_node->kpfn, rmap_item, rmap_item->mm);
++			trace_ksm_remove_rmap_item(stable_node_pfn(stable_node),
++						   rmap_item, rmap_item->mm);
+ 		} else {
+ 			ksm_pages_shared--;
+ 		}
+@@ -932,7 +972,7 @@ static void remove_node_from_stable_tree(struct ksm_stable_node *stable_node)
+ 	BUILD_BUG_ON(STABLE_NODE_DUP_HEAD <= &migrate_nodes);
+ 	BUILD_BUG_ON(STABLE_NODE_DUP_HEAD >= &migrate_nodes + 1);
+ 
+-	trace_ksm_remove_ksm_page(stable_node->kpfn);
++	trace_ksm_remove_ksm_page(stable_node_pfn(stable_node));
+ 	if (stable_node->head == &migrate_nodes)
+ 		list_del(&stable_node->list);
+ 	else
+@@ -969,13 +1009,13 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+ {
+ 	struct folio *folio;
+ 	void *expected_mapping;
+-	unsigned long kpfn;
++	u64 kpfn_seq;
+ 
+ 	expected_mapping = (void *)((unsigned long)stable_node |
+ 					FOLIO_MAPPING_KSM);
+ again:
+-	kpfn = READ_ONCE(stable_node->kpfn); /* Address dependency. */
+-	folio = pfn_folio(kpfn);
++	kpfn_seq = READ_ONCE(stable_node->kpfn_seq); /* Address dependency. */
++	folio = pfn_folio(ksm_kpfn_pfn(kpfn_seq));
+ 	if (READ_ONCE(folio->mapping) != expected_mapping)
+ 		goto stale;
+ 
+@@ -1031,10 +1071,12 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+ 	 * We come here from above when folio->mapping or the swapcache flag
+ 	 * suggests that the node is stale; but it might be under migration.
+ 	 * We need smp_rmb(), matching the smp_wmb() in folio_migrate_ksm(),
+-	 * before checking whether node->kpfn has been changed.
++	 * before checking whether node->kpfn_seq has been changed. Due to the
++	 * migration counter, a ksm page that migrated back to the same pfn
++	 * changes node->kpfn_seq as well.
+ 	 */
+ 	smp_rmb();
+-	if (READ_ONCE(stable_node->kpfn) != kpfn)
++	if (READ_ONCE(stable_node->kpfn_seq) != kpfn_seq)
+ 		goto again;
+ 	remove_node_from_stable_tree(stable_node);
+ 	return NULL;
+@@ -1984,8 +2026,7 @@ static struct folio *stable_tree_search(struct page *page)
+ 				goto again;
+ 			folio_unlock(tree_folio);
+ 
+-			if (get_kpfn_nid(stable_node_dup->kpfn) !=
+-			    NUMA(stable_node_dup->nid)) {
++			if (!stable_node_nid_consistent(stable_node_dup)) {
+ 				folio_put(tree_folio);
+ 				goto replace;
  			}
--		} else if (split) {
-+		}
-+		folio_put(tree_folio);
-+		if (!kfolio && split) {
- 			/*
- 			 * We are here if we tried to merge two pages and
- 			 * failed because they both belonged to the same
+@@ -2149,7 +2190,7 @@ static struct ksm_stable_node *stable_tree_insert(struct folio *kfolio)
+ 		return NULL;
+ 
+ 	INIT_HLIST_HEAD(&stable_node_dup->hlist);
+-	stable_node_dup->kpfn = kpfn;
++	stable_node_init_pfn(stable_node_dup, kpfn);
+ 	stable_node_dup->rmap_hlist_len = 0;
+ 	DO_NUMA(stable_node_dup->nid = nid);
+ 	if (!need_chain) {
+@@ -2316,8 +2357,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+ 	stable_node = folio_stable_node(folio);
+ 	if (stable_node) {
+ 		if (stable_node->head != &migrate_nodes &&
+-		    get_kpfn_nid(READ_ONCE(stable_node->kpfn)) !=
+-		    NUMA(stable_node->nid)) {
++		    !stable_node_nid_consistent(stable_node)) {
+ 			stable_node_dup_del(stable_node);
+ 			stable_node->head = &migrate_nodes;
+ 			list_add(&stable_node->list, stable_node->head);
+@@ -3416,11 +3456,12 @@ void folio_migrate_ksm(struct folio *newfolio, struct folio *folio)
+ 
+ 	stable_node = folio_stable_node(folio);
+ 	if (stable_node) {
+-		VM_BUG_ON_FOLIO(stable_node->kpfn != folio_pfn(folio), folio);
+-		WRITE_ONCE(stable_node->kpfn, folio_pfn(newfolio));
++		VM_BUG_ON_FOLIO(stable_node_pfn(stable_node) !=
++				folio_pfn(folio), folio);
++		stable_node_migrate_pfn(stable_node, folio_pfn(newfolio));
+ 		/*
+ 		 * newfolio->mapping was set in advance; now we need smp_wmb()
+-		 * to make sure that the new stable_node->kpfn is visible
++		 * to make sure that the new stable_node->kpfn_seq is visible
+ 		 * to ksm_get_folio() before it can see that folio->mapping
+ 		 * has gone stale (or that the swapcache flag has been cleared).
+ 		 */
+@@ -3445,11 +3486,12 @@ static bool stable_node_dup_remove_range(struct ksm_stable_node *stable_node,
+ 					 unsigned long start_pfn,
+ 					 unsigned long end_pfn)
+ {
+-	if (stable_node->kpfn >= start_pfn &&
+-	    stable_node->kpfn < end_pfn) {
++	const unsigned long pfn = stable_node_pfn(stable_node);
++
++	if (pfn >= start_pfn && pfn < end_pfn) {
+ 		/*
+ 		 * Don't ksm_get_folio, page has already gone:
+-		 * which is why we keep kpfn instead of page*
++		 * which is why we keep the pfn instead of page*
+ 		 */
+ 		remove_node_from_stable_tree(stable_node);
+ 		return true;
+@@ -3505,8 +3547,9 @@ static void ksm_check_stable_tree(unsigned long start_pfn,
+ 		}
+ 	}
+ 	list_for_each_entry_safe(stable_node, next, &migrate_nodes, list) {
+-		if (stable_node->kpfn >= start_pfn &&
+-		    stable_node->kpfn < end_pfn)
++		const unsigned long pfn = stable_node_pfn(stable_node);
++
++		if (pfn >= start_pfn && pfn < end_pfn)
+ 			remove_node_from_stable_tree(stable_node);
+ 		cond_resched();
+ 	}
 
 -- 
 2.56.1
