@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947196;
-	b=J49Wf/5nJLtJmTZTR2Zok21TC8j7zYL7yIBi8NaiwCZL0Zj1glUgijinK9OIY+Px4ask
-	 ZlnVcAHf3UMm/j2mIDKTsQLne3W4DI05KON5Ib2QWysTnNhVR1PxCOSa1fzJuTo8lv9Uf
-	 W6KPBC3dYRLzs0xzPtwfnf1+vaEt+IbK1/Ub8xvE8ckDkSxqJ5iR5pYwk5Gz3y8j1OQ5d
-	 ngHVKyl0USFEqVmPZiwwYL7Xty1n0sPUwnIclVzS/CPtc9gRSoMvfYmQYBR4y0o3BUQt0
-	 pMb3mNo9Xlz2/+xv5qBnkL1agiqkMr2IkbfA/quBNTIRrI2/Xrm1DotKq8s/8bi/XKA==
+	t=1795947215;
+	b=oJ3U+VfxjpZZQdAdV9V3lRxwehxYWb4ih3pwH/vKzEgzyB/8RyZQbkbFjZGvVGM6PVoR
+	 L3w3+d4I4uczwyydOO5HyMbVPGf8tF3kXEViuufpFnjM9xAiX+gTFI263HvKsgBQPydh1
+	 1DRkBaouPQzrgJiSZbGWwnrqUQ/rGAf1jtkriCSSJSR1lgzPSyWFCAKfQQBf81qF/Kqpx
+	 7kavFkt2KFD8sKb+mP09XLzbF5NVPML0HlnHUHhGnf46npEeJUD4UJEKsj7+E02tBN48P
+	 /Peo4fUmQ22SfW57kxbFJn9KGc3UIiCIz6OlPkgz9QsCQEX5P6F54JLSFyyop3JirWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947215;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lhyTgs/C2vqFHqH68iAOPo5LmGKMUoZK0V3XXkRaDBQ=;
-	b=0Aji2MNuxCtL9e4T1/mzeR+jlbqtr/3X0hsl3rnChIA0Ibhjg0rbVJPYn6UBovBMcHhd
-	 xfdgBj9vXzx4GXnwl7kqrxJzpcJ+TJ2GAQCCv0yNA5r5xDsCsZggpvXy1N6gsjSrKkTuk
-	 iIUwoa7tck0JZkD5J44YaxOvfztYnIgjHBS071bNnuCeakFuzjZvm1xq381KZwQgL+PAe
-	 dxqPSyDqUJC2tTsp1+/+LURJv6lsY7fjKQ5mtSqRm+SwaILx6AmY54zk9Gi+x21P6+k10
-	 CUVBct3Z+dlLYuUOcIxCx308xFRWMR8HYrAgOEKqfZ8mCDRXZF3diS0HiFeV3+YOCsA==
+	bh=p5E431AtlHn+vFE412xheepKIsPi2RijR77gURMwRP4=;
+	b=HaqVpuhBeTTM6BdfFrIecImDwsLblX4yzA3k5Ot45HxIg9XpYIlid1oE4vrTU15wX/yw
+	 nYsBZWdhi/k6GII5N0467EhODE3n95bgaQCp2YS2MZ0UgxoLnW+RcRVheQcng1ZOWD6m0
+	 beXnSPqT+3t+4cdqbZKJY9ETtq+dEMlm95J5Kpjtd8lbiT2ExctcIvLAOqb/aAzz/aG1r
+	 9qzoYZn17vaceyWp4csTEWrK4NpgPesJCuuf3lXeaw9GJYBH95GtFSnwDKljr/tWtyPFZ
+	 p9gu5WeFlP4zz92uqYXxre/fro9SLq0q6tiD1c5RPLmPIYGhDHCC0TttWqLN5mLgA1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+3l4mg1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnKa+Fm1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE1606A31C;
-	Sun, 29 Nov 2026 10:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E50606A329;
+	Sun, 29 Nov 2026 10:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+3l4mg1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533C11F0089A;
-	Sun, 29 Nov 2026 10:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnKa+Fm1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107A31F00923;
+	Sun, 29 Nov 2026 10:13:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947196;
-	bh=lhyTgs/C2vqFHqH68iAOPo5LmGKMUoZK0V3XXkRaDBQ=;
+	s=k20260515; t=1795947214;
+	bh=p5E431AtlHn+vFE412xheepKIsPi2RijR77gURMwRP4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=b+3l4mg1C/z5lwanRTJeQkD96QfDJw3j9jFdL0Ip0rx30lbHqiYl/TXoLh+ffIYU1
-	 sMm3cGXJA8qtQ117Ws/2Ya7bnDFVkN2CTYbwkKNzCzq/M7mUb+YGPBq4ViuTUevPoj
-	 dOuECGzrqqou8CyD3OGcdA7oj4F2HPB4dQisGhhFQT6haVBQRSvAcpWrsUqfXj9Z9b
-	 D4X+ZRu7jOpVm3PMtUW9bECa+A9LZbNGXXByViKHaIFIUa43BXOTJDbFlJxJRRfH5A
-	 PyDLXO45FkmZ5gsWKQ3a6p4AYvCsZsRCgRlPeM2E0mDqfZPoB5SqG7ug+1jDbvyHnL
-	 SbMZuJm8CwAAw==
+	b=BnKa+Fm1hFMVVyObt/wy2GLHOxU2fEPz2SWZqK4JZEjkfqbpZLZa3PY+yHDyH3c6G
+	 8s4Rjm0mqACOrQCT8r6OgiHpLxN1n8txZ2ekGa21ZvL7Wc9Ya6uK7L8fdGHQreBDOo
+	 G6dP5dhNoVpph/+CZQK3q4StSkMNpBd+A1fKtZeDbb3/wqQLKpraT9svYxNvNHsnIY
+	 8+WEl/xzK6xtbRz5WNssbFpkKzJ1HdScV/wwmvh9VeBAc6ClHTOH6oVKEBpGFFeH6n
+	 R2ESx23QecXEPucSW5oeJkI4Oscj012j7NV8vtfmp5jprA5YqQlktxVwk1RqGyiUxT
+	 i8myQcq5xwokg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:51 +0100
-Subject: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
+Date: Sun, 29 Nov 2026 11:06:52 +0100
+Subject: [PATCH 21/32] mm/migrate_device: mark folios leaving device memory
+ dirty
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -102,74 +103,89 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2025; i=david@kernel.org;
- h=from:subject:message-id; bh=3jqtcM0SeQ8dvg8nBeJ0cO9lIPeX2oSVMc3OqLS4Z7o=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+pyTjVXnnMu4cbmq0b+J8Tm78iVcN9981Woh7Cd5
- bYwGYdHHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEyEaT/Df59uk18z2yznyArn
- 336s4fnbSG5e6YEL0f7KzJ29V8+ERjL8D2I4mmNd/WnzZZNV4Vfj3B+5TNh++J/oiqOWD3z/RAW
- nswMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2940; i=david@kernel.org;
+ h=from:subject:message-id; bh=HBo7ew8w4XhI1KugT5VqkFSZoOCOEI40BIVz6OYkzUM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+qmzDXpbdY9+dlz0i22Bb+uz9ixXvSdbK/Lq/OsL
+ Up8WenyHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEyE24ThD18qN+fuEOmY0/O0
+ fjEH6/ZX1zapnbquuef4nb2HzGQaWRj+aejEbfnoVng2VNz6gvqWzyKbnpt45yrLxMVVfOKcH/O
+ aAQA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+Device-private page table entries are weird: they are non-present page
+table entries, and the device can write to the memory without the CPU
+noticing or the CPU page tables reflecting it.
 
-secretmem folios are removed from the directmap. GUP refuses secretmem
-VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
-to drivers.
+So there is no dirty bit on the PTE we could sync to the folio. And
+usually, nobody cares about the dirty bit for these folios, as these
+folios are not on the LRU. Device-coherent memory has the same problem:
+it is mapped through present PTEs, but the device writes through its own
+page tables and does not set the PTE dirty bit.
 
-Consequently, drivers that are not aware of this might access these
-folios through the directmap, resulting in a kernel page fault. For
-example, test_hmm copies the folio content using copy_highpage(), and
-nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
-reads the folio through the directmap.
+There is one problem, though: when we migrate such a clean folio back
+to system RAM, the new folio will be clean, and will be mapped through
+clean PTEs.
 
-Note that migrate_vma_pages() refuses to migrate file folios to device
-memory, but only after the driver already copied the folio content.
+Consequently, reclaim can discard the data if the folio is lazyfree:
 
-Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
-just like GUP refuses them.
+ (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
+     and clean.
+ (2) We migrate the folio to device memory. The new (device) folio is
+     lazyfree and clean.
+ (3) The device writes to the folio.
+ (4) We migrate the folio back to system RAM. The new folio is still
+     lazyfree, and clean just like the PTE that now maps it.
+ (5) Reclaim discards the folio, and the data the device wrote is lost.
 
-This has low urgency, as it requires a driver to migrate secretmem to
-device memory.
+Similarly, after fork(), a child that shares such a clean folio can call
+MADV_FREE, which does not check a clean folio for other mappings.
 
-Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+So let's fix it by simply marking folios dirty when migrating them out
+of device memory.
+
+This has low urgency, as it requires MADV_FREE on memory that is
+migrated to device memory and written by the device.
+
+Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
+Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
+Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust description and comment ]
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ mm/migrate_device.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index a953e7acbea61..4d1b2067b60aa 100644
+index 4d1b2067b60aa..c6473f2e5388b 100644
 --- a/mm/migrate_device.c
 +++ b/mm/migrate_device.c
-@@ -13,6 +13,7 @@
- #include <linux/oom.h>
- #include <linux/pagewalk.h>
- #include <linux/rmap.h>
-+#include <linux/secretmem.h>
- #include <linux/leafops.h>
- #include <linux/pgalloc.h>
- #include <asm/tlbflush.h>
-@@ -244,6 +245,13 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
- 	struct folio *fault_folio;
- 	pte_t *ptep;
+@@ -1293,10 +1293,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+ 			mapping = folio_mapping(folio);
  
-+	/*
-+	 * secretmem folios have no directmap and drivers are not aware of
-+	 * that; don't collect them, just like GUP refuses them.
-+	 */
-+	if (vma_is_secretmem(vma))
-+		return migrate_vma_collect_skip(start, end, walk);
-+
- again:
- 	/* The fault page is in another folio once its folio has been split */
- 	fault_folio = migrate->fault_page ?
+ 			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
+-			if (r)
++			if (r) {
+ 				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
+-			else
+-				folio_migrate_flags(newfolio, folio);
++				continue;
++			}
++			folio_migrate_flags(newfolio, folio);
++			/*
++			 * A device can write to device memory without setting
++			 * any dirty bit, so just consider folios that leave
++			 * device memory dirty.
++			 */
++			if (folio_is_zone_device(folio))
++				folio_mark_dirty(newfolio);
+ 		}
+ next:
+ 		i += nr;
 
 -- 
 2.56.1
