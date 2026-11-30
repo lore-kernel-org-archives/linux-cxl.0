@@ -1,133 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796077794;
-	b=FlADU1CMMS6f/4WFlGruuSxWc/lVvfyi112ygP+xGHrF2CGxde31GrKVMK06s0a5rlyT
-	 MGkC4wMRdUluHUuxZPYPKRtiEBjvcVC0d1OJ4BzM9dXDz3LF3L5+RIYCjE+S7bvgquKb5
-	 Ejdhd2zSJ5MhVe+0RghJLnDymvODpjqqs+I8uuj6uNw3v3phQ6j/Pq8giBxpsdaC08nTP
-	 wlYWC3kLPd+CWq9y22Vjox6hLySwhlML6Yz5o8Wy949go0BNP0kKHn1eJkogC6onSAK1x
-	 hQStt0ArJ5HK3xWdLDkUDBsW1ag6elcnhOVcEfX93YW633HwmA7zwzLIcYpAC2DV2Sw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077794;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
-	b=k+/f7aCuXlVJocZMaA+WNkLBO6tt53bJazqE1b9XP9PBEjnWYp36OL/ufocffWVx6IzU
-	 R5mNf9K13yUyQ8/1uQBsJpyzDV9KGTaXuuNCXtINeqmNwUTCujmloeNmmLHkArhKBhi/J
-	 3gKJ8lK2fyEAiVj6JDi/oSu7d3NXqF9546hmUKXKPQ9z8xr87sNzmonoim0aXENxyyeRm
-	 qPL1HkMoZ5Ojtl1m523NiKSZ9y2p0nK3gLoI2avqyImcjkQe8sXijDRR2Qs6pwI055RHf
-	 LvYtKOoHJL1rUXN/DmZNZ+SuE4Cg8HoLvzyRZzhYMHrFizwwNtJbQwtLdlDJq/9T8WA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haut3a25;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796078364;
+	b=HzMsUJBVwghLDOqKyxx2rIbE72YWQ9gZ4l6k7Oqqkooxseaj4FosgH7f2IEJIZsbpMJz
+	 LZn/e6JcdltuqeySztnoSdMVZ5PLmxZVth6YqPo/VP1R4TfUFjH/9cCONArDzMGcgzlkg
+	 im4+OCSvrEVV/y87fdmOkH1seImeSYf2eKIcvNM3b1t/C/TT68DWDUtloNyv+/U/pOlnC
+	 hIPKaku8SmqQbylmYv+ixId7afJ0HJVyve9h4hH5/ACZDhoebluAOe5H9ZnxDCe00dgsQ
+	 SuNLf1F+paKjAqvsBZTmxWWbAqMxZofhQ4bQMEd6AeLHUvvlkGkEA8t3d/C+nL7X4jQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+	b=cJ7HdKnptvyxLLRYAm0dRM8e5K3iiu36PUE2wvB0F0qC63UXx42piOX9F1ZjH0MWkfME
+	 R1Er0eB2ZaN4ABSEc+sEuJ5bo89Sys5yw/uX5jFpPDgVSloI295bAvn06Iyyr9RiTH4mh
+	 vmPAXAiVufguxQAdr9n/aIUxkOID/pDOqheIzFnikSYi7AbtwwC5dDnGmK8uCG24Z00Jv
+	 QIStpGJ34e5mnMWBQHDxofqrHn+hOLDrNZciKQa2TC6vrULFNVKpqr7+ndzZ7dO0jOdN/
+	 IRSbspUK4LUs8WuIw/FwMrqEXpNfmxbfp7NAQwIT4Vzq40qwIQip5FWH01FvogE9tug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D065E606A336;
-	Mon, 30 Nov 2026 22:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D065E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DA6606A327
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 22:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08DA6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haut3a25
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9213fddb596so78271276d6.2
+        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 14:39:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796077794; x=1827613794;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
-  b=haut3a25QN2taNyt4Fz1hXKy+A/QPshThuTsHZqQqDQSQjSstPGeurYJ
-   6SlvDryszcxid4MaWGowFqonRydPk90ra9dDxtAKWGCrmdQsM3MPdv/Nv
-   0uiavrc+g3Cp+stqgm1Mlc2fMia7pjVeKbQKL33M7rPntHHsHAYqy8Lqy
-   edtiqP/v0a52SKliHAS6F7VNehn9UQtKNkWRtpUIPmT1EhGm6nbSoTFsB
-   +8u0afCEmqpuDi3dwBwsjL1Yp69GrFwSem95dMsbk2v2K28LdfpZnVCxS
-   SDt/k5Ve7NwFBoVexkUsTLwwxPsMqIiyTercFXDyDHXxt7E4bvd2ff3u9
-   Q==;
-X-CSE-ConnectionGUID: gRk4Ee0fRjWyDEjcpmj+lA==
-X-CSE-MsgGUID: 0NCKaQSqSUytzvNPuAA8+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4932177"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4932177"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:29:53 -0800
-X-CSE-ConnectionGUID: SmvDqzT1QIydWAMv5RBUXg==
-X-CSE-MsgGUID: h7Eh3KjqRKGTkFM4/6BGDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13351952"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:29:53 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:29:52 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 14:29:52 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.19) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:29:52 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nbYbSF/46ij/MgtZQCY5WpmoD1Z7GE3HVVIrNxbSCiLXA5IBkJE8pvzxzXcGO0jHN2eG/rvfGYeUIgSO6Pu1HdnOB11EaseFiamRVi2IicB6zRzaAgrbXo+b9Io+YcA7043voKFuj8yQKE14HGgcsMNfcL9UHT7yzDwX4FSHLY3rv0+xc8TLU67CUfjmdPP+2CCzzoeygTgf+Tr+5hHLn6JNhbObsUl2Fpnj94PhxAu/GBjEb6OTiPc/uhxQ1JkK3pzkALKdLTq9rhwf8oMJTBRxhMwJnIYW6jpoVYomWArovdYyrywNRI2eWgc83ogNwqkdxs80y1s7Qy3aoEeYWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
- b=J40iiL0xbWpx2dNkNPLgcTcvSOsutuEetzFuBhGKRnSfKDkWeZbLA88DY1soQHo/SMrhw98bCClfXr/e25N1Rf0ldV/gUokkbw5g3ZxUu8NpfpaEL2Py5QICvUCQQOMiMqpbDtaoJRqeHrUaYqPT5sC35xTAbddHndmtqog28j3gVadDDNrb+YL928z6kZm6cioeqLWcn7WCZ9k3hc7QK0EnwJHU8h0/Q0//WtJOi3elo+STGKIJ2SlmIiKOi5E3ZGFYTNrZYlzeMc6Tn/NfoAH6OdeDZPAInY3BtisasUo9Q1l9+veXuzmFFhIBfB7HMh7asBH+8E0Oo5p2zGmG3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by PH7PR11MB7550.namprd11.prod.outlook.com (2603:10b6:510:27d::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 22:29:49 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 22:29:48 +0000
-Date: Mon, 30 Nov 2026 14:29:38 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 13/14] cxl/mem: Trace Dynamic capacity Event Record
-Message-ID: <aw340jP4CUdEWisT@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-14-anisa.su@samsung.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104230445.66625-14-anisa.su@samsung.com>
-X-ClientProxiedBy: MW4PR03CA0168.namprd03.prod.outlook.com
- (2603:10b6:303:8d::23) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+        d=gourry.net; s=google; t=1796078363; x=1796683163; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=YoLHdAQAGxCUW8cXKrps9qBYavWh63CY7Q6Udyx1N0bbP86/AJsME078k9CTI2uOUp
+         XqnZ7nO9KFyO7BkHSIUAfDGnMQyanPA3MB/A2a6JaI+T7t6hNnDmXlNlWea5v0xGLkkk
+         K1/NkVArYvDPjOvE30fQZwumCyc9DV7N3Z4+eMCpioxpGJDssQKvKOLYUqrZQpvtXJg/
+         XmCEex2YkXcBPf/1LwbMrraoKx0HEh/pPqfypZ4SVrSr09halswcj5B59wWkSMZcNI4T
+         J77oqPMfiNLlx/jUAFPkpvnk0d3aN7Os3QciMuv7XX9QdKVUrg7U/y6wvw5GdHROd9K3
+         FXEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078363; x=1796683163;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=Ee7mNyr/Sl8SAxt3r0fNsxb5NJb34H8GpKMuzAS8oiaKcYODwFHCNNnwGU4S0pXc56
+         OGIm+yuENPOlqc7oX7jjfcmFcDtqsBeb46z/7jsL42EhaNFxSfRold1weSuU4U/42iQU
+         aOJ0MHGUFNtBR6ThJQT0VcgEP9GT3OpUvr7Zyea3eoA9SjVsJB2eOISpuzFjFsdbbO8l
+         FX1fkV71MZl7IeXmly2MO952lhy6V73lBFycAIsCiazrhC9/9RIrfErzpTBWy5ZzTMpt
+         y+QdhkyRk1ktuq6SK5r6Oug0xj9O+psuVSJYzw/HGXHV2mO/ElYBaR95pIWgUBOAO6kd
+         W7RQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVrbX/x9u1x43X0C4SLWKK0QnlX6Yj+axKxZgljPMNmiAczC98WbxJ6vLSZSbWRVVX4G2o+nX6Asc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/jmmj7oVOd4tNe8i/Ru5v+/Y5WRGwmL/Z3iGvn263v3yXjDyU
+	mWiESQ3HaBkmdTmuyBU3vazDY8Np+oJ071ljcE4XBpgi0Y/vuXammJf8wtbMf4gnFlc=
+X-Gm-Gg: AZFdTZeovC8ECDrr5HZBXyveIWnH9m4qnnSATWvLB2kxr2rz0376btN91bljG1QSXBT
+	eAe4w9qXsgsxWcztgX8TrGV1DqOMnBvcnezvntMWUN8LWA2hEY3VRFDAg1GHHKHDNnQUIYOpqii
+	AAigOxTk+xAxLh48lLBPhivTrM58Y4kMc9voCirKsOaTyRjiWs5hQLVUC0brWEZSa0LDW3jw5yF
+	XeNzX1gZiBiKTV+F0Q6DwZ/6H/sPtpea15K+ovrdG9AebZak/mXqOL4AZf2SQTQbsLp++p1ZC7u
+	V78JCcMJARVMHKey0UzTdsM4ls9t4HFh7FHM5Jyw09PEC23ybon5N3V6n1bqV19Mgqjc2rkkrKW
+	4f3KIIPYwMndu7c1OiypyLUfnXvC1T4txiREv0jMg/mPWx19van/MwpKkzEcu/YblXBeUAZfPT5
+	srosFm1ujMXE7gzFrO6NQ8ICnU6yXBib56aGipBDVRG1ubZ7ZxhNCiXoUZYan4r4MeIuzMQ2ExZ
+	WTAkZSbtKvZLfj1O0Nir2CrbpBylSAqa0nQWHvsLc6rFisEay2iwiO3hgr1ab/Z0Re1fgPN5T1i
+	vZeg9yNAQYmgoR2MpUQYPeaJbPXFUKDASNE6bB3kYG0wks1XeCDojSWpVJvyOpzmHeaRXUYjT3m
+	PMzKKNxO69KhaoR9UaKSSQMv9XvRk
+X-Received: by 2002:a05:6214:8616:b0:91c:7a04:e7d with SMTP id 6a1803df08f44-9213498ae90mr668582796d6.4.1796078362782;
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm308309456d6.18.2026.11.30.14.39.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -137,217 +89,100 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|PH7PR11MB7550:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b0305bb-e725-4ec7-d8f3-08df4f317127
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|6133799003|18002099003|22082099003|3023799007|11063799006|56012099006|10067099003|261022113327099003|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261022115727099003|261026140227099003|261026135527099003|261026130827099003|261021121427099003|261021133027099003|261102123227099003|261021130227099003|261009223027099003|261021123027099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info: QR34f/z186SQuH4KPXt8BjZt+vN4ZhAr8PJxL7yF8eJYKcOKh15pSFbwnXKtGMH2Bc5lr/h+TZABMwJ21BJriiywWoZQOcj58rHrrHJ8xQ6wwEZ18GcMpSSBaOq4SqFU1vZ9nvbDuPiflAiUjXWzDntmm/dy0BL0IpsOjhshC7PklmERgJhOgEb5yTWjZ7BgObRBJ6YNb8fsOnawvtBGFajZOLzmtEeLWfiey7aGieADKTv4IA6sd0zhSOtHhvoCno9WkCplTHE/NxGlHZ+T2NCpCbjzHB6QClPt5OxyzN0XgddW3f8KmVgvqlb/r5reA+AsCbLYymyo/Q3n03m/Zb2CWnZ70a5UPVyO2rXKzHNljBNE6D7jhrWyenTn46jZrbo09chCGO1eDRBHjYgS8HemChaRqFpyfw8waBL+sohF0B4K+wfRGKYz8ZkD7kaVc012UEKd3wpbka4KC0Xy7uLMpCxisXzCVPpyiwg9t/fNuD4wfe5z0YNaaOMmMDd2o2GHPemLp6nc5g2t90cqsd/WVFcUrLLgHaqcebY002W413JBkw/TbGyyHP7nqGZMFKlP8g8bWjaGnT6/JHg7Vp7OG2j3yQd1LROhIMffk4UYFWxPxhLJDOsIXq6bhZZubszldyY7OzQ0z9O9NaYYnKqmMaWm1phkNU2w9uz/RhU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(11063799006)(56012099006)(10067099003)(261022113327099003)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022115727099003)(261026140227099003)(261026135527099003)(261026130827099003)(261021121427099003)(261021133027099003)(261102123227099003)(261021130227099003)(261009223027099003)(261021123027099003)(261021135927099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KzemhcbskU9lWbXnCvPmkDyKlJO4ErGUsN+SLvuZQ6vKNttNEc8qOIPF2Uk1?=
- =?us-ascii?Q?pKoIb7XDJD702AnRrmmENyPwZdxFC8XGiaBn6i/G1pec/VuYAZD0rYn2c1rO?=
- =?us-ascii?Q?lkVRYz47PYfoALrXRQTusxIXCJYxyUqi8UMEbc3KQXxMNNapXGZD4lkXjJFN?=
- =?us-ascii?Q?9pZ7aFWlM5sstQrO4nGX4TK92ijKxlwCUU3vHE/UL61Awvi97pJMjIhLvuLd?=
- =?us-ascii?Q?momLsuVCf7pUGvXCaDiDzXNZL/Tl7vEMoPKtbpkQ6Cn/fKsvdP9tXbmkkpsP?=
- =?us-ascii?Q?D+V83cDJgyDs9F4n4wUTsNhHuMXuycSunmGX5WiHer9hGDnw9EeAPCETaGBt?=
- =?us-ascii?Q?hNccOsEwYDOmlC2Qy0Nn6DO6GnZrKcY8CPrjvCA4NEUl5mEcVyLBla5sm4o3?=
- =?us-ascii?Q?FFVLr/8GhlXRyIxkh6t7Aru7vaMbsj+8JWBwAPGOX7nR6STZo29iARddaStc?=
- =?us-ascii?Q?546uHURA7oLpn84UQRkg1mClU2jGm98tMUhb131KI6HbpZzHCDaYChJM7IRD?=
- =?us-ascii?Q?tEfLxKZaXnjc6vnIvEjMI8VTNeCdVVJRlqChz3mIn357p5ZIzO7aPpWnS7j+?=
- =?us-ascii?Q?mQcQiPAGrRvy9WKV2xFbu1fryLctWZnWMMptCWeedHcQNzkZ8tr2oH8PV/1e?=
- =?us-ascii?Q?Urs6QWJrXTmCBEnZdFoXLmUWDfdAgvOQlAYH79jvGjHDnAspthX008uGPGaf?=
- =?us-ascii?Q?5AiXeJtQMJuGgPeIfMd0VIUdNv9EC9iwA4e2hPTDJ4VZsRY6R3fNSW7RP+jK?=
- =?us-ascii?Q?2UV6PzpVD2SmD/rhdtl9ylETXHEklI5UdQyeVU/bHuvxVMEF9jH2LInV51Do?=
- =?us-ascii?Q?XW19I/Bqh5lz0SMzOa/ldtrZaJCZjUiy276T9kZjcWjprFCkGAUPJK2QO808?=
- =?us-ascii?Q?UrpwTaAl504LiIT4XJLGo5CpPK4oeJ0ia99JYoKVz7INWx6wx6xOsFyffoOB?=
- =?us-ascii?Q?urXvIqxJx8EU639hY8Bo0jJA2pZ7pETgC+zRGW3JqBWZeAh+/C15JTaDwhjY?=
- =?us-ascii?Q?LAExwoK3ub9hD1qYCaFwAdfYG+3GOMi0UQ15nloLou8E0qkioZgDl9uy5V3S?=
- =?us-ascii?Q?oIBa0rWywcA49oJ633EnAJmKQPza9FX64KqNobzbp8hrwKHAv53m1QYAlchT?=
- =?us-ascii?Q?WaslfqvUroEvAbc9GedFd72IEBqekThYlrtsVXF+4q9/KLjdMytBoXeTLKSA?=
- =?us-ascii?Q?2gM97+Q+iE3EUA7g0tCOvvmF/MSbtp6oJNzvdupUjc1+pizzYWixsY9s5jwT?=
- =?us-ascii?Q?5eMu8yTqhajUbjzm2nc7xPmLFryctSj+xin59ON16oOAsgiS/+nvU1KVQeC8?=
- =?us-ascii?Q?n3BVAJq42H6xYbe5QL4xoT6Bv7rHSd1Yt/7+SlK6kHI8cyTroAxEDzg1NCZc?=
- =?us-ascii?Q?8IWKm82qMDi3NPEkfLcjcK5w+hKjB89pshP3VxpzWZvEY7WI7As0s2kdfsyy?=
- =?us-ascii?Q?VtGvmccsKYkgYx5PNV/F3tfvgnm5ZthkhS6VVsGdbmbfCfoTOpwJi98YRPGb?=
- =?us-ascii?Q?l7JTK0wzKtIa48XZLXk3YLNC3AU0qjLHcU3SYgBR3N4Hbi+EXgzPS1bmjl7j?=
- =?us-ascii?Q?Z6+olgUrQrVaodg8SNotzWjrPGkmhZKm9vkJWHobnSYaCN8gJw6ld/38gPvw?=
- =?us-ascii?Q?oaI9jRNa7wpmJay4fcvJwOPc2A7LgriWnHTWTd0DuXUGgjCu9o8E0ll4ZtGq?=
- =?us-ascii?Q?p1nKhPJqz7Cv017+0FTN3lUVw+gAnLbwV4gfpgPq/XpYArJwV7uQ9f0LyJ1z?=
- =?us-ascii?Q?qcHRTgEVUDrvnhXHMFuqpMdP2+epVvU=3D?=
-X-Exchange-RoutingPolicyChecked: Yw+CTebfSBNHFbOImZ9RA4QTDqkVqBThavENfZag3HjMswKKOUoDxWfmotn8XIfQXNUmeokhCOcDW96z8hDo91cKS+co+d/1JmqCAre7UU65hyKuleaZo6saDlgcOZoN1fM1tXOMWtg+byVDQDNMfw/DZAxyCgDbEpk82uI1P9fTqsuLUNM3JvHt1XVO2EB6mfQozy8xlhvcPBq24/LfANfGvNMeJnWFM62gePQ1e5N86cZTr/AzyuXPpArZBL6g5Rr8eNlIGEkI325i0DzYh+wYyH2PF4sNwmdGLs/uxLDzisNLz8XFoIBq1dndYaqvNnU6+y3Ogk3Dnqh26uj07Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b0305bb-e725-4ec7-d8f3-08df4f317127
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:29:48.2788
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6Fm9C+LMUnYFVVyLfitTUiNSoWvAMxry4BrcdN58iKuP0xRKKn2nBHwKpI1Cc1NhS8fZo4R+ZTA0DwsyYO5rtimdhHg266MWhQVfyxBghvg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7550
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very
+ large shmem sizes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 17:39:20 -0500
+Message-Id: <179607836008.412063.11366741692063526398.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Thu, Nov 05, 2026 at 08:02:37AM +0900, Anisa Su wrote:
-> From: Ira Weiny <iweiny@kernel.org>
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
 > 
-> CXL r4.0 section 8.2.10.2.1.6 defines the Dynamic Capacity Event Record.
-> User space can use trace events for debugging of DC capacity changes.
-
-'DC capacity' expands to 'Dynamic Capacity capacity', just write
-dynamic capacity changes.
-
-snip
-
-
+> With the default shmmax and shmall, userspace can trigger this through
+> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
 > 
-> Add DC trace points to the trace log.
+> Consequently, the resulting negative count makes __vm_enough_memory()
+> succeed and lowers vm_committed_as such that it will go negative. This
+> effectively disables the commit limit with vm.overcommit_memory = 2 for
+> as long as the shmem file exists.
 > 
-> Based on an original patch by Navneet Singh.
+> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+> which cannot overflow. We now reject such problematic sizes with ENOMEM,
+> like any other size above the limit.
 > 
-> Signed-off-by: Ira Weiny <iweiny@kernel.org>
-> Co-developed-by: Anisa Su <anisa.su@samsung.com>
-> Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> Tested-by: Junhee Park <jh9934.park@samsung.com>
-> Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> ---
->  drivers/cxl/core/mbox.c  |  4 +++
->  drivers/cxl/core/trace.h | 76 ++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 80 insertions(+)
+> On 32-bit, VM_ACCT() can still return numbers that don't fit into
+> the long that __vm_enough_memory() consumes. However, only ftruncate()
+> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
 > 
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> index a18b41ff5d23..c60c10d7bd31 100644
-> --- a/drivers/cxl/core/mbox.c
-> +++ b/drivers/cxl/core/mbox.c
-> @@ -1041,6 +1041,10 @@ static void __cxl_event_trace_record(struct cxl_memdev *cxlmd,
->  		ev_type = CXL_CPER_EVENT_MEM_MODULE;
->  	else if (uuid_equal(uuid, &CXL_EVENT_MEM_SPARING_UUID))
->  		ev_type = CXL_CPER_EVENT_MEM_SPARING;
-> +	else if (uuid_equal(uuid, &CXL_EVENT_DC_EVENT_UUID)) {
-> +		trace_cxl_dynamic_capacity(cxlmd, type, &record->event.dcd);
-> +		return;
-> +	}
->  
->  	cxl_event_trace_record(cxlmd, type, ev_type, uuid, &record->event);
->  }
-> diff --git a/drivers/cxl/core/trace.h b/drivers/cxl/core/trace.h
-> index 64c6ce0878e2..d7b237203bb5 100644
-> --- a/drivers/cxl/core/trace.h
-> +++ b/drivers/cxl/core/trace.h
-> @@ -1108,6 +1108,82 @@ TRACE_EVENT(cxl_poison,
->  	)
->  );
->  
-> +/*
-> + * Dynamic Capacity Event Record - DER
-
-
-"DER" in this comment is the DRAM Event Record's acronym; the other
-records use their own initials (GMER, MMER, MSER).  DCER?
-
-
-> + *
-> + * CXL r4.0 section 8.2.10.2.1.6 Table 8-229
-> + */
-> +
-> +TRACE_DEFINE_ENUM(DCD_ADD_CAPACITY);
-> +TRACE_DEFINE_ENUM(DCD_RELEASE_CAPACITY);
-> +TRACE_DEFINE_ENUM(DCD_FORCED_CAPACITY_RELEASE);
-> +TRACE_DEFINE_ENUM(DCD_REGION_CONFIGURATION_UPDATED);
-> +
-> +#define show_dc_evt_type(type)	__print_symbolic(type,				\
-> +	{ DCD_ADD_CAPACITY,			"Add capacity" },		\
-> +	{ DCD_RELEASE_CAPACITY,			"Release capacity" },		\
-> +	{ DCD_FORCED_CAPACITY_RELEASE,		"Forced capacity release" },	\
-> +	{ DCD_REGION_CONFIGURATION_UPDATED,	"Region Configuration Updated" } \
-> +)
-
-Inconsistent strings, suggest
-s/Region Configuration Updated/Region configuration updated
-
-
-> +
-> +TRACE_EVENT(cxl_dynamic_capacity,
-> +
-> +	TP_PROTO(const struct cxl_memdev *cxlmd, enum cxl_event_log_type log,
-> +		 struct cxl_event_dcd *rec),
-> +
-> +	TP_ARGS(cxlmd, log, rec),
-> +
-> +	TP_STRUCT__entry(
-> +		CXL_EVT_TP_entry
-> +
-> +		/* Dynamic capacity Event */
-> +		__field(u8, event_type)
-> +		__field(u16, hostid)
-
-Is Host ID ever valid in any record the host receives. Table 8-229
-defines it only for Add Capacity Response and Capacity Released, and
-those are reported only to the FM. Drop field?
-
-> +		__field(u8, updated_region_index)
-> +		__field(u64, dpa_start)
-> +		__field(u64, length)
-> +		__array(u8, uuid, UUID_SIZE)
-> +		__field(u16, sh_extent_seq)
-> +	),
-
-
-flags byte is missing above. That's where MORE bit is.
-Other record tracepoints in this file record validity_flags.
-
-
-> +
-> +	TP_fast_assign(
-> +		CXL_EVT_TP_fast_assign(cxlmd, log, rec->hdr);
-> +		__entry->hdr_uuid = CXL_EVENT_DC_EVENT_UUID;
-> +
-> +		/* Dynamic_capacity Event */
-> +		__entry->event_type = rec->event_type;
-> +
-> +		/* DCD event record data */
-> +		__entry->hostid = le16_to_cpu(rec->host_id);
-> +		/*
-> +		 * The Updated Region Index is only defined for Region
-> +		 * Configuration Updated events (Table 8-229); report U8_MAX
-> +		 * (not a valid index) for other event types where the field
-> +		 * is reserved.
-> +		 */
-> +		if (rec->event_type == DCD_REGION_CONFIGURATION_UPDATED)
-> +			__entry->updated_region_index = rec->updated_region_index;
-> +		else
-> +			__entry->updated_region_index = U8_MAX;
-> +		__entry->dpa_start = le64_to_cpu(rec->extent.start_dpa);
-> +		__entry->length = le64_to_cpu(rec->extent.length);
-> +		memcpy(__entry->uuid, &rec->extent.uuid, UUID_SIZE);
-> +		__entry->sh_extent_seq = le16_to_cpu(rec->extent.shared_extn_seq);
-> +	),
-> +
-> +	CXL_EVT_TP_printk("event_type='%s' host_id='%d' updated_region_index='%d' " \
-> +		"starting_dpa=%llx length=%llx tag=%pU " \
-> +		"shared_extent_sequence=%d",
-> +		show_dc_evt_type(__entry->event_type),
-> +		__entry->hostid,
-> +		__entry->updated_region_index,
-> +		__entry->dpa_start,
-> +		__entry->length,
-> +		__entry->uuid,
-> +		__entry->sh_extent_seq
-> +	)
-
-Tidy up namings...
-sh_extent_seq in the entry, shared_extent_sequence in the output and
-shared_extn_seq in struct cxl_extent. Make the entry fields match the
-record fields?
-
-
-> +);
-> +
->  #endif /* _CXL_EVENTS_H */
->  
->  #define TRACE_INCLUDE_FILE trace
-> -- 
-> 2.43.0
+> This has low urgency, as it only affects systems with
+> vm.overcommit_memory = 2.
 > 
+> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+reproduced with overcommit_memory=2 and some crafted shmget()'s
+
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+-- 
+~Gregory
+
