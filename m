@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037182;
-	b=SRg/F8teJ+vL0uC5CBCf3gx3ECc52sgI5wnU02iooJvn5zIhcLLkSX6vjlWFHcFS2Y4N
-	 GxxXJpfZ6mR3z7ibgHs9xmtGBCweH6kcuvYo7+u0PedljE4HfYLYPVY1alyVixS4GCvhW
-	 RinTDMwPvLpfzpF0oVncDDDjPmkXtX+c1OMVDLc7Ylmpzs9wJPHQoehMNccpDG5HpcBJP
-	 RJCN2HYDoFkIXlIk5DdQ/T5hcYpYmq/DOrRGQZrbFVXSpqedQoZ+4ummqW+Rh289UyJkh
-	 Ad3fR6MJFwtnY1nW1J5uOnrnrCRKBGlHVVRIMtHv4Xg8C2pP8HGIdHO5sKSVIQKJRLA==
+	t=1796041906;
+	b=cGjVry6aLReKfJrxqE1V4fUQqPGECo/XAjLXCwnC+pF9FiamZmOS8vCtEn417gQtYb04
+	 GlBak6uvcUXwxEqO4MWyDTeCIC0Ka4kJsNf6ryKxpm8Qy9GtdKXIXLQfUGKFPphn6mZHf
+	 ZerlPifRet1oatkD1D9tp1ioWQE70soiojcXilLtdkUPw4E9T2LAKB/+je5MRLDcEZBSP
+	 cws402lAlY9PFmgezyCSefBYOgwT9n9kBRHA2uHBTZEqoh05w0vuxRNBHGsWR0nbUUtAm
+	 Aq/0WS+ZlXhC0GgOMSqD5UDdwY3xSVUPTzoEB7/poHkSVtQ54bdyovynB/s7P/Lifcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041906;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
-	b=bmcOd3oUnxwUKViNpVxyiGLpvk0qkONnHNPa3b1AK2WEaqS9J84peS3Enq1GvMvQp/Y8
-	 KvokyAQzX4etevZrySbfDsjOWHZ5dFeXn5LMH85UR059kPYY5yioqAewOava/c6DvrDT6
-	 0sIxEK4qF2vij0CS+ImYv3Gthoo+nO2GFVWS6DKC6Nlq3PJ8S57bZAviyU8a3lMB1xUqb
-	 tjSHJPdGVvrFY/syuc5/NZxzDvYmE2gT4qbQVsVAsHq6eohKb2Je/zU3X6x5U0KvJlL6H
-	 UIv7wbOi8Mxiw3gD+rEUKpxk4qg1X9SpndmHrx4blrDMvrcejwJB2VIdyD8OfiJB2bw==
+	bh=GKTj1jQtnyDpszPG7ZS2RyeKsn1mkTgqj4p/uxcr2q4=;
+	b=ea5Om2pa6ZfIMy7VCCGvx7XH+5unfo6/l610e2l+p3ByOxd9qsm/yGTARWiCawOBUwl3
+	 j9M+dLIUy+YNmM8SZBvpuxQLhyecun+IcZgXKMTlWgLwmeA/ds4WMj1cUohbdaOF/qrPx
+	 AugALgAVab5OhlBOxXvoy+wA+Qwv1PnNGzHXQm3QqUXJ9m+BUdK7ZhIXWDjA2EUQP3OCG
+	 3u7S8F1vI0rBoqNep6RbcMadzbUfc6O4lUpk9jhLI7uBtoq+SNgIVJ05ljX9eJpI7zbSv
+	 65rzyn2eKEFzQ9QlFG3nGEp02IRBFM+xiS3AAMM4M8w42R3nJwpcxtck4UL28puLtaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvD6Qid4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxSpID7o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CE9606A31C;
-	Mon, 30 Nov 2026 11:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEC8606A32E;
+	Mon, 30 Nov 2026 12:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvD6Qid4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A151F00926;
-	Mon, 30 Nov 2026 11:12:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxSpID7o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69FD1F00899;
+	Mon, 30 Nov 2026 12:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037182;
-	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
+	s=k20260515; t=1796041906;
+	bh=GKTj1jQtnyDpszPG7ZS2RyeKsn1mkTgqj4p/uxcr2q4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cvD6Qid4TTpE1+jWpxWD5sGyNXGS2FQCWDiqr31/AOkbNg9Avwr0qCrCvR/6/eLFn
-	 9PYTqG40jaQsa2b7ip7f83ofwkgUUVeAiVT1FElAsvln5MoKkDFKmDkrrOeyLdIx0g
-	 kzSvcRfBbtTZUNLPgDCMtPPZpU+StNtquILZvJC7aETpezCFDHMzhIlbH9SqGI9Ik0
-	 hjyfxfoiq1ByxmxWcFvOPWDCHnJioQYGZ8UmYaqA5zj/FLcYCGj4HWWvLH/CviyETl
-	 Vu5bKoGNIX4SYbsH2MFoko2eEyTDyeeyHGhUss0yDlvjqV9KumPMRTzUc6G0bKQWvj
-	 o9kG8t66r1tMA==
-Message-ID: <8c078bdf-6c85-4dce-b2cc-fa282f1bfe97@kernel.org>
-Date: Mon, 30 Nov 2026 12:12:56 +0100
+	b=BxSpID7oeEnYMX7cfuMBSu400X5AKVYUGEngZO9CnfJCeWiRVzfrS5BqNDBImpqit
+	 o2UhmbxqL802JLFgLn+WgSmWTpj90xMOUD1mns2sDK828eiK35OmAKt0BkNQ0YFnBR
+	 F4MzXqTwfQlNmC725CHO34x+XdtwbSt1SsYhRSjx3XciCjOeyN+9nKlEjOWXHMDdzU
+	 671qH/i1yS0mce3w8Eu2CRvAoQsCr8ngqfkzYN3r6pKKrjtlwIKIL3fIj5rsi8E50n
+	 TxyUsaS4N6y50d5/rt0kPUdqhs6DgP2dKdP53iimiESpOgZG0b5ulNK2NQubSqUIn8
+	 lDhvgd0LwWVjQ==
+Message-ID: <1c61044c-233f-4e89-8dc8-357be561b45b@kernel.org>
+Date: Mon, 30 Nov 2026 13:31:40 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,13 +52,16 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/mm: improve memory hotplug test reliability
-To: Rama Krishna Katta <ramakrishna.katta@arm.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-Cc: Annam Sai Manisha <Annam.SaiManisha@arm.com>,
- Oscar Salvador <osalvador@suse.de>, Shuah Khan <shuah@kernel.org>,
- linux-cxl@vger.kernel.org
-References: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
+Subject: Re: [PATCH v3] docs: Name the memory hotplug online type configs that
+ exist
+To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Jonathan Cameron <jic23@kernel.org>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261127190207.245175-1-takano32@gmail.com>
+ <20261127201428.293257-1-takano32@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -105,69 +108,32 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
+In-Reply-To: <20261127201428.293257-1-takano32@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 22:11, Rama Krishna Katta wrote:
-> The memory hotplug selftest relies on user-supplied parameters and on the
-> removable sysfs attribute when selecting memory blocks to exercise. The
-> attribute does not guarantee that a block can actually be offlined, which
-> makes the test unreliable when blocks contain unmovable allocations.
+On 11/27/26 21:14, TAKANO Mitsuhiro wrote:
+> The default online type is a Kconfig choice, so the symbols it defines are
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE_OFFLINE, _ONLINE_AUTO, _ONLINE_KERNEL and
+> _ONLINE_MOVABLE.  There is no CONFIG_MHP_DEFAULT_ONLINE_TYPE symbol, but
+> five files name one.
 > 
-> Convert the test to KTAP output and select a bounded set of blocks by
-> actually attempting to offline them. Limit each offlining attempt to 10
-> seconds, online selected blocks into ZONE_MOVABLE, and skip the test when
-> no suitable block is found. Exercise notifier error injection when the
-> module is available.
+> Where a file lists the config, name the family with a trailing _*.  Where
+> it names a choice value, spell the whole symbol out: early-boot.rst gave
+> the zone choices as _NORMAL and _MOVABLE, which are not suffixes, and it
+> left _ONLINE_AUTO out of the list of values.
 > 
-> Preserve each selected block's initial online state and restore it at the
-> end of the test or when the test exits early. Limit sysfs discovery to
-> numeric memory block directories.
+> Verification: a build of the tree defines
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE_OFFLINE and no bare
+> CONFIG_MHP_DEFAULT_ONLINE_TYPE in include/generated/autoconf.h, and grep
+> finds no reference to the bare symbol under Documentation/ afterwards.
 > 
-> Register the script as a regular kselftest program and make
-> run_full_test an alias for the standard runner.
-> 
-> Example test results on arm64 vs x86:
-> x86:
-> 
->   TAP version 13
->   # Trying to offline up to 4 memory block(s):
->   # 1 is already offline
->   # Offlining 102 succeeded
->   # Offlining 105 succeeded
->   # Offlining 106 succeeded
->   1..7
->   # Test scope: 4 memory block(s)
->   ok 1 Online memory to ZONE_MOVABLE
->   ok 2 Offline memory
->   ok 3 Offline memory with error injection
->   ok 4 Offline memory
->   ok 5 Reonline memory with error injection
->   ok 6 Reonline memory with error injection to ZONE_MOVABLE
->   ok 7 Restore memory state
->   # Totals: pass:7 fail:0 xfail:0 xpass:0 skip:0 error:0
-> 
-> arm64 (no suitable memory blocks found):
-> 
->   TAP version 13
->   # Trying to offline up to 4 memory block(s):
->   # Selected memory blocks:
->   1..0 # SKIP unable to offline any memory
-> 
-> The x86 run passes all seven tests, including notifier error injection
-> and memory-state restoration. The arm64 run skips because no memory
-> block could be selected; it does not exercise the seven test cases.
-> 
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> ---
 
-Yes, thanks, this needed a rewrite.
+Yeah, why not:Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Given that I was involved in the review off-list:
-
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-
-I'd appreciate some more review, although it might be hard to motivate people to
-review memhp selftests :)
+I'll pick this in a sec.
 
 -- 
 Cheers,
