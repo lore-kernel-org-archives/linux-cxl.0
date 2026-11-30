@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013851;
-	b=mKTe69vwhX7vvqSs/PeA19HiKA0RgZ/f0625om4u20lgcMcd5bw90WIEZ6CP8qOeSJqc
-	 LM6mNsmJbGn8q9S9ZBD3ksUQgOWwPyimWGzh3UpbuIWLvI2xKOPlTLKFsOkCCLt0EGIeL
-	 5fcaCi/Q3T5r0Cp5GGxGWinlrPJiTDicMveLVi6oGYiVbKqWXJjNydhOBAOd2QNBkBwvZ
-	 elsEmspPW35tAaBNbC6DpmRkS1sC6rXTHBt2sYUt8ohKj8J48L8fFTsHobYNdDEV65HJ4
-	 BqlFLs1Pl5MmZhzjSmJmWbHbZn7qU4fK6jyunVz0DThjR9jeoHGCdZ7DtrmRtovfm0Q==
+	t=1796020683;
+	b=uOBojcs0myPnP+LLFcZKKAN+z9SfZ59sAO/F1SWx/rm1xM7E3mVT58Ay0Eyv/xZTtzlA
+	 RdNWeQVqYQt1dKUs9cFzT8mhLh3AR+hKUTcAUOXXD2ctRKi6ZU7kmv3Mnv/ytraGayO8j
+	 QuMjb/lsahYysZ72+dg74K71y53inqSulhHX+84DCAhvWJxJjb+2SZNb8/1Zm1ZA5zoUr
+	 kTj86rTW9+DG54mnHcwaAr5Mmy3M2lxB341qK1JTV18OeH7qtLKZyDA+2SLp8CJ6f1Zx4
+	 m2g8GB0FfXEaXVdWPPlj80kpC0Y4Bk+4wNd+p2nFDydpjX2wGoqKS4entzfwUDoqTgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013851;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=ISRoO5ENrhr7vo+Vf3L107XjJlsgbN2smFiGHEo4dZ8=;
-	b=pVDq7pV1JpAo9njvTS4/HI1ln5I9Eiyza3YIL4QhsHN8FnGq4xjin4y9ke3NGqCXcrD3
-	 sg2obLO/lPaXR5O2EcaloaOrpnzzokup9LJ236GyzhYVA+qSPLsIetml/hwunPFQ0EhgD
-	 zwW4wZxQeV+sQ53iJtgYou7zShOmO11k7XEcqOqxByChzI/NPr0zKxtOev6ntOHQ6FFZX
-	 +xVeHWP8O9XNXgElR7EQxU6w/7RU0jImRm86cFBwzMqo7WQxKSJMTZFnWsbFkaTlLtCMA
-	 QOgx/ihdhC9guM+5B/tMuoVVTeuDUv/zILmjAEsrsOs+suqBmqoacs+US49E0+PsBwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020683;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=KtlKmd+Nb+QClUKjbFpd75qJCi2+iA4jWtz92WDKyIg=;
+	b=gDD+d5NZvuRKpwq3qxZ9XLMk8owXKqKm8PH5kZuFTkuuFAL6xxU/NqE1Qbd1M2WfI7Qp
+	 SwoA8PDUP89OZnb0TniU5ufTRrJK+vZIeHwlAOs5lHOzrOqLftdxvPOjhzmamjB1YD0za
+	 ciBd2NAMPa2GVLZA7Zrkh6lajhxgNlUnxhjvpatBOS/l9/BQ3RIVp/K6tWFrao4BMq36i
+	 HJC8H3cDV8sgxSB0sclsrmbkm1Bmikaj7mNjv4d0dHtjIlnJnt6Qvg5FOEwIotLyru/sR
+	 8NTxAUrENb377cxhVZtF1vb2kDyD0VIhunj8ZGir3dIlMATRJcpJ4Qxo7t6ZzLfOtOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oSbcLtwc;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 614B1606A31C;
-	Mon, 30 Nov 2026 04:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614B1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WpfN03M/";
+	arc=none smtp.remote-ip=91.218.175.40
+Received: from mta0.migadu.com (out-40.mta0.migadu.com [91.218.175.40])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2E4606A31C
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 06:38:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2E4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oSbcLtwc
-Received: from [10.95.64.116] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id D1DAF20B7166;
-	Sun, 29 Nov 2026 20:43:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D1DAF20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796013843;
-	bh=ISRoO5ENrhr7vo+Vf3L107XjJlsgbN2smFiGHEo4dZ8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oSbcLtwcG7Fksz1vR1hSFk/+oKi67d5fzsAHDAuW8mees2kqEYmkLBzAzv0AQ0WwQ
-	 1ccqVzjVTPcmRm46s/O33CUKsj/q5jmRl4FOz9S/1owdx9uwuqmyn/beVHxG3Pn3VB
-	 snPiPx/OT+/1s06ROHeUlDmQXF/FZJiMLJO6beCk=
-Message-ID: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
-Date: Mon, 30 Nov 2026 10:14:03 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WpfN03M/
+X-Envelope-To: linux-cxl@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1+FVYB5+DU6fEC3lmCkDU2eS/DjfiIzUxM4MzWyH0xs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796020680; v=1; x=1796625480;
+ b=WpfN03M/4HCDlurWIhk37GdSzx4dsIcGtcx+4iRUhJWayb+o1/4Z1z5dZVd7XalqG0K6j/qQ
+ +SrZ5DTmoZ8GjhLwH2V0fcyd/+5WJXL9JCt+ty7AAwHx3P2BfI20Ta3zgzHvX0oWBf403wDYKVf
+ QyHPPrAnrqtCHIjQeNW6B0ks=
+X-Envelope-To: linux-cxl@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7b79a2873375582a;
+	Mon, 30 Nov 2026 06:38:00 +0000
+X-Mizu-Trace-ID: 7b79a2873375582a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 30 Nov 2026 01:37:51 -0500
+Subject: [PATCH] mm/memory_hotplug: return early from try_online_node() for
+ online nodes
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -53,157 +60,73 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAL4ZDWsC/x3MQQqDMBAF0KvIrDtgNETSq5QuxPzUAZ1IImIR7
+ 97Q5du8iwqyoNCzuSjjkCJJK8yjoWke9QOWUE1d2zlj+pYjxp1XrPPGe/5y0kUUrCmArfPe2zj
+ 01k5Ugy0jyvnPX+/7/gGIpTCtbAAAAA==
+To: David Hildenbrand <david@kernel.org>, 
+ Oscar Salvador <osalvador@suse.de>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
+cpu_up() calls try_online_node() for the node of every CPU it brings up,
+so that a CPU on a memoryless node that is not online yet gets its node
+onlined first. try_online_node() takes mem_hotplug_lock for write with
+mem_hotplug_begin() before it checks whether the node is online.
 
+mem_hotplug_lock is a percpu rwsem, and taking it for write waits for an
+RCU grace period unless another writer released it shortly before.
+Bringing a CPU online through sysfs, as done when hot-adding vCPUs to a
+VM, therefore waits for a grace period although the node of the CPU is
+almost always online already.
 
-On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
-> On 11/27/26 05:05, Naman Jain wrote:
->>
->>
->> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
->>> On 11/26/26 06:34, Naman Jain wrote:
->>>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>>> in a single bio") made bio_add_page() reject pages from different
->>>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>>> with compatible DMA mapping requirements.
->>>>
->>>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>>> compatible zone device pages") allows these pages in separate bvecs.
->>>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>>> prevents physically contiguous bvecs from different pgmaps from being
->>>> merged into one segment.
->>>>
->>>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
->>>> retained the original restriction and bypasses bio_add_page().
->>>> For a non-atomic request handled by a single bio, only the data before
->>>> the pgmap boundary is submitted. The rest is not transferred, and the
->>>> request completes with fewer bytes than requested.
->>>>
->>>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
->>>> compatible pages to be added as separate bvecs without relaxing the
->>>> same-pgmap requirement for PCI P2PDMA.
->>>>
->>>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>>> Cc: stable@vger.kernel.org
->>>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>>> ---
->>>>    block/blk.h              | 19 -------------------
->>>>    include/linux/memremap.h | 19 +++++++++++++++++++
->>>>    lib/iov_iter.c           |  3 ++-
->>>>    3 files changed, 21 insertions(+), 20 deletions(-)
->>>>
->>>> diff --git a/block/blk.h b/block/blk.h
->>>> index 50abfd9328861..460c064f1d1b0 100644
->>>> --- a/block/blk.h
->>>> +++ b/block/blk.h
->>>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
->>>>    	return true;
->>>>    }
->>>>    
->>>> -/*
->>>> - * Check if two pages from potentially different zone device pgmaps can
->>>> - * coexist as separate bvec entries in the same bio.
->>>> - *
->>>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>>> - * state from the first segment and applies it to all subsequent segments, so
->>>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>>> - *
->>>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>> - */
->>>> -static inline bool zone_device_pages_compatible(const struct page *a,
->>>> -						const struct page *b)
->>>> -{
->>>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
->>>> -		return zone_device_pages_have_same_pgmap(a, b);
->>>> -	return true;
->>>> -}
->>>> -
->>>>    static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
->>>>    		struct bio_vec *bprv, unsigned int offset)
->>>>    {
->>>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
->>>> index c8a4979d4c780..a1d447a847990 100644
->>>> --- a/include/linux/memremap.h
->>>> +++ b/include/linux/memremap.h
->>>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
->>>>    		folio_is_pci_p2pdma(page_folio(page));
->>>>    }
->>>>    
->>>> +/*
->>>> + * Check if two pages from potentially different zone device pgmaps can
->>>> + * coexist as separate bvec entries in the same bio.
->>>> + *
->>>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>>> + * state from the first segment and applies it to all subsequent segments, so
->>>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>>> + *
->>>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>> + */
->>>>
->>>
->>> Can you convert this to proper kernel doc while at it?
->>>
->>> Also this should all be working on folios instead of pages. But that will need a
->>> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
->>>
->>
->> IIUC, you want me to change this comment to kernel doc, something like this.
->>
->> /**
->>    * zone_device_pages_compatible() - Check if pages can share a bio
->>    * @a: First page
->>    * @b: Second page
->>    *
->>    * Check if two pages from potentially different zone device pgmaps can
->>    * coexist as separate bvec entries in the same bio.
->>    *
->>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->>    * mapping state from the first segment and applies it to all subsequent
->>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
->>    * the same bio.
->>    *
->>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>    *
->>    * Return: %true if the pages can coexist as separate bvec entries in the
->>    * same bio, otherwise %false.
->>    */
->>
->> I can do that in next version. Thanks.
-> 
-> 
-> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
-> quite clear. In memremap.h it's a bit weird.
-> 
-> If this is all about bios, I'd squeeze that into the filename and make it
-> clearer for *what* they are compatible.
-> 
+Check node_online() before taking the lock. A node with present CPUs is
+never offlined, see try_offline_node(), so the node of the CPU being
+brought up cannot go offline concurrently.
 
-zone_device_pages_bio_compatible() is an alternative. Please let me know
-if this looks good.
+Onlining CPUs of a 32-vCPU VM through sysfs, base and patched kernels
+alternating over 4 rounds of 5 runs, median of the 20 runs and
+interquartile range in parentheses; "single" onlines one CPU 0.3 s after
+taking it offline, "16 in a row" onlines CPUs 16-31 back to back:
 
-Regards,
-Naman
+  case                 before (ms)           after (ms)   change
+  single          24.8 (24.2-25.9)     16.7 (15.9-17.3)     -33%
+  16 in a row  143.1 (139.8-147.2)  130.0 (127.3-133.7)      -9%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+ mm/memory_hotplug.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index 944ea6fd88562..eb50d6e0fe48d 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -1299,6 +1299,14 @@ int try_online_node(int nid)
+ {
+ 	int ret;
+ 
++	/*
++	 * A node with present CPUs is never offlined, see try_offline_node().
++	 * Skip mem_hotplug_begin(), which waits for an RCU grace period, when
++	 * the node is already online.
++	 */
++	if (node_online(nid))
++		return 0;
++
+ 	mem_hotplug_begin();
+ 	ret =  __try_online_node(nid, true);
+ 	mem_hotplug_done();
+
+---
+base-commit: 2fffa854b7babdaf17e9722636015dacd205039f
+change-id: 20261130-feat-memhp-try-online-node-469994f7344c
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
