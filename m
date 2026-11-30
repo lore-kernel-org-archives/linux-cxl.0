@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.209.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796053531;
-	b=QFMprtpX4GV5aRrq5+q7w2WVkaA0MhEw3f4ExL5QJHDIDTuEU7YcM3Iv62aSwHVTzef4
-	 GIgWri0uNRUL20Wb/4oDlTa7L51wdQ52sytB8VTNy4Abyp6uDZX2Q9TLLLx506WLFc4M5
-	 1PHwivL1qQkz4z1d0bhCEugcJJMIkS4jQIw41/wQsAImolz2eaw6qpL6+sthcQnNGYdlz
-	 8WrXPzaiOpC+MdFt3JDcR7lwzjrcFUEkOdXUbEfd/zprF5Az2f0LVKvBEPdNHmFZnpm3B
-	 Jk7ZTLnA0MftPT+Oyoq0kOVOswbmxLOZXflOzQpcNo83f90Xs0kS0hqXeH7KhIdtRPA==
+	b=GKTv2xAqOzCVGoCXO8AniTByqqLktrSGgl8XnHGr3owmkgPHzm7e0pBANCZhcLAFOAID
+	 xwBKxYCFhn8uHBNSD6Wg6VzMjmxTljUwcQAbAE5OQU9yFAA4fsHwkNef2f35IzJ6kf4Dv
+	 zUbYwOeUJBw8AOVhbaE+8GTzSgl3U1PK9CWndlg4Tl3gIN+L9pvFS02/EyreuCzUlxX5L
+	 sXibjT6VcO79AXginQc3o6tzQgbOYtCYAt95zyEz/1JbqTp7DBGyspBnUTWeE+fMig9RX
+	 13B/+L5HAtSA11eGTMyhnEV2UxDY5g+RWgmg4zZ80nZ05DIqFKFQqREDGIlgs4XRZ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796053531;
 	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Plucky-Thoughtful:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Arch-Irritate:
 	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
 	 DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=di9pdEeb3q69uwtcYs5WHmeYV4n2meI73gZ1ng/Dqi0=;
-	b=lCE1APd1cXZf2DPM0V55Cg77pROAKDS49XuY4iax09aLKzdw5dlcN2K2X1zSOLyFylZp
-	 flLyeb4BgtUZbYWVRJ23Nj3m7Un1+UQs8djzeNtCcLAze5u84j51VbnE5H1l+PF6eR1F2
-	 x4WwIXIB6pwnzTNf8kmMovdzdvRAc/YSAgkbMEZXKUl6qD7RR5qzmP1usowLJnrPiFy2m
-	 PSdGWRHgaKbtYOtSN/bAqV7vcMoBuJDXpiPA5wHnuBjTjrtCSIYAf2BB+JO5ZOPwVypPS
-	 Fyo409Hf5YSJBvLANeWAum0e6eJY2D6HETxhkk+OkGgJPmlnpzDLOMlSC5elkhjI9uA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OLC+cqsY8VoLIygH4gwGd04Qt08CU3CFFyJ/aU7ql90=;
+	b=3nZP+8xv9H7SkoVeulHXAYWCMnYUGt0HOtAcVrwRKV2Yefm3nLFQ4ciLbvL9hSPqzFry
+	 ub9IOgBmH3xPOThCdn9y3Vkmc6mJHojn6l9oKGoOSz3thmqTd3Nbul2tmoco7MXMAxSr6
+	 A3pUGYJ0JNhk0YxabLkj5sN4E8P0vM6GKyThlpyjRfs7MNjwuKb8lob0v/o/s+Zsxy/0/
+	 ctwgkki1nMqANMWPPFqGmi41hpru2d0e0D25nUlfQS4ZgiN2e14Cui7+1Xkl+wDccgzrC
+	 jjZw7V4GrVL0IKZk7voNP/GkuEyainOEv6S0a7rbmf/ktJ24UtRxNIO2j12hy3UKHbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stgolabs.net;
 	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=n5axRbRS;
-	arc=none smtp.remote-ip=23.83.222.37
-Received: from cockroach.ash.relay.mailchannels.net (cockroach.ash.relay.mailchannels.net [23.83.222.37])
+	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=DXcOd0fq;
+	arc=none smtp.remote-ip=23.83.209.151
+Received: from quail.birch.relay.mailchannels.net (quail.birch.relay.mailchannels.net [23.83.209.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24787606A335
-	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24787606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F35B606A32C
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F35B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=n5axRbRS
+	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=DXcOd0fq
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 7B94A446C0;
-	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
-Received: from pdx1-sub0-mail-a206.dreamhost.com (trex-green-3.trex.outbound.svc.cluster.local [100.96.8.134])
+	by relay.mailchannels.net (Postfix) with ESMTP id 3D232941EC7;
+	Mon, 30 Nov 2026 15:45:25 +0000 (UTC)
+Received: from pdx1-sub0-mail-a206.dreamhost.com (100-96-7-119.trex-nlb.outbound.svc.cluster.local [100.96.7.119])
 	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 22E974239A;
-	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 112D2940B46;
+	Mon, 30 Nov 2026 15:45:25 +0000 (UTC)
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 X-MC-Relay: Neutral
 X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
 X-MailChannels-Auth-Id: dreamhost
-X-Plucky-Thoughtful: 7447fddc6025bc7b_1796053523310_1767427167
-X-MC-Loop-Signature: 1796053523310:800851496
-X-MC-Ingress-Time: 1796053523310
+X-Arch-Irritate: 53d0165812c43388_1796053525149_1439101667
+X-MC-Loop-Signature: 1796053525149:1837939387
+X-MC-Ingress-Time: 1796053525148
 Received: from pdx1-sub0-mail-a206.dreamhost.com (pop.dreamhost.com
  [64.90.62.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.8.134 (trex/8.0.2);
-	Mon, 30 Nov 2026 15:45:23 +0000
+	by 100.96.7.119 (trex/8.0.2);
+	Mon, 30 Nov 2026 15:45:25 +0000
 Received: from offworld.tailf5af7a.ts.net (unknown [76.167.199.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a206.dreamhost.com (Postfix) with ESMTPSA id 4jdSyp4Q96z2H;
-	Mon, 30 Nov 2026 07:45:22 -0800 (PST)
+	by pdx1-sub0-mail-a206.dreamhost.com (Postfix) with ESMTPSA id 4jdSyr3lHSz2H;
+	Mon, 30 Nov 2026 07:45:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1796053523;
-	bh=di9pdEeb3q69uwtcYs5WHmeYV4n2meI73gZ1ng/Dqi0=;
+	s=dreamhost; t=1796053524;
+	bh=OLC+cqsY8VoLIygH4gwGd04Qt08CU3CFFyJ/aU7ql90=;
 	h=From:To:Cc:Subject:Date:Content-Transfer-Encoding;
-	b=n5axRbRSUefQ+r+jnh0o2pMLMZozQydkPcXGLh8aT6Ihw7ZAqPUJXXk1IKrSc2COn
-	 gw9wBVKm/0Bf3ZsvxsiCZbQIoo9GhvXMjz2wv8UhIszIoz72zcm+pYYm9E1Gag0TiQ
-	 3CzXdrdnypm1xSAGPKVbXPARYAzQ0gbnfNc48TME6hBqP2rQMRaSS1+lUMq3ByFSkD
-	 8QaR6tb2TXD6ndEAW8D/VPLUSV7NWt16eTgrRXfRhCs4EMdYIl+czc/njivqBVKaWn
-	 hQCWUW+8o4ea2yyYjugwNpRCJ2DqHgpJL3cdBJ5H68cM1JhjXCesHLYp6xxsAZ4IFW
-	 RJTYMEjD/3x/g==
+	b=DXcOd0fqkBvsdV40MoQhvi8xWYYVteHQgLqi9mYAi9Ne6QUIPA6pYAQRtOVGD7IHm
+	 cO5pUPyS4TK3kaAj+9EJedi2y3/wOuPC7RCF5YSfnkH9FfgTuZdfnvY7Wn6Rt3uQO3
+	 AZRraYiO5QSNO62YFC29NicOFVFnDLFfVZg+hwuXn4uWwI1H8A7wN6Pf6HpazyaMgd
+	 QTW6fb4mc/2vLS3SuBohskQ9MvsLiUj99p6kDl33om1gFc3MHQ/nezIjklhCT34Wvs
+	 Q1zJEZ3p3UNM9JaUesX1MUWBzvpX6keDyDV8W90YRXNbGcWBjk7tGcptkU4WOS2zqC
+	 VFxVFjej3r+KA==
 From: Davidlohr Bueso <dave@stgolabs.net>
 To: mst@redhat.com,
 	jic23@kernel.org
@@ -80,10 +80,12 @@ Cc: junjie.cao@linux.dev,
 	qemu-devel@nongnu.org,
 	linux-cxl@vger.kernel.org,
 	dave@stgolabs.net
-Subject: [PATCH -qemu 0/4] hw/cxl: Mailbox fixes
-Date: Mon, 30 Nov 2026 07:45:13 -0800
-Message-Id: <20261130154517.3480390-1-dave@stgolabs.net>
+Subject: [PATCH 3/4] hw/cxl: Set CEL[11:10] Valid for the FM DCD commands
+Date: Mon, 30 Nov 2026 07:45:16 -0800
+Message-Id: <20261130154517.3480390-4-dave@stgolabs.net>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261130154517.3480390-1-dave@stgolabs.net>
+References: <20261130154517.3480390-1-dave@stgolabs.net>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,43 +97,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Set DC Region Configuration, Initiate Dynamic Capacity Add and Initiate
+Dynamic Capacity Release report a configuration change after a
+Conventional and after a CXL Reset, bits 10 and 11 of their command
+effects. Per CXL r4.0 Table 8-254 (CEL Entry Structure) those two bits
+are only valid when bit 9, CEL[11:10] Valid, is set as well.
 
-A few fixes for the CXL mailbox emulation, found while testing the
-kernel's handling of background commands. Patch 3 depends on patch 2,
-the others are independent.
+Fixes: 1befc7bde30d ("hw/cxl: mailbox-utils: 0x5602 - FMAPI Set DC Region Config")
+Fixes: 42cbc937d4f6 ("hw/cxl: mailbox-utils: 0x5604 - FMAPI Initiate DC Add")
+Fixes: fdd48ce20ce1 ("hw/cxl: mailbox-utils: 0x5605 - FMAPI Initiate DC Release")
+Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+---
+ hw/cxl/cxl-mailbox-utils.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Patch 1 fixes the Background Operation bit of the Mailbox Status
-register, which reads as set from reset until the first background
-command completes.
-
-Patch 2 fixes the positions of the CEL command effect bits from bit 7
-onwards, which are off by one.
-
-Patch 3 sets CEL[11:10] Valid for the FM DCD commands, which report a
-configuration change after a Conventional and a CXL Reset without it.
-
-Patch 4 fixes Get Log for the CEL, which takes the Offset as a number
-of entries and checks it against the wrong size, so that it returns
-the wrong data and can read beyond the array. Found while adding
-support to Component State Dump Log (for further testing of bg cmds).
-
-Applies on top of v11.2.0-rc2.
-
-Thanks,
-Davidlohr
-
-Davidlohr Bueso (4):
-  hw/cxl: Use runtime for bg cmd running semantics
-  hw/cxl: Fix CEL command effect bit positions
-  hw/cxl: Set CEL[11:10] Valid for the FM DCD commands
-  hw/cxl: Fix out of bounds read of the CEL in Get Log
-
- hw/cxl/cxl-device-utils.c    |  5 +----
- hw/cxl/cxl-mailbox-utils.c   | 14 +++++++++-----
- include/hw/cxl/cxl_mailbox.h | 11 +++++------
- 3 files changed, 15 insertions(+), 15 deletions(-)
-
+diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+index cbd6ebf9fea2..5d225ff4dd28 100644
+--- a/hw/cxl/cxl-mailbox-utils.c
++++ b/hw/cxl/cxl-mailbox-utils.c
+@@ -4571,6 +4571,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
+     [FMAPI_DCD_MGMT][SET_DC_REGION_CONFIG] = { "SET_DC_REGION_CONFIG",
+         cmd_fm_set_dc_region_config, 16,
+         (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
++         CXL_MBOX_CEL_10_TO_11_VALID |
+          CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
+          CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
+          CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
+@@ -4580,6 +4581,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
+     [FMAPI_DCD_MGMT][INITIATE_DC_ADD] = { "INIT_DC_ADD",
+         cmd_fm_initiate_dc_add, ~0,
+         (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
++        CXL_MBOX_CEL_10_TO_11_VALID |
+         CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
+         CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
+         CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
+@@ -4587,6 +4589,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
+     [FMAPI_DCD_MGMT][INITIATE_DC_RELEASE] = { "INIT_DC_RELEASE",
+         cmd_fm_initiate_dc_release, ~0,
+         (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
++         CXL_MBOX_CEL_10_TO_11_VALID |
+          CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
+          CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
+          CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
 -- 
 2.39.5
 
