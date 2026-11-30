@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036236;
-	b=LI/+XoJ7ZlnWs2oj5FEZNjK/lM2QdTlEQYxFCHyqRO0SraUPYd1X1ZwhpCM1a2vysVFd
-	 Ge3KocNqx51keJ5kYHdcdP3/W6eMV2dDyKtxLrZH+HyRTAdBwHAJcw3dO3QCsJCzBu83y
-	 A7x3x0yey+0V+y7w6+dsufGM5IcndWESpBOaDTypIKiTx9OWxnD6S+bVmi0VHrIqlrkDD
-	 v53N4x07/N0xj2vPdBjPh0ebCWjPFVsStBtDcujI6sdHbCjTUrPemxFRNevSyxI9Ss+LJ
-	 npLDBmKxxeZ9Kz7fU669jh58wfQ5aPhSMoXuTsQGSuDvs1KNA3rt8QeLTDRog8o2KcA==
+	t=1796037182;
+	b=SRg/F8teJ+vL0uC5CBCf3gx3ECc52sgI5wnU02iooJvn5zIhcLLkSX6vjlWFHcFS2Y4N
+	 GxxXJpfZ6mR3z7ibgHs9xmtGBCweH6kcuvYo7+u0PedljE4HfYLYPVY1alyVixS4GCvhW
+	 RinTDMwPvLpfzpF0oVncDDDjPmkXtX+c1OMVDLc7Ylmpzs9wJPHQoehMNccpDG5HpcBJP
+	 RJCN2HYDoFkIXlIk5DdQ/T5hcYpYmq/DOrRGQZrbFVXSpqedQoZ+4ummqW+Rh289UyJkh
+	 Ad3fR6MJFwtnY1nW1J5uOnrnrCRKBGlHVVRIMtHv4Xg8C2pP8HGIdHO5sKSVIQKJRLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037182;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
-	b=qrALrc4XXzGUkh+xP5V0zRNY1OWj0Dc7pvYIj6Cgf1GSapr0SOpblayo8M5MqSzKSAqC
-	 b/nHkoLV80K606VPrOZT/qJ9IyqrfALrT5/LMx/c1whUbpIq8lT4MlZjHcylY38O72Nyq
-	 vqY8eCl8zCdPdF0Jo5FUSJ7SSNKFKd8DkPVwUgnSWHoNdvSV+xVQAL012+vgyyLZ9l7W6
-	 tgghiSz6f9rm5/CpPmgT0xEPURk6IH5ru4McwwXNZBaBHrxf1XRB86kabwj0yb5BmtKKx
-	 L2IiZYkhh6nAeMvvGmMX5VU16W3M0gI8OeicjG6tanFdQhpT3iwN8ijxNVmBSv/4U5g==
+	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
+	b=bmcOd3oUnxwUKViNpVxyiGLpvk0qkONnHNPa3b1AK2WEaqS9J84peS3Enq1GvMvQp/Y8
+	 KvokyAQzX4etevZrySbfDsjOWHZ5dFeXn5LMH85UR059kPYY5yioqAewOava/c6DvrDT6
+	 0sIxEK4qF2vij0CS+ImYv3Gthoo+nO2GFVWS6DKC6Nlq3PJ8S57bZAviyU8a3lMB1xUqb
+	 tjSHJPdGVvrFY/syuc5/NZxzDvYmE2gT4qbQVsVAsHq6eohKb2Je/zU3X6x5U0KvJlL6H
+	 UIv7wbOi8Mxiw3gD+rEUKpxk4qg1X9SpndmHrx4blrDMvrcejwJB2VIdyD8OfiJB2bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvD6Qid4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11257606A32C;
-	Mon, 30 Nov 2026 10:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CE9606A31C;
+	Mon, 30 Nov 2026 11:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA8B1F00939;
-	Mon, 30 Nov 2026 10:57:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvD6Qid4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A151F00926;
+	Mon, 30 Nov 2026 11:12:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036235;
-	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	s=k20260515; t=1796037182;
+	bh=9untXeFUAyaxVsIjLujhhrBwDSA9Laa9Xj/qCA2F84I=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HLyBmKL7ahk6JRUDptFuhIxphlMBDcIBee/+DqA6wgHNE1BkxG4mKc7DkmjOZCAuM
-	 PeMZlx2uKoHCV/JUAvt2y2kMIT3w4h1i8dHAIXjsB7R27r7kO1RaXnm2iQNeDEwV0u
-	 k7DyarbFM6OVaJQKFLkg5TcAnTJT1ZPekpXEEIyF200wvsXDaWTzXjpfHISjxVuRBT
-	 cuDbPAWVwE+NFcLwsug5nqVSDZUcAYrQ+roALZIeWnU1VjY88rQl0HQhBp2DYrnaG6
-	 4z69wc/EjCdh0s1/50kQT6/ygRoayVZdxuHoRI7BucKwntdUTP7FJWRENG/gXQsJOv
-	 Cw9Lh70URZKAQ==
-Message-ID: <69909d41-2221-41ef-9f49-915cd69f654b@kernel.org>
-Date: Mon, 30 Nov 2026 11:57:07 +0100
+	b=cvD6Qid4TTpE1+jWpxWD5sGyNXGS2FQCWDiqr31/AOkbNg9Avwr0qCrCvR/6/eLFn
+	 9PYTqG40jaQsa2b7ip7f83ofwkgUUVeAiVT1FElAsvln5MoKkDFKmDkrrOeyLdIx0g
+	 kzSvcRfBbtTZUNLPgDCMtPPZpU+StNtquILZvJC7aETpezCFDHMzhIlbH9SqGI9Ik0
+	 hjyfxfoiq1ByxmxWcFvOPWDCHnJioQYGZ8UmYaqA5zj/FLcYCGj4HWWvLH/CviyETl
+	 Vu5bKoGNIX4SYbsH2MFoko2eEyTDyeeyHGhUss0yDlvjqV9KumPMRTzUc6G0bKQWvj
+	 o9kG8t66r1tMA==
+Message-ID: <8c078bdf-6c85-4dce-b2cc-fa282f1bfe97@kernel.org>
+Date: Mon, 30 Nov 2026 12:12:56 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,20 +52,13 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+Subject: Re: [PATCH] selftests/mm: improve memory hotplug test reliability
+To: Rama Krishna Katta <ramakrishna.katta@arm.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org
+Cc: Annam Sai Manisha <Annam.SaiManisha@arm.com>,
+ Oscar Salvador <osalvador@suse.de>, Shuah Khan <shuah@kernel.org>,
+ linux-cxl@vger.kernel.org
+References: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -112,54 +105,69 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+In-Reply-To: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 05:44, Naman Jain wrote:
+On 11/29/26 22:11, Rama Krishna Katta wrote:
+> The memory hotplug selftest relies on user-supplied parameters and on the
+> removable sysfs attribute when selecting memory blocks to exercise. The
+> attribute does not guarantee that a block can actually be offlined, which
+> makes the test unreliable when blocks contain unmovable allocations.
 > 
+> Convert the test to KTAP output and select a bounded set of blocks by
+> actually attempting to offline them. Limit each offlining attempt to 10
+> seconds, online selected blocks into ZONE_MOVABLE, and skip the test when
+> no suitable block is found. Exercise notifier error injection when the
+> module is available.
 > 
-> On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
->> On 11/27/26 05:05, Naman Jain wrote:
->>>
->>>
->>>
->>> IIUC, you want me to change this comment to kernel doc, something like this.
->>>
->>> /**
->>>    * zone_device_pages_compatible() - Check if pages can share a bio
->>>    * @a: First page
->>>    * @b: Second page
->>>    *
->>>    * Check if two pages from potentially different zone device pgmaps can
->>>    * coexist as separate bvec entries in the same bio.
->>>    *
->>>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->>>    * mapping state from the first segment and applies it to all subsequent
->>>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
->>>    * the same bio.
->>>    *
->>>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->>>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>    *
->>>    * Return: %true if the pages can coexist as separate bvec entries in the
->>>    * same bio, otherwise %false.
->>>    */
->>>
->>> I can do that in next version. Thanks.
->>
->>
->> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->> quite clear. In memremap.h it's a bit weird.
->>
->> If this is all about bios, I'd squeeze that into the filename and make it
->> clearer for *what* they are compatible.
->>
+> Preserve each selected block's initial online state and restore it at the
+> end of the test or when the test exits early. Limit sysfs discovery to
+> numeric memory block directories.
 > 
-> zone_device_pages_bio_compatible() is an alternative. Please let me know
-> if this looks good.
+> Register the script as a regular kselftest program and make
+> run_full_test an alias for the standard runner.
+> 
+> Example test results on arm64 vs x86:
+> x86:
+> 
+>   TAP version 13
+>   # Trying to offline up to 4 memory block(s):
+>   # 1 is already offline
+>   # Offlining 102 succeeded
+>   # Offlining 105 succeeded
+>   # Offlining 106 succeeded
+>   1..7
+>   # Test scope: 4 memory block(s)
+>   ok 1 Online memory to ZONE_MOVABLE
+>   ok 2 Offline memory
+>   ok 3 Offline memory with error injection
+>   ok 4 Offline memory
+>   ok 5 Reonline memory with error injection
+>   ok 6 Reonline memory with error injection to ZONE_MOVABLE
+>   ok 7 Restore memory state
+>   # Totals: pass:7 fail:0 xfail:0 xpass:0 skip:0 error:0
+> 
+> arm64 (no suitable memory blocks found):
+> 
+>   TAP version 13
+>   # Trying to offline up to 4 memory block(s):
+>   # Selected memory blocks:
+>   1..0 # SKIP unable to offline any memory
+> 
+> The x86 run passes all seven tests, including notifier error injection
+> and memory-state restoration. The arm64 run skips because no memory
+> block could be selected; it does not exercise the seven test cases.
+> 
 
-Yeah, something like that is clearer.
+Yes, thanks, this needed a rewrite.
+
+Given that I was involved in the review off-list:
+
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+
+I'd appreciate some more review, although it might be hard to motivate people to
+review memhp selftests :)
 
 -- 
 Cheers,
