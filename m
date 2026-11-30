@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796053531;
-	b=mUmEQIA56BxRLlPEE4Rla3wx/AU5D9HCobKlpdDoFfc1v9JZjbAp9U4PsxnGLI2z+gFA
-	 u+xshUWc7RfSwCX1rqpYN6Bdlybs0UjuWIOf9gZDX2SHyFTZxi2Zs6Jq02kgMGXhxr4bu
-	 IDGBy3DmaDf/FeD2e7tkBGKGLzBXOFa8h5CaoMLdDXeP5YSUVptjw/gmgQz47DM4Scxjq
-	 H3BQ0KcWTldlW+lrrbZoq7xH06ZtZHSWSPTxpyH1qtB1KT+otq4xeN51jbnxPEKyfrAX2
-	 6gmHMH9gVQUVDBwn5NhcfagWclptTlTD674+Wc8/TIPOEDx8At+Ssqa9f5suhG4tpUg==
+	b=QFMprtpX4GV5aRrq5+q7w2WVkaA0MhEw3f4ExL5QJHDIDTuEU7YcM3Iv62aSwHVTzef4
+	 GIgWri0uNRUL20Wb/4oDlTa7L51wdQ52sytB8VTNy4Abyp6uDZX2Q9TLLLx506WLFc4M5
+	 1PHwivL1qQkz4z1d0bhCEugcJJMIkS4jQIw41/wQsAImolz2eaw6qpL6+sthcQnNGYdlz
+	 8WrXPzaiOpC+MdFt3JDcR7lwzjrcFUEkOdXUbEfd/zprF5Az2f0LVKvBEPdNHmFZnpm3B
+	 Jk7ZTLnA0MftPT+Oyoq0kOVOswbmxLOZXflOzQpcNo83f90Xs0kS0hqXeH7KhIdtRPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796053531;
 	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Dime-Occur:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Plucky-Thoughtful:
 	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
 	 DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EWdVLInMGPJuShb/7eFNzxDFLmZK2XV3uITrb3h9thE=;
-	b=0jKcIZg2sS3ULsUHANaMDNlJcPNSOZpVoVmum57jL8bSPzznHhH1Lx6qk2TVhWYrWkbh
-	 XoZmYAR3Yn2DSUbcatLJure4SnoCb7ZkBIqURY506yD/bRposFU2mjZEdJ5wsk3/RFe6a
-	 yxEat05ostn4421E3e6F1Os4ypEiOOPQvpYeXtrSOolY9ja4bQirqU1yYAieXzrI7AQYj
-	 O4k/ojm0nKdZqrTIsIOvC8+ibPwjQL3fsn7RDEXS7tJwATPvds6EhPrDr8i+AtvDRvgCa
-	 tKrxRMt3P0PaHJ0rvkfKGu0PGYErtgm1ynywM5ZQai0wVQb/iKGjbvLKaAXcF7baYyQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=di9pdEeb3q69uwtcYs5WHmeYV4n2meI73gZ1ng/Dqi0=;
+	b=lCE1APd1cXZf2DPM0V55Cg77pROAKDS49XuY4iax09aLKzdw5dlcN2K2X1zSOLyFylZp
+	 flLyeb4BgtUZbYWVRJ23Nj3m7Un1+UQs8djzeNtCcLAze5u84j51VbnE5H1l+PF6eR1F2
+	 x4WwIXIB6pwnzTNf8kmMovdzdvRAc/YSAgkbMEZXKUl6qD7RR5qzmP1usowLJnrPiFy2m
+	 PSdGWRHgaKbtYOtSN/bAqV7vcMoBuJDXpiPA5wHnuBjTjrtCSIYAf2BB+JO5ZOPwVypPS
+	 Fyo409Hf5YSJBvLANeWAum0e6eJY2D6HETxhkk+OkGgJPmlnpzDLOMlSC5elkhjI9uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stgolabs.net;
 	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=UukJaYgp;
-	arc=none smtp.remote-ip=23.83.222.70
-Received: from glass.ash.relay.mailchannels.net (glass.ash.relay.mailchannels.net [23.83.222.70])
+	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=n5axRbRS;
+	arc=none smtp.remote-ip=23.83.222.37
+Received: from cockroach.ash.relay.mailchannels.net (cockroach.ash.relay.mailchannels.net [23.83.222.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094C1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24787606A335
 	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094C1606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24787606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=UukJaYgp
+	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=n5axRbRS
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id D7D7F383DD0;
+	by relay.mailchannels.net (Postfix) with ESMTP id 7B94A446C0;
 	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
-Received: from pdx1-sub0-mail-a206.dreamhost.com (trex-green-2.trex.outbound.svc.cluster.local [100.96.4.166])
+Received: from pdx1-sub0-mail-a206.dreamhost.com (trex-green-3.trex.outbound.svc.cluster.local [100.96.8.134])
 	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id A8E65383DC7;
+	by relay.mailchannels.net (Postfix) with ESMTPA id 22E974239A;
 	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 X-MC-Relay: Neutral
 X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
 X-MailChannels-Auth-Id: dreamhost
-X-Dime-Occur: 151dde8809d625dd_1796053523782_604152803
-X-MC-Loop-Signature: 1796053523782:1176450409
-X-MC-Ingress-Time: 1796053523781
+X-Plucky-Thoughtful: 7447fddc6025bc7b_1796053523310_1767427167
+X-MC-Loop-Signature: 1796053523310:800851496
+X-MC-Ingress-Time: 1796053523310
 Received: from pdx1-sub0-mail-a206.dreamhost.com (pop.dreamhost.com
  [64.90.62.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.4.166 (trex/8.0.2);
+	by 100.96.8.134 (trex/8.0.2);
 	Mon, 30 Nov 2026 15:45:23 +0000
 Received: from offworld.tailf5af7a.ts.net (unknown [76.167.199.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a206.dreamhost.com (Postfix) with ESMTPSA id 4jdSyq16WqzNg;
-	Mon, 30 Nov 2026 07:45:23 -0800 (PST)
+	by pdx1-sub0-mail-a206.dreamhost.com (Postfix) with ESMTPSA id 4jdSyp4Q96z2H;
+	Mon, 30 Nov 2026 07:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
 	s=dreamhost; t=1796053523;
-	bh=EWdVLInMGPJuShb/7eFNzxDFLmZK2XV3uITrb3h9thE=;
+	bh=di9pdEeb3q69uwtcYs5WHmeYV4n2meI73gZ1ng/Dqi0=;
 	h=From:To:Cc:Subject:Date:Content-Transfer-Encoding;
-	b=UukJaYgp2csE5bR4dZvVoyRvjOnkDaCZsmCb22UEr7Pin346YLqcajE8464szrISI
-	 qOcWagVs5SLWvl45cuLPtNtOiKyL7odUl4BeHTxCcfxwKryhckkLu3TtFHJqLoCByX
-	 xnPte+MskzPl8qYirWPIHmt4AA1HykaQgaDjSIzNLeTYdnW7vuN72b/nMMT2/AmI/8
-	 n8X0/A9GqeRf2Vo7TJyCvuX7SB9YAqy2rfO877osdIi3M7dyB+s/eMR0oxkWmjkVNB
-	 39zBD7buXv0ocN5razNa1DYIFfbP87SZE4XubWV+r1h+Hlea7QlZgQ7V4q91k1oJru
-	 24XLYdiWcN4hA==
+	b=n5axRbRSUefQ+r+jnh0o2pMLMZozQydkPcXGLh8aT6Ihw7ZAqPUJXXk1IKrSc2COn
+	 gw9wBVKm/0Bf3ZsvxsiCZbQIoo9GhvXMjz2wv8UhIszIoz72zcm+pYYm9E1Gag0TiQ
+	 3CzXdrdnypm1xSAGPKVbXPARYAzQ0gbnfNc48TME6hBqP2rQMRaSS1+lUMq3ByFSkD
+	 8QaR6tb2TXD6ndEAW8D/VPLUSV7NWt16eTgrRXfRhCs4EMdYIl+czc/njivqBVKaWn
+	 hQCWUW+8o4ea2yyYjugwNpRCJ2DqHgpJL3cdBJ5H68cM1JhjXCesHLYp6xxsAZ4IFW
+	 RJTYMEjD/3x/g==
 From: Davidlohr Bueso <dave@stgolabs.net>
 To: mst@redhat.com,
 	jic23@kernel.org
@@ -80,12 +80,10 @@ Cc: junjie.cao@linux.dev,
 	qemu-devel@nongnu.org,
 	linux-cxl@vger.kernel.org,
 	dave@stgolabs.net
-Subject: [PATCH 1/4] hw/cxl: Use runtime for bg cmd running semantics
-Date: Mon, 30 Nov 2026 07:45:14 -0800
-Message-Id: <20261130154517.3480390-2-dave@stgolabs.net>
+Subject: [PATCH -qemu 0/4] hw/cxl: Mailbox fixes
+Date: Mon, 30 Nov 2026 07:45:13 -0800
+Message-Id: <20261130154517.3480390-1-dave@stgolabs.net>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261130154517.3480390-1-dave@stgolabs.net>
-References: <20261130154517.3480390-1-dave@stgolabs.net>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -97,36 +95,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The current check incorrectly misses the 0% case, which semantically
-can either be not running or one that just started. The runtime
-is a better way to check for 0%, 100% or aborted. This is currently
-benign in the kernel equivalent without cancel support.
+Hello,
 
-Fixes: 98cbac128f1c ("hw/cxl: Support aborting background commands")
-Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
----
- hw/cxl/cxl-device-utils.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+A few fixes for the CXL mailbox emulation, found while testing the
+kernel's handling of background commands. Patch 3 depends on patch 2,
+the others are independent.
 
-diff --git a/hw/cxl/cxl-device-utils.c b/hw/cxl/cxl-device-utils.c
-index e150d7445762..add0ab615976 100644
---- a/hw/cxl/cxl-device-utils.c
-+++ b/hw/cxl/cxl-device-utils.c
-@@ -95,13 +95,10 @@ static uint64_t mailbox_reg_read(void *opaque, hwaddr offset, unsigned size)
-         }
-         if (offset == A_CXL_DEV_MAILBOX_STS) {
-             uint64_t status_reg = cxl_dstate->mbox_reg_state64[offset / size];
--            int bgop;
- 
-             qemu_mutex_lock(&cci->bg.lock);
--            bgop = !(cci->bg.complete_pct == 100 || cci->bg.aborted);
--
-             status_reg = FIELD_DP64(status_reg, CXL_DEV_MAILBOX_STS, BG_OP,
--                                    bgop);
-+                                    !!cci->bg.runtime);
-             cxl_dstate->mbox_reg_state64[offset / size] = status_reg;
-             qemu_mutex_unlock(&cci->bg.lock);
-         }
+Patch 1 fixes the Background Operation bit of the Mailbox Status
+register, which reads as set from reset until the first background
+command completes.
+
+Patch 2 fixes the positions of the CEL command effect bits from bit 7
+onwards, which are off by one.
+
+Patch 3 sets CEL[11:10] Valid for the FM DCD commands, which report a
+configuration change after a Conventional and a CXL Reset without it.
+
+Patch 4 fixes Get Log for the CEL, which takes the Offset as a number
+of entries and checks it against the wrong size, so that it returns
+the wrong data and can read beyond the array. Found while adding
+support to Component State Dump Log (for further testing of bg cmds).
+
+Applies on top of v11.2.0-rc2.
+
+Thanks,
+Davidlohr
+
+Davidlohr Bueso (4):
+  hw/cxl: Use runtime for bg cmd running semantics
+  hw/cxl: Fix CEL command effect bit positions
+  hw/cxl: Set CEL[11:10] Valid for the FM DCD commands
+  hw/cxl: Fix out of bounds read of the CEL in Get Log
+
+ hw/cxl/cxl-device-utils.c    |  5 +----
+ hw/cxl/cxl-mailbox-utils.c   | 14 +++++++++-----
+ include/hw/cxl/cxl_mailbox.h | 11 +++++------
+ 3 files changed, 15 insertions(+), 15 deletions(-)
+
 -- 
 2.39.5
 
