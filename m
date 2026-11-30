@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053604;
-	b=iUxY1V6YhA0o629m4JqXjFTXZTHcrCHeyTPG88jEUGy3Otdzd78WhU5J1rn5EgHd4os0
-	 DFqCO/SGurYCy8WHsZK4Q4AOlwlVc5ykcUqJUeP0Av3ZzZyRLfHgvyKl9AE8NrhIil1Yq
-	 z019g/kgRNcfIPGeNEi+L8xud86VsVcVGed4SU7Xcn+zV5PdlYzskcrUZzdd48vEpR0io
-	 DA5d7B3m/0i5C1OT7nwAW4GSefI2p2kM9QmPDrX+2O9pIa03K2FLUuARP1E/c0d85dTqa
-	 5HdZ3ZXUDiJ2OTRlOiTV8DjGCanYddBS4C8+/ZN68FFzBpxyOhB6O5Zx9n23tnUR+EA==
+	t=1796054126;
+	b=aOGQLXyUm48K8HAu0kqOp6P0SZYk6N2d0qH8HR9wP2jM8aYdX9t/4blioekOCBX8Mqa3
+	 iJrwsKfD3OHNPxWOuk8ThDtko1l1Xz9dBHnVZMnr1dg6QON8YdjvtnN/DXNfT+1cmuwtq
+	 ep6cPFsCLxRP6XY6yg5zqc+tM8X3QNSCZpPGYSGbA939u4CmmiQHp2ZroT7dPVLBVabMb
+	 vRJ2ivj/ebgGmPOg6s2ucd4D5rXXmMSx1aDIcL5L5Qrm3jkzg3UMiNmEWS6KtuQB64bxL
+	 DB+zsydXzAQjCZTyLDszSJ4DZFBYsjjkBBnglVa89FY3tNd05NOrX2M49Lp6t9kbD8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
-	b=cUN51vhEl1W7X3QRClgWPjHy7sHAiAO5MlSu64ZcP4zTmMTyfTrVMVVij8bwbhEE13PY
-	 UdjnG6DajqdJTvaV911eBWUseGkIcfeHmOuLyzIieZX81rC2Htm+/G6YAqVaxm67DKtyC
-	 L/OkCV3nOg4Dp+fm6xT6B6jiqTDaplh6Za5O+JAZ42K3q1pBmWo3wDPqXC/NY3J6+rp6/
-	 VjkSVutqd+LqmFc6hl1hyma+KCWI3xMcA/SDg7AOAYb019WFjoICuf2MQsZo/P6CYAbAF
-	 P2ACptL6QyjvT4UEzORBtD7S8kMa6VbMxpLyqdq6SpYo59o5SogNXFyGsqtR1jamQFg==
+	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+	b=DU57vjkhPWjuken75jIjIVHympN5exNi6pp86hdDH2Y5kzT8F0kb5FT049Mhxpzc/1VC
+	 B7FV+pYmNqqZivbro1qO/Kd7mFraxGksOC/OO+i8b60Dpty1trTcLTJaJ/dlSxWA6Jgrw
+	 Xx7C7D9LuFZX2EV1ZQsznBbBeycWHoYmOJQAm/jBcQpYRFxpVWKHwbGL0UYE9OVJpi8BB
+	 FDiPt3K9dYTu770z+f+Y/8k5WAdDvlKljfHIUnfQHDk9JwaD290/vrXyAdj7+mgBUy58i
+	 sDMdn0YIXx5MQBdP0fW/sSP6CbYPxpXrGW97WNaSIW+owR6vXMAxVtjeWMX1fOqXtIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkQh9wpt;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Af1GyG/v";
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8EA606A68F
-	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:46:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8EA606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E28606A329
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E28606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkQh9wpt
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86156cf8a7eso8207737a34.1
-        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 07:46:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Af1GyG/v
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-7190d9bdb2cso6454110eaf.0
+        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796053603; x=1796658403; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
-        b=xkQh9wptjMCny9iXyqYOKogdJkr5K75yOwmwptxWXh4ls6jSoe2CV1GHaWHXTSvnkD
-         VW7HwUO9vl4D6u4+hAzn/Xfc15ZEiV/Ak2qf7r/ejx7xMiXuMZMfM9rzHpIfYsTk+1W8
-         GfkWsg5bmWOO8QoltVNu/M5v1IMo0S+fpq2UheWe/lPtDpPPvovUAHdVAEy0TvYoR6+i
-         loWyHa2ak76b7e7K4Kn8g1uD+Umv24rXy8JvNkTgVING3wu0Ggpc+PE6UJu1pCHSc81k
-         2ziqcDsfd3dmRwxV5RgeeuZTBMAwB/kfIgqNwJ+lIOyzh+ohzzxnBlibSN8/5Xcmwj90
-         ShbQ==
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=Af1GyG/v1xn/UaIaGPx7yxAiVymkEMryb2quf/bO0AddcsUizyJJ5vTSwfE7PdbTMW
+         DJu4u53lQUrax32RkXkneRLosNlVrcz3d/Aw0CmEVmj2OAV8XHt2Xm8ozXiX2Ao6f+0p
+         fndCIAz0on9ji6SP4GEoZ+nixYXT6+VjUrqFEW8gbSYH2UQtZQMUvMVjt9eDai9XGsYm
+         Y2yV0KtXIsdxDih+mpmNiju2ExACscs3RmBG6I9t4Tz2EjP7BXaU/whyRYCSYSwKG2M8
+         7COq7EFekNMv4Eov1vsR0j0Dz2wqNW/NrXLFVsC+oYH7TiNKQJosr8GeU0c0fPzvbLXu
+         TqAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053603; x=1796658403;
+        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
-        b=XHoNHE+4qO+oqS9B2uP5w5gwPXXQY2csSkWFAjTZs5/RHSOBD1HjxSi5zvWmFXnnwj
-         T8f5i82hOlDXZkiUXFuBa5mfkEFEchmKayVyATk5QICq5o+qVGf3lJ16V7jt5s1jdDVI
-         AcKnhcoB8H1QpwgPrR2UL6WRpOAALibNJHOQO2aOsFF9RJiYfTUwV7i7e5UVnxiBEITf
-         DC2pYIn19q2VK+Wtz7XLWjYHsfAfvGEOA/31k6SKHA4DTz+dgR0MEOEkXEUpbBbH2223
-         2/xl0zSzdG7BWNpwyoFZpPE64GTR3DFBE3Kj2TqaC6yOLfNK00Y3s/A9jvHCV1kIpvXz
-         5z+g==
-X-Forwarded-Encrypted: i=1; AL+hErFIUefipbMY7w6kA9zcph8NiDrl0u3bOeZ2YDgkzZB8nEigX5kDVBvds3fUvqTMsWOeZrwrDhmvHLM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LONCww/i7ZSYq/FwSaJ/Ihv480Yd2rllH/7IVpXSaoYy63pB7
-	FYkYhSLahHwMiWH2GGcS7e0uIwF1XzJYl1UfBkfzX6Pq4r2J8x2IuCPT
-X-Gm-Gg: AZFdTZcOno7kaWypM52ZmqrKjRERaih9uY5mYyUufeRbt9oz+v+9Xi3zZ1QkS0Kppnw
-	VS3TehV3/pBU1m8GaEsQAgkA394YzUyV6b9zHWec48HJGJDBLxltiL9hQ5rLmqKjqMUxaFS0D/e
-	Kq+MNIr8qRW1bH91EUT9s/1a3LdN4HdLYD18ug7gjGk36Swi1eumyn4FeK3YSlIQJm4xhAMk6uG
-	3IqZTepyg8iGZqdFGyWvZPCIr1WzSMEriY9r/Ls2OKMJd3V09SyQrHZhhXP0FTzUukX1BRndTKw
-	ReQ9YZLepU70r1IoONamTXzkRaXepMxH1/rNsD/Zg4n19QHWONrI6rQzH/gEItR7dxGgQY+bT5+
-	T3HdvKzQc2mlV9Q71bMwHs8nVWvPsHKPyus1T6NOLvacKZ9rrsQPZ7JhzQF/yf0TgT/jVm6Lqv4
-	A720Q0uYuR+jTl5zw7OB2PkomWuJqWP86uoQn9FqYx0gQbLrqhLufcFctydVzDjT38mYXQH3nMU
-	6fD4E7neyIfizCqH3/diq5mg4P9J+155rzxgtKCTXYfvGiQsztKf8nKTwCEp/+nad0hhlqdUDUK
-	n/euDm4L/qNEEHU5Gelxtez6OQnQzxJhMYfk4hDxhcnHUOLxkk1+ILV9QrG1c8WPQAZUfZ+wsIE
-	FipaJ7A==
-X-Received: by 2002:a05:6820:4dc2:b0:6f5:a844:b12 with SMTP id 006d021491bc7-71b327c8826mr24013192eaf.57.1796053602669;
-        Mon, 30 Nov 2026 07:46:42 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:13::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc60491337sm28183537fac.12.2026.11.30.07.46.42
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=1awN9ufkxIoLZdNkz2FtO8HskGWJokj+wBgJVd22MLfuv8dqtG/kmp55XiIyUp3MLR
+         A49zjV191aU6MbV/v/qthIIJz0l/IAjAZx7kty+9mRCn3JjcJWfb7wHcudZ5b3YtRvNt
+         OQ2Q7Ej6SQCmAgVzpY4lq5KIAfGh6LttZTX5YBIi4pFMMdR+5KOn2qefjTPGb6Wl6Hyc
+         KwZQLZ12yALWtozfLleCI5FslrbPwGJUT5TD95YMLYyqxEiHMKKGHmhsLVkYnGUBGbQI
+         V/QhpBB829n+l1TVw1I26cW5oTi/j1Id6Og+UwThjcyqMs+TFb7EOpbNPlpFo+e/XfId
+         Ya8g==
+X-Forwarded-Encrypted: i=1; AL+hErFC2YNCBXEbbnbpgvfBaZzkTwuHtWhpscCRPNfvhFLERKxh420GnAefyrPtUlv3Fv/e7SGvfcMnYuI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dorpsO6PPpt4gMBpFUzAbDoCVXdjK0xHN59PdgcEMoi7Og/qx
+	C4l+ER4SD20q/W3OVhUYSLOoQx4LpTnEt3tIufnfSP529x6j/iW8sEsa
+X-Gm-Gg: AZFdTZfl2Wl+z/ainoPRg2TVoqO7fd/JwaowTxGaYZ3x7WaDW/rx+iUkQyvU3j9T8Sk
+	vueiEJ1sKfjx3cPjaDhO+v4X0KvCIZZCL6zRXZUE1+24J/KxFAq2Er5C347536agwU0qEypY3Jz
+	zZ+yEiO9Pl0AHmGr1GEy8bl4zbEkT5zGhPK9m7zfcYTwzOpDGhNLfZdy0LUb45uBNtQwFd3HchB
+	Bj1vKzBqpx7EymY548AaX4rfPWRr+EplxfB0bZFh65wrxdsQftd7PhcVuh87h4wrKKQtflSmv1H
+	AZh/zY8cFxQbsvIfn0Tns8rG3MAO+UH0Mm8sy/cbS0IiST4JJT7CLiSHf3ORqyCOiCkYW+q3M0z
+	BRtaJEFRtJmi7OreTO4n7R+rGL40UClGAtw9ZFrCUAExr0k9gqQ0TZOSVpe15RgxhXRWtNVuIlF
+	rQLnRs4dc7+ok2N5VMuYJy/c0/mKgREs3ZBwQvCtAGXdANRlWDpVevn/JaGAEg8tLH2pgxQm9hA
+	qh+RlFk7O29vtBhXV7Q/RU8q31MFvowdbID9TF4AdVjqLp/0SNflJDPPgGayih2cueHcNjRzLzS
+	QVR8sJsEZjw6A4sZZaKU4LdXTKybqWSpMTMNYoIDOtQeD1fu7hOsDxjoN4gb
+X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:44::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:46:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 07:46:41 -0800
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:55:23 -0800
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -116,10 +115,11 @@ Cc: Hugh Dickins <hughd@google.com>,
 	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
 	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed nodes
-Message-ID: <aw2Z1UxMeHfx-BKb@devbig011.atn3.facebook.com>
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
 Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
 	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
 	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
@@ -154,10 +154,10 @@ Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
 	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -169,84 +169,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 
-On Sun, Nov 29, 2026 at 11:06:55AM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
 > 
-> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-> by zero when racing with memory offlining. I managed to reproduce this
-> in a small VM with excessive set_mempolicy() calls while offlining
-> memory:
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
 > 
->   Oops: divide error: 0000 [#1] SMP
->   RIP: 0010:bitmap_fold+0x43/0x60
->   Call Trace:
->    ? mpol_relative_nodemask+0x26/0x40
->    ? mpol_set_nodemask+0x43/0x90
->    ? do_set_mempolicy+0x5e/0xe0
->    ? __x64_sys_set_mempolicy+0x6c/0x80
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
 > 
-> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-> the result.
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
 > 
-> If memory offlining just cleared the task's only allowed node in N_MEMORY,
-> but cpuset did not update mems_allowed yet, the intersection is empty and
-> nodes_fold() divides by zero.
-> 
-> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-> well.
-> 
-> Let's fix it by failing with -EINVAL early if there is no allowed node
-> with memory, just like ->create() would later fail for an empty nodemask.
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
 
-Hi David, LGTM!
+In general this one looks good to me but I just want to note that below,
+we turn the strict slab_strict_numa into a best-effort case when
+spinning is not allowed. Maybe something that is worth documenting?
 
+Otherwise, LGTM:
 Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-> The same division by zero was originally reported by syzkaller for
-> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-> identified this path in mpol_set_nodemask() [3], but only the rebind
-> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-> to effective_mems, not mems_allowed").
+> This has low urgency, as it requires a BPF program to allocate with
+> kmalloc_nolock() while the task's mems_allowed are being updated.
 > 
-> This has low urgency, as it is extremely unlikely to hit in practice.
-> 
-> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
 > Cc: stable@vger.kernel.org
-> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: update description and comment; add reproduction details ]
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  mm/mempolicy.c | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
+>  include/linux/mempolicy.h |  2 +-
+>  mm/mempolicy.c            |  8 +++++++-
+>  mm/slub.c                 | 15 +++++++++------
+>  3 files changed, 17 insertions(+), 8 deletions(-)
 > 
+> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
+> index 828e7de6dee73..93ad83fe25a81 100644
+> --- a/include/linux/mempolicy.h
+> +++ b/include/linux/mempolicy.h
+> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
+>  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
+>  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
+>  				const nodemask_t *mask);
+> -extern unsigned int mempolicy_slab_node(void);
+> +extern unsigned int mempolicy_slab_node(bool allow_spin);
+>  
+>  extern enum zone_type policy_zone;
+>  
 > diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 1f68a463b3bc7..746fd0a137515 100644
+> index 746fd0a137515..c93a278d840b3 100644
 > --- a/mm/mempolicy.c
 > +++ b/mm/mempolicy.c
-> @@ -491,9 +491,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
->  	if (!pol || pol->mode == MPOL_LOCAL)
->  		return 0;
+> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
+>   * Depending on the memory policy provide a node from which to allocate the
+>   * next slab entry.
+>   */
+> -unsigned int mempolicy_slab_node(void)
+> +unsigned int mempolicy_slab_node(bool allow_spin)
+>  {
+>  	struct mempolicy *policy;
+>  	int node = numa_mem_id();
+> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
+>  		return first_node(policy->nodes);
 >  
-> -	/* Check N_MEMORY */
-> -	nodes_and(nsc->mask1,
-> -		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
-> +	/*
-> +	 * If we just offlined the last memory on a node, it might be gone from
-> +	 * N_MEMORY before cpuset updates mems_allowed. Just fail in that case.
-> +	 */
-> +	if (!nodes_and(nsc->mask1,
-> +		       cpuset_current_mems_allowed, node_states[N_MEMORY]))
-> +		return -EINVAL;
+>  	case MPOL_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return interleave_nodes(policy);
 >  
->  	VM_BUG_ON(!nodes);
+>  	case MPOL_WEIGHTED_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return weighted_interleave_nodes(policy);
 >  
+>  	case MPOL_BIND:
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 5c33d12470601..f970f1e5a9e6a 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
+>  		if (allow_spin)
+>  			cpuset_mems_cookie = read_mems_allowed_begin();
+>  
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
+> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
+> +					 gfp_flags);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  
+> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
+>  	return object;
+>  }
+>  
+> -static __always_inline int apply_strict_numa_policy(int node)
+> +static __always_inline int apply_strict_numa_policy(int node,
+> +		unsigned int alloc_flags)
+>  {
+>  #ifdef CONFIG_NUMA
+>  	if (static_branch_unlikely(&strict_numa) &&
+>  			node == NUMA_NO_NODE) {
+>  
+> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
+>  		struct mempolicy *mpol = current->mempolicy;
+>  
+>  		if (mpol) {
+> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
+>  			 */
+>  			if (mpol->mode != MPOL_BIND ||
+>  					!node_isset(numa_mem_id(), mpol->nodes))
+> -				node = mempolicy_slab_node();
+> +				node = mempolicy_slab_node(allow_spin);
+>  		}
+>  	}
+>  #endif
+> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
+>  	if (unlikely(object))
+>  		goto out;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
+>  
+> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
+>  	if (!can_spin_trylock())
+>  		return NULL;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  retry:
+>  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
+> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
+>  
+>  	do {
+>  		cpuset_mems_cookie = read_mems_allowed_begin();
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
+> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  			unsigned int r;
 > 
 > -- 
 > 2.56.1
