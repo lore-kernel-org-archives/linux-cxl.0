@@ -1,112 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.223.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046945;
-	b=O8l/NMgNLHa3k+GPZhUHJkgZtPkyMC9yh0MU/eJ/v/acdf28amIgis5iPDhFGD2DOwLO
-	 LEqS6XnbGXz9uAID05NPHVS/HTITOEBrdxcn13gMJaQaNhO3qr7oeNdWOJo+BuOZAAebl
-	 WmYFKBz0gAaLOUNu4DqbC5Oe74QYmeIpp+QL2sSqLuljSTJdWQ7FVLxfXgbAHVz+8X4Yr
-	 etrEjGTgg8WlSr4Snrb4aXDhofQQCdX+lGodso+1cHmW5vi1fpE6SdiYJSyliDpEljHM/
-	 I3vgne8j1ST2gmHVOZs33S72NOgxZVsobUfibKph9v/Ny5YVEyS7YcQ5w15zjBTEe6g==
+	t=1796053531;
+	b=Y76ujMbhA1NAxrBdrNviVQlU/TNC3hUFdimfMwkg2+u1lpWLVucyZYEk1FgEbWDY63iW
+	 qshI2bvSq4oNOX1KooB/CAyai8tRbAIXc9Pbs7TNVBAxmt/DkmozleJ3VCYEcddJkRlwH
+	 CANBuh0PHh70sfPH+u1BTea8pbrnhmVO7NZHG3UfEFRCZgK26oDXUrIyn0BZ1QSLuovhQ
+	 5AdEV/d4cH+mXxPdsaLAOJ6BJWlo7A/1svOpnmoxenW0DePQ+9FUWwdkL5TUocNUTQh6O
+	 EbQHgb6ZkfARUAyYIfIMwPWXRNbxzsBKaLHBZhlHvV/4JZCEc2i5PcAYSQE7gz1J9xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=atIVGaD90tQCUIvXzc1OXANGV45P6HcPiPoR+PpP+ehf6CcXifP4KJZgxXaB7w9A4W0K
-	 xaOWmDWIsOScoo+7qLPeRK72TInC+gd1fzaJ9hsV1tev86IDBqV5kGGdtW7Y60iPtVhs9
-	 nrkESuuKRhcUBJHLf9aOs+YXCTQ3ZNyT/2TVYn5RtSp+OWKAbghp41hlGwcGL79zWmlJ0
-	 8sLS9JOrHOF3KjEzbruFBMMtPbpR/aBDS7ttP/nLwc5321vjKD4cK/0R1a4QjYNJ7G2nU
-	 35xeEA5aZPB36hn3WHvGkUpsf/GVVbYO5/nVDTCWGctTJBg6ovl0w4aqMulJ0ocdORA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053531;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Abortive-Chief:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8WHW+cX8ti9aS5JtMmGhjCYylvPKlQMi/GUXT7Qregk=;
+	b=z8/80DiqKfITezae3LMABijx/f+OhJ6b4pH/j8jlnsm6ZvM16Vo1P4mpdOM8SModo6rG
+	 0yEW/7RPClivldF6Ml8NTIYUt6U73i2mhzMnggIBO8AluVUJkbX6I+ja3TPjL7RyAI0C5
+	 Jgj4bw4f7wEPyAmGuZ/ZRljT1JgM5KzNZTbV6UjWrP4Oe2+j/xOC3SRiT4WoNesZQGdvz
+	 FXfftChTZpCk2hWmslbExcv0g4OMd0cGi9NopC4oB0uPSEy9/wkti4hnuJpF7dNRbz9iD
+	 6vszVeWInHAE/PSMize+i+HCokww40nUvgcwQMjXNtMjKG+OjCuGFmxpvmP1dZXYdog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=none header.from=stgolabs.net;
+	spf=fail smtp.mailfrom=stgolabs.net;
+	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=C9wWfePr;
+	arc=none smtp.remote-ip=23.83.223.169
+Received: from slategray.cherry.relay.mailchannels.net (slategray.cherry.relay.mailchannels.net [23.83.223.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEA8606A31C;
-	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEA8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9442B606A32D
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 15:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9442B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (2048-bit key, unprotected) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=C9wWfePr
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 610E17A2BE9;
+	Mon, 30 Nov 2026 15:45:24 +0000 (UTC)
+Received: from pdx1-sub0-mail-a206.dreamhost.com (100-96-4-166.trex-nlb.outbound.svc.cluster.local [100.96.4.166])
+	(Authenticated sender: dreamhost)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 341B17A27D9;
+	Mon, 30 Nov 2026 15:45:24 +0000 (UTC)
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+X-MC-Relay: Neutral
+X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
+X-MailChannels-Auth-Id: dreamhost
+X-Abortive-Chief: 4d1aa1c21141aac2_1796053524307_1446754332
+X-MC-Loop-Signature: 1796053524307:2763144853
+X-MC-Ingress-Time: 1796053524307
+Received: from pdx1-sub0-mail-a206.dreamhost.com (pop.dreamhost.com
+ [64.90.62.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.96.4.166 (trex/8.0.2);
+	Mon, 30 Nov 2026 15:45:24 +0000
+Received: from offworld.tailf5af7a.ts.net (unknown [76.167.199.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
-	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
-	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046943;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
-	gCGyqxMw8kfZcwCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
-	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
-	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046941;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
-	Zd0yu62md2RjWaAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d09UD12ADWvRbgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:55:40 +0100
-From: Jan Kara <jack@suse.cz>
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
- implementing ->fallocate()
-Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-4-souravpanda@google.com>
+	(Authenticated sender: dave@stgolabs.net)
+	by pdx1-sub0-mail-a206.dreamhost.com (Postfix) with ESMTPSA id 4jdSyq4wqfz2H;
+	Mon, 30 Nov 2026 07:45:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
+	s=dreamhost; t=1796053524;
+	bh=8WHW+cX8ti9aS5JtMmGhjCYylvPKlQMi/GUXT7Qregk=;
+	h=From:To:Cc:Subject:Date:Content-Transfer-Encoding;
+	b=C9wWfePrFXWNhOQi01QehFgvM50avrsE5ONLPOAl2ENdQio7UV2wkfd240gM3oAzc
+	 nZ9mY/nVum4ze2wi9vZkWTtrqmo8vQpyprDzvfvNwFWbLEJYqDSlN1VEtYqBQkIqhw
+	 y2ge/wLRrTQpW5L18rk6+1Jn6oChc+GJz12y/H+tM9h4YOEKaTQO157r1faUnFpz2R
+	 SDfFDh2lhyVeeZ/wB3u79sxw95n9aD4F64+jjHX8FRnyhCf3B+KJL5WgC97iTIL6HH
+	 J1fMtIcJro+7YRtdp9eQYyMz48S5wxGuXrurupDi3uvAaJXT/kAlOCJ4MU7ASsuvKM
+	 wuBdn942s9G4A==
+From: Davidlohr Bueso <dave@stgolabs.net>
+To: mst@redhat.com,
+	jic23@kernel.org
+Cc: junjie.cao@linux.dev,
+	anisa.su@samsung.com,
+	qemu-devel@nongnu.org,
+	linux-cxl@vger.kernel.org,
+	dave@stgolabs.net
+Subject: [PATCH 2/4] hw/cxl: Fix CEL command effect bit positions
+Date: Mon, 30 Nov 2026 07:45:15 -0800
+Message-Id: <20261130154517.3480390-3-dave@stgolabs.net>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261130154517.3480390-1-dave@stgolabs.net>
+References: <20261130154517.3480390-1-dave@stgolabs.net>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -116,85 +95,47 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[23];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
+Content-Transfer-Encoding: 8bit
 
-On Mon 30-11-26 01:23:52, Sourav Panda wrote:
-> vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> or a block device, before it looks at f_op->fallocate.  Let a character
-> device through when its driver implements ->fallocate().  All other
-> character devices keep returning -ENODEV, and since no character device
-> in the tree implements ->fallocate() today, nothing changes for existing
-> drivers.
-> 
-> The first user is device-dax, in a later patch, where punching a hole
-> releases device memory.  An ioctl could do that too, but
-> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> through ->fallocate() lets an allocator release part of a device-dax
-> mapping with the madvise() call it already uses for shmem.
-> 
-> The permission and sanity checks in vfs_fallocate() are unchanged and
-> still run before the driver is called.
-> 
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  fs/open.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b07390ac..0f31caf9e7597 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
->  	if (S_ISDIR(inode->i_mode))
->  		return -EISDIR;
->  
-> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> +	/*
-> +	 * Character devices that implement ->fallocate() (device-dax uses it
-> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
-> +	 * character devices keep -ENODEV.
-> +	 */
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+The command effects from bit 7 onwards are off by one, and one of them
+is there twice. Per CXL r4.0 Table 8-254 (CEL Entry Structure), bit 7
+is Secondary Mailbox Supported, bit 8 Request Abort Background
+Operation Supported, bit 9 CEL[11:10] Valid, and bits 10 and 11 the
+configuration changes after a Conventional and after a CXL Reset.
 
-I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
-we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
-from ENODEV to EOPNOTSUPP but I don't think that really matters and if
-we're going to support fallocate() for char devices, then better keep it
-consistent with e.g. block devices.
+As a result every abortable background command advertised Secondary
+Mailbox Supported instead, so software could not find out that Request
+Abort Background Operation applies to it, and the FM DCD commands set
+the reserved bit 12.
 
-								Honza
+Fixes: 98cbac128f1c ("hw/cxl: Support aborting background commands")
+Fixes: 1befc7bde30d ("hw/cxl: mailbox-utils: 0x5602 - FMAPI Set DC Region Config")
+Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+---
+ include/hw/cxl/cxl_mailbox.h | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
+diff --git a/include/hw/cxl/cxl_mailbox.h b/include/hw/cxl/cxl_mailbox.h
+index a05d7cb5b7d1..752758219792 100644
+--- a/include/hw/cxl/cxl_mailbox.h
++++ b/include/hw/cxl/cxl_mailbox.h
+@@ -15,11 +15,10 @@
+ #define CXL_MBOX_IMMEDIATE_LOG_CHANGE (1 << 4)
+ #define CXL_MBOX_SECURITY_STATE_CHANGE (1 << 5)
+ #define CXL_MBOX_BACKGROUND_OPERATION (1 << 6)
+-#define CXL_MBOX_BACKGROUND_OPERATION_ABORT (1 << 7)
+-#define CXL_MBOX_SECONDARY_MBOX_SUPPORTED (1 << 8)
+-#define CXL_MBOX_REQUEST_ABORT_BACKGROUND_OP_SUPPORTED (1 << 9)
+-#define CXL_MBOX_CEL_10_TO_11_VALID (1 << 10)
+-#define CXL_MBOX_CONFIG_CHANGE_CONV_RESET (1 << 11)
+-#define CXL_MBOX_CONFIG_CHANGE_CXL_RESET (1 << 12)
++#define CXL_MBOX_SECONDARY_MBOX_SUPPORTED (1 << 7)
++#define CXL_MBOX_BACKGROUND_OPERATION_ABORT (1 << 8)
++#define CXL_MBOX_CEL_10_TO_11_VALID (1 << 9)
++#define CXL_MBOX_CONFIG_CHANGE_CONV_RESET (1 << 10)
++#define CXL_MBOX_CONFIG_CHANGE_CXL_RESET (1 << 11)
+ 
+ #endif
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.39.5
+
