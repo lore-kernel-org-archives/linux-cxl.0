@@ -1,68 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063581;
-	b=NIwVa0/qkk4BuLMHGHm3p9DvznkAXU8S2QrYMZmQbe/hhIH3x2afSUJ79aM4J28YCtsj
-	 EDNISGqD1zBW3ZyIiUfrG3Yoghjtn/OCpNWzqufAwDF6dtfkJlBkrKk8xXTbyGWDrVzuj
-	 o4u5iGmeI5mj8IO/RhqJ1fH/OfHRLYH42d9fVf2QEfIASDO7Rhju+OYLZmPanJV+rktNx
-	 pNH7dQEsC8TT/nZuiAj+/uc224uW2yAkQGJSFXOATHADxLyPKdzEu1PmjHaZtGgFlJrl/
-	 KLMDUBpCXh3+vsLM7LS9ltJkBmkoUyEbMbGyGT+vqGTm0N8H/jK1Sw4noD/H8hQY+mg==
+	t=1796064095;
+	b=p7DZyrDy2rZWq3eHIay6b5Pn6hmSAxOUNuei9J2JuT/mfd/9E6f3jHodXR73pcOQkU/o
+	 4QceD9xaaCvrep/jC7YtWjdsKTQwNsYhHpBnOqUotoBZdbUq7PtvYIRTGhLW6q4FZqqQt
+	 8Zl67EDiEbm6KV6TbM8HaaYgwu3ru8iG+pm5/ibA/YmMi07xMFMj9YjcqQor2unTwPX5Q
+	 ZWTYEqoeq0gY1BWfAJBK4lPs7h4ny0bfNT93pWFEkEw9nTKr9sKYXql66m6VoEGeaCnNq
+	 xt38GRPKlvQl+4xQ7udewvjcw6/hjZsbVy1kAEKXOZFT+W0wRIVp+nAOzpZp/6IpXjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063581;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EvK6cl/uaV3A+cHdB8C9CY4oXhcE30qbrhF+tArHO4Q=;
-	b=38nS5NgQQUPjWMkL34/Gq1njl+JKS2HUK7HfpJvIx6dEdZaCXHi+RYfxYfbGecg0QZhH
-	 cvIzzVherdNZ3vjbVCIDHBNK9HGnAfYakqfAWg8EQ34ehHN/TzSYS3zcG917x4RubAIc3
-	 44I7p/tGde72nZYrcodEJa28WlTcjxHynXnCGfm6ojS2reQT6H0yDE31zRNEXjYolCV7b
-	 Bq3Pjp908STTJsdhhFzkD2+TVU5XT2462OQKDDUHFv9sWgqnQzdkpOhG/M5pJv+DT9LGG
-	 lOVAJjIwYIbLZwwOQah4uaQvlUbyTzbLVi0oIDf9y8AcgnZD88To1hX9lVsMBuqL5SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+	b=y9u1r1F73JM4hzUjXUHRKIeY+0MmTUllEEac4d/b9p2oW93A93vrOzWnZm8YsOrh3mcI
+	 jcXbAyvF5jVVtEZ1G0r3YrR5u7e94SfssCoig6RvBt/3Cv8YT1o+76/fNsmUFirjFZ9kO
+	 tHdj1+1hpeYGtnKXuSQUWYS8T6M+gPqdgQ7eIOI7PjiC4kh7AzZke7yOj4nOm/5cNa0Sq
+	 5MMHB3gVBVHmFaPfUzwJBwyapoSUa1VDQgAsNhpw/HW18JST6huyWOxvqjzRs1Yr7EMBr
+	 PfAANBKzoTkUJHfX+V2XUh7hLMIWZ5DhnKpBaz4P7aofNb+5xzGLDu9PMVoKvtwYdkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tb4RBWUk;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l;
+	arc=none smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C46606A320
-	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 18:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C46606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9959606A32D
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9959606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tb4RBWUk
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9906034086cso2999275241.1
+        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796063581; x=1827599581;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=EvK6cl/uaV3A+cHdB8C9CY4oXhcE30qbrhF+tArHO4Q=;
-  b=Tb4RBWUk3AJUufTewFPVB1Yr3kVBaYg/wLqQZLJOYfZul5HStVQd8H+1
-   QiYK561l+uDzwjA85OPm5qskscqW8s0Nv5L2+W6/Cdn+TTFFHhmXEuG8D
-   jC8VkcheUrz6s5TqdNfa7iKSzqu2yrKRlSsNWlYvao7IKZZVRpLxuGHUE
-   Y3ObMmDSYTN/Q2y0on+ZoN1ADHBat+Ob29T/MdOno5Iw1Bed09IS6KOBc
-   FJDSG0Rms05ILHOhldMdSi/mTddTyxg6REAqZ+qc/PUVhyeOKa3RHb/zc
-   kUDtxSyGoII3R70EK4u6Jhm+ukbOt1s3IjDzXNkJ9xuDMtyn1qIH5NIrg
-   w==;
-X-CSE-ConnectionGUID: qp0lIN97T+OKtUWIJvZ0nw==
-X-CSE-MsgGUID: AYk+O8C0SEyaqy8HUPY83g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4823859"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4823859"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 10:33:00 -0800
-X-CSE-ConnectionGUID: E6L2K3TvQ2uCDLvKBAcB9g==
-X-CSE-MsgGUID: 2n4Nzw8+TJWBFzH6/6KjRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12845379"
-Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 10:32:59 -0800
-Message-ID: <b89af375-e955-48c8-98e9-4e444aa47b91@intel.com>
-Date: Mon, 30 Nov 2026 11:32:58 -0700
+        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=RlLD5X8l3kK1wkANFKoQ6rj/cL2lxnKh6kzshDCIiVIxJhIr+aj3IJRHeYT0VgXB1t
+         a8xIBjjmIesWLh8BrcpocY/hEZxgciVp/T6rfQ5ttK6tQqsijYfI7l4EAxkwaRTSQ6Zi
+         mFr0mJ/4lI6EC2YDyIKN1J2subUyaYoVVKam+aWh2q/BT01M+cj3kRKiRZxGY0f1RRbj
+         MdoKvX2yLOmYWvdTFKhbreXwRflB3NMa0fdx7O2UcEmk7SFmz/mEq+GcoNjODhE/N2mo
+         xZshHinjoLZZw/wcojndkgzFWa2OOGohiAAOxIBtnZjQay7/lHpdGJs3T/+c69NaZ4zQ
+         tNZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=r9QNExEu0HPqtXnzUazeMk63HqplhmtjqhkU3EZXTAeHEPGOtzbdYHiJx3jVr2snNe
+         /jxbL5BCk90Dutl/+KomF17N4oudli3CaQM31pPhQxh9zaGCiCOAyxkcp+qGw67d+J+k
+         uDq8FQdvlU34xGVuUSBvyJKFL2rmZ17EW32/4Da+CUSUcCu9HouHKijR9YIX6JSAIV2V
+         xcswVSmbmdzsojU1zqRLUx9Xt5NDTijisigtVsyBlI2yAoK5NDpC7hEnxcRlvpKQaAhQ
+         15oOjZCAc1XFiSvkRRUFsoy4naAVlnWUNJ5Y2m0ZLJA4JH0sYqNi+ms7lzIcdkQP4hg7
+         Y3kQ==
+X-Forwarded-Encrypted: i=1; AL+hErFAwsed2pCZNkzieOeoCSZ9HdtXwmpcDQIiEBkEZcQxDic47ykl5/Q67SW3fdrBncZZ7+cXx344GH4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QAFIhnf8nsFs2/J/DnN+Yn3n0Syku7ML3y4akPBK0dfo10N+d
+	hIhi1A0CnLCeKD3aDZ2S6E4AAWri0m7tE4UAibDY8NIk1vEGoGIZApuwUGjnhSQquAk=
+X-Gm-Gg: AZFdTZfz6JxQkmLTgNaDo5+Xv8psP3wxMGVCvFjU8fy+aYqheAZAb9QqqpNXnh/E4hT
+	pacsRoUR8Dpb4ZMYZ6BZ7Dy+48OOYsiyYAscrxvjc0xF4DSHF5DxWY7FZ2A+pjNuDvV8WRoR5bs
+	oFNmeTfwiJV50Tx/5DeK8HiqjGRO4XWcJmN6uk5T4bw4osggO/0hBidWXR7yl6K2MOn76AO2zJC
+	1qqll3wE7rmKmDxZG567YpiVarz6Yfdp2/TdRF/aJ5ji7KrIG/VmO43Y6c12SUYv+kDmxLMjEPH
+	NBl9ncyUh/it3HepJbwdUj0YEqZQFs3xX37fMA5EoPMBV90QUDGmYNbAvtVJl0JKi6K7HuUoBvs
+	D4thNcHTG2k2q4fPvkghFmYs3pTsLtkbx48toBT5GHUILkVS62gvfwHdmJqnIU2BVPn8NCQOO8Q
+	lCZxnJoyWxqsq/PW/zPJc62H5HbvW2OeS8m6/RCUh82TyzJsRGIjN90pdLR4KI+uB43Bj6i6knP
+	9BGYnWlFS25mydMzBOdkZDTJoaoxSY//Sqe9d/HNUp78WIBQ7VZwLCFZlzTtFXwfxJWmQPCARMx
+	Vu5MkFki/uBo+/hSGMWCCj0CrnD++hDnL1gKNyLba60u3Cn5P+AeD127zmQFfcjUYsnEuLWLonY
+	uoHkJaXg=
+X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
+        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -72,138 +89,183 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC 0/3] Type2 unwinding ordering change
-To: "Lucero Palau, Alejandro" <alejandro.lucero-palau@amd.com>,
- alucerop@amd.com, linux-cxl@vger.kernel.org, dave@stgolabs.net,
- jic23@kernel.org, alison.schofield@intel.com, vishal.l.verma@intel.com
-References: <20261118191431.21781-1-alucerop@amd.com>
- <58fdf73a-a33a-44fa-bd35-a9610624d3b3@intel.com>
- <c887f9e4-7636-49fa-86cf-152bdf76c13a@amd.com>
- <ce29f556-6e04-4041-a9d4-255fd54c3389@intel.com>
- <3fabb5c9-68ae-40e7-ba02-c22d91eaf1c4@amd.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <3fabb5c9-68ae-40e7-ba02-c22d91eaf1c4@amd.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/60] Private NUMA nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awcbCkFUNfBp3ANM@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <awMdeK8O-5mffg2m@yury>
+ <179537469194.412063.13456998694958645706.b4-reply@b4>
+ <awNavE8dAGr-amfQ@yury>
+ <179542121527.412063.3452837736734095837.b4-reply@b4>
+ <awcbCkFUNfBp3ANM@yury>
+Date: Mon, 30 Nov 2026 13:41:30 -0500
+Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+
+On 2026-11-25 12:29 -0500, Yury Norov wrote:
+> > 
+> > Patch count is not what we want to be optimizing for here.
+> > 
+> > Your branch carries the same code (+3 lines net actually).
+> 
+> Line count is neither the metrics.
+> 
+
+Right, i'm pointing out it doesn't appreciably reduce complexity.
+
+It's the same code just shuffled around.
+
+> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
+> > memoryless nodes even if the system doesn't have a private node.
+> >
+> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
+> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
+> > 
+> > The proposal here is not novel - version 5 was also disjoint:
+> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> 
+> Alright, this is the important piece of information, and it's not
+> highlighted in the cover letter at all.
+> 
+> For the next iteration, please use the [PATCH v7] tag to highlight that
+> there's some history and background for the current design.
+>
+
+I recently shifted my workflow to use b4 prep branches and didn't
+realize it didn't pick up the versioning, this will get fixed.
+
+> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
+> > 
+> > I moved away from that because it changes the definition of N_MEMORY.
+> > 
+> > The subset model is easy to understand
+> > 
+> > N_MEMORY               - a node has memory
+> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
+> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
+> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
+> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
+> >                          (COMMON and PRIVATE partition N_MEMORY)
+> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
+> >                          all N_MEMORY_COMMON
+> > 			 some N_MEMORY_PRIVATE
+> > 
+> > It's additive. Users pick the set of nodes they want for their purpose
+> > and don't have to cobble sets together or remember special helpers.
+> > Users don't even need to know about private nodes most of the time
+> > (mempolicy being the one major exception here).
+> 
+> Do you support private nodes for HIGH_MEMORY? 
+>
+
+no in-tree architecture supports NUMA=Y and HIGHMEM=y
+
+> 
+> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+
+Yes
+
+> If so, the COMMON is excessive.
+
+No.  COMMON is the set of nodes that don't include private.
+
+i.e. the set of nodes services / walkers / etc should use by default
+unless that service explicitely has been made to support private memory.
+
+Without common, anywhere you touch N_MEMORY needs to explicitly exclude
+N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
+walk N_MEMORY_COMMON instead.
+
+> 
+> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
+> elaborate on the 'all this, some that' part?
+> 
+
+consider COMPACTION
+
+compaction.c walks N_MEMORY_COMMON by default after the first set of
+conversions.  This means private memory is never touched by compaction.
+
+Later we introduce N_MEMORY_COMPACTION and compaction.c walks
+N_MEMORY_COMPACTION.
+
+A private-memory node-owner then registers the node with compaction
+support and compaction.c is allowed to walk / touch that node's memory
+because the feature gets turned on.
+
+COMMON nodes are automatically opted into every feature (because they're
+common memory - the kernel manages the memory by default).
 
 
+> If common and private is a disjoint, you need a single flag to cover
+> both states. Or I miss something on it?
+> 
+> Also, it looks like the 'COMMON' memory is one that available to MM
+> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
+> name?
 
-On 11/23/26 5:53 AM, Lucero Palau, Alejandro wrote:
-> 
-> On 20/11/2026 23:54, Dave Jiang wrote:
->>
->> On 11/19/26 1:13 AM, Lucero Palau, Alejandro wrote:
->>> On 18/11/2026 23:39, Dave Jiang wrote:
->>>> On 11/18/26 12:14 PM, alucerop@amd.com wrote:
->>>>> From: Alejandro Lucero <alucerop@amd.com>
->>>>>
->>>>>
-> 
-> <snip>
-> 
-> 
->> I don't think removing the driver first can be made to work for every trigger. I ran your RFC with both fixes on QEMU, with the cxl-type2
->> device from Manish's RFC and a small test driver. With accel, memdev, endpoint and port unbind, region unbind and PCI removal, the driver's
->> remove() still finds its HPA under the region. With region deletion and with cxl_acpi unbind or rmmod, it finds the HPA no longer reserved by a region.
-> 
-> 
-> Not sure I understand this, but if so, your results are like mine except the region deletion case, but not sure what you mean with it as you say region unbind works with the type2 driver exiting first. I know there is an issue with cxl_acpi removal what I'll try to address before a potential new version of my approach.
+N_MEMORY_(MEMORY_MANAGEMENT) lol
 
-Region unbind and region deletion are different paths. Unbind is "echo regionN > /sys/bus/cxl/drivers/cxl_region/unbind". The region device and its HPA stay, and your driver unbinds before anything is released. With a single function, that one works.
+N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
+whenever in the series, since it's a big find/replace.  I'm not attached
+to any specific name.
 
-Deletion is "echo regionN > /sys/bus/cxl/devices/decoderX.Y/delete_region". That calls unregister_region() under regions_lock and releases the HPA. Your driver's remove() runs later and finds the HPA no longer under the
-region.
-
-You may not see delete_region on your platform. It only exists when the CFMWS also allows Host-only memory. QEMU sets both Device Coherent and Host-only by default.
-
-The crash from my first mail is still there with both fixes. If the accel binds while cxl_acpi isn't bound, cxl_mem probe fails before an endpoint exists. cxl_memdev_unregister() still calls delete_endpoint(), and KASAN reports a null-ptr-deref in delete_endpoint().
-
-> 
-> 
->>
->> Region deletion holds regions_lock and calls unregister_region() with the driver still bound. The driver's teardown needs regions_lock too, so it can't run first there. Dan made the same point in the v17 thread [1]: "The difficult part about that is that the remove path for regions and CXL ports hold locks that prevent the accelerator remove path from running."
-> 
-> 
-> Right. And this points to the complexity I refer to ...
-> 
-> 
->> On cxl_acpi unbind, the CXL window is already gone when remove() runs. endpoint_unregister_region() then drops the last root decoder reference while holding its regions_lock, and the mutex debug code warns in mutex_destroy().
->>
->> Skipping autoremove for every DEVMEM decoder also leaks the ones the driver doesn't own. The committed host bridge decoder was never
->> unregistered on any trigger I ran, and its port was never released.
->>
->> I'm trying a different approach based on Dan's guidance. It doesn't try to order the teardown. It works whichever runs first, the region
->> teardown or the driver's remove().
-> 
-> 
-> ... and your approach, IMO, does not help for reducing it adding this new defunct state. I say in the cover letter that there could be other solutions and you probed it, but the changes this approach needs are not trivial. Compare it to the changes I introduced in patch 2, as the other patches are traces and doc. And if mine works (addressing current issues) multipf support comes easily.
-
-Yeah it's more code. But I don't think patch 2 alone is the right comparison yet. It still needs fixes for region deletion, cxl_acpi unbind and the crash above. On QEMU the committed host bridge decoder is also never unregistered, on any trigger I ran. The defunct state matches
-what Dan describes in [1].
-
-On multi-PF, I ran your v2 1/4 and 3/4 on top of your RFC with both fixes on QEMU. 2/4 isn't needed since your RFC already sets attach->cxlr.
-
-PF0 unbind and endpoint unbind deadlock when one function is still probing and another one starts probing. The region teardown waits in
-wait_for_device_probe() from device_links_unbind_consumers(). The second function's probe waits in cxl_get_range_and_link() for PF0's device lock, which PF0's unbind holds.
-
-With multi-PF, region unbind also hits the WARN in device_links_driver_bound() when a function probes during the unbind. The wait in the deadlock and the WARN both come from the device link. My branch has no link and passes the same cases.
-
-> 
-> 
-> Let me just study yours with more detail and try with the mocking you rely on. It is something I wanted to master and this is the right time for understanding your results and hopefully help in the future with this testing code.
-> 
-
-Sounds good. The cxl_test patches are on [2]. If you want to run the QEMU cases too, Manish's type2 RFC is at [3], and the test driver and
-scripts are at [4]. There's a driver for my branch, one for your RFC, and one for your RFC with v2 3/4.
-
-The other functions are dummy PCI devices at functions 1 and 2 of the Type2's slot. The driver sleeps in probe and remove to hit the windows. Let me know if anything doesn't work for you.
-
-[1]: https://lore.kernel.org/linux-cxl/6892325deccdb_55f09100fb@dwillia2-xfh.jf.intel.com.notmuch/
-[2]: https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/log/?h=type2-revoke2
-[3]: https://github.com/davejiang/qemu/tree/cxl-type2-rfc
-[4]: https://github.com/davejiang/cxl-testing/tree/main/qemu-type2
-
-DJ
-
-
-> 
-> And thank you for taking the time looking at this issue.
-> 
-> 
->>
->> When a region goes away while its Type2 driver is still bound, the region goes defunct. The region device and its targets go away as
->> before, but the HPA stays reserved and the driver detach is scheduled. The HPA is released when the last user detaches. Dan's reply [1] expects this: "a region can go into a defunct state if someone triggers removal actions in the wrong order".
->>
->> The decoders stay programmed, since attach regions are CXL_REGION_F_LOCK. So the HPA keeps decoding to the device at least until the driver's remove() returns. It needs no driver callback.
->>
->> On "all-right-state or no state", the driver uses the HPA after probe, and it stays valid until remove() returns. While the region is defunct, a new user gets -EPROBE_DEFER. While a Type2 driver owns the region, writes to targetN and size return -EBUSY.
->>
->> For multi-PF I dropped the device link. With the other functions as consumers of the region, deleting the region unbinds them from
->> device_del(). If a function is still probing, device_links_unbind_consumers() calls wait_for_device_probe(), which waits for every probe in flight. Region deletion runs with regions_lock and port locks held, or from PF0's own failing probe.
->>
->> I hit three hangs under cxl_test. With your v2, cxl_get_range_and_link() takes PF0's device lock, and region deletion during PF0's unbind waits for that function's probe.
->>
->> With the lookup fixed, PF0's probe can fail after devm_cxl_probe_mem() while another function is still probing, and the teardown ends up
->> waiting on PF0's own probe. A memdev unbind can also wait while holding the host bridge port lock, while a second accelerator probing on the same host bridge needs that lock.
->>
->> Working around them inside the link scheme got worse. A trylock on PF0 avoided the first hang, but left functions stuck in deferred probe in 2 of 6 loads. Linking while the region was unbinding hit WARNs in device_links_driver_bound() and device_links_driver_cleanup(). Avoiding those meant checking the region's dev->links.status from CXL code.
->>
->> Instead, devm_cxl_add_region_user() registers the function as a user of PF0's region and returns the HPA. I renamed it from
->> cxl_get_range_and_link() since there's no link anymore. On success, the only CXL lock it takes is the memdev's attach_lock. When the region goes away, each function gets its own async detach.
->>
->> It returns -EPROBE_DEFER while PF0 is still probing or its region is going away, and -ENODEV if PF0 is bound without CXL. PF0 still reads as bound while it unbinds, so a function probing then gets -ENODEV too.
->>
->> I think this is better than the link. Nothing waits for a probe while CXL locks are held, and all three hang tests pass. PF0 and the other
->> functions follow the same rule. The HPA stays reserved until the last of them detaches, in any order. It also needs nothing from the driver core.
->>
->> I tested everything with cxl_test and on QEMU with Manish's type2 RFC and a small type2 test driver. On QEMU, dummy PCI devices at functions 1 and 2 of the Type2's slot act as the other functions, and a Type3 bound to the test driver stands in for a second accelerator on the same host bridge. The sfc patches are build tested only.
->>
->> The branch is at [2]. Please take a look and let me know what you think.
->>
->> [1]: https://lore.kernel.org/linux-cxl/6892325deccdb_55f09100fb@dwillia2-xfh.jf.intel.com.notmuch/
->> [2]: https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/log/?h=type2-revoke2
->>
->> DJ
+-- 
+~Gregory
 
