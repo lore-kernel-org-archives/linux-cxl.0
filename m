@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795995245;
-	b=AoQ5MKyJVWS+Le0lu1lLK64d1oekZv0vD7E1JS2vC9IW3Qeo6wxZ1QNYiO9Y20It40M5
-	 hznqeDWZqhm+qZWjpdH7QoLk8c2eKbWrDX4K9hvzNIgX9+ypLZp4K8JKhdNhX0NdysAdJ
-	 eL8Jvavw7v9CuexnJt2d1V28pWPF5cUJ4X/d25JqsdYfkPcTCaU95Yq5mi5wYzS6T+xDZ
-	 qyDX1nKGRLwpUfr3PNd//TTDDJhZ1xr5eBhaX2OiEu0LUOFLFJX6GN5eFJTg52mJKYl9j
-	 JCyBK3h1WdcxODY4xWqCij+hu6PEKo2IBG3C6SpJXOOfWnxl5XnY0GdBG9QLXz84rgQ==
+	t=1796001838;
+	b=JcV9YyqWn2XLV9baJ8PUeRmeAV6We/aQ22pddaLKF+KSFtkKYtbrybY6JKGbWClSpPEM
+	 /8xuY6bWBZUPdSfUmqikYt2ya5zslYMo+6SIpdug6UDYxz9micceL4Ety/eqK+xQeshSf
+	 pSLUEPneMoKfRLp/TgJrelGMrFAfI1Xc+mKSE/RR3dV9/nkwxIiMDIn7zWWiL+9UU5rEm
+	 PkszJSowoLR3/DqjC3kgOsaww0Sqsnko/6LePntkQhTEo7xC5NyZYLdip55iUOvDzBhkX
+	 JzJ0h5hHBrIILcMm+LTjpUjjBqist04RWwzd7f3UA2zhL9CUmdJGm1+Z0tLIfq+Zmag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795995245;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=b3K7JNYXxHdsEYkyBNh6Ez+1oqpGSnZ53jyIt9xSgdg=;
-	b=qOWeqi3i7bKThN3gCE0YSdIKfBS2QUG+UpLRyztP5YgzWeAah4ux3ZLl0NNXk324T5UL
-	 6GEHRqcvN6LEP8t0kNAqO3PNyMrtmirOeMpw7nxafxZcsBfHid2TBVHsgj/D4iaI5F94l
-	 A86fZM9VSxTxz3EnAr6k1FTV+ATrPpNOsiReMxDZO61kulTuwr14ZV8rUu4C/iFI7x4SL
-	 1F3gNALT7DlthyT3edi5RQqf5RG/s6dBG0YeyYAw+Q0x72JofqN6P8J2FdJZ0exlsbjOo
-	 G/Ge3D2NimgRqPujfwmx7Vd6fR59WA7bsAX6UGnHTn6HLCKwEuQxrs6hXLIZDmTOMNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=8AFOctNE3XnZ2ERSW/5OX/G3q0QJMwg6/Bckqnv03Lo=;
+	b=NPDGR1M0OvzmkMJnKaFY9BZRv4LJV3eMZG8kboGJjMB1nLgmolq071Ngf8qD3xIp0vtt
+	 1tALYaVpMj+AQQyfrWklJwGqDRBelYF7Z6fRkawfZhwFRTJEb5DG0sclnT5R8/5rqo/dz
+	 mX+EVZROMvh/AWwzrWr8VIb7aVg8ZPcgiF9uDU4xi383eSvBEKf7OlRZ6zigJOV/DIUl2
+	 +5F67vBVqnsg2HgkFNBZnOeaWPYT6jw8daq09P6qnwaghy44krPLseCE92oune+POccyC
+	 ZXPwoR0JkmxUpDNpN63ScXSu0pkV20AI3UY2b8J869kbQrs6XOGS/mVYCCeNdoKW8Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZPlEgGp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=peEi9uga;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0045606A325;
-	Sun, 29 Nov 2026 23:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F398B606A335
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 01:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F398B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZPlEgGp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E693E1F0089A;
-	Sun, 29 Nov 2026 23:34:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795995245;
-	bh=b3K7JNYXxHdsEYkyBNh6Ez+1oqpGSnZ53jyIt9xSgdg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iZPlEgGpg0CO7R7bXo5ibrRlpTagLY7as69r6QkLB+xTH0Tbhk676VCOy99NcTPuo
-	 NqdXLzBybeAGp/2G2RbnbrLxIUMDX1cleIB77a5VnpZJ+q0gRL1z5MvhMJPNbTyjxJ
-	 U9TkZWafdPP4Dd+KYM3pyp5Fp/29bDgNzEhRWB2VGl1qUHFRlIk8W+vOOqX6HryBHC
-	 vQSxksuiV6ZaiXfjYI0JM8I8nwf7U7QDOtSHfy55b8LwWDNV9R7n2p//jMRFjDrnhx
-	 9GoaKKhCh2+DNwt6MM1CBIam4/sToLTTgl3wmnTuiv7h2+H2PZ1PPAvoq1N4p+PdB9
-	 +d2s8keHxDt0Q==
-Message-ID: <sashiko-outbox-240095@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dax/bus: Fix size_store() error path locking
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bart Van Assche" <bvanassche@acm.org>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <1c8cdb292623bfb846b1b8c7256a1002f7eedd6b.1795994997.git.bvanassche@acm.org>
-References: <1c8cdb292623bfb846b1b8c7256a1002f7eedd6b.1795994997.git.bvanassche@acm.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 23:34:04 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=peEi9uga
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so7586331a12.3
+        for <linux-cxl@vger.kernel.org>; Sun, 29 Nov 2026 17:23:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796001837; x=1796606637; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8AFOctNE3XnZ2ERSW/5OX/G3q0QJMwg6/Bckqnv03Lo=;
+        b=peEi9ugabP5XE2Bsy74aEJXprNVMMFFuud0oJoda+FuVimF9rNq3Ow+h6M5sXQMMRr
+         LfYVHYWaibS5jYWWLyANjuwMrWOoSdSISJRX6Fk75PMJrTI21LLzPQrqdRf71PNWYRvN
+         9Jn7/pCoUTq9PlXoiJyjXF+TMS6flsmdJFvC400AVKcjElw+9iY7rNDvAPoGIYXJXTWW
+         ulOaVvnNkCCZSxJYXYJeBXCS1bBnUtEjVGPwU6EaRlfo67Y6uPglgShW9jlOqwxnURH1
+         LzoXpkCO4nTxT6TKCI+bTL3k5lLnvESOwN69hkoUi+tNM1jxBjZ/XJm/nvqvEobBuTWL
+         YYxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001837; x=1796606637;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8AFOctNE3XnZ2ERSW/5OX/G3q0QJMwg6/Bckqnv03Lo=;
+        b=lLge4KQ4+FRZo+M5pG5PjI1lE0g6Hqd/8iLwe7C8WC3ZmH7cvMJzDD4zvgo+7mLLn9
+         M6c2j31pygXuGibvKRnc5EFDynAIo0WkghTTEp7UpBpYSyIPGYiWyM3PND84r7EAh5uq
+         SCZHZFensq5FJdGOuIDbadXIIaMdYtinQI9oLZwY+0XNcns2dLBOFDHsty3o3IkB7CHC
+         LXe17Z0Xoe2ElgiXVMLXshS1DDZx+iwwiRAHZ0bjbqpPgi8lmkbBPw+zqY0UjdsMmL4S
+         6XvcElZrYrygA1d96PiBMKTwbKiNHLjJa518+v9Ylw6/gH3dYVgpPGX5Jk8MtLFR6ngp
+         SeRA==
+X-Forwarded-Encrypted: i=1; AL+hErE+fxfuASJeUxO83bwCBk2tIkCTV4lxrlg90fFPFMkjgSy38nziX4KxjW2a6paMUvktr0hHROWruaU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8f+bTGny72cWNIYqRJ438updDURoHBHKgMWbzRqj1bSZWzQR7g
+	XNPjoIolvxf6YTaBNPPfJ2cptNcFjDG2HidLvIhAaQgRAD1nOvIsH0P7BP+jyJkqqb+xwNOudo2
+	osk0ONfVSCKCmLB6M1oaMpwIanQ==
+X-Received: from pjzt15.prod.google.com ([2002:a17:90b:58f:b0:3b4:2ee8:7fa7])
+ (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2f8c:b0:3b0:b556:ba9b with SMTP id 98e67ed59e1d1-3b41c9b227fmr29702469a91.23.1796001837275;
+ Sun, 29 Nov 2026 17:23:57 -0800 (PST)
+Date: Mon, 30 Nov 2026 01:23:50 +0000
+In-Reply-To: <20261130012354.1894611-1-souravpanda@google.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -58,63 +78,108 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261130012354.1894611-1-souravpanda@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130012354.1894611-2-souravpanda@google.com>
+Subject: [RFC PATCH 1/5] dax/device: validate mmap offset alignment against dev_dax->align
+From: Sourav Panda <souravpanda@google.com>
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] dax/bus: self-deadlock in __devm_create_dev_dax() [1]
---
+__check_vma() requires the start and end of a device-dax mapping to be
+aligned to dev_dax->align, but it never looks at the file offset.  A
+caller that supplies an aligned address, either as a hint that happens
+to be honoured or with MAP_FIXED, together with an offset that is only
+page aligned gets a mapping.  Its PMD and PUD faults then resolve to a
+physical address that is not aligned to the fault size.
 
-commit 7b62e0aebcb009f3fd5163ad1f5b0fe4c39c45b9
-Author: Bart Van Assche <bvanassche@acm.org>
+Reject offsets that are not a multiple of dev_dax->align at mmap() time.
+Also make the PMD and PUD fault handlers refuse to install an entry for
+an unaligned physical address, as a backstop in case an aligned offset
+still translates to one.
 
-dax/bus: Fix size_store() error path locking
+Fixes: dee410792419 ("/dev/dax, core: file operations and dax-mmap")
+Signed-off-by: Sourav Panda <souravpanda@google.com>
+---
+ drivers/dax/device.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-This commit fixes the error path in size_store() when acquiring
-dax_dev_rwsem fails so that it does not unlock dax_dev_rwsem without
-holding it.
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f4886fbaa4..9c956085d9122 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -14,8 +14,8 @@
+ #include "bus.h"
+ 
+ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+-		       unsigned long start, unsigned long end, struct file *file,
+-		       const char *func)
++		       unsigned long start, unsigned long end, pgoff_t pgoff,
++		       struct file *file, const char *func)
+ {
+ 	struct device *dev = &dev_dax->dev;
+ 	unsigned long mask;
+@@ -39,6 +39,12 @@ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+ 				mask);
+ 		return -EINVAL;
+ 	}
++	if (pgoff & (mask >> PAGE_SHIFT)) {
++		dev_info_ratelimited(dev,
++				     "%s: %s: fail, unaligned offset (%#lx, %#lx)\n",
++				     current->comm, func, pgoff, mask >> PAGE_SHIFT);
++		return -EINVAL;
++	}
+ 
+ 	if (!file_is_dax(file)) {
+ 		dev_info_ratelimited(dev,
+@@ -54,7 +60,7 @@ static int check_vma(struct dev_dax *dev_dax, struct vm_area_struct *vma,
+ 		     const char *func)
+ {
+ 	return __check_vma(dev_dax, vma->flags, vma->vm_start, vma->vm_end,
+-			   vma->vm_file, func);
++			   vma->vm_pgoff, vma->vm_file, func);
+ }
+ 
+ static void dax_set_mapping(struct vm_fault *vmf, unsigned long pfn,
+@@ -148,7 +154,7 @@ static vm_fault_t __dev_dax_pmd_fault(struct dev_dax *dev_dax,
+ 
+ 	pgoff = linear_page_index(vmf->vma, pmd_addr);
+ 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PMD_SIZE);
+-	if (phys == -1) {
++	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
+ 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
+ 		return VM_FAULT_SIGBUS;
+ 	}
+@@ -194,7 +200,7 @@ static vm_fault_t __dev_dax_pud_fault(struct dev_dax *dev_dax,
+ 
+ 	pgoff = linear_page_index(vmf->vma, pud_addr);
+ 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PUD_SIZE);
+-	if (phys == -1) {
++	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
+ 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
+ 		return VM_FAULT_SIGBUS;
+ 	}
+@@ -283,8 +289,8 @@ static int dax_mmap_prepare(struct vm_area_desc *desc)
+ 	 * fault time.
+ 	 */
+ 	id = dax_read_lock();
+-	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end, filp,
+-			 __func__);
++	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end,
++			 desc->pgoff, filp, __func__);
+ 	dax_read_unlock(id);
+ 	if (rc)
+ 		return rc;
+-- 
+2.56.1.839.g22a8290db9-goog
 
-> diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
-> index e40c25401cf06..fc83be5d6663c 100644
-> --- a/drivers/dax/bus.c
-> +++ b/drivers/dax/bus.c
-> @@ -1129,11 +1129,10 @@ static ssize_t size_store(struct device *dev, str=
-uct device_attribute *attr,
->  	}
->  	rc =3D down_write_killable(&dax_dev_rwsem);
->  	if (rc)
-> -		goto err_dev;
-> +		goto err_region;
-> =20
->  	rc =3D dev_dax_resize(dax_region, dev_dax, val);
-> =20
-> -err_dev:
->  	up_write(&dax_dev_rwsem);
->  err_region:
->  	up_write(&dax_region_rwsem);
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can
-__devm_create_dev_dax() self-deadlock on dax_region_rwsem [1] when
-devm_add_action_or_reset() fails?
-
-Both devm_create_dev_dax() and create_store() hold dax_region_rwsem for
-write while calling __devm_create_dev_dax():
-
-drivers/dax/bus.c:__devm_create_dev_dax() {
-    ...
-	rc =3D devm_add_action_or_reset(dax_region->dev, unregister_dev_dax, dev);
-	if (rc)
-		return ERR_PTR(rc);
-    ...
-}
-
-If the devres allocation fails, devm_add_action_or_reset() synchronously
-calls unregister_dev_dax(), which calls down_write(&dax_region_rwsem) and
-deadlocks against the caller.
-
-[1] https://sashiko.dev/#/bug/linux-be038c5a-8c27-4fcf-8ee1-010658394459
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1c8cdb292623bfb846b=
-1b8c7256a1002f7eedd6b.1795994997.git.bvanassche@acm.org?part=3D1
