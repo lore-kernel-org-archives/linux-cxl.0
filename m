@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001841;
-	b=foaTYxpwEdKWy+uxXh1Xhn0Yvk+HT1VW18zAz3CvX+KgnL2qLq+PssnLFOR4K+9VwICq
-	 SieIhR78sEumcIiYtAiVDEVLQJuGYUkbrlx3ZEyyQhnVGoI5ZS04msZKhqj2YYIlYoe9n
-	 VZQurhjws04Qw4i/X/E/bb6wKj7O6OPxDFMsmtQYxAG3poIny7rofuVhgm+yTeC5bC5TD
-	 DSjkJdttBwPMjB/e21B993L9W9B5GcQubd6x9OTqPUftlU7AYLumDd0AsmzI9jJHYKYtI
-	 0s7OuTxAuebtztSJnC2P6WfKqcjRwbU+PBlkSLI46u2PGi/BG2UAhjIJvXKgAmpgGKQ==
+	t=1796001838;
+	b=JIL3RKSbQnSn54TjyGAKRnN1nS4rA+JAicD5ydd7gzTS8XZujUlpL52nTX28gtYS0Cdz
+	 WgBAM2UdqzS5TpGDRNklf3gD7hFg1zAptBPq1Lh1GQjPjgwPq5ZWB5jSM6ZlzLA/hJ7LA
+	 LKXBFrDfbViqx/yg5YotK2WJr2j03+DJdCw9hl+mdjUyOFxSLsDXiXj2xc+U4DMiIuyqw
+	 T5YJKBcIvkbJW/ebNNQUR/S3re9Vv6Ek3JR74VszC/EOVONWsZZL8+jkBKcg/tsjRdWek
+	 mlu/E0vKvdi9mu7oUYCwB4K2I/XvkNLYupqoC0pq0tV/fXAuUxgXRGmhrbp2uiXgBTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-	b=zluAuUJhuMSbeo9pihiy10oc23upX39LKOC4z2OKGUEwDKKCQiFXTfgh170/u2HqNPDa
-	 i3X7/BzjbHqpoICHVNyHGLHSTkoqIXtumfBLtObovgNs8HsjMA4za0eW02BA85acYUvF2
-	 DhfG0hNC4TPGBpMaPZzyI5t5jzB2/hQ2R7ij9YR1/nTa1SiHgf6l715cFQnwVp7rgcAqU
-	 GQ5Wp8PCCfJ6i8pOrDx2h3ilOik/8zaTb40b2sV00B3anobwCLggB/m5Up3RAsnA3zhwC
-	 22xc6mURsZN7KgWmneSg1zJfh/yTglOi8OUX1atUnV4IY0lGkM2nNJDfAkI+iDHs3dw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+	b=VXWQH/b6vmzbSCZXI2/7OhlwYYtFJjMrkxFMFFPZN0UKoqozhUADG9kI8mwhjxmDaZEV
+	 WtXirgYLc+SA2GvfQ1j/+3gWbcWq/Szfc5UKeZyZWmP1WKVvM1JQnDDWe+Q7oNHJci7Zf
+	 /DUXQt82bw8lG8nIAxLYy0e9EqU2ybh/TmP6aqfrUPCToyrCroUgiiN5o6M+U8TfLrIF6
+	 dQ9L8rbGqcP8g3M03DiHHi6O+WSm/Nkl8lAecVoWoA9oqN7hx/NOdZwZhKxomxyAzasnE
+	 VPaeK3dRqB0Sr42XkyAeLQQ0Mu8Gs3zyk0pIhNDo2tTMRJC21+11i9dU8Jc6BWuHQmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjTAVFo7;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PAyTzcvs;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53042606A338
-	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 01:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53042606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6612F606A329
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 01:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6612F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjTAVFo7
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b847ab3fd3so10016423b3a.2
-        for <linux-cxl@vger.kernel.org>; Sun, 29 Nov 2026 17:24:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PAyTzcvs
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so12584061a91.2
+        for <linux-cxl@vger.kernel.org>; Sun, 29 Nov 2026 17:23:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796001841; x=1796606641; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=mjTAVFo7LIUJwEfyMYx4GwLvFZYkBxuO8IecxLJSOj1G4Lp64Tljugtq6E7OWV++ma
-         VIeGXIm+zOuaK8kVJT6WuuY7kOD5AhnULfmpDImIqT4MnfH2Ea4ADmOyBRCRXZizP2BD
-         AYBpGMwpgPzGo6WjKuUQq3zcufdKxSXbeqTEPJ1oj5Izyvl/gDsAgaMP/eSlgo/XAoGi
-         OLwxl0K21RcA5oJlM6J1Zl3P1PsdmDBcQ9/dWj/qXLEnSmTsoefm6fFswTawEOX+q4XI
-         QuPr8bYSLgUUf8Js4ZEhBLWHPePmR5FZfqA/kZAOnvFXFA0UV6v9AMMBMVVorD/26aMN
-         17RQ==
+        d=google.com; s=20260707; t=1796001837; x=1796606637; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+        b=PAyTzcvsA8B977RWwxeLCOd4VvYZTDVEeI23cKiKS8j7l3aakyQMxoA4v8P+RGTXfB
+         qEu1k+Xav6koMtQcFbCh/9GJpWAwEasdU0Bn9vg/XDRP0n/xZ/+X5lI7VEbrHAjvuwUZ
+         Ucm/a8jPaa+qhM++sAg8n8YtP0N5VckGnFEGIYUIPcMxgDp8BeZMHKxqcrdEvCZxgoL9
+         bhQnhGzlac4spgZyyzaCoMoFBSUcLmLHSk4M+rPSoEpYflKK0vLxvei5yz/8I1N00M5y
+         SjGYvHjjrpBHcKctP969cVqCFVnkxBXzRv+LSjdP4K6x2p2+06lyal6+HOFK07n9JfMf
+         SDyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001841; x=1796606641;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=2h7ep5vwGDKobzYd5v3Nylpm8eJt3qG4WA4KkQU5NAh/HxsP/1aJx14yc18TtxPGO5
-         Y/7qHEqUoclS8bAxFu0+WHQ9Ludnt91yWswgyh3RvACb2Y+UECjBd6Al0O8G1O194qk7
-         ik/ASY//gXClDUdRV4xkOtKx4xa0ygTJIXtNUTYYZSOouiJVSPuO42PVZ+MbWN5mAH0Q
-         xMfaYz9xYCkz6EiKBKjy2wZJ1pcG8qzkncX+v1TrwiQ9aSawmSroOGj0p2wft9HzyaoY
-         N1L/1CozJkfAkom0xhtlgeZSVl//aPjDnnwkEmax9nK/MhPZCMTWd8VtTWrqWEJNSVf/
-         9xhg==
-X-Forwarded-Encrypted: i=1; AL+hErGSqenIblsy8jrJtmCRgRTko2SCULCz8PbC/p3PZaoWnV5PQEiPBMUHUD9mkcspiA5RULI3Qcyca6I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GLGjCCwwefDb5rHzzD5QRAJxfeULfuDbOkihqeJOzyZ89w7sq
-	JYTZXXSjFelbg/TmG7nLxuuVhSXd1hvia0YNRaR41mxWqXqTwaRKWudz+FuuzXgxKIk6XDPzSZM
-	8Q5bvZqpl5FrYZygrDHXNdp67Sg==
-X-Received: from pfei7-n1.prod.google.com ([2002:a05:6a00:c047:10b0:89f:4f8e:282d])
+        d=1e100.net; s=20260707; t=1796001837; x=1796606637;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+        b=llN+CC2omAZwrEktepPEIobaOh5q66T9cTNQyUPC7YP0UVO0QnNb+tJAIFSP5jYwdk
+         Q6QTj7BEdPT/BkVmFCdG8pg256npGZP3oeWFBSysyMUApShFuHc5YPEA9KHl9rYTwI/o
+         9rfjrQMic80XmaC5fnSfjjwxg38oRSt9KQy9+v7Y0HyIWCjnXlmbOLSWenj2OuEsfQZV
+         484AIXQ9uBA8eocrRUyAWSA4kfISdo5pVkIAylbHuvw2zMuMRi+gM/aN8JPS90Qz4DBK
+         rUV2/Nq3H28TaP6yT1Jl/7NxaGEduvNHnoOP0To6Vp84TqHT1KccMc42SxI3q9Sp+58D
+         W/Ww==
+X-Forwarded-Encrypted: i=1; AL+hErHaCdOcpVUBsRGw6/xjHe0k3EuWfKO4hCZMjvk0xirr3kWDcGRl7GMJvYIbPPf3UkdX14+Uda/wEso=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9Ki9nvIV5A15jcA4G7/CKubH0ceXy4lQZGi9L8klmu2L3t3Sl
+	TQIJiAYvDttDVfpwpVi39E9chebMGypciozaTPaeNnWdmeIjqFRWhECL2SIoTWwu6FSWwbIQKQ4
+	JmAnoEcA2CZtmz4OYpA0jYqhUtA==
+X-Received: from pjbkb13.prod.google.com ([2002:a17:90a:e7cd:b0:3b4:1351:6103])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4d8f:b0:870:c2db:da2c with SMTP id d2e1a72fcca58-8d7141cf1d8mr2735985b3a.25.1796001840462;
- Sun, 29 Nov 2026 17:24:00 -0800 (PST)
-Date: Mon, 30 Nov 2026 01:23:54 +0000
-In-Reply-To: <20261130012354.1894611-1-souravpanda@google.com>
+ 2002:a17:90b:3d90:b0:3ab:b39f:41b9 with SMTP id 98e67ed59e1d1-3b41cb42c13mr27929606a91.61.1796001836478;
+ Sun, 29 Nov 2026 17:23:56 -0800 (PST)
+Date: Mon, 30 Nov 2026 01:23:49 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -79,10 +76,10 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130012354.1894611-6-souravpanda@google.com>
-Subject: [RFC PATCH 5/5] selftests/dax: add devdax_discard tests
+Message-ID: <20261130012354.1894611-1-souravpanda@google.com>
+Subject: [RFC PATCH 0/5] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -96,303 +93,104 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard and skips otherwise.  DAXDEV selects the
-device and defaults to /dev/dax0.0.
+Device-dax on top of virtio-pmem is a cheap way to give an application
+in a guest a large heap.  With 1G alignment the guest spends about 4K
+of struct page per GiB instead of 16M, the mappings are PUD entries, and
+the guest physical layout never changes.  What it cannot do is give
+memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+application has touched a page the host backs it until the device goes
+away.
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+This series lets userspace punch holes in a device-dax instance, with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+madvise(MADV_REMOVE), and passes them to the host through a new
+virtio-pmem discard request.  The host frees the backing, for example by
+punching a hole in the backing file, and the range reads back as zeroes.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
----
+  Guest
+  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+       |
+       v
+  vfs           vfs_fallocate()                              [patch 3]
+       |
+       v
+  device-dax    dax_fallocate()                              [patch 4]
+       |          1. block page faults on the device
+       |          2. zap the align-sized mappings covering the range
+       |          3. -EBUSY if any page is still referenced
+       v
+  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+       |
+       v
+  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 2]
+  =====|==============================================================
+       v
+  Host VMM      punch a hole in the backing file
+
+The granularity of a discard is whatever the host can free, 2M for a
+hugetlbfs-backed region say, and has nothing to do with the size of the
+guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+discard zaps the entries that cover it and lets them fault back in at
+full size.  Guest mappings are never split:
+
+  guest mapping   |<------------------ 1 GiB ----------------->|
+  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+                                        ^^
+                    released to the host; zero-filled on next touch
+
+Patch 1 fixes an existing bug in the mmap() offset check.  Patch 2 adds
+the virtio-pmem request and a ->discard() hook on the nd_region, patch 3
+lets a character device implement ->fallocate(), patch 4 is the
+device-dax side and patch 5 a selftest.
+
+Things I would like opinions on:
+
+ - The virtio side needs a spec change, which I will send separately.
+   The request guarantees zeroes on the next read, which virtio-blk
+   DISCARD does not, so "discard" may be the wrong name for it.
+
+ - virtio-mem solves a related problem, but it resizes kernel-managed
+   RAM at the host's request.  Here the application owns the region and
+   decides which ranges to release, without hot(un)plug and without
+   giving up the 1G mappings.
+
+ - On devices that can discard, page faults take a per-device percpu
+   rwsem for read.  Patch 4 has the numbers behind that choice.
+
+ - Nothing wipes a device when its last user exits.  A supervisor that
+   hands a device to a new user is expected to punch out the whole range
+   first.
+
+Sourav Panda (5):
+  dax/device: validate mmap offset alignment against dev_dax->align
+  virtio_pmem: add VIRTIO_PMEM_F_DISCARD and region discard hook
+  vfs: allow fallocate() on character devices implementing ->fallocate()
+  dax/device: add fallocate() discard support
+  selftests/dax: add devdax_discard tests
+
+ Documentation/ABI/testing/sysfs-bus-dax      |  11 +
+ drivers/dax/bus.c                            |  40 +++
+ drivers/dax/bus.h                            |   5 +
+ drivers/dax/dax-private.h                    |  39 +++
+ drivers/dax/device.c                         | 211 +++++++++++++++-
+ drivers/dax/pmem.c                           |  16 ++
+ drivers/nvdimm/nd.h                          |   3 +
+ drivers/nvdimm/nd_virtio.c                   | 170 +++++++++++--
+ drivers/nvdimm/region_devs.c                 |  61 +++++
+ drivers/nvdimm/virtio_pmem.c                 |  44 ++++
+ drivers/nvdimm/virtio_pmem.h                 |  10 +-
+ fs/open.c                                    |   8 +-
+ include/linux/libnvdimm.h                    |  20 ++
+ include/uapi/linux/virtio_pmem.h             |  49 +++-
  tools/testing/selftests/dax/.gitignore       |   2 +
  tools/testing/selftests/dax/Makefile         |   3 +-
  tools/testing/selftests/dax/devdax_discard.c | 250 +++++++++++++++++++
- 3 files changed, 254 insertions(+), 1 deletion(-)
+ 17 files changed, 905 insertions(+), 37 deletions(-)
  create mode 100644 tools/testing/selftests/dax/.gitignore
  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..4fae31b186d8d
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,250 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).  Select
-+ * the device via DAXDEV=/dev/daxX.Y (default /dev/dax0.0); the tests skip
-+ * when the device is absent or reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DEFAULT_DAXDEV	"/dev/dax0.0"
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : DEFAULT_DAXDEV;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	size_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->granularity = (size_t)gran;
-+	self->size = (size_t)sz;
-+	self->align = (size_t)al;
-+	self->region = self->align > 4 * self->granularity ?
-+		       self->align : 4 * self->granularity;
-+	if (self->region % self->align)
-+		self->region = ((self->region + self->align - 1) /
-+				self->align) * self->align;
-+	ASSERT_LE(self->region, self->size);
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
+
+base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
 -- 
 2.56.1.839.g22a8290db9-goog
 
