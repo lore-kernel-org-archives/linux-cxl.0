@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062122;
-	b=vbpNV3Hg5g5lMB5/zeLHfnc4yhzuafO/IXQ7cCwiyUu50Q2LT7RNe/Pu0aJ5q+YFoDpT
-	 883sLMtVWdoOuih6h0UrR3Ozo5Gw8jDd/RpALTov1caODfmFCYcEF1pXf6TjDHIJVSZj4
-	 2CHejP/2dX5Z0VUI8jc9wwEZfSS0xw1OQ3jwXQxuML9gdOxBiEDVweHHhz57mBDzWM+Jq
-	 B4yn0oYzW7dfoOwk2r8Om6TXIjZX/rbRFrNtX3Fk4wdjbc7PZpMLITQSSXiLGW+FbbbEs
-	 2WAotg6jY7K2AIBTxFSY6EbbKjqPCPC1a7plVxtrSqJ6F93vM7OSfJ4Fjv7jvETH8Nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062122;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796062328;
+	b=xh5c+k1xJifVyCH5aHxn/CnGgMOL/Kxo1ebEM7EWavHVjleXohcbWJtVuaXwokVzk4Qk
+	 WGbr02HtE8kz9gBmwru40whVnutPJ8sjlarmqDu/Hp1dL0FY93WUgcViFFD+ZGeOXXnbd
+	 0BoDnekmY/hwCn7V4X5U2y9kCGT/CvvQdyi44YELCP7Jn3FZLkrKyXrJ30oSx/G0gD3FL
+	 bcNYk9P3S8lxJUxnQgSRsQNoEX0tS6AIqiw84vImcMwwoFA4AC3rM7WiKCczbWoNrXy2o
+	 aNmqbjL//SxIiLrz4AikjC9FxOT2vKpUCRVlJxTKKPZ0hE7oJT/6Es147Z0KCz/PPzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-	b=bKB+2dagxqND08cY+QTmpV/STmL92wg0a2WhLt8yyrZD64MTd31YTBtmBCiNw/5SBtKK
-	 fKX2zjAgDfLIPEYIlvbbE6uOIFvxWuVzK15/6NYt4hCKwkwYPLjzKVrsdpA78sb1/DAMC
-	 0uDbLdF1C5sz6fI7REqL9nuUVaxILapBRidLOKqVLOMbOhqiXCDIBRcvwBLCZV2XDbmhp
-	 VIaLkTWUmG8SQAbUt1EyCaBrw3biNDFojqYAT5e3HDLFjdYm0WTUxPOVlKDVLrSkO9w01
-	 M9iCnwENh5fvqstPn4Dmt3sp9nDGBMVHCmFax2dKnPRBTDKbb2qtUiwLPsVgFCnqDaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYtm3YH4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
+	b=W+e/Mhfc4c7MmDFI4O7J6yGMHgNtjaASjT41fpU6VRdcinnN51tC6T2Y/bfllXNLNvSK
+	 Il0Xrkz7sgRFoaiYIsDv+4DnbCHhuVxR3X56CZrFNhFKyu/NhsivuxBhnokWgZS/VRAE/
+	 KNW7uBiAAJdVaV1nWvEbRCDWUgBBNVhb+ghEpQaETLqc0UPvht5c0URFd6yI4Sky042gW
+	 cy7wPZhLLxFrE4xeHOloSz4IdP5c3yBwPjRbGqkMAS3QmOZMTdW+ZDhJ10bTMw1l3VWlP
+	 lG/oXiNwHS9jf2xVZDAySeG7Ir8U5uyeQV8DOIKb1mF3FXVzXcAbaf2m8kZL7dNcVVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b66pywA5;
+	arc=none smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D1A606A32A
-	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 18:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D1A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2AD606A33C
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 18:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B2AD606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYtm3YH4
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55be673e029so2431701cf.1
-        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 10:08:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796062121; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pVgCsmlBnqwEa7fNh5f7ZyD0Ey6sGc9nN9xzfInSHkrjd4GBBHPmd5OCW5gpXpVhxO
-         kBP2hoDnzbDSDLYjOezvbAA5fFduFy3rZ3KE6x9MS1IxbwPf4+eYTaLinRAOm3Yz/hC1
-         vuXKEsXxabrJaTUAIhbC4ZnFADPROGhW7+0YN9W0k53YLiOLou2yUR1qGFtJCc36VMP5
-         XlrcBxOqU6HKbztqb6Esy0vF3yFsy0XBoPo23yrkLhnibnhUZK4WaO38zsfTW6MzAbVj
-         fETKRRHQRb3O/QptF8dhGIecv5w02ZrTlyrQsDDzISm+EnITqNPLy7ehYgiWGSzifvOd
-         ZXUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        fh=qQWtb9roq+2ng7s8SJ4kDw2QmK5rTgz8vuS4OqSphy0=;
-        b=ntrsW93rtnOYL+tpOYwfMwSi5jCqOHZMJ6OlWC2TRKiyIB3yRysxIaCV34XSvUP1xp
-         SVdkm21LKQIeNgVm74zCVWVCBiSpXNzE4CUEEY1WzzEM93SwH6ZPFemFHh/UEX0Ps7FN
-         kq8wsgJJXWBnuhgSz7snL4jh90ah5kntzDVpSVLxhRl4H8ePPnSH5nMXVoEvq8MpJkct
-         Axce6TBEjiUTYT3Mp99bTx4UL//x+MfdnUhvHXrfWFUpD7PDWWCKrdFuHmZGU0mN5l2N
-         j+1AZo2tceaX3ygvP1tlqOlTbZyKutjy3h7DygU6vUzBwSND+epKBVOXpvgFue94etRu
-         GTZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b66pywA5
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5ee1e4e3abcso3850114e0c.1
+        for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 10:12:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796062121; x=1796666921; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        b=HYtm3YH4HyAYK9qFUZJ+C6+JlCEFYoSVZPnRNp4vQzvGIumXiGZEGkKZx5lwKbcCgl
-         5YLktcWmzAEibDSGReCi9MUyQ5coNMgRWGYPRMWhQ3UievCFu6a7/arc3qpYe5bgrWZb
-         ZUC1of6DOTALX3ivVmxxxEOPhgaO7JmwCFrX0Dz0rJiUFuhUcyySz1W7Mxxb+FzhEhH/
-         a5poJh1tfGXdetlpl8VcD5PXOe/cypnoXi8u/SZ92+/KD50pv8+Nc/GHNj0x1lgiDpVK
-         FN/KSUFabxLM+nVE/OwrFjzMH8dinam0MH1tZnL3t1QtnbyDsvpn5fpBCN5bmZXkNY3Y
-         ELiQ==
+        d=gourry.net; s=google; t=1796062327; x=1796667127; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
+        b=b66pywA58jJFlyDUrvCn6B4f0Eqj7t9VmrV633zEKhgwzBAtk01Lc4/I+Kp6gtt7jU
+         zcNTEQ9/jKmH7Iv1wuybyq8GI58UaGVbpwqlwPOdYCCzsi0nkfh70zLFAOvurlP1NQBc
+         J9p8IaJbGWVA/Wx2jpI2lFMh67n6ir7B7z1btykdexT+c5wNXUISYiiQhF8aVwROL3oV
+         0nfz8WXpgxD+lSxA9f0EbgCYQzT1OpFrIswZjrIQJcHk1B8eDY1uYaBZGIWA+L7221PM
+         uw93GtpXPSel4KLyvgUrcGt+j+RexgvDmN4IlYmFE9GB8QOmeGjAGSOuJbD2Ufp5lyrj
+         3WZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062121; x=1796666921;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796062327; x=1796667127;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        b=V0zavJqbLS+XN+kpQIy7c5nfwz1RmzUzeOegH+lpyBhOA3V9jHIodT36+c6mwcjHoS
-         ujaGb153g6lnTVdGeTz0qDcducgiHal3ObHLCpTr0hyOnOrtY8w6fvfN6tA5xVicu2Mx
-         Tpir/J9OemQG1vAh/FOIn0q9OxE9ABCUBIRseTFKUo0ARQ5aVqWCJHRxQlIBsmax7X4z
-         3ezDYiTYKP7HKu1N+eRdMpj/WoCyXi4nlkeh+Bsiceo8vk62753lg3PqwkUQqIfkIePN
-         tU4XQJ9/nKZmNB6CbaxD7zoW1XBgSvuNCZcum5FJ1MruhL7fEF+3oj/DuwrSg9E67Tnv
-         4vbg==
-X-Forwarded-Encrypted: i=1; AL+hErFwg9FTYeElsmI4yFcQ+fqg11S+E6B9RXqSAGD30lRxI7LWGJKBF03C9YcO8uCDFs5RmJ+5OfOSi0A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NEqi9+DJ7S2UBAJDve31yhjlcNlQrdA3I0v/RPKnJk1Sj6Qcw
-	L6+vCzkb9eS3rp8FN6TZr2kBs+NfU57MqPVrdZoUdH/LvqXbcuiaFQXxyk9VViHJV2AZaN9xY/u
-	XuTLlPJgNStSKhkmzttXFp+V/Upxj+x6Ht0ekp2k3
-X-Gm-Gg: AZFdTZdLjDrdJfQJTxvyCxhaaxhB5TIpeACEd2HrGxcWrkhJB56nI9cSMCfecVOM1OY
-	xhZrZGolJ0V5bpm4AQPxNkChNFEfdIiC6DXPmvPiLLl0ocQj0HVNwB5HWk3xC3pZz5yr/8BacV+
-	5w5mu/owBJEyREgBFRA22NWtQI9Se3X2w6bNRpiAvqH3IU9k758Fm413JbPXsSCEAXMXH7vO15r
-	wOa/+rqLrTOlk4eqtUgP3DD3K2EfchNuibpF67iyO1gMvDpa0KRGCKUkT4T9DpJC90hckztRGsS
-	DHI8V7k8srl1UoxoQ6ts119/e+BQXLUibhfrsmQAq+jNynyYXhM73qHJN4tUjeam8BLRgYRNlBw
-	c9KIvCr2fEW/CFj96cpszCM/cGkW2H9RqnyeRLWU8q1DD1iTBAo1ql493JomSvtjvjOznvLbU36
-	lEdNgpjkawsHc6SDa6O4fuu6rkqQ==
-X-Received: by 2002:a05:622a:1b94:b0:532:eff8:3491 with SMTP id
- d75a77b69052e-55d89075962mr145463541cf.14.1796062119844; Mon, 30 Nov 2026
- 10:08:39 -0800 (PST)
+        bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
+        b=hwX1bLFw5Ow9axve2QabFCrHK4cYV45r8fn8jVj1QKTLQDWq2cs0NXUDS9+129XaFA
+         5EX8+2gzRiURP6XIhbTLQza4DujsdxYxj9SVo2Rij6zqJ88OfrfE8EdWy55t3Sj+FMsv
+         VmT3zrFjFChv5TM/TT6yb28UaoxG9X2kYKvwWBcYL5emPAPNEsdAaW9EFEv3fYplsUy2
+         MKy4bA2U1DfQumpGPfeSnAo/snbC7sJRmnGrevFvjcDi6Ak8x2LxGBgNK5AzPdyTO5Yc
+         zyle2cecQsBNU9hgQKkxl2s5Wrw7ylkY/qBbBu1QZ2unokRGmrdsgcwXDih85nNx3SHn
+         X1zA==
+X-Forwarded-Encrypted: i=1; AL+hErF1NkT9TAlC4uICvE18ITbPBl6iVAZTmjbb/s4La22MoojRTF5ejjztOYqdwpUVDxo9xm6wauJbcqQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+s/eD5HwkUNGU24ys5phH9yCFcguW2MVjQMJj6V8xtybnOVLC8
+	AC6RAs5t0dnpg2eN+S7boRg7yyo4RIu53IJKAG3EPzMC6ZDIjt7rNj0lYtUY/HTw56c=
+X-Gm-Gg: AZFdTZdv5qI6uTrsliorKLlWI1IFx0SzVIGnA8ug4HeB8t4f97wOiiqZr85eE13SFmK
+	6UJVQee3nPPowkZRSTcPN599aEPTjCW7GLPYOPUBoU3Fsz2PRBL7hYdua4gfDvn6d+i5OUoQCGe
+	OMDU+g9ecDG6IgpWgAYmV+UMd4KRFMombtm6FZUHjMonprcyTEKW68RCQ+rAoed3vgfJpdnZ7CH
+	7qMFoXubL/53BGjYcqoXjkNaeiyM56dIfvLEdpL4o5lie55NYCp8YMAh3fzPNMbtzPeqc5RCrTR
+	aCawWFOi57zrVr82KsyCv3Q1Uq+zK1knKdr6YsM48oPL9fchGGwU9RTKCGCXVaRCaPUlmtsa7bK
+	jXUTLVLrXVNhLOLvUBzzrw+4pOm0lJ8kDFmdPqqknBq5KrYw9p5ThVTyYoQCwGmGCpUfDEoc3Mh
+	b8XHWdJp/Qpq6NL2Xi7nr7RpBOnNHRJxvVJ13ylDFwk47Euem3ZDns+reXRn1OdPbJglR/ogQeA
+	Uizalmnq8WXgaO/l48fOdgpvR231ReuxB2wSjCyLkNCUx999dsH93OQC/OEIPYsqH0EZJoMmDDo
+	oTWGM78ZKvI4kiCtsaJF/qNfNcv4NpISCjKmpZUxvNzaY1i36TD893u+zWMfPMMXf1fhEEYSny4
+	00P6ag0M=
+X-Received: by 2002:a05:6122:552:b0:5ce:d56f:efac with SMTP id 71dfb90a1353d-5ee8af6ef4bmr22545321e0c.21.1796062326379;
+        Mon, 30 Nov 2026 10:12:06 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78880604sm289690801cf.24.2026.11.30.10.12.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:12:05 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -105,94 +89,99 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-4-souravpanda@google.com> <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-In-Reply-To: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-From: Sourav Panda <souravpanda@google.com>
-Date: Mon, 30 Nov 2026 10:08:28 -0800
-X-Gm-Features: Aa3M54rOjEDqUXZo4Ytyw0SRN3fTUyxnJOc-6E01gf3JAZXQ7EIf1tg5rnEUnBQ
-Message-ID: <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com>
-Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
- implementing ->fallocate()
-To: Jan Kara <jack@suse.cz>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, iweiny@kernel.org, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 13:12:03 -0500
+Message-Id: <179606232333.412063.9827468608746549903.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, Nov 30, 2026 at 5:55=E2=80=AFAM Jan Kara <jack@suse.cz> wrote:
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
+> 
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
+> 
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
+> 
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
+> 
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
 >
-> On Mon 30-11-26 01:23:52, Sourav Panda wrote:
-> > vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> > or a block device, before it looks at f_op->fallocate.  Let a character
-> > device through when its driver implements ->fallocate().  All other
-> > character devices keep returning -ENODEV, and since no character device
-> > in the tree implements ->fallocate() today, nothing changes for existin=
-g
-> > drivers.
-> >
-> > The first user is device-dax, in a later patch, where punching a hole
-> > releases device memory.  An ioctl could do that too, but
-> > madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> > FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> > through ->fallocate() lets an allocator release part of a device-dax
-> > mapping with the madvise() call it already uses for shmem.
-> >
-> > The permission and sanity checks in vfs_fallocate() are unchanged and
-> > still run before the driver is called.
-> >
-> > Signed-off-by: Sourav Panda <souravpanda@google.com>
-> > ---
-> >  fs/open.c | 8 +++++++-
-> >  1 file changed, 7 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/fs/open.c b/fs/open.c
-> > index bb484b07390ac..0f31caf9e7597 100644
-> > --- a/fs/open.c
-> > +++ b/fs/open.c
-> > @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, lof=
-f_t offset, loff_t len)
-> >       if (S_ISDIR(inode->i_mode))
-> >               return -EISDIR;
-> >
-> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> > +     /*
-> > +      * Character devices that implement ->fallocate() (device-dax use=
-s it
-> > +      * for discard, see drivers/dax/device.c) are allowed through; al=
-l other
-> > +      * character devices keep -ENODEV.
-> > +      */
-> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> > +         !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
->
-> I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
-> we'll return EOPNOTSUPP a few conditions below. Yes, the error would chan=
-ge
-> from ENODEV to EOPNOTSUPP but I don't think that really matters and if
-> we're going to support fallocate() for char devices, then better keep it
-> consistent with e.g. block devices.
->
->                                                                 Honza
 
+Should we just blanket ignore mempolicy when spinning is not allowed?
+If another mempolicy gets added later we have moles to whack.
 
-Agreed, that is simpler!
+I think then this just becomes a slub.c-only change where we ignore
+mempolicy is spinning isn't allowed and always prefer local.
 
-I was trying to keep the errno unchanged for existing character
-devices, but being consistent with block devices makes more sense.
+That also makes the behavior consistent - no-spin = no policy.
 
-I'll switch to a plain S_ISCHR() check.
+-- 
+~Gregory
 
-Thanks for the review!
-Sourav
-
->
-> --
-> Jan Kara <jack@suse.com>
-> SUSE Labs, CR
