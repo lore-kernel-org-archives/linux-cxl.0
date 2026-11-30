@@ -1,134 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796072517;
-	b=yrFwL/6yqDtyPLG+EjBlBRBjsa33fL68u3rHJiXgBxHrau5yDzwf/+ptAj5JonY1H1z+
-	 cdjNI5dMoOO6niT+mKTUz6et+a4SvjW0RMq/NHxlNY5EkTCb6Xa9AqP+s4I0omgHhtjhV
-	 vUcumSlRI5U5dV9giyDA65tgDO1Odd3q9a1JdygRi+txmgeR436SuxuZY5pc/8XjJoF59
-	 reg6b0vRwDahPDxr4oqyI1lACb2jkPEkQWs6/6rta+KHk2NtgOdSs6prUZeWEWHCLvilS
-	 MCtVDOGpiiuS0AoNLsiE9pn5IVYFcTOMXgl5bV/Wmr6fgvYD5/7qu9p6VIaB/FbF3Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072517;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=+kT9J9QACT+TNOMPqic4/gAnuqU9zh+GrFrgUll0xYo=;
-	b=Us6jCGegBpMSxqEVSwtcoYjhIjTbfNei+7kd+nj14elw9aPiDyJiYPnR7XUcA7QLC98f
-	 bK+hrGXXiaKxhkon10zU3WwOv44RBfXe16zn5dh8p1FtGFPz61nGhpIkVTnIjLGiY/PuY
-	 JJEjUCWJsvQht3Y9dltmZlO3cPcqEPV2FDF3ctbDJBziXeTOTXCiI8/rIr/1PUcENZf8o
-	 yZmySOOXTIky2Dbq0sa/IRO659W7q50gRd+ZSgQOOuJalE8/fc01zXQINbmwo+AM6F0q+
-	 uCfuSzO4kMN0OY2FP2raiqpwc59Mmem9i5AMmbhtXSO19tkQgz7ak7c4XzKDgJAbsPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Az7BAkDz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796073102;
+	b=WX/l5ujWiWtxA3w49EnodiUQdzE7nI2Z4suiUUTOadItbTYkWcbVeYymi3fQL6072W8I
+	 ytFDGfSGX6xHfOaVcqvHFbuxENQLSj62y1PX6wj4788MEJ2I9HTKhesa8f8G/iovyKBzH
+	 +AoL6IPh1ylEV/jKNM20i9OoM3NhjVtqaT4CsOeNvSnaJaMgAUHNe/e3aMy30bZoa/XWF
+	 wi9f9Ycvrz+dlM/xA2nELCcyicJWCXojF0o9hyX1Sm0pMRcRPQc7xKb+2QnP5OvsJZq2U
+	 M5MtHz7Ht4OO9BziDbxJlRsxyub1fUivWSvX9nO88MhqMlg4xnlFg0+ovmviT/Rmg7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073102;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1fk8TyNA18nvnjoAq7/gw4/vAcGQmkMcKxyNGySpy8c=;
+	b=Fom1ydkNqN9rj+WB1srfpgUOLyolPzw2yL21SnrtBAi7soHUBxkwDQ7/bY1e17dY/y6d
+	 PtQkMAsfuRi+QDKdg4Drw+wb8fpoLcwaXsPEGgdUnhbpoM4hQ5sRcGMnW++4vObSZsVCr
+	 hGqti3Lze3J5oxxd0fOWOITvgLTLrn9/5G4xdPAL8+AqzdnMtLwgOVIIg8Hbig6f/Zbb8
+	 SZ8qp3PUIfsUeEOdEZlIuzEV5s+rsrdjtcjBbdqXMNSGHbJZweVILDtPitwKxlJnZrLEr
+	 jk6yne1MaGj8bKoqx5QbAiXJyA3XnHwLqDm+T2uukhPx2E4AWDcnuHXqGIYQqso3neA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKES1fLn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F55B606A320;
-	Mon, 30 Nov 2026 21:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F55B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E452B606A31A
+	for <linux-cxl@vger.kernel.org>; Mon, 30 Nov 2026 21:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Az7BAkDz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796072517; x=1827608517;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=+kT9J9QACT+TNOMPqic4/gAnuqU9zh+GrFrgUll0xYo=;
-  b=Az7BAkDz0g/K2FquqnfnJWL2wb20uOfnFYsb71eaQoITwn9TfkKMMhj0
-   gIrNc9sT9wntsiablr2KpRe7UMDlqtgsxi6OeWIPOsMkYdAdGLG1KvgPH
-   bCNiikp0qCiLqa3pa46J0SITRKEV1S7vPabf/UeB9wJSstz9L5sb/5p6S
-   uQSaiNWTpL3knzAQ1fOMFisPgCYpV3tnhNEIV51voM2tZiw9xQ+J2uWNz
-   qXQC5jalTwNhQiOP5IuJhsWtsKGzMb/SHeVI/aYabgPTUwmOJU9IUuUbc
-   MYG+ouAZUM2DoF3k7H11nCsRJPiA2zfMjfbbWb7d+uH4WpsBcVV99Abgp
-   g==;
-X-CSE-ConnectionGUID: GAnD28uhS7Oe71r82wOSAg==
-X-CSE-MsgGUID: sagHPFXSRj+DkJquqGIv5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4829464"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4829464"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:01:56 -0800
-X-CSE-ConnectionGUID: MpzppEDnQv6O5xTHyQnI1g==
-X-CSE-MsgGUID: UxodYp0wR1OstVucSX5zpg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13642157"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:01:56 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:01:54 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 13:01:54 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.27) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:01:53 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kqaU5dQnmC2p6/+EMYg6JGagU5iOlIn3zvnYKntbK7NBzXOYEpBAVujyHJ66bC02nCGG4Y7W0+fnAWiY0Wol4GRFhdfT4GdhFxPnoWQg19ejMG5OsOLTIc+TTo+QO4UbKydi505SOt7blxfWx+a0m9Yp253eTSl9H7yoSMvl+3/XP6X1yUjCWA6sMi5jK5KEFsjobK4QePeauvvkTrtCaBTV++W92Pis2mc70XtKVTwjZvWvsf659ShWi79exXWegqU6+uCE3DMQIPwLIDyuy8EZHil5GbCuZ3EpzqyBtIxuoQBYLRoUnpWkgumz1jx1+VFMTStNbE1HVfp2EhAvng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+kT9J9QACT+TNOMPqic4/gAnuqU9zh+GrFrgUll0xYo=;
- b=B0cwPGsQoKRkFNFQUdwrdn8zQWqpGVpo+rT72N24JCQqrqiGl1CYEBCkBggjXw621zBYbBobgYBbBpGy0d4HVQTeUftf+o1S7UGK/dP4aygq0tK8VDuRrSVC7N9nFGaLMxzOyYfv2HzC/maNupIM98g+oY0VQxhC2Twz5mdOzvhOtpX7aZTiGS8T12BrGEL3y4L6TVZGWfIKmC2sMk3xi6ajCKhzMV/suhs2PeNkNhLyQYbGjXg//IsddDP1KAJmPHx8MyTsTWli4m3Kp+ccu8gXY9oolaDGX40jS6v+m8QPSI3WQr/N0rswFJbKYUoIuaV5VzYq0D4F8iEUvuBU+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SA3PR11MB9463.namprd11.prod.outlook.com (2603:10b6:806:45e::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 21:01:50 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 21:01:50 +0000
-Date: Mon, 30 Nov 2026 13:01:40 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 10/14] cxl/extent: Enforce cross-region tag uniqueness
-Message-ID: <aw3kND2j37PJowuI@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-11-anisa.su@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKES1fLn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FABB1F00897;
+	Mon, 30 Nov 2026 21:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796073101;
+	bh=1fk8TyNA18nvnjoAq7/gw4/vAcGQmkMcKxyNGySpy8c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UKES1fLnx77e/av3XyhU2l4t+hCFseAghGzxgUK+WUYqELGcwyigaKozSvVpGdZX0
+	 I8IIwxn1q2z+L/A2bbrOxj7xdcP7mGQZMMyi/uuaTu8OcSsFUaQu9j3bYW0IJtxu3M
+	 8thO2wrNQP99mPyfIK27RhaRrVirNPRS73HmtkaTY5B+vViJ9n2U0iZsJPmluXkmAf
+	 Ss0CKEe5uLnD978PEk4eX6uQpRrzJd7W1XXZAfOe1DQiFyZeI1XdvQuGSPxDpnjyZ2
+	 SNeQw+BQ4S6FjF1jkp8hXMbEI49KkSnDmEbJ1udBeWCaFO0a/0UB3S28OcMPeVHt95
+	 wHuod5ik+QrUA==
+Message-ID: <sashiko-outbox-241977@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selftests/mm: improve memory hotplug test reliability
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rama Krishna Katta" <ramakrishna.katta@arm.com>, linux-mm@kvack.org
+Cc: "Annam Sai Manisha" <Annam.SaiManisha@arm.com>, "David Hildenbrand" <david@kernel.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Shuah Khan" <shuah@kernel.org>, linux-cxl@vger.kernel.org
+In-Reply-To: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
+References: <20261129211101.3568096-1-ramakrishna.katta@arm.com>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261104230445.66625-11-anisa.su@samsung.com>
-X-ClientProxiedBy: MW4PR03CA0311.namprd03.prod.outlook.com
- (2603:10b6:303:dd::16) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 21:11:40 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -137,229 +59,203 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SA3PR11MB9463:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4582c418-45b0-48d5-26da-08df4f25274e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|4143699003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261021121427099003|261022075727099003|261022105027099003|261021123027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: E8dQLZcp+YyC6gppN6uYpzVsaiuh2T2y2qOVTjnfHDMZ8jSiWPVurgi856ktlUbaLYp8CKn945rD2qx6OElmnOD/BNkIAgBpb8mNJVZIHXlXA2QRJ/ccZmgekus6rPD5iAUydd7yXLPIjDE8aQSv69mKhsLQ/dOsUXseVQPGgq3XEVlmRALYFoAGW5qW3Oz+4OzZwk0aGyZMgSo+65czc5UTRHPn5za6oRYxBL9jvRdpFN5peSBkJtqVWUZbiYPc+Zr+9j9EXTFYT0NA19NWzDgrCgxrxQE154z4CtRWMZXG3EvIr4HSwsrjIuwM5INdvLDQdivJUsag2yZRYHawBDlqmvl9GLM78HSviDIvbKF4AZHNYqVmLIOZPbv5F86QfQ+Did7ar8NqpTtyXf0BQejc6tpe4DSjuc0s9wR5sEdtpvGVYusRC8lzbfZtmDeRUVvnqggGpRsmqk1+kWgXnKKvDOn7Ds9cRoMFScllGU8Shpqpjm27tFFPa6pEcx77I43022JRa0pP7QN9S36LTOPJmxIsPdpNiYJHvdaM2A10l7D2iOLeoKuQ2Klgorq0Ze00dGvzAEeN2y52+vdJEEnXHhosj6fyhA9fCPPEurPUdPGTTAOvQjppfw95IXQJZ+ftBA8Uree6xMXg3SaIl139nl0x3QPZhoOHQ9tWuWQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TzFDbFg0TUd1ZkdlZ2U0a1pLZVpjZHJrQjVRaGhybkt0eHRRb3BvekM2N0dH?=
- =?utf-8?B?SVlwYWRPWldiNjN5cmRxbm95TmllcFlqWTlZL2p0dys0OUNpM0tpbmhnK0ZU?=
- =?utf-8?B?RGFlaHVoK3VlWVJYZHo4akRQSzY1NENlczdkWUhJdFRlRHhmK0gzQVQ5RjRw?=
- =?utf-8?B?U2hBOFhvWDdHclBDV3UrTDBldDJsYXMybms1QVhWbFJkbjlnVGNYN05vVytJ?=
- =?utf-8?B?ZU5BK2lDcGdqODBhYXgxTEZBYmVxQ21hczF3empVMXc3WVdPZlJEZ0tIZlF3?=
- =?utf-8?B?cW53cTVIUjdRb1ZSdEtIcXBKUzRNSExmSWxvQys1QzhvVXdiVzVtOHVnOVhP?=
- =?utf-8?B?amNHSVUzQlB0bWpEVWtMV2RLRGxjbE9TRFZmcUFvU05qWEtDeU1YamNYd1I0?=
- =?utf-8?B?cnpzUkNoeXM1NjNRTjc3V2sxQ0R6WFhCZW1iMzR3aXRqK1crSFMvbUFXWjR5?=
- =?utf-8?B?dkI1L3ZrMkpWK0dvcDB6a0hGVTkreVQzbzFBVjVDenFxUEU3WlVxelcxYk5S?=
- =?utf-8?B?Zy9qL1pPckp6MURsbDE2enhqR1Z3TlVJLzBuZjZaMnU0bk1vcjF0eHJ3RFdt?=
- =?utf-8?B?bjI3S0UvVkJBVGFSdGNjYVlIRHVQcVZMYnhGbmc5cmNldVVVc0V1ZW1CcTRr?=
- =?utf-8?B?aVJsTG9VbUMvbXBZMUVSYjd4cXVjRUozTncrV0JKaDFDV29hQ0NkSlpYZXpP?=
- =?utf-8?B?ejB6eS9Gb3BvOStndEVZSHAvQ1ozc2pxMWxVYm1TU3BpVzNzRk5YRzVmQlhp?=
- =?utf-8?B?OUIvRUxwVTd3QnVwUktCMm1ZRmVRdXJqS2FiOTRDZEQrS0tTTzc4eGRRR2du?=
- =?utf-8?B?SGd1Y3pKS1VVeFFsUkEvZjc3WUFpcGdKSEoyVUxQZ2ZxK2FwWjJtNk81MFk0?=
- =?utf-8?B?YmpxelRjZktJdkdPMk83RUwyNXhwOTlDVzZkV2k5N1JXRFBEV2VWYnphY1Nv?=
- =?utf-8?B?WkdGRE4wQ3VicGRSOHBNaHNSOUNmbXlWS2c0cklXaTR4Vy9QamJKTU1KbHFt?=
- =?utf-8?B?enlxMVlESXFIZjZuWFdmclpQUjJkSGltWGdibFZHNTE5emhSZkE3M1A1czdn?=
- =?utf-8?B?WXg5TkVpOGRhLzI2MFBicFNVVmtMR3VXWkNOSk1jRjFWemttT05Gbmd4aTk2?=
- =?utf-8?B?N0hvWjdHSnk1YTcwYXNFZndsSVpWQ2hJOVNhY01CQzdpWjBYVFhvOXZPcEdx?=
- =?utf-8?B?NEVuRWNZVC9ndFMwY2w4TEZHOGFidEJzbTMxRDYrb2hQaHE3WjdiSG9taEor?=
- =?utf-8?B?c2JWclArNWdWWmhqVU5QRTdUN1c1MjNndFlTSE8vckJZRVBwa1NxVi9xZmQ1?=
- =?utf-8?B?Qzlka2s4c1hTOXN4em5rMm9mZkt5bFdFQi82Vk9vQVlQWG53dlA4MkxFYnJ4?=
- =?utf-8?B?VDR4TTRqcmlCUTZTR1pHcldzU2hOeW5zRjdiT3hXcVhBdGtCdnMzUWhpeU9i?=
- =?utf-8?B?TER3ZE5vekhmcjFyMGFhUkhFdXlJZ05pc3FpVE9SK09pTWhDVXFOTGRjcXNN?=
- =?utf-8?B?eXZXTUtycW5kR2lITjI1UmRMMXlOT1JSNGFrYkltU2hhSFJxSCtpS3NvWitH?=
- =?utf-8?B?NnlZZmlPNUUzQTN0cTRwTHpaamlsSVBLQzdMWjJUQzd3WnlJUkNUcVZxaDV3?=
- =?utf-8?B?aDBWUHhsZWU3T2k4b2lIZXBzWS9Fc0lpaXFYc3NmOVM1WWNFTDlmWDRIRjRq?=
- =?utf-8?B?UEFxSit3NUNGZktsY1EvNXRyVjJjdEx2SG5XYTNmSmJlOWJ0djR1UEdGNUM1?=
- =?utf-8?B?dlNTOEdlclhvb0lGNDdaam94TGpaSU00QlZES2cyNjdsZHVZNEJVUHdpSllG?=
- =?utf-8?B?Nnp4dytSSTMwTU9ZYXRQTDd6U2s3dDAwUDJJYm1Pc21Tb1RLQXEzcU5rL2VI?=
- =?utf-8?B?WWtVZm9nejByN2syQzA0dlZGZTZNUUpBTkZaSzNiWUNpTXl5N1BUdkhEeVZ4?=
- =?utf-8?B?ZUpFNWVPeG5MVTJGMll4Mm5VSmVZSmViMlA3K0ppOENCdm9qdWo5WHVUUi8w?=
- =?utf-8?B?NlhTU1dVSVVMVGgzY3BuK0I5UGo2Q0tTaVoyME8rb0FkbzBTeHJzbFJ6Q0Jr?=
- =?utf-8?B?WWJpMlh5ckZzQjBreXhqcnE2Wm5Ga1U5ZTI2ckliYmJ5QjZBVTlDQy91K0Zv?=
- =?utf-8?B?RkYxOGNUZVE2SG92Wkpab01Qc1p5UGdtNEdrRHVKa2sybkdmbzEyeDhIdUJl?=
- =?utf-8?B?VVJaMUtXZG1LL3lDRVJ4NWdFc0VydFJEOW51T3VDZFViNEI2RG5VbGdPOGI1?=
- =?utf-8?B?dThBc3RFVVQxQW9iK09oSzUwWnJKaXRpMEdYakVzd1VFVUlpMDNLWlF0Z2w3?=
- =?utf-8?B?ZXFLUXZHVGNPZXJOZUd4WkhwMEl3cGR6WGdWNC9WWWdYYkREMGFJNzRuL25m?=
- =?utf-8?Q?GT5aI5VK/Y6RTyrg=3D?=
-X-Exchange-RoutingPolicyChecked: OTUuZr92OqXHkc5IaMdiaLuud7nqbN+BhxsBqjpC429dxyIHMIuJj5lJV5GkNnQVzHHH0J95ooh82V0eNUK6VWOr7QGNktMp/Qhuab4P9dpsrWOnXC2FO/jNV6it5yae51kz/fcNmcK2kl6iX31QSiNc2BVBlEBoRLs9aIOhrrFcjrgBPdENMoxlNSseHoV9m29JOrBJRKe/wC0saHHMOacmFf/fqpJUyROJudXvbGQhdHixDvFfZ8Swfa+DU09cSn72Mf8xw0GqwInFlC7KN8VEm0U/0rdnqPsoDMh15zQRzE6e9PjdxM3So3hT5IqydhDz8dWQycOLhmef+JsfJw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4582c418-45b0-48d5-26da-08df4f25274e
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:01:50.5431
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: p+FGJ0Q355xWYWkEn9l1nLhNuW6tp9uIpqaxGjGqrsgyabDHzEob9ZGo55WQflecAUrt5bjETVkQhunVHi79TNJ2PEZuFfDmLLDprSNfYtQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB9463
-X-OriginatorOrg: intel.com
 
-On Thu, Nov 05, 2026 at 08:02:34AM +0900, Anisa Su wrote:
-> A tag uuid identifies one allocation across all regions and memdevs,
-> but nothing checks a new group's tag against the allocations already
-> live on the host: cxlr_add_extent() only compares it with the chain
-> group being assembled.  The orchestrator owns tag allocation and is
-> responsible for global uniqueness, but if a firmware bug or other issue
-> causes a repeated tag, the kernel should also reject it.
-> 
-> Add a host-wide list of live tag groups with non-null uuids.  Null uuids
-> are skipped because untagged extents are not associated with a single
-> logical allocation.
-> 
-> Check the list during tag group validation and return -EEXIST if the tag
-> is already live on the host via cxl_tag_already_committed().  New tags
-> are inserted to the list via cxl_tag_register(), which inserts atomically
-> under cxl_tag_lock.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/mm: late EXIT trap registration leaks module and
+  offlined state
+- [Medium] selftests/mm: restore_memory_blocks() fails to restore
+  initial memory zone
+- [Medium] selftests/mm: find_test_memory_blocks() loop exceeds 45s
+  kselftest timeout
+- [Low] selftests/mm: unchecked online_memory_blocks() setup before
+  offline test
+--
 
-"is already live on the host via cxl_tag_already_committed()" reads as
-if the tag were live via that function.  Maybe better as ...
+commit d0716524d2006fd022c5934bf01a1bab082cc05c
+Author: Rama Krishna Katta <ramakrishna.katta@arm.com>
 
-  Reject a group during validation if its tag is already live on the
-  host.  Register a tag when its group is allocated.
+selftests/mm: improve memory hotplug test reliability
 
-snip
+This commit converts mem-on-off-test.sh to KTAP output, selects up to four
+memory blocks by attempting to offline them with a 10-second timeout,
+exercises notifier error injection and ZONE_MOVABLE onlining, and registers
+the script in TEST_PROGS.
 
-> diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> index 334a97ab583d..4a59db823af4 100644
-> --- a/drivers/cxl/core/extent.c
-> +++ b/drivers/cxl/core/extent.c
-> @@ -6,6 +6,54 @@
->  
->  #include "core.h"
->  
-> +/*
-> + * Host-wide list of live tag groups with non-null uuids: a tag uuid
-> + * identifies exactly one allocation across all regions and memdevs.
-> + * The orchestrator owns tag allocation; this rejects a repeated tag
-> + * from a firmware bug or other issue.  Untagged (null uuid) extents are
-> + * not tracked: they are not associated with a single allocation.
-> + */
-> +static DEFINE_MUTEX(cxl_tag_lock);
-> +static LIST_HEAD(cxl_tag_groups);
-> +
-> +static int cxl_tag_register(struct cxl_dc_tag_group *grp)
+> diff --git a/tools/testing/selftests/memory-hotplug/Makefile b/tools/test=
+ing/selftests/memory-hotplug/Makefile
+> index e0a625e34f400..1cda8845977d3 100644
+> --- a/tools/testing/selftests/memory-hotplug/Makefile
+> +++ b/tools/testing/selftests/memory-hotplug/Makefile
+> @@ -1,11 +1,8 @@
+>  # SPDX-License-Identifier: GPL-2.0
+> -all:
+> -
+> -include ../lib.mk
+> =20
+>  TEST_PROGS :=3D mem-on-off-test.sh
+> =20
+> -run_full_test:
+> -	@/bin/bash ./mem-on-off-test.sh -r 10 && echo "memory-hotplug selftests=
+: [PASS]" || echo "memory-hotplug selftests: [FAIL]"
+> +include ../lib.mk
+> =20
+> -clean:
+> +.PHONY: run_full_test
+> +run_full_test: run_tests
+> diff --git a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh b/=
+tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
+> index 611be86eaf3de..78e802587772e 100755
+> --- a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
+> +++ b/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
+
+[ ... ]
+
+> +offline_memory()
 > +{
-> +	struct cxl_dc_tag_group *g;
-
-Everywhere else in extent.c a struct cxl_dc_tag_group pointer is called
-@group. Can cxl_tag_register() and cxl_tag_unregister() use @group too?
-
-
-> +
-> +	if (uuid_is_null(&grp->uuid))
-> +		return 0;
-> +
-> +	guard(mutex)(&cxl_tag_lock);
-> +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
-> +		if (uuid_equal(&g->uuid, &grp->uuid))
-> +			return -EBUSY;
-> +	list_add_tail(&grp->registry_node, &cxl_tag_groups);
-> +	return 0;
-> +}
-> +
-> +static void cxl_tag_unregister(struct cxl_dc_tag_group *grp)
-> +{
-> +	if (uuid_is_null(&grp->uuid))
-> +		return;
-> +
-> +	guard(mutex)(&cxl_tag_lock);
-> +	list_del(&grp->registry_node);
-> +}
-> +
-> +bool cxl_tag_already_committed(const uuid_t *tag)
-> +{
-> +	struct cxl_dc_tag_group *g;
-> +
-> +	if (uuid_is_null(tag))
-> +		return false;
-> +
-> +	guard(mutex)(&cxl_tag_lock);
-> +	list_for_each_entry(g, &cxl_tag_groups, registry_node)
-> +		if (uuid_equal(&g->uuid, tag))
-> +			return true;
-> +	return false;
+> +	timeout --foreground 10s sh -c 'echo offline > "$1"' sh \
+> +		"$SYSFS/devices/system/memory/memory$1/state"
 > +}
 
+[ ... ]
 
-already_commited not really true. The list also holds groups still
-being assembled. Wondering if this check is needed, because 
-cxl_tag_register() arleady refuses dup tag under same lock.
-
-
+> +find_test_memory_blocks()
+> +{
+> +	local -a candidates
+> +	local cur_block path
+> +	local -n blocks=3D$1
+> +	local target
+> =20
+> +	for path in "$SYSFS"/devices/system/memory/memory[0-9]*; do
+> +		candidates+=3D("${path##*/memory}")
+> +	done
+> +	target=3D$(((${#candidates[@]} + 1) / 2))
+> +	[ "$target" -gt "$MAX_BLOCKS" ] && target=3D$MAX_BLOCKS
+> +	blocks=3D()
+> +	ktap_print_msg "Trying to offline up to $target memory block(s):"
 > +
->  static struct cxl_dc_tag_group *to_dc_tag_group(struct device *dev)
+> +	for cur_block in "${candidates[@]}"; do
+> +		[ "${#blocks[@]}" -ge "$target" ] && break
+> +		if memory_is_offline "$cur_block"; then
+> +			ktap_print_msg "$cur_block is already offline"
+> +			INITIAL_STATE[$cur_block]=3Doffline
+> +			blocks+=3D("$cur_block")
+>  		fi
+> +	done
+> +	for cur_block in "${candidates[@]}"; do
+> +		[ "${#blocks[@]}" -ge "$target" ] && break
+> +		memory_is_offline "$cur_block" && continue
+> +		memory_is_online "$cur_block" || continue
+> +		if offline_memory_blocks cur_block 0 &>/dev/null; then
+> +			ktap_print_msg "Offlining $cur_block succeeded"
+> +			INITIAL_STATE[$cur_block]=3Donline
+> +			blocks+=3D("$cur_block")
+>  		fi
+>  	done
+> +	[ "${#blocks[@]}" -gt 0 ]
+> +}
+
+[Severity: Medium]
+Can find_test_memory_blocks() exceed the default 45-second kselftest runner
+timeout when scanning online candidates?
+
+Adding mem-on-off-test.sh to TEST_PROGS without a settings file runs the
+script under kselftest's 45-second timeout, while each failed
+offline_memory() attempt in this loop can take 10 seconds if offline_pages()
+is retrying page migration on a busy block.  If five early candidates time
+out before $target blocks are collected, runner.sh kills the script with
+TIMEOUT instead of letting it complete or skip.
+
+> +restore_memory_blocks()
+> +{
+> +	local block ret=3D0
+> +	for block in "${test_memory[@]}"; do
+> +		if [ "${INITIAL_STATE[$block]}" =3D offline ]; then
+> +			memory_is_offline "$block" || offline_memory "$block" || ret=3D1
+>  		else
+> +			memory_is_online "$block" || online_memory "$block" kernel || ret=3D1
+>  		fi
+>  	done
+> +	return $ret
+> +}
+
+[Severity: Medium]
+Does restore_memory_blocks() place initially-Movable blocks into a kernel
+zone and leave blocks onlined into ZONE_MOVABLE during the test in the wrong
+zone?
+
+find_test_memory_blocks() only records "online" in INITIAL_STATE rather than
+whether the block was originally in ZONE_MOVABLE or a kernel zone.  When
+restore_memory_blocks() runs at the end of the test, online_memory "$block"
+kernel writes online_kernel, forcing blocks that were originally in
+ZONE_MOVABLE into a kernel zone where unmovable allocations can prevent
+future offlining.  Conversely, if cleanup() runs while an initially
+kernel-zone block is online in ZONE_MOVABLE, memory_is_online "$block"
+succeeds and leaves it in ZONE_MOVABLE.
+
+> +cleanup()
 >  {
->  	return container_of(dev, struct cxl_dc_tag_group, dev);
-> @@ -15,6 +63,7 @@ static void dc_tag_group_release(struct device *dev)
->  {
->  	struct cxl_dc_tag_group *group = to_dc_tag_group(dev);
->  
-> +	cxl_tag_unregister(group);
->  	xa_destroy(&group->dc_extents);
+> +	if [ -n "$NOTIFIER_ERR_INJECT_DIR" ]; then
+> +		echo 0 > "$NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_OFFLINE/error" 2>=
+/dev/null
+> +		echo 0 > "$NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_ONLINE/error" 2>/=
+dev/null
+> +		/sbin/modprobe -q -r memory-notifier-error-inject
+>  	fi
+> +	restore_memory_blocks >/dev/null 2>&1
+>  }
+> =20
+> +ktap_print_header
+> +prerequisite
+> +find_test_memory_blocks test_memory
+> +if [ "${#test_memory[@]}" -eq 0 ]; then
+> +	ktap_skip_all "unable to offline any memory"
+> +	exit "$KSFT_SKIP"
+> +fi
+> =20
+> +trap cleanup EXIT
 
+[Severity: Medium]
+Should trap cleanup EXIT be installed before prerequisite() and
+find_test_memory_blocks()?
 
-Should the tag be unregistered when the group is torn down, rather than
-when its memory is freed? Thinking about deferred release in Patch 6.
+prerequisite() loads the memory-notifier-error-inject module via
+prepare_error_inject(), and find_test_memory_blocks() offlines up to
+MAX_BLOCKS memory blocks.  If no blocks can be offlined and the script exits
+with $KSFT_SKIP, cleanup() never runs and memory-notifier-error-inject is
+left loaded; if the script is interrupted or times out during
+find_test_memory_blocks() after offlining some blocks, those blocks are left
+offline.
 
-snip
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-snip
-
-> @@ -1640,6 +1640,22 @@ static int cxl_validate_group(struct cxl_memdev_state *mds, const uuid_t *tag,
->  	struct device *dev = mds->cxlds.dev;
->  	struct cxl_extent_list_node *pos;
->  
-> +	/*
-> +	 * Cross-More-chain uniqueness.  A non-null tag seen in this group must
-> +	 * not already correspond to a committed tag group anywhere on this
-> +	 * host.  More=0 was supposed to close that allocation, and tag uuids
-> +	 * must be unique across all regions and memdevs (the orchestrator owns
-> +	 * assignment per spec).  Either constraint failing — same chain
-> +	 * redelivered, or two distinct allocations colliding on the same uuid —
-> +	 * is a firmware/orchestrator bug; reject the whole group.
-> +	 */
-> +	if (cxl_tag_already_committed(tag)) {
-> +		dev_warn_ratelimited(dev,
-> +				     "Tag %pUb: dropping group, tag already committed (firmware/orchestrator bug)\n",
-> +				     tag);
-> +		return -EEXIST;
-> +	}
-
-Does spec require a tag to be unique across all memdevs of a host?
-Where is that section? If it's not 'per spec', let's say so.
-
-
+> +if [ -n "$NOTIFIER_ERR_INJECT_DIR" ]; then
+> +	ktap_set_plan 7
+> +else
+> +	ktap_set_plan 3
+> +fi
+> +ktap_print_msg "Test scope: ${#test_memory[@]} memory block(s)"
 > +
->  	/* Sequence-number integrity */
->  	if (cxl_check_group_seq(dev, tag, group, shareable))
->  		return -EINVAL;
-> diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-> index f7d7749d704c..79f5773f8f81 100644
-> --- a/drivers/cxl/cxl.h
-> +++ b/drivers/cxl/cxl.h
-> @@ -642,6 +642,8 @@ struct cxl_dax_region {
->   *		allocations.
->   * @nr_extents: live count of dc_extents in the group; the group is freed
->   *		when the last dc_extent device is released.
-> + * @registry_node: anchor in the host-wide non-null-tag registry that
-> + *		enforces tag uuid uniqueness across all regions and memdevs.
->   */
->  struct cxl_dc_tag_group {
->  	struct device dev;
-> @@ -649,6 +651,7 @@ struct cxl_dc_tag_group {
->  	uuid_t uuid;
->  	struct xarray dc_extents;
->  	unsigned int nr_extents;
-> +	struct list_head registry_node;
->  };
->  
->  bool is_dc_extent(struct device *dev);
-> -- 
-> 2.43.0
-> 
+> +ktap_test_result "Online memory to ZONE_MOVABLE" \
+> +	online_memory_blocks test_memory movable 0
+> +ktap_test_result "Offline memory" \
+> +	offline_memory_blocks test_memory 0
+> +
+> +if [ -n "$NOTIFIER_ERR_INJECT_DIR" ]; then
+> +	online_memory_blocks test_memory movable 0
+> +	echo $ERR_INJECT_ERRNO > "$NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_OF=
+FLINE/error"
+> +	ktap_test_result "Offline memory with error injection" \
+> +		offline_memory_blocks test_memory 1
+
+[Severity: Low]
+What happens if the setup call to online_memory_blocks test_memory movable 0
+fails before "Offline memory with error injection"?
+
+Its return value is not checked, so any block that failed to re-online stays
+offline when offline_memory_blocks test_memory 1 runs; writing offline to an
+already-offline block fails with -EINVAL without exercising the
+MEM_GOING_OFFLINE notifier, and offline_memory_blocks() then fails with the
+misleading message "Memory block $block was offlined unexpectedly".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129211101.3568=
+096-1-ramakrishna.katta@arm.com?part=3D1
