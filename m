@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137364;
-	b=m1Hoqbf2R822cFZZzSeqwmb+Afs3lPGW9+ZDAe35DgizgZshjpUye2PapiYOjWxi9j0f
-	 1VGjaVfG1ILP2RZH1HnpMaCw9O98Sf5UREtEcz55zJcbLvQRPWK0S0vXQBb8Y1t2i5W/b
-	 r7dWXzWR54UjxUGFRnDApaA0Kz1ocUXHf5qTk9RQCrVqQnDri4+OCr/6KgY1gfbxt7+0N
-	 8jASy3pRWkxVVK526SiEjc2JdEUp/gpkg6tqsNJqkgnpLEGwuQEY1+pIVjRJnkZVIdS6F
-	 2L4H7enu+rmGmKdmTlD0ASRbsqZ6bBmFqBmYofgoXRrtr5iSMdAUm1dLVAZ0dUEppqw==
+	t=1796142164;
+	b=MAeHy5E42OHHvY+9Gzj3F7k93On8RtI4FFy2/uQRK4gzR6UQvjLZVTMF8R1K+ZluWPT4
+	 mfo4j0GwhQ6J9fPxhcBU2TnZ51Tg6CIdr94TuuOo0YX2soAAtS5X7kveNqFKlRjf+PlfH
+	 18ueM9eUvYSn0KR61jp7Cfsml5jzwGTrn7KzXtip37Y0OTnQ/4zg5cV2rdvIUWIAyUAyc
+	 iOedhB9M2YnJZhlcqH6O91wsXtUcb/+2+zUG7lkg76QYuGdah1KczESbdVQyuEy9IzIQU
+	 vjTaNvQ/WXQY71wZj5doGs467GIfR88wvJQdJ6IAuyhAt0fciSw69Uwa8ShuXvLlMwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137364;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kXqbP50joKJkWO54mkIrnMHZuZhGJR8/vCZYWuEml1s=;
-	b=E70M1EdSrEUSOKlxTgWTIm3OZFw8OJSX1NHmj5gzinwcHphCet9TmSrPLzZ5iVFZ83zC
-	 z30Gh4YxJ+OKswcCqjmUYvtkHJZnokd1ZlDQjkKQTieghYYKfa053QN2cUf1sfGfrNnEJ
-	 Xy99DOOfMDWHp9rL/KjKx6fSGt2MXsaPbmwYtdsXwG4kZzAUQm5QchGkO88e2B+gP7sGU
-	 s0+kWG43W+ZAaouLUixey34IcEIcmAbwITSzWEhgE+Go7hBhCKLKZfPnGCdpTYKgjmXsX
-	 riK7Bl1Gt3kDYIpu/AD4nHHZ6H8GIF3uy26pIq58CG1cE9rAZTcyhOj6U0SUmW0ff5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142164;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WGP110k2qT1UB+m8KMr45nMS1foOLjD5YrgwntYmoto=;
+	b=ZELnPmj68Iiel1G0e5vjy7alJi9bdAKSfJ2NA3RdGNz2T5/flWzpw2xWNfWeOiuRfJQ/
+	 ZfwMY6PyMYOYE0hCPzC+rQTnLHJTq68Raj+556BhkRKPaJbfDoKwjgvZ/7NImqrppjwcl
+	 ddwC/hWGA6kUbmnZcz0Mj/AbtEg29aTQdSFdre5VsV7mvuh1OriABSEaigNfL4Gu6boRr
+	 sM7MHhQewEY3V+tOjjHBaRfhQJeC2gTYyiM66O+/ixB7YROjSgkO/bE9rPX5CI1BVhuEX
+	 1A4O+nMv4SNBY9VMI3mkEDWOh5YzF8+T36y1loj1Hxo72hBeAJ/X+6s2kHjWORLcNsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaUZOcQp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TaSQ3Pux;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA36606A338;
-	Tue,  1 Dec 2026 15:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE10606A69C;
+	Tue,  1 Dec 2026 16:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE10606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaUZOcQp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9E81F00919;
-	Tue,  1 Dec 2026 15:02:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137364;
-	bh=kXqbP50joKJkWO54mkIrnMHZuZhGJR8/vCZYWuEml1s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AaUZOcQptcyDzYhi4vtS9+osX1mW+8YZ0bkTdN3xhN/+eeVT7y3X4tCpELqK1H7RP
-	 7aXNVyXQ4PkU9UOhRxnNyT/SUl6dOti13QLt+OhRSgk2Sfx8fbpZEUwHjqKhLeJXKr
-	 d1uvvz4/zGW8xl5xm3SyqYSKGIz/Kqg3T710+nn7los3xdvLjWa2PRp8+vuQsaBYmc
-	 AQrA5U+UlVL1CUN8j1BFgyvM9sbWBeXvLmPQK2HObMscmlUhhFxEpVHCJ8rmgesaCA
-	 UiJ+qonszDzE+w7/UhjQOmW1T3OlgX08PafEi+nzkEznBvuZW3CjbBSlgzSZbF0B27
-	 QJIgYlKTfejFQ==
-Message-ID: <a35ea282-556b-48e2-beda-ada55d6ff4d1@kernel.org>
-Date: Tue, 1 Dec 2026 16:02:23 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TaSQ3Pux
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796142163; x=1827678163;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=WGP110k2qT1UB+m8KMr45nMS1foOLjD5YrgwntYmoto=;
+  b=TaSQ3Puxatdtx1XrlKd9qp3QN16nm+3xlBJWax6xsB9wDPm6T/I+fI2M
+   WgFgIPdvVyiePNbc4ZcdLJSuJtceOI6/RAksmpOU87SN26HvHBFliXsCz
+   NdBbR4D6v0fET9GMKfeUUt79/HXPCfKWPlzhjbdhDCJYOOYkh9poq3lTK
+   yLLwl1DmAd/eQfwbaOAO6c78v9wqEcaNbx7RMw3j3/xJywdvB/dtD6YtC
+   YyHe3tciqv/66ne4lHtXWA/o3NPV46WX4Zt9WKxYhcB/PMJY3fLM/slo0
+   fjiAeZrjiEn7IRFiK7AIDE8uAPNJYyQhaLDCSGvMM/6GYBiSazBd5OaXO
+   A==;
+X-CSE-ConnectionGUID: IGKiq3GbShiZwqmUuuYMWQ==
+X-CSE-MsgGUID: y3ydqw+NQ8yF4IVxbnCTUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4912789"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4912789"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:21:39 -0800
+X-CSE-ConnectionGUID: deNWLigvSfO3/xpOvU0i3A==
+X-CSE-MsgGUID: 7bDIBbT5QxeHnsgkw7StEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13769580"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.111.29]) ([10.125.111.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:21:38 -0800
+Message-ID: <fccda263-0e5f-42b2-8b62-f6ef2fc1b639@intel.com>
+Date: Tue, 1 Dec 2026 09:21:37 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,131 +73,58 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
- <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
- <179613360848.412063.4518613320510841501.b4-reply@b4>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH] dax/bus: Fix size_store() error path locking
+To: Bart Van Assche <bvanassche@acm.org>,
+ Vishal Verma <vishal.l.verma@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>
+Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Dan Williams <dan.j.williams@intel.com>
+References: <1c8cdb292623bfb846b1b8c7256a1002f7eedd6b.1795994997.git.bvanassche@acm.org>
+From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <179613360848.412063.4518613320510841501.b4-reply@b4>
+In-Reply-To: <1c8cdb292623bfb846b1b8c7256a1002f7eedd6b.1795994997.git.bvanassche@acm.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 15:00, Gregory Price (Meta) wrote:
-> On 2026-12-01 12:58 +0100, David Hildenbrand (Arm) wrote:
->> On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
->>> Gregory Price (Meta) wrote:
->>>
->>> I think it's fine. kmalloc_nolock() are usually bpf allocations from
->>> tracepoints/probes that do their own thing not related to the main code
->>> and its policies. Preferring local makes more sense for them anyway? And
->>> if they get remote allocations, the bpf programs will just be a bit slower?
->>
->> Cool, could one of you take care of handling this in slab code then? Would be
->> appreciated :)
->>
+
+
+On 11/29/26 4:29 PM, Bart Van Assche wrote:
+> If down_write_killable(&dax_dev_rwsem) fails, size_store() jumps to the
+> err_dev label and calls up_write(&dax_dev_rwsem) on a rwsem it does not
+> hold. Jump to err_region instead such that only dax_region_rwsem is
+> released on that error path. This locking bug was detected by the Clang
+> thread-safety analyzer.
 > 
-> still recombobulating from the holiday, but yeah I can.  Vlastimil let
-> me know if you've already poked at it.
+> Cc: Dan Williams <dan.j.williams@intel.com>
+> Cc: Vishal Verma <vishal.l.verma@intel.com>
+> Cc: Dave Jiang <dave.jiang@intel.com>
+> Cc: Alison Schofield <alison.schofield@intel.com>
+> Cc: nvdimm@lists.linux.dev
+> Cc: linux-cxl@vger.kernel.org
+> Fixes: c05ae9d85b47 ("dax/bus.c: replace driver-core lock usage by a local rwsem")
+> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 
-Thanks, so I'll drop this one from my todo list!
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 
--- 
-Cheers,
+> ---
+>  drivers/dax/bus.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
+> index e40c25401cf0..fc83be5d6663 100644
+> --- a/drivers/dax/bus.c
+> +++ b/drivers/dax/bus.c
+> @@ -1129,11 +1129,10 @@ static ssize_t size_store(struct device *dev, struct device_attribute *attr,
+>  	}
+>  	rc = down_write_killable(&dax_dev_rwsem);
+>  	if (rc)
+> -		goto err_dev;
+> +		goto err_region;
+>  
+>  	rc = dev_dax_resize(dax_region, dev_dax, val);
+>  
+> -err_dev:
+>  	up_write(&dax_dev_rwsem);
+>  err_region:
+>  	up_write(&dax_region_rwsem);
 
-David
