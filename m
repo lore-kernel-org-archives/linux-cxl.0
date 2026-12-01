@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118326;
-	b=iLYBh0K/dwvhzEcdEG6aha+cO5ki36ne/0bNC0X4gpclcdaZJKgpfkJmpKauhTgd9J0T
-	 LqhyUBkqPQFqeJIAco1kOJiycSfXPOZtxFr152huvgKGMd2A+wxArIWhL2ERA2xyKSW80
-	 AUvBExa+8ls01GbjYahUFCc1BziVvI0MSltFHXCNALRsiDnNQgbsxbf3OV2sCaeI7kQpf
-	 +TjtOTu7PwhtU/c1l7/sIXEdWB3ozi0NlFDh1IlTfhLQ8w9I5fIMRSlLAcogyv2m4u1F6
-	 kP2JQcZ4AbDoWHB9YaJDH8jqOmBJon7uTeky5ts37wz+kxc5gyIA3KR7kuLBfkcFtdw==
+	t=1796118693;
+	b=csTLYcO8F8/iTwf6C0cEIjheU6x3RdcJEiqxwbTDG4iJT3SfySUv6cGQH3s1c90YpFkW
+	 qttchyzkg84S5VBd0+eisMfW5BQrvFx15EipuaGpM+9MN/3v4BIcQKarw7PqGsIG/GPIJ
+	 YMGxCQOHfhwu4gzos0y37WHYVByXgo3XWzL+cWiL4GXsfF0KA6WvROm9JbKwSZ1e9hpbl
+	 XZ3X9ZeUjt9VuLy6uTCywlgQ+1h85FlPQyHrkR17a7kdsEpHFFHaG0TvPXlfCT8KDgIGA
+	 WU8aqfd4WwHeWuK9NQ/nSh31NcTRahLO35aA9bfTSSHU4LXjopJmeipyCuXdkOmkmRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118693;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=pcrNQ9VNiiwrgR1w8iZLkwS34Vpe0w7okEY3QQxIL3A=;
-	b=HibEGYvaeCLzsaHMQBXQsU5yjn2YR9fDFDqXSkusYKqRsvorWqAutTlu/zZnXGepycQ0
-	 vYHpbytdxVFXHuI2QhIHTfvjr8PrLuHEA4AKKb/VfYvzbwJqPy/GgGz9PCO/06m/cGY6M
-	 UyxP982POdxJkmb0xLCN1giuxkKiVnXWav07nG4Wcj0usMaMIyf+M3n+eOKlvCyHVk8gA
-	 2EHyElihMn5/Wxy8rhU0easxd8woBUWhtnzTteEqon9EQ7OEXEJYcIffgjmIwy8vxjean
-	 wMJo/t336KEggYLEwnLTA4XGvZkybOEv+RRVbvkLVvL789K9RTvnkof5qc2sN00W37Q==
+	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
+	b=iRjUymqYJDkkj2qIO18SUn4hwLgrBoovpM2i+GSpo+m0bgDUU/3fwrNbahtdKffUc/uv
+	 2CoKEHSzMcC3Vb/h+eAVluOGf9Lqm9HQ4ujka3f/W77uCsScXmYQK3psqVRmmqQzkc2BZ
+	 djx2s4obLS0BdSXil3FME7Q3LK34pZAbDu0nYGCNNzQV/WxF4L/sCHhMkVgtB6x9/3Qjg
+	 lTzORu1IhORzd5s22y987ObNxzb1uaxzdiys8JZLcaKyEeOgz8eJLvrZX59zH/upt4kSk
+	 fphRRHEieIbYz+6/nC2gYfQ5DQr8cNLMZo3Y4yeI6XF54BzW3k5RK0B3Uv2l7t/Njdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VT7ODo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F26606A337;
-	Tue,  1 Dec 2026 09:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F3C606A682;
+	Tue,  1 Dec 2026 09:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VT7ODo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559D11F00923;
-	Tue,  1 Dec 2026 09:45:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9A51F0089B;
+	Tue,  1 Dec 2026 09:51:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118325;
-	bh=pcrNQ9VNiiwrgR1w8iZLkwS34Vpe0w7okEY3QQxIL3A=;
+	s=k20260515; t=1796118692;
+	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=H7VT7ODo7HkUUYcwdrMO6OCOg7FeGKbdI5rrbZDm3SkJrrveRIPZvpV2BcAuspyxo
-	 tLdc3HMGc7UVl1ZkcYIhO9HAw2R6okcd/Tf708+OIyj50tWnMgqzGVg2+U74+4Q7ht
-	 BteMOFu9G8QgyerfrdywFtrF1olY9j9zutzSQ9KC7BBYDgfU5BxOM2Mf1THcY6YYeK
-	 Xr0Y4F5rft21NH71n6at09XM43QRQ2i69Hl/kIZvB2KZ6RfousXgiDqyUPhJzvInN8
-	 e/9Efxl21kN/7o3d77pWUQGNr/SnE61baUFBGTGvc/F2xMUxgPY+q2wXWCM7mdBnnW
-	 ZVSJ543fOBIwQ==
-Message-ID: <064c5db3-149f-4bc1-af9d-79445f3b623e@kernel.org>
-Date: Tue, 1 Dec 2026 10:45:02 +0100
+	b=DBDjd9q8TV7pisNU4sndR++2xvSzPkOJB8X0lnwFOQg5x5PllTv01L3hwK0OXQqNX
+	 0pfkZWTti116Q8bdf+no/TNPy6U9EwuwK0EnRuDV4zjHVd9grl2YZKhOwWEMHpV5uk
+	 NYIFF8bfjiVRHlH4l7ZP2JQynNtrZTqs5tNTzt+Fttk3u7ykZ4uMA7srImCiN/dVfT
+	 DMKFHh02hYQpFZJGXaSrqf2T+xAywFdPolAAcgiFUsHz0ZcjbmhPhDtKqq4WTsEqrJ
+	 TB5KVhgZEl80FN8FlZOc/U7PaUk+YUD1CrtXCCMC0hggtPupBnrq0nnetZjlro6jfV
+	 bWCm1EEN5sH5A==
+Message-ID: <5986c841-239c-442c-a53a-e6852b196d5c@kernel.org>
+Date: Tue, 1 Dec 2026 10:51:10 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
- punch
+Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
 To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -102,8 +101,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
- <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+ <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+ <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -150,38 +149,26 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+In-Reply-To: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 20:47, Jose A. Perez de Azpillaga wrote:
+On 11/29/26 21:16, Jose A. Perez de Azpillaga wrote:
 > On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
->> While punching a shmem/tmpfs hole, regular page faults in the range wait
->> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
->> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
->> repeatedly walk the file's VMAs to unmap these pages, while holding
->> i_rwsem.
->>
->> Consequently, punching a hole can become very slow if userfaultfd keeps
->> filling the range, blocking other writers. Any user that can read the
->> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
->>
->> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
->> return -EAGAIN when faults in the range are blocked, so user space can
->> retry, instead of waiting in the uffd code.
+>> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+>> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
+>> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+>> TASK_UNINTERRUPTIBLE.
 >>
 > 
-> the -EAGAIN approach looks good to me.
-> 
-> [snip]
-> 
->> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
->> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
-> 
-> to me this reads weird. I would drop the pin scan part, since only the
-> hole punch sets ->waitq.
+> maybe is worth mentioning that the hang also needs the range registered
+> with MISSING, IMHO.
 
-Agreed, I guess I'll just drop the comment entirely :)
+Yeah, that's a good point.
+
+We can only trigger a read-fault, so UFFDIO_WRITEPROTECT alone is not sufficient.
+
+I'll add that detail, thanks!
 
 -- 
 Cheers,
