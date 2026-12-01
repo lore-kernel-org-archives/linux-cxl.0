@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117976;
-	b=HLlHMUtYz58zz52k0EopUcYdsCYltVVhJhnIZfjSaRAyK/mLglMXvbjb5oPT0enSePbq
-	 GcSs1uig0uzC3kDdsnd2SHdupb86i9isUBjl4pQim7NB5wPKsmjVUeO4UPdeolUfrNtG+
-	 5XypYFOO1i11bHHG8CR/23oj32bSP0EKv+InOAm2E8PlvuD0yp0NVXZkjFQmKVAvgEhi2
-	 hPB/Pubc6pgHmoVBzkwpT+6Bt1Qj7jEvEs7dKDVw3nVB11fzEcXCnaEcSisCoRZ4I4uBm
-	 29YqAEd6k2sPwf6Ju96LYK2fIqntUQWETnuclVBwhPsS3UUfzPDALrU5bjnhoZ6GWTw==
+	t=1796118040;
+	b=SKlQcm2R3KDoZgnt/+TfMsacXFkUXM0wbiTZWqyRuad6C+8X9HxNvvb3U2GDHZEx/Tcc
+	 Gas1RNC69//oU/H0rP9j+avRqFpRFlsyWOq27eT41DmlGBEDkAhjVe5k72M65KrOXMGod
+	 wLPJfSYwkoHt0S3w0aWyct/xKE/VLz0xOGscVGV+NQBWPvKJ16e1DIIrT4r0vhHj3RTQo
+	 dI8yHFEKMPaJmXq15hJ+ETZujYAB0Qwjyc5bU/CXIxT5xxO1lPcVz5Q33HDHrXj/gPWy3
+	 VMGEj8q/pjqMKjFVUmlURRpXOYHUvSZ7A1d6F5KtU629INU3s0vgnekC+PuFgl7H5GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118040;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=jlNYt3hUdx7mwFH5lM7NHOnqV0IFrK0oJomqLg3Pj/g=;
-	b=bKD02nKAdAanmYvVB30lyrx65RxUGlQhMpKuG1uPy52UJ6hvCvOF9oh6phZpRAIzmGry
-	 4GjazNR1KsKWPqqjpfqWG6JO2GNx3U2ulaP56D90Lon6c1WgkkynyQsRhSWvQ/T1ukWhh
-	 c/vS/ooYGsTgt/FZL8rhiM+HBH+6292R8SJrsqizimv0iim181Sjbom7NkFuG85pHtDUm
-	 lMEGDCefSa2X829qWk2L4ZUu7+vpqEtS+WGcTa8q8clEpvlor1Q0feTkLKiAax7I3cCln
-	 0smZ0vmYQUDmzH+B13LnfoRLJSDQiseAFJjjuO+VVUheitleCFVqL+b5WkXkDUE2RmA==
+	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
+	b=hI8mB9/k2aNlhrDJ+bfDg1N9eH6w7iSYiI0Eh8krTrhDK6uRkkcQmLE/88sexnqJtPVw
+	 TJtXrg+RBDqFFkJdYMqlSs9CUd/Eehh7Y1JNDzFZjB2fbIlJ0ozGYiuQNV5xSMiJfjGSR
+	 HQG98tYlScvlIBvGsei0KqXWsBZEFBvu80wvldazoVoMcajXcYc4QxAt2rTBJ/6w/H8wu
+	 rx81i7CxeOZw4JM4YkypJth1vK6Ocki4MWxNEUPSpjBj2jye/p8gmAt65dCA5Wv4x0hQu
+	 Is/+owDeh089QpQ3KKfSmbyVeGZS0xb6yJRQ6gq4Lqbr1r47bKpMIluwNuZEq2tSrPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkh0WKgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B409B606A31A;
-	Tue,  1 Dec 2026 09:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1657B606A31A;
+	Tue,  1 Dec 2026 09:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkh0WKgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198011F00898;
-	Tue,  1 Dec 2026 09:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BD71F000C1;
+	Tue,  1 Dec 2026 09:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117976;
-	bh=jlNYt3hUdx7mwFH5lM7NHOnqV0IFrK0oJomqLg3Pj/g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mkh0WKgTyvr7PyB99mIbnuDf63mnHhtIP23hKUM9JE73ador6gyKlZOGfVr7+zcUQ
-	 9we2v3yr3DrtxklAEwV2uBLQvR6kOE4D+4LWyPSmvflvw85s1Xmy8qMHD0pI8I4wh6
-	 S17rH1wmDNRCNPJZSdUTSEI6hhQbQKZ/LLI4yWbkybfHzT8Rzwue0FyZjHSajrKPIM
-	 zjR1XtQKEEVR4M6WyCS5ObO/MDvaZ5ea3emSC+2kA9Lmvm+owajpCJo551D87Yx4/1
-	 oC1F8KzM0H9ZAeKRZbMxhbKfzZj1Y99HeCxoze2eihh82yPltVEKbme0zAldwsvWzo
-	 ps/Kq0YoSdK2A==
-Message-ID: <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
-Date: Tue, 1 Dec 2026 10:39:10 +0100
+	s=k20260515; t=1796118039;
+	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=oYQkjzm7DlMsefzHF/DDR8OkHiQWckyft0AgcvBhpjjw3cSgqBLx9U/UUgyzcX5H1
+	 rLhiCkpt6IfjqAtq7mThwV8lARwy/WZmvJkC2EoemWWu2C+mDHn99IFtIRw/61HDNW
+	 6KBSopqa3mclS5bqelfP29XM/mkyfauWI1pave3gGi0K4VRPxvghb8PdasQFeynE2O
+	 gF4uUudpecIiL1SJk0Qi/Vim8WrHfJbGZBgvCgQ3wFQh14erqgq9B2ED/9UKGO+i3R
+	 5HLFaBJ+q2H7QpC+aZPwv3eachX+zKSXmucl4jXZ7fAumEQxdjcPTPNON15jNRvEzr
+	 08prowlKvMmuA==
+Message-ID: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
+Date: Tue, 1 Dec 2026 10:40:17 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,8 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
  kmalloc_nolock()
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
+To: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
  Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
@@ -79,10 +78,10 @@ Cc: Hugh Dickins <hughd@google.com>,
  John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
  <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
  Ying Huang <ying.huang@linux.alibaba.com>,
  Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
@@ -102,7 +101,7 @@ Cc: Hugh Dickins <hughd@google.com>,
  Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
  <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,12 +148,12 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179606232333.412063.9827468608746549903.b4-reply@b4>
+In-Reply-To: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 19:12, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+On 11/30/26 16:55, Joshua Hahn wrote:
+> On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
 >> kmalloc_nolock() must not wait for locks, including seqlocks.
 >> get_from_any_partial() therefore skips read_mems_allowed_begin() if
 >> spinning is not allowed.
@@ -178,20 +177,15 @@ On 11/30/26 19:12, Gregory Price (Meta) wrote:
 >> While not perfect, it shouldn't matter in practice, is in line with
 >> !in_task() handling, and slab interleaving is best-effort either way,
 >> unless slab_strict_numa is set.
->>
 > 
-> Should we just blanket ignore mempolicy when spinning is not allowed?
-> If another mempolicy gets added later we have moles to whack.
+> In general this one looks good to me but I just want to note that below,
+> we turn the strict slab_strict_numa into a best-effort case when
+> spinning is not allowed. Maybe something that is worth documenting?
 
-Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> 
-> I think then this just becomes a slub.c-only change where we ignore
-> mempolicy is spinning isn't allowed and always prefer local.
-> 
-> That also makes the behavior consistent - no-spin = no policy.
+Yes, probably, what would be the best place?
 
-I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-this?
+Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
+entirely.
 
 -- 
 Cheers,
