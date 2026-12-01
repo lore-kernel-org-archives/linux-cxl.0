@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118693;
-	b=csTLYcO8F8/iTwf6C0cEIjheU6x3RdcJEiqxwbTDG4iJT3SfySUv6cGQH3s1c90YpFkW
-	 qttchyzkg84S5VBd0+eisMfW5BQrvFx15EipuaGpM+9MN/3v4BIcQKarw7PqGsIG/GPIJ
-	 YMGxCQOHfhwu4gzos0y37WHYVByXgo3XWzL+cWiL4GXsfF0KA6WvROm9JbKwSZ1e9hpbl
-	 XZ3X9ZeUjt9VuLy6uTCywlgQ+1h85FlPQyHrkR17a7kdsEpHFFHaG0TvPXlfCT8KDgIGA
-	 WU8aqfd4WwHeWuK9NQ/nSh31NcTRahLO35aA9bfTSSHU4LXjopJmeipyCuXdkOmkmRQ==
+	t=1796118903;
+	b=I0ibvT65V0gI1BWFLZws3PQybzBlCdy4HHygnm1RvkrPTDvYlbtw62HWcuC4280Fh/jv
+	 xX5Mt4brJcimhdb7FEmgODwUR7leMUBNqNxxrQKO95XHBkpFfa4P8tLf3U8eZVYQSlfw7
+	 sRerFaQ6dR/xME7Z/7b34490MxR0eF6QqmiMyMlemZ3m5I9EXwlQtGBv8lsSS2AxRRNOf
+	 RDjsgyHYu91NEs8zQXtSJohSrcQSEWYFN2af0CZebRahBWBnWUMu8L85L7rH2pGJQMZ7h
+	 EgeHYUSGMUBwF3EhUmTEv+lRAd6Q3Bcv75xFa/MHslOeW8I201nlliqlbZ3k70ncKfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118903;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
-	b=iRjUymqYJDkkj2qIO18SUn4hwLgrBoovpM2i+GSpo+m0bgDUU/3fwrNbahtdKffUc/uv
-	 2CoKEHSzMcC3Vb/h+eAVluOGf9Lqm9HQ4ujka3f/W77uCsScXmYQK3psqVRmmqQzkc2BZ
-	 djx2s4obLS0BdSXil3FME7Q3LK34pZAbDu0nYGCNNzQV/WxF4L/sCHhMkVgtB6x9/3Qjg
-	 lTzORu1IhORzd5s22y987ObNxzb1uaxzdiys8JZLcaKyEeOgz8eJLvrZX59zH/upt4kSk
-	 fphRRHEieIbYz+6/nC2gYfQ5DQr8cNLMZo3Y4yeI6XF54BzW3k5RK0B3Uv2l7t/Njdg==
+	bh=b4R7TgnN5CKx9x8KepkfP4K+tfNfw0n9igJ5ghLsqVM=;
+	b=uqRstucFY6dcoxyKdW6p4B8Tp8ZjxikGxcm+/Y5dzXBg/T+Vn4Q6lAbo8F08X+jpUSx7
+	 dsOUZwzPmpXmX6+6StK7mdQdbmESMl3EpbX/vYbeZnVf71i2m3/Y6vzZ+Ylos+dglqLUR
+	 wB7+SkQb0AgKxj44t5KlVwe5zD/5yL/ZgLC/GuEAgWhTzuw/ElVKuKQTv9dqPQSFDb3Wb
+	 vgaIdc+5TzihoBKgsCEQ8nf11tZ3befQM/SA0UxzJkhbPbDZwd1/OV822KuN9IHNSDFF3
+	 0G0jEkhAuVFxFPD30QOMvIX04IliHnouJQdMWXoUXq9rMdkfHFi9zGAMQ78Fum5n3Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exp76Uqx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F3C606A682;
-	Tue,  1 Dec 2026 09:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6D8606A690;
+	Tue,  1 Dec 2026 09:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9A51F0089B;
-	Tue,  1 Dec 2026 09:51:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exp76Uqx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA64C1F000C1;
+	Tue,  1 Dec 2026 09:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118692;
-	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
+	s=k20260515; t=1796118903;
+	bh=b4R7TgnN5CKx9x8KepkfP4K+tfNfw0n9igJ5ghLsqVM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DBDjd9q8TV7pisNU4sndR++2xvSzPkOJB8X0lnwFOQg5x5PllTv01L3hwK0OXQqNX
-	 0pfkZWTti116Q8bdf+no/TNPy6U9EwuwK0EnRuDV4zjHVd9grl2YZKhOwWEMHpV5uk
-	 NYIFF8bfjiVRHlH4l7ZP2JQynNtrZTqs5tNTzt+Fttk3u7ykZ4uMA7srImCiN/dVfT
-	 DMKFHh02hYQpFZJGXaSrqf2T+xAywFdPolAAcgiFUsHz0ZcjbmhPhDtKqq4WTsEqrJ
-	 TB5KVhgZEl80FN8FlZOc/U7PaUk+YUD1CrtXCCMC0hggtPupBnrq0nnetZjlro6jfV
-	 bWCm1EEN5sH5A==
-Message-ID: <5986c841-239c-442c-a53a-e6852b196d5c@kernel.org>
-Date: Tue, 1 Dec 2026 10:51:10 +0100
+	b=Exp76UqxWDO2V1ZHLIbCQCQpp632f5ImNTTBMblgSYGMntaR3wdCNhByUUDXuEGFK
+	 5WmXH+mcNnqDyqhgL7B4uT+0d1w6wuldAewX3mbe2WxSxOi6FdoEMhjHrEXyjCAfK6
+	 bXH79bcm6H7NvxB3TylP/zvJpAy1/w8hKDNxUzljMWlvbgzuO7Pd4BpG9m87KvoUnx
+	 lHPk8uI0O5XN2Vl2AmYCSIki0MTziJQwX8snXKAe6qsfWH6T6+BzQrb1fjajEgMzBq
+	 DlCwqPKE42z3RMRn0cPu1XgVXJQo5OkgYppgSWdNb0e2MbmU4V7yG4rgsqO1Q70hzW
+	 ifelfVHZ4QvHg==
+Message-ID: <fcaeaf27-b0b8-437b-a7e9-dcb31c37be63@kernel.org>
+Date: Tue, 1 Dec 2026 10:54:36 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,7 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
+Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
+ arch restricts PFNs
 To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -101,8 +102,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
- <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+ <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+ <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,26 +150,74 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+In-Reply-To: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 21:16, Jose A. Perez de Azpillaga wrote:
+On 11/29/26 21:41, Jose A. Perez de Azpillaga wrote:
 > On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
->> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
->> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
->> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
->> TASK_UNINTERRUPTIBLE.
+>> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
+>> entries, for example during mprotect(). The invalidated entry is not
+>> present, but still contains the PFN.
 >>
+>> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
+>> PFN at or above l1tf_pfn_limit() points into the lower half of the
+>> physical address space, where RAM might be. That's why
+>> pfn_modify_allowed() forbids such entries for unprivileged users. But
+>> we never check it when mapping huge PFN entries.
+>>
+>> This was not a problem as long as only DAX used huge PFN mappings,
+>> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
+>> be at or above the limit, with huge entries.
+>>
+>> Consequently, an unprivileged user with access to such a BAR can make us
+>> temporarily create not-present entries that point at RAM, which is what
+>> the L1TF mitigation is supposed to prevent.
+>>
+>> Let's fix it by not mapping huge PFN entries at all in
+>> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
+>> restricts PFN modifications, and fall back to PTEs instead. We clear
+>> PTEs instead of invalidating them when modifying them, and mprotect()
+>> already checks for PROT_NONE PTEs.
+>>
+>> This only affects old CPUs that suffer from L1TF; not worth optimizing
+>> for.
+>>
+>> This has low urgency, as it requires a CPU affected by L1TF and access
+>> to a vfio-pci device.
+>>
+>> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>>  mm/huge_memory.c | 14 ++++++++++++++
+>>  1 file changed, 14 insertions(+)
+>>
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index 0b4834f843c73..38b16333d3987 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
+>>  	if (unlikely(is_huge_zero_pfn(pfn)))
+>>  		return VM_FAULT_SIGBUS;
+>>  
+>> +	/*
+>> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
+>> +	 * them later.
+>> +	 */
+>> +	if (arch_has_pfn_modify_check())
+>> +		return VM_FAULT_FALLBACK;
 > 
-> maybe is worth mentioning that the hang also needs the range registered
-> with MISSING, IMHO.
+> if I'm not wrong, that only checks the CPU, not the PFN, so
+> drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
 
-Yeah, that's a good point.
+I'd say, people running on these old buggy CPUs should have other problems than
+benefiting from huge PMD/PUD entries for somne odd things.
 
-We can only trigger a read-fault, so UFFDIO_WRITEPROTECT alone is not sufficient.
+Not interested in adding more hacks to core-mm to make that work. :)
 
-I'll add that detail, thanks!
+Long story short: I thing this is just fone.
 
 -- 
 Cheers,
