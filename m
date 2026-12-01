@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118188;
-	b=mh1cpQvGpLSfAkBdegti4AjeSo04AoOCELAKItP9YrH90R/If87inhH9NmLcPbOyZawu
-	 AvImPvvsQ/M+2MPkMBQC2LaY+FL4CBJDJDs0oWMPs0wqnb6raIcd2RaPlUXRy0JKc3MmV
-	 /b7ONodaSqvYrE6j0mgTGInb/D+9/os47tgX0qciUlstS+doyUr5RRYLQ9iOpQHTspW7q
-	 xem5qlv1ESM3jKgFySbjcKXzKqSD3stcFoeh6ivPMcqHr92Sd4GxDTerpxnnv0FqYiMWd
-	 7XD1cXr++7zHFukUZVTylfegMz9VewPLEgaj/RKUVVHHswQl8uHwZJh13OjvgFU31Nw==
+	t=1796118326;
+	b=iLYBh0K/dwvhzEcdEG6aha+cO5ki36ne/0bNC0X4gpclcdaZJKgpfkJmpKauhTgd9J0T
+	 LqhyUBkqPQFqeJIAco1kOJiycSfXPOZtxFr152huvgKGMd2A+wxArIWhL2ERA2xyKSW80
+	 AUvBExa+8ls01GbjYahUFCc1BziVvI0MSltFHXCNALRsiDnNQgbsxbf3OV2sCaeI7kQpf
+	 +TjtOTu7PwhtU/c1l7/sIXEdWB3ozi0NlFDh1IlTfhLQ8w9I5fIMRSlLAcogyv2m4u1F6
+	 kP2JQcZ4AbDoWHB9YaJDH8jqOmBJon7uTeky5ts37wz+kxc5gyIA3KR7kuLBfkcFtdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118326;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=JKeDEJLGauMTrera/GgLKXzXcNCxz595EKhU8UdH6Eo=;
-	b=S2T/1p1GRZj73MqV2nEZDyklvpMnKdtbjf9dDzwxgLImqK4Y3g5s6zZX4Af6SnJFl4sk
-	 qiI+vX51QsNHps8pmBpDDX/sq8kJ1tcwEBV7gME9vzdmYh5xtQwn4pZwF+ixqy/+7IhuK
-	 CtVGVu6cT9Trlly+IbZESo3irfjjnqZBXMxWDYILHR7VY3XSfCF9XEJHRS++7Mxtkdvsk
-	 JKsSqfbT1kUo7WW0y6FDhEUs3Pzd+SqQGzGppkIWMRdzCsR/uMApc34HhJZMFISWCtye0
-	 muvVey9DOzgWXW1JTxPyfPBK3PGOsRluWKm1DL1a0RNMmaCLtY1QjQPZlD/cuPOzyMA==
+	bh=pcrNQ9VNiiwrgR1w8iZLkwS34Vpe0w7okEY3QQxIL3A=;
+	b=HibEGYvaeCLzsaHMQBXQsU5yjn2YR9fDFDqXSkusYKqRsvorWqAutTlu/zZnXGepycQ0
+	 vYHpbytdxVFXHuI2QhIHTfvjr8PrLuHEA4AKKb/VfYvzbwJqPy/GgGz9PCO/06m/cGY6M
+	 UyxP982POdxJkmb0xLCN1giuxkKiVnXWav07nG4Wcj0usMaMIyf+M3n+eOKlvCyHVk8gA
+	 2EHyElihMn5/Wxy8rhU0easxd8woBUWhtnzTteEqon9EQ7OEXEJYcIffgjmIwy8vxjean
+	 wMJo/t336KEggYLEwnLTA4XGvZkybOEv+RRVbvkLVvL789K9RTvnkof5qc2sN00W37Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fHRi0Z7/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VT7ODo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6CF606A31A;
-	Tue,  1 Dec 2026 09:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F26606A337;
+	Tue,  1 Dec 2026 09:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHRi0Z7/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B001F00924;
-	Tue,  1 Dec 2026 09:42:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7VT7ODo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559D11F00923;
+	Tue,  1 Dec 2026 09:45:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118186;
-	bh=JKeDEJLGauMTrera/GgLKXzXcNCxz595EKhU8UdH6Eo=;
+	s=k20260515; t=1796118325;
+	bh=pcrNQ9VNiiwrgR1w8iZLkwS34Vpe0w7okEY3QQxIL3A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fHRi0Z7/p5rO6U5b+G99iyaSOd19647G6k0pKHQoVXh0uahAkNjBM5cMFvZ9q2N1Y
-	 +VBvm7MEpmr4bY6fNlkuV2iZ4Pq/GZ/COcHMvgdPGLND3W4dBIkwsAhdTU4L6AIiY0
-	 qy4CJYNpxsStDLfRBpMH2/B9sC8WYB6j0xNmG9rqK8lVkEzggYOpJz7xc+lU7YjQZ4
-	 dw9xRWmD8mr/C8XygVr8BmeoOivA6zFMzrZNiirqKust3/M6YbybFiK7WflnMF82ZL
-	 hgF6hp/RhdtWM2XvvWrLSOTyeCqU5hnn2Rfk02C0G39kbegjLCo4TurfvrEL5PIbwS
-	 bvoYox1/WW7sw==
-Message-ID: <e6110cf1-778f-41c2-b555-bc27ea94029a@kernel.org>
-Date: Tue, 1 Dec 2026 10:42:42 +0100
+	b=H7VT7ODo7HkUUYcwdrMO6OCOg7FeGKbdI5rrbZDm3SkJrrveRIPZvpV2BcAuspyxo
+	 tLdc3HMGc7UVl1ZkcYIhO9HAw2R6okcd/Tf708+OIyj50tWnMgqzGVg2+U74+4Q7ht
+	 BteMOFu9G8QgyerfrdywFtrF1olY9j9zutzSQ9KC7BBYDgfU5BxOM2Mf1THcY6YYeK
+	 Xr0Y4F5rft21NH71n6at09XM43QRQ2i69Hl/kIZvB2KZ6RfousXgiDqyUPhJzvInN8
+	 e/9Efxl21kN/7o3d77pWUQGNr/SnE61baUFBGTGvc/F2xMUxgPY+q2wXWCM7mdBnnW
+	 ZVSJ543fOBIwQ==
+Message-ID: <064c5db3-149f-4bc1-af9d-79445f3b623e@kernel.org>
+Date: Tue, 1 Dec 2026 10:45:02 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,22 +52,24 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
- requested range
-To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
  Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
  <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
  Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
@@ -98,10 +100,10 @@ To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
- <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+ <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,66 +150,38 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
+In-Reply-To: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 04:41, Zi Yan wrote:
-> On Sun Nov 29, 2026 at 5:06 AM EST, David Hildenbrand (Arm) wrote:
->> shmem_partial_swap_usage() counts whole swap entries even when only part
->> of an entry falls within the requested range. Further, when a walk
->> starts inside a large entry, xas_pause() can resume beyond its end and
->> skip subsequent entries.
+On 11/29/26 20:47, Jose A. Perez de Azpillaga wrote:
+> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>> While punching a shmem/tmpfs hole, regular page faults in the range wait
+>> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+>> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+>> repeatedly walk the file's VMAs to unmap these pages, while holding
+>> i_rwsem.
 >>
->> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
->> smaps_rollup, especially for private writable mappings where the
->> function can be called once per empty PTE, but we can also undercount
->> it.
+>> Consequently, punching a hole can become very slow if userfaultfd keeps
+>> filling the range, blocking other writers. Any user that can read the
+>> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
 >>
->> Let's fix it by clamping each entry to the remaining range and advancing
->> "start" to avoid counting pages twice, and by using xas_set() to resume
->> at the first uncounted index after cond_resched_rcu().
+>> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+>> return -EAGAIN when faults in the range are blocked, so user space can
+>> retry, instead of waiting in the uffd code.
 >>
->> This has low urgency, as it only affects the "Swap" statistics in
->> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
->>
->> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>  mm/shmem.c | 24 +++++++++++++++++++++---
->>  1 file changed, 21 insertions(+), 3 deletions(-)
->>
-> <snip>
 > 
->>  		if (need_resched()) {
->> -			xas_pause(&xas);
->> +			/* Resume at the first index that is not counted yet. */
->> +			xas_set(&xas, start);
->>  			cond_resched_rcu();
->>  		}
->>  	}
+> the -EAGAIN approach looks good to me.
 > 
-> This part reminds me of Lorenzo's fix to filemap_cachestat()[1]. But
-> there is no fix for racing with collapse/split like [2], doing
-> xas_set(&xas, start) regardless need_resched(). It is about smaps, so
-> maybe it is tolerable.
+> [snip]
 > 
+>> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
+>> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
 > 
-> [1] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-2-3d2454362e8d@kernel.org/
-> [2] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-3-3d2454362e8d@kernel.org/
-> 
-> After the patch, the xarray walk code looks very similar to
-> the filemap_cachestat() one. So
-> 
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> 
+> to me this reads weird. I would drop the pin scan part, since only the
+> hole punch sets ->waitq.
 
-Thank!
-
-> Later, we might want to come up with a common helper for them.
-Yeah, some pagecache handling code is quite unintuitive ... I think some of that
-needs a real rework.
+Agreed, I guess I'll just drop the comment entirely :)
 
 -- 
 Cheers,
