@@ -1,91 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.223.165
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152036;
-	b=Uuiw3EpVgrxFgyExcvOsxIzx3qlEUt7LgRu7JQ89UPOhVXq000A64IMOWwBF7GHzPjBF
-	 qX0Nd2umZ9UvG6g5UvSYjMDPQ9R0y/ZfJePtIw/71bBkEvnQVoGbTmIHkwtqG1xPvBToU
-	 Xr1GSjVtw9CnZzDHqzBzXbjW0D3GaWFVI5KLagcSq8ztjAduz39AclvqgkqC3fJwYEsOH
-	 Wk07yb+z/liU8qfExJ1pxErli6Rh7T58f6ypNO5tA731urrWJ4qoSWopNsTs2rzVM3ZDf
-	 EjU8nceHmr5bR59ASkfk4rBfhP3BshGOLYNxRgZ2zCT5gy8YJ8QIpbMfUuG4OcEfSrg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152036;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Whispering-Fearful:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
-	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=ZCpbrGGLY67prVerLZeNl9dZQqsVPo8edQUdKg9CFJA=;
-	b=2bZYdsRBGXLap5/DsGCE6naGn/Pre9TPL5+uvQhgEAK7rOPpF9BEDuWgxnL/SYrfGJai
-	 RvqmosUotQQ6BqpkImtJ4sJp74cprYd5IbA+3FM9IcELyABNhIzTsFLEzVgs1sCWJZu9F
-	 y41c8G4Ls1lT8dsP9QgvB4Wgwr0r+IUgczQZMpYMxrSiln2rQKBoAc3GdwAodeD29QPxk
-	 CVygtyryFzAKcLl3MaTmr1vcyCjUuuBdie/2zZDB35poAKDdCySy2dVvGrD8FbajXD/+Z
-	 6QhMx+/pKJ6NWmNvzTZ+Ftk8+oittjWbh9+OgxNeVrOshhpp2HOMtZdecp7YAlz3p6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stgolabs.net;
-	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=pD0EyV24;
-	arc=none smtp.remote-ip=23.83.223.165
-Received: from sienna.cherry.relay.mailchannels.net (sienna.cherry.relay.mailchannels.net [23.83.223.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796155788;
+	b=Q7VRxKw8ILswIleENiOk1P6YNTPzeb5rQg5RG/nnaChwFP4z1bqX+Z1RNgnYLkFL2O38
+	 fwLU/94iZYXNAmmYkgCC4fLGcb+A2pZ73X4rE9wNCaFToK7Z+lhv9tKayaGz1iPkHlKTC
+	 jZoF83BHVZq4dmHrtOy3B7CjcBfKDuQGwHlubSFXUMLlg6xdLmQAhcdOYbU5cUfJgyb0i
+	 1/j/Sva0OjYpaW1JHqyyVyToM7QRc5Cl6QE6MI3r2+rLGh7CE5x0p9i5eWLcwKAf41AF0
+	 1+TwRYwTsijOUhyzDUJFCRhuX1k8f2vamCF8c0ZqYdANU89zu6C4e7DMd16YXbUcIDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155788;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=vr8MHHRBArGCHQqyO+ZKkEWdLyFKX/kIJf/veHGx9Tk=;
+	b=byMSwye4vEaEAQ4Mx5UItlBHWfFtq95bfIPJTv2lbb5W1zGgZYrAVOJSueZJg8uqRb6E
+	 oPlUCzBcJ2x26qABp3IJMQnJGiM1naaYLMCjUfuT3Y9/QvTjcR7LU93jxM5erXzD6zN8R
+	 dgO7HRlPxwM3PEC/piLw/hqnc5qGqAMiusMKV9XdCgRaG2gpZ6wKq2j4S2zv0GRpVDReK
+	 r8L1nyUZ1Ae7c/3hijUznmXHNTkHYtJvt9QngVQ3NFFpfVmmTqOsUartCZz3Soa50T0i4
+	 PUr8QdO7QEsTbEnV26VeqXyoliBGS7dYjZ3GapZ0bSmrtqnbMNdiYZPaxftGzlfDGgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGvS7H1r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD0A606A31A
-	for <linux-cxl@vger.kernel.org>; Tue,  1 Dec 2026 19:07:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD0A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8368D606A322
+	for <linux-cxl@vger.kernel.org>; Tue,  1 Dec 2026 20:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8368D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=pD0EyV24
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 243B7404163;
-	Tue, 01 Dec 2026 19:07:09 +0000 (UTC)
-Received: from pdx1-sub0-mail-a221.dreamhost.com (trex-green-9.trex.outbound.svc.cluster.local [100.96.6.161])
-	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id C3048404130;
-	Tue, 01 Dec 2026 19:07:08 +0000 (UTC)
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
-X-MailChannels-Auth-Id: dreamhost
-X-Whispering-Fearful: 7cf019f5573e3c9a_1796152028989_1149439309
-X-MC-Loop-Signature: 1796152028989:1387615798
-X-MC-Ingress-Time: 1796152028989
-Received: from pdx1-sub0-mail-a221.dreamhost.com (pop.dreamhost.com
- [64.90.62.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.6.161 (trex/8.0.2);
-	Tue, 01 Dec 2026 19:07:08 +0000
-Received: from offworld (unknown [76.167.199.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a221.dreamhost.com (Postfix) with ESMTPSA id 4jf9P81CHgz1GG;
-	Tue,  1 Dec 2026 11:07:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1796152028;
-	bh=ZCpbrGGLY67prVerLZeNl9dZQqsVPo8edQUdKg9CFJA=;
-	h=Date:From:To:Cc:Subject:Content-Type;
-	b=pD0EyV24W6ecAXMPhmQIwOl+0E9TPkMTz1B/x0fZnItG6G+WUH4WSDyT1OtOYFv0w
-	 +YuzUynunqJtL+bZQfVbL+H8J9Z0+Zu82FrAp9g7G3swPqv2lNe5RlEpYiWFzwMRNn
-	 MnwiMJjVxVRStvrA2l2w8SVnlSG52FiRoTnEvdZk9HIqF8iXzoYiywdFDS5FOEFYX0
-	 fBcv0wjlWGm/peky599IfGSuMM5fpXpKHS8nj+3GRBLzNZb/WFBbhwRRGkHwY6TqjL
-	 EjBKNVQIItFP0Az/TD3mSgZQ2Z+f/4vsNgeKT/rzmOlzaUozLedx5AW2avPdNrt3wH
-	 GC44GRMqTuXHg==
-Date: Tue, 1 Dec 2026 11:07:00 -0800
-From: Davidlohr Bueso <dave@stgolabs.net>
-To: us l <unsung0317@gmail.com>
-Cc: linux-cxl@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Dan Williams <djbw@kernel.org>,
-	John Groves <jgroves@micron.com>
-Subject: Re: [RFC PATCH 0/4] cxl/memdev: Activate firmware without a reset
-Message-ID: <20261201190700.xkh32anf5wxuuzhw@offworld>
-References: <20261125124358.3583223-1-unsung0317@gmail.com>
- <20261127195133.dwixro55ocba7qes@offworld>
- <CAKKLb66AZd_Gjk664_Cs4gTL_x=zmvmHePC0T-d-Lb3S_Ogx2w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGvS7H1r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796155787; x=1827691787;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=vr8MHHRBArGCHQqyO+ZKkEWdLyFKX/kIJf/veHGx9Tk=;
+  b=FGvS7H1r8hdvuOwFjGbh44V7aBroMfD9GbYWFCZKWceVJnK8mRlQWLnV
+   12l6I5Ps77jC1Cc2A4V4mI3ca0j32X5aSdylScwTdXqSEJ9YpC4/hgOGv
+   U/nm7pZEUcqmzmDnh2meqavyR3w43I7OQbc1NRljH7Ili4ODTDB2uwoYc
+   8xEOLmmqb0phWhDqX0N6gvzf5PhIFPbxuzXzj4gspVJVhR7xO3XmYY10I
+   5T4459TJq1PV1e2836+naenToUDcxdtmC9bU0RHCW93UifZTDCnoM2nIy
+   bx8FlILTFBKh0Cy5pv+4IA4BF0DWqCFbWm4JKPiQq1TxhoPiU4IC6A5Uz
+   Q==;
+X-CSE-ConnectionGUID: JWU1VmpISr2sgr1ZcGlX+A==
+X-CSE-MsgGUID: gF1zdDLqSgi8dOUPnAGTZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5016268"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5016268"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:09:46 -0800
+X-CSE-ConnectionGUID: IzRv+MobTaai6ZPPMi4+DA==
+X-CSE-MsgGUID: sWiMXH4gScqT5QAqmMMsSQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13198523"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:09:47 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 12:09:46 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 12:09:46 -0800
+Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.37) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 12:09:45 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=P2OrKnPHeMYWWjlIw7r4JYvmtFO2qt8IMqNs+gzSj0lKf/aW/GXQ9cH9PVhTSaEa+rgl/wcyULmCvjMQG26+CVs6y/HbuBsJWFHDU6EL2WdGd7u+Eia/5N+KNyaCXNRN7Fo3w6e3w9YYaXjWjhIwkuq8AfVwYtWolnFV0UlrqpaoPGoowFHskrKM7iD38pxKwxCDDjkECPhViwYr6XrCEN2c6U3/2MjmvjuupMSdrmPUBGNcYno4PSUa1izb9aAqmdt6M8NBJtlMLrE/89Ca3wBXysL8vOAEQgQNFyIt0/wjtRxyR0OPxprdizK/dekv17qW9bJ8+vWDMwZcGGIaDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vr8MHHRBArGCHQqyO+ZKkEWdLyFKX/kIJf/veHGx9Tk=;
+ b=hBTOw8dNHZN+nSuzv4tX+4R6477GbYS34L290Y2z7uAoyQpkvTohs0HjNDF+78XsLHwoE2dMA5yg2j3mjW104hhoY9F24wqidxqR18PZ9nimWHcPqyC6zSsfVRVE+Gnncl4LJkZS6+U6NLFaZZtZ+sqHMcRZ2Q7CgEpIcgHzraD7yv9y9xX8+BbKF1rbOzHiBwKDt0lPtk6xUeijD5LtnjpiiRqUry3YUiCI/mG8tduoptnhAgX6FDALj6AkZ4/vADgkIjA2v08c7/ihHCa15rnJHDUMKVQwVbFfgumg6x1Lws+sCNTjVGsgrFruK8xyGeX6HqO1xkPAdLKkV7zKMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by IA4PR11MB658299.namprd11.prod.outlook.com (2603:10b6:207:112::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 20:09:43 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 20:09:43 +0000
+Date: Tue, 1 Dec 2026 12:09:39 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Dave Jiang <dave.jiang@intel.com>
+CC: <linux-cxl@vger.kernel.org>, <dave@stgolabs.net>, <jic23@kernel.org>,
+	<vishal.l.verma@intel.com>
+Subject: Re: [PATCH] cxl/region: Keep a decoder staged when its auto attach
+ fails
+Message-ID: <aw8pg92YERXbLFu6@aschofie-mobl2.lan>
+References: <20261120181228.1466310-1-dave.jiang@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120181228.1466310-1-dave.jiang@intel.com>
+X-ClientProxiedBy: MW4P221CA0006.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:303:8b::11) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,266 +132,128 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <CAKKLb66AZd_Gjk664_Cs4gTL_x=zmvmHePC0T-d-Lb3S_Ogx2w@mail.gmail.com>
-User-Agent: NeoMutt/20220429
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|IA4PR11MB658299:EE_
+X-MS-Office365-Filtering-Correlation-Id: 651354b6-e73e-4a11-5579-08df4fe70997
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|260925021311599003|260925021911599003|260925022911599003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: PQllh0NRPDqYpTEEH50YF3/HjThIp2NU7CRgPwqaqY5u1AEK7wK3JnNtA5r054yFZSQ98RPXNUEpeExqubge0nyhvS5nb5ah4Dew/Xoz5jLElvOAn+/KLDoLF2RsbdCBfZEYVouEs2PTS9eY7KN7vLSTKTil55TmmXdaBY1tl5D47uM07BWjDf8i1Ia6bS7fL2Njj1BLmlKTamerzv+uB1c2/UqrzuREIRd0chlUdmRg9vPhQDUazuhuczBfQFW3Ow4gunRSaKyCePac58eEibF7XZj05BBBu0dhcVzl9pXEUgKm41kLbflTb1bIgO2c2arGaAxxFQpUfPZGkYw8kRwttjSuWpS8NtBf7A25hRpMbmR8ifqG0xAvdCRmKHIgA62DS3fvMw8hq3eRXEIRBUusFIVh8UgzLzwtjG6cD6q+sYaoF7R+pUv4VGhP+M2AGLssEhGQaF4ycySpqD2pgQA7T0c4DuRidl+mLySomYcAkYrdO7nPMzVQmo0In/bmHwm1RWQhHX8JBOSku48vnTkkf/e62eU9sbBCzYunB9YOTTLvRln3QrMHYNkTEheMjAGRFFmcrJKvH83KGWzKeejQjQL7rA85ZMRCVjNCzEynq2QL+Ki5JciR5KeyeDdzi+w4qMno711as5qESpetNAqYWH0dOU6jMXFWPs0Qj/M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Bk+KVvJXht0+SJyPMbNSKzrBkoYN1UIsZQ11kM9GDB2Q6sUpN1DAGyfesNA3?=
+ =?us-ascii?Q?no99qHYdBagNeW7Mm9AZqCEcV0nTXtSBYg0fi8No8VcgU3pj/nRxLv51c/v3?=
+ =?us-ascii?Q?+BA1fn5BJG2P3WCxcLBTca6fjiPRUNPSuxpTU2Pc/wq0yLGjV19qREd0c2GG?=
+ =?us-ascii?Q?xG2UULEKYA0PGhH1UF4EFTY1w317h3WiAi/TTEAZWFZ2EFQl8XfFGIoEO5/B?=
+ =?us-ascii?Q?f18FMPb9bjuwnIbkRJ71MY+sERgCZDeMaFEa53kbylYjv3lnEq/BZfG6SUW7?=
+ =?us-ascii?Q?moI5mQ803V4eSWdksWZppzzPcXDjoMuhjhQDx8RlvGWW7vLCsw6ZyBd78Z3D?=
+ =?us-ascii?Q?QwRGmQ9a/xOueL/HnEgT63yGbR5a/ZOZ4lk4JUgaOU0vwTHoo8wkFpwuXqIe?=
+ =?us-ascii?Q?oKA0N7E6wI+tYx2mOF1f6mW6WqVY8XIAas822HGRcdLLSnBnYpXtqvOW7/qe?=
+ =?us-ascii?Q?uk6kxSg9HhByNu52YMicl3nEB6bGoHTD8BzTbNHJ+aDlg9K3tHoq/ymsRY30?=
+ =?us-ascii?Q?XF/3sVPyZE5cRFLou9oAtaEKwrmweMT/uwsQozpBkR68KktN4H90DHD4X85J?=
+ =?us-ascii?Q?z5jmu6/M31zRjS1VnrCdxehopAqdwo/U1mOt2+rap99kVOnDCjaGO3lXuLn4?=
+ =?us-ascii?Q?BF05m/8FyNFhqRfbNltJWTpt3aMN7TgqsCbyO/eJDxENk51AXitK5fWef8uS?=
+ =?us-ascii?Q?H0YBSmq8Faz9XLGb9ZjDSOxjr+xInFPFWZDiq9ydLCOaHz9o+KpsQNs0S9V3?=
+ =?us-ascii?Q?Lzp05cetBx18fWIJ92tjwsm80wIJgCiEbApYFglejelotBvI8CGDOTl+U1ck?=
+ =?us-ascii?Q?63fue67P/m7sJ6A5XHtBkMD1T/+Km+1ZuYZu0yTMhDFeHConijyIMFXBCS/4?=
+ =?us-ascii?Q?cJ1TqkJCtIR6PqQkswZX3TN6S31LgKTdAYq0gzLEBSrxV891/gmad/ncDBH2?=
+ =?us-ascii?Q?WyRvmiPl4J2QkqS82lT583CocDAgiRsikaM+pw9p/cPmqHaGfBJqVCTLJZOh?=
+ =?us-ascii?Q?TFHHuFTB2wiHb1WQg0wv/VVfC3LY8L+u9C9MKDFl+x8v0OuGz5codhfAmdgO?=
+ =?us-ascii?Q?l4qHdtqfNT3WUXIbKK0PCwcVvB+hTLbhwcaAtJJi9atJIZkWlFVCuebkKWjc?=
+ =?us-ascii?Q?Ogq/4JrSjtXIIFV8GYEZgCNDKMwha+16Hk4hTPPx1Xi5hqFJ+mgmiFi0Bwdc?=
+ =?us-ascii?Q?PV0lrDtVY0ehE4EZfri/yjU2Cdwq7ijPG/Mz/1kN32qt5TIrC9zQybXgtYN3?=
+ =?us-ascii?Q?qPg39iLAIO2tgDvc53I8oaOkDDsnFSBO9GXqvgEaBlnbEidGA9jrKqZzN4sS?=
+ =?us-ascii?Q?ndtX1Ck1X8El19yC7aDG5FkCEuUX2jVjtccUANdYjDgjKHcsOLBYbgvCwJep?=
+ =?us-ascii?Q?MUv4uiCL0/l9QgRNcR5eLnG2U3AUyvCnwd9WXdqVmCnqJ5uAxD33UT4hwP2M?=
+ =?us-ascii?Q?vliwuW9jluGcq6lhxFhA15zk0RUlStFqEWq2kFE8hUvkPyuePRCO19TyiXjz?=
+ =?us-ascii?Q?RDNRi1nBiZ82FANvl9gASzB5P7H4Zx/ktoWq4f7VA5Cp66j4hU+t6iv6SJk4?=
+ =?us-ascii?Q?W2fuZ2KOAi+ugPTGvCTcOPial3Gnhh6hK/KuuV0chZ1Tr4lUvxw+vu2/VNhx?=
+ =?us-ascii?Q?91bHNX/qkAD2wAF4ofBWPKG76u083Hbecas+r6Z6Mk6D1YcCO3uzH1OZc/Bl?=
+ =?us-ascii?Q?UOm4j6OD5ZqEtPPJHdkzfA4vrD21Cnjhv+/LE6B3MFi3esSjR3lUQhn6afvO?=
+ =?us-ascii?Q?DDKzG4Xnsi1sqK/25FdeXVMI7SyQNFQ=3D?=
+X-Exchange-RoutingPolicyChecked: RDYvxb1HyEZUQqExA2y1/DhpdN0pyvRhpUH67v6m8i5jYs6ct1A4dFpLIyUNLF5h+611odtMzU6uxQGY+BuxzLYObkm0CxbKU9s6ftCvwy/lYxvdRZbxtcYl/5/t2/tsJUTiT+tNOeEBKzQS8L4bGnCzsT0r1Z5ol5brI9N5ByySs44FvCjh5qIK1JhiuDYy2F1cxKGEU8OZv87IjhQkTLPR2JVMSrTaOPdAFiZ58r+h2NNM2V9/hgu4Pq76cfrxynwkywfFwxV0kryja/+0YG56P7PI8tz2OCsNiFeYQndDJsuMtqxG7qChALDfJ6e4CCN1ql73Eg/PuGf15H0tAQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 651354b6-e73e-4a11-5579-08df4fe70997
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:09:43.2827
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9Zk9Kk4qSggi9KKVLXoqe4PmU+hBV6hygkj680M7OKOqqO1hf9CZzZ6C+0MTf9cPaEDxH2mTvdSGKe4Nxhm3lTdGPRZZDQRR3Z4EDjwKMfE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB658299
+X-OriginatorOrg: intel.com
 
-On Sat, 28 Nov 2026, us l wrote:
+On Fri, Nov 20, 2026 at 11:12:28AM -0700, Dave Jiang wrote:
+> An auto region lists each arriving endpoint decoder as a target in the
+> AUTO_STAGED state. Once all targets are there, cxl_region_attach_position()
+> attaches each one port by port. Attaching at the endpoint port sets
+> cxld->region and moves the decoder to AUTO. If a later port fails, the
+> unwind clears cxld->region again, but the decoder stays in AUTO and stays
+> listed as a target.
+> 
+> When that endpoint goes away, __cxl_decoder_detach() finds no region and
+> calls cxl_cancel_auto_attach(), which only removes AUTO_STAGED decoders.
+> The freed decoder is left in the region's target list, and the next
+> teardown of the region reads it:
+> 
+>   BUG: KASAN: slab-use-after-free in __cxl_decoder_detach+0xa6/0x3b0 [cxl_core]
+>    cxl_decoder_detach+0x6c/0xf0 [cxl_core]
+>    unregister_region+0xcb/0x470 [cxl_core]
+>    kill_regions+0x9f/0x100 [cxl_core]
+> 
+> Put the decoder back in AUTO_STAGED when the unwind leaves it with no
+> region.
 
->Hello Davidlohr,
->
->Thanks for the review and for pointing me to your series. I read
->the June 2025 thread and the sashiko report.
->
->On the use case: online activation is part of CXL r3.2, but the
->kernel only issues offline activation, so there is no way to use
->it today. The motivation is the same as for nvdimm runtime firmware
->activation: updating memory device firmware should not require a
->reboot. This series is a first step and only allows it when the
->device is not decoding memory. I do not have hardware that
->supports it; testing so far is QEMU only.
+Hi Dave,
 
-Ok, I was curious if this was actual a real device.
+I do see how this fixes the UAF, but...
 
->
->On the ABI: v2 will add a CXL counterpart of
->Documentation/driver-api/nvdimm/firmware-activate.rst and keep the
->ABI entry short. On placement, see question 1 below.
->
->On timeouts: agreed. v2 drops patch 1 and builds on your series,
->with Activate FW handled asynchronously like sanitize. What remains
->on my side is the "not decoding" check before starting and refusing
->decoder commits while the activation runs. Both sashiko findings
->are valid; they come from the timeout handling, which goes away
->with this.
+NAK on keeping AUTO_STAGED. Dan's original fix used it to gate the
+lookup that indexed the target array by cxled->pos. Ming Li's commit
+cbda6a2c2bec ("cxl/region: Fix out-of-bounds access in
+cxl_cancel_auto_attach()") changed the lookup to scan for the decoder
+pointer, so the target array itself tells us whether there's an entry
+to remove.
 
-Please see below.
+We can drop AUTO_STAGED and run that lookup when an AUTO decoder is
+unregistered with no cxld->region. That covers both a decoder still
+waiting for peers (Dan's case) and one left in the target array after
+an unwind (the case this patch fixes).
 
->
->On the base: v2 will be based on Linus' latest and tested on
->cxl/next with QEMU built from master.
->
->Questions:
->
->1. I looked at placing the attribute under memX/firmware/. That
->   directory is the firmware loader's class directory: the upload
->   files live in memX/firmware/memX/ and their set is fixed by the
->   loader core, and a memdev attribute group named "firmware"
->   would collide with it. So it would need either loader core
->   support for driver attributes, or keeping it on the memdev, as
->   intel-m10-bmc-sec-update does with its "security" group. Which
->   would you prefer?
->
->2. Once the command runs asynchronously, the caller gets success
->   right away and the result in the background command status is
->   not kept. For online activation, userspace needs to wait for
->   completion and see whether it succeeded, as with the sanitize
->   state and the nvdimm result attribute. Would you prefer to
->   record the result in your series, or should I add it on top?
+I have tested out what I suggest w another patch, that I'll post next.
 
-Correct, I added the diff below to my series (patch 2).
+-- Alison
 
-However, regarding online activation, it seems that quiescence is
-actually not required (so device need not be offlined). Per the
-spec 8.2.10.3.3:
 
-""
-Online FW activation does not affect the data, the Metadata bits (if present), and/or
-Extended Metadata (if present), that are stored by the device. In addition, CXL
-requests are correctly processed during online firmware activation.
-""
-
-... but I still think waiting async is better because users cannot
-timeslice. However, for the loader layer <-> core mbox driver, the
-caller would have to wait synchronously (per below) so we don't run
-into the returning success right away issue you mention. This is a bit
-daft and adds complexity, unfortunately.
-
-When compared with nvdimm, the hw does give an estimate to how long
-the online would take (and has an ABI that reports if it will timeout).
-This makes me think that your patch 1 would be ok if CXL would provide
-that (ie: via Get FW Info) and arm the timeout accordingly. So if this
-is not a _real hw_ use case, then maybe just try to add this to the spec
-first?
-
-John, any thoughts?
-
-Thanks,
-Davidlohr
-
-----8<-----------------------
-diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-index fcb3807d2581..e688e82d2401 100644
---- a/drivers/cxl/core/mbox.c
-+++ b/drivers/cxl/core/mbox.c
-@@ -1822,6 +1822,7 @@ struct cxl_memdev_state *cxl_memdev_state_create(struct device *dev, u64 serial,
-  	}
-  
-  	mutex_init(&mds->event.log_lock);
-+	rcuwait_init(&mds->fw.wait);
-  
-  	return mds;
-  }
-diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
-index 3edc28e9aa0d..37f06d8491bd 100644
---- a/drivers/cxl/core/memdev.c
-+++ b/drivers/cxl/core/memdev.c
-@@ -945,6 +945,7 @@ static int cxl_mem_activate_fw(struct cxl_memdev_state *mds, int slot)
-  	struct cxl_mailbox *cxl_mbox = &mds->cxlds.cxl_mbox;
-  	struct cxl_mbox_activate_fw activate;
-  	struct cxl_mbox_cmd mbox_cmd;
-+	int rc;
-  
-  	if (slot == 0 || slot > mds->fw.num_slots)
-  		return -EINVAL;
-@@ -959,7 +960,12 @@ static int cxl_mem_activate_fw(struct cxl_memdev_state *mds, int slot)
-  	activate.action = CXL_FW_ACTIVATE_OFFLINE;
-  	activate.slot = slot;
-  
--	return cxl_internal_send_cmd(cxl_mbox, &mbox_cmd);
-+	rc = cxl_internal_send_cmd(cxl_mbox, &mbox_cmd);
-+	/* left running in the background, see cxl_fw_poll_complete() */
-+	mds->fw.activate_bg = !rc &&
-+		mbox_cmd.return_code == CXL_MBOX_CMD_RC_BACKGROUND;
-+
-+	return rc;
-  }
-  
-  /**
-@@ -1150,6 +1156,12 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
-  static enum fw_upload_err cxl_fw_poll_complete(struct fw_upload *fwl)
-  {
-  	struct cxl_memdev_state *mds = fwl->dd_handle;
-+	struct cxl_dev_state *cxlds = &mds->cxlds;
-+	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
-+	struct device *dev = &cxlds->cxlmd->dev;
-+	struct cxl_mbox_cmd activate = {
-+		.opcode = CXL_MBOX_OP_ACTIVATE_FW,
-+	};
-  
-  	/*
-  	 * cxl_internal_send_cmd() handles background operations synchronously.
-@@ -1157,8 +1169,37 @@ static enum fw_upload_err cxl_fw_poll_complete(struct fw_upload *fwl)
-  	 * reported and handled during the ->write() call(s).
-  	 * Just check if a cancel request was received, and return success.
-  	 */
--	if (test_and_clear_bit(CXL_FW_CANCEL, mds->fw.state))
--		return cxl_fw_do_cancel(fwl);
-+	if (!mds->fw.activate_bg) {
-+		if (test_and_clear_bit(CXL_FW_CANCEL, mds->fw.state))
-+			return cxl_fw_do_cancel(fwl);
-+
-+		return FW_UPLOAD_ERR_NONE;
-+	}
-+
-+	/*
-+	 * The exception is an Activate FW that was left running in the
-+	 * background: wait for it here, for as long as hardware takes. The
-+	 * transfer is over, so a cancel request has nothing to abort and
-+	 * only gives up on the wait.
-+	 */
-+	mds->fw.activate_bg = false;
-+	rcuwait_wait_event(&mds->fw.wait,
-+			   !test_bit(CXL_FW_ACTIVATING, mds->fw.state) ||
-+			   test_bit(CXL_FW_CANCEL, mds->fw.state),
-+			   TASK_IDLE);
-+
-+	clear_bit(CXL_FW_CANCEL, mds->fw.state);
-+	if (test_bit(CXL_FW_ACTIVATING, mds->fw.state))
-+		return FW_UPLOAD_ERR_CANCELED;
-+
-+	scoped_guard(mutex, &cxl_mbox->mbox_mutex)
-+		activate.return_code = mds->fw.activate_rc;
-+
-+	if (activate.return_code != CXL_MBOX_CMD_RC_SUCCESS) {
-+		dev_err(dev, "Error activating firmware: %s\n",
-+			cxl_mbox_cmd_rc2str(&activate));
-+		return FW_UPLOAD_ERR_HW_ERROR;
-+	}
-  
-  	return FW_UPLOAD_ERR_NONE;
-  }
-@@ -1168,6 +1209,8 @@ static void cxl_fw_cancel(struct fw_upload *fwl)
-  	struct cxl_memdev_state *mds = fwl->dd_handle;
-  
-  	set_bit(CXL_FW_CANCEL, mds->fw.state);
-+	/* cxl_fw_poll_complete() may be waiting for an Activate FW */
-+	rcuwait_wake_up(&mds->fw.wait);
-  }
-  
-  static const struct fw_upload_ops cxl_memdev_fw_ops = {
-diff --git a/drivers/cxl/cxlmem.h b/drivers/cxl/cxlmem.h
-index ba28d34fe6a4..8567206b5db9 100644
---- a/drivers/cxl/cxlmem.h
-+++ b/drivers/cxl/cxlmem.h
-@@ -7,6 +7,7 @@
-  #include <linux/cdev.h>
-  #include <linux/uuid.h>
-  #include <linux/node.h>
-+#include <linux/rcuwait.h>
-  #include <cxl/event.h>
-  #include <cxl/mailbox.h>
-  #include "cxl.h"
-@@ -390,22 +391,29 @@ struct cxl_mbox_activate_fw {
-  /* FW state bits */
-  #define CXL_FW_STATE_BITS		32
-  #define CXL_FW_CANCEL			0
-+#define CXL_FW_ACTIVATING		1
-  
-  /**
-   * struct cxl_fw_state - Firmware upload / activation state
-   *
-   * @state: fw_uploader state bitmask
-+ * @wait: where the fw upload waits for a background Activate FW
-   * @oneshot: whether the fw upload fits in a single transfer
-+ * @activate_bg: whether Activate FW was left running in the background
-   * @num_slots: Number of FW slots available
-   * @cur_slot: Slot number currently active
-   * @next_slot: Slot number for the new firmware
-+ * @activate_rc: result of the last Activate FW that ran in the background
-   */
-  struct cxl_fw_state {
-  	DECLARE_BITMAP(state, CXL_FW_STATE_BITS);
-+	struct rcuwait wait;
-  	bool oneshot;
-+	bool activate_bg;
-  	int num_slots;
-  	int cur_slot;
-  	int next_slot;
-+	u16 activate_rc;
-  };
-  
-  /**
-diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index c55e44b270e9..b03c5ab12654 100644
---- a/drivers/cxl/pci.c
-+++ b/drivers/cxl/pci.c
-@@ -164,6 +164,17 @@ static void cxl_mbox_bg_end(struct cxl_memdev_state *mds)
-  	    mds->security.sanitize_node)
-  		sysfs_notify_dirent(mds->security.sanitize_node);
-  
-+	/* the firmware upload is waiting to hear how it went */
-+	if (mds->bg.opcode == CXL_MBOX_OP_ACTIVATE_FW && !mds->bg.user) {
-+		u64 reg = readq(cxlds->regs.mbox +
-+				CXLDEV_MBOX_BG_CMD_STATUS_OFFSET);
-+
-+		mds->fw.activate_rc =
-+			FIELD_GET(CXLDEV_MBOX_BG_CMD_COMMAND_RC_MASK, reg);
-+		clear_bit(CXL_FW_ACTIVATING, mds->fw.state);
-+		rcuwait_wake_up(&mds->fw.wait);
-+	}
-+
-  	dev_dbg(cxlds->dev, "Mailbox background operation (0x%04x) ended\n",
-  		mds->bg.opcode);
-  	mds->bg.opcode = 0;
-@@ -356,6 +367,9 @@ static int __cxl_pci_mbox_send_cmd(struct cxl_mailbox *cxl_mbox,
-  			mds->bg.poll_tmo_secs = timeout;
-  			mds->bg.opcode = mbox_cmd->opcode;
-  			mds->bg.user = mbox_cmd->user;
-+			if (mbox_cmd->opcode == CXL_MBOX_OP_ACTIVATE_FW &&
-+			    !mbox_cmd->user)
-+				set_bit(CXL_FW_ACTIVATING, mds->fw.state);
-  			schedule_delayed_work(&mds->bg.poll_dwork,
-  					      timeout * HZ);
-  		} else {
+> 
+> Fixes: 87805c32e6ad ("cxl/region: Fix use-after-free from auto assembly failure")
+> Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+> ---
+>  drivers/cxl/core/region.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index a048bd5c06cb..f1083976592f 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -1830,6 +1830,14 @@ static int cxl_region_attach_position(struct cxl_region *cxlr,
+>  	for (iter = cxled_to_port(cxled); !is_cxl_root(iter);
+>  	     iter = to_cxl_port(iter->dev.parent))
+>  		cxl_port_detach_region(iter, cxlr, cxled);
+> +
+> +	/*
+> +	 * Attaching at the endpoint port moved a staged decoder to AUTO, and
+> +	 * the unwind above cleared its region again. It is still listed as a
+> +	 * target, so keep it staged for cxl_cancel_auto_attach() to find.
+> +	 */
+> +	if (cxled->state == CXL_DECODER_STATE_AUTO && !cxled->cxld.region)
+> +		cxled->state = CXL_DECODER_STATE_AUTO_STAGED;
+>  	return rc;
+>  }
+>  
+> 
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+> -- 
+> 2.54.0
+> 
