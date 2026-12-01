@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118040;
-	b=SKlQcm2R3KDoZgnt/+TfMsacXFkUXM0wbiTZWqyRuad6C+8X9HxNvvb3U2GDHZEx/Tcc
-	 Gas1RNC69//oU/H0rP9j+avRqFpRFlsyWOq27eT41DmlGBEDkAhjVe5k72M65KrOXMGod
-	 wLPJfSYwkoHt0S3w0aWyct/xKE/VLz0xOGscVGV+NQBWPvKJ16e1DIIrT4r0vhHj3RTQo
-	 dI8yHFEKMPaJmXq15hJ+ETZujYAB0Qwjyc5bU/CXIxT5xxO1lPcVz5Q33HDHrXj/gPWy3
-	 VMGEj8q/pjqMKjFVUmlURRpXOYHUvSZ7A1d6F5KtU629INU3s0vgnekC+PuFgl7H5GA==
+	t=1796118188;
+	b=mh1cpQvGpLSfAkBdegti4AjeSo04AoOCELAKItP9YrH90R/If87inhH9NmLcPbOyZawu
+	 AvImPvvsQ/M+2MPkMBQC2LaY+FL4CBJDJDs0oWMPs0wqnb6raIcd2RaPlUXRy0JKc3MmV
+	 /b7ONodaSqvYrE6j0mgTGInb/D+9/os47tgX0qciUlstS+doyUr5RRYLQ9iOpQHTspW7q
+	 xem5qlv1ESM3jKgFySbjcKXzKqSD3stcFoeh6ivPMcqHr92Sd4GxDTerpxnnv0FqYiMWd
+	 7XD1cXr++7zHFukUZVTylfegMz9VewPLEgaj/RKUVVHHswQl8uHwZJh13OjvgFU31Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118188;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
-	b=hI8mB9/k2aNlhrDJ+bfDg1N9eH6w7iSYiI0Eh8krTrhDK6uRkkcQmLE/88sexnqJtPVw
-	 TJtXrg+RBDqFFkJdYMqlSs9CUd/Eehh7Y1JNDzFZjB2fbIlJ0ozGYiuQNV5xSMiJfjGSR
-	 HQG98tYlScvlIBvGsei0KqXWsBZEFBvu80wvldazoVoMcajXcYc4QxAt2rTBJ/6w/H8wu
-	 rx81i7CxeOZw4JM4YkypJth1vK6Ocki4MWxNEUPSpjBj2jye/p8gmAt65dCA5Wv4x0hQu
-	 Is/+owDeh089QpQ3KKfSmbyVeGZS0xb6yJRQ6gq4Lqbr1r47bKpMIluwNuZEq2tSrPQ==
+	bh=JKeDEJLGauMTrera/GgLKXzXcNCxz595EKhU8UdH6Eo=;
+	b=S2T/1p1GRZj73MqV2nEZDyklvpMnKdtbjf9dDzwxgLImqK4Y3g5s6zZX4Af6SnJFl4sk
+	 qiI+vX51QsNHps8pmBpDDX/sq8kJ1tcwEBV7gME9vzdmYh5xtQwn4pZwF+ixqy/+7IhuK
+	 CtVGVu6cT9Trlly+IbZESo3irfjjnqZBXMxWDYILHR7VY3XSfCF9XEJHRS++7Mxtkdvsk
+	 JKsSqfbT1kUo7WW0y6FDhEUs3Pzd+SqQGzGppkIWMRdzCsR/uMApc34HhJZMFISWCtye0
+	 muvVey9DOzgWXW1JTxPyfPBK3PGOsRluWKm1DL1a0RNMmaCLtY1QjQPZlD/cuPOzyMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fHRi0Z7/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1657B606A31A;
-	Tue,  1 Dec 2026 09:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6CF606A31A;
+	Tue,  1 Dec 2026 09:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BD71F000C1;
-	Tue,  1 Dec 2026 09:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHRi0Z7/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B001F00924;
+	Tue,  1 Dec 2026 09:42:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118039;
-	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=oYQkjzm7DlMsefzHF/DDR8OkHiQWckyft0AgcvBhpjjw3cSgqBLx9U/UUgyzcX5H1
-	 rLhiCkpt6IfjqAtq7mThwV8lARwy/WZmvJkC2EoemWWu2C+mDHn99IFtIRw/61HDNW
-	 6KBSopqa3mclS5bqelfP29XM/mkyfauWI1pave3gGi0K4VRPxvghb8PdasQFeynE2O
-	 gF4uUudpecIiL1SJk0Qi/Vim8WrHfJbGZBgvCgQ3wFQh14erqgq9B2ED/9UKGO+i3R
-	 5HLFaBJ+q2H7QpC+aZPwv3eachX+zKSXmucl4jXZ7fAumEQxdjcPTPNON15jNRvEzr
-	 08prowlKvMmuA==
-Message-ID: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
-Date: Tue, 1 Dec 2026 10:40:17 +0100
+	s=k20260515; t=1796118186;
+	bh=JKeDEJLGauMTrera/GgLKXzXcNCxz595EKhU8UdH6Eo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fHRi0Z7/p5rO6U5b+G99iyaSOd19647G6k0pKHQoVXh0uahAkNjBM5cMFvZ9q2N1Y
+	 +VBvm7MEpmr4bY6fNlkuV2iZ4Pq/GZ/COcHMvgdPGLND3W4dBIkwsAhdTU4L6AIiY0
+	 qy4CJYNpxsStDLfRBpMH2/B9sC8WYB6j0xNmG9rqK8lVkEzggYOpJz7xc+lU7YjQZ4
+	 dw9xRWmD8mr/C8XygVr8BmeoOivA6zFMzrZNiirqKust3/M6YbybFiK7WflnMF82ZL
+	 hgF6hp/RhdtWM2XvvWrLSOTyeCqU5hnn2Rfk02C0G39kbegjLCo4TurfvrEL5PIbwS
+	 bvoYox1/WW7sw==
+Message-ID: <e6110cf1-778f-41c2-b555-bc27ea94029a@kernel.org>
+Date: Tue, 1 Dec 2026 10:42:42 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,23 +52,22 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-To: Hugh Dickins <hughd@google.com>,
+Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
+To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
  Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
  Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
  Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
  <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
  Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
@@ -78,10 +77,11 @@ To: Hugh Dickins <hughd@google.com>,
  John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
  <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
@@ -94,14 +94,14 @@ To: Hugh Dickins <hughd@google.com>,
  <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
  Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
  Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
+ <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+ <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,44 +148,66 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
+In-Reply-To: <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 16:55, Joshua Hahn wrote:
-> On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
->> kmalloc_nolock() must not wait for locks, including seqlocks.
->> get_from_any_partial() therefore skips read_mems_allowed_begin() if
->> spinning is not allowed.
+On 11/30/26 04:41, Zi Yan wrote:
+> On Sun Nov 29, 2026 at 5:06 AM EST, David Hildenbrand (Arm) wrote:
+>> shmem_partial_swap_usage() counts whole swap entries even when only part
+>> of an entry falls within the requested range. Further, when a walk
+>> starts inside a large entry, xas_pause() can resume beyond its end and
+>> skip subsequent entries.
 >>
->> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
->> mempolicy_slab_node() calls interleave_nodes() or
->> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
->> since commit 274519ed414b ("mm/mempolicy: protect task interleave
->> functions with tsk->mems_allowed_seq"). The same applies to
->> apply_strict_numa_policy() with slab_strict_numa.
+>> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+>> smaps_rollup, especially for private writable mappings where the
+>> function can be called once per empty PTE, but we can also undercount
+>> it.
 >>
->> Consequently, a BPF program that allocates using kmalloc_nolock() within
->> the write section of that seqcount, for example in
->> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
->> the seqcount can then even sleep in atomic context.
+>> Let's fix it by clamping each entry to the remaining range and advancing
+>> "start" to avoid counting pages twice, and by using xas_set() to resume
+>> at the first uncounted index after cond_resched_rcu().
 >>
->> Let's fix it by passing whether spinning is allowed to
->> mempolicy_slab_node(), simply using the local node for interleave
->> policies if disallowed.
+>> This has low urgency, as it only affects the "Swap" statistics in
+>> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
 >>
->> While not perfect, it shouldn't matter in practice, is in line with
->> !in_task() handling, and slab interleaving is best-effort either way,
->> unless slab_strict_numa is set.
+>> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>>  mm/shmem.c | 24 +++++++++++++++++++++---
+>>  1 file changed, 21 insertions(+), 3 deletions(-)
+>>
+> <snip>
 > 
-> In general this one looks good to me but I just want to note that below,
-> we turn the strict slab_strict_numa into a best-effort case when
-> spinning is not allowed. Maybe something that is worth documenting?
+>>  		if (need_resched()) {
+>> -			xas_pause(&xas);
+>> +			/* Resume at the first index that is not counted yet. */
+>> +			xas_set(&xas, start);
+>>  			cond_resched_rcu();
+>>  		}
+>>  	}
+> 
+> This part reminds me of Lorenzo's fix to filemap_cachestat()[1]. But
+> there is no fix for racing with collapse/split like [2], doing
+> xas_set(&xas, start) regardless need_resched(). It is about smaps, so
+> maybe it is tolerable.
+> 
+> 
+> [1] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-2-3d2454362e8d@kernel.org/
+> [2] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-3-3d2454362e8d@kernel.org/
+> 
+> After the patch, the xarray walk code looks very similar to
+> the filemap_cachestat() one. So
+> 
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> 
 
-Yes, probably, what would be the best place?
+Thank!
 
-Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
-entirely.
+> Later, we might want to come up with a common helper for them.
+Yeah, some pagecache handling code is quite unintuitive ... I think some of that
+needs a real rework.
 
 -- 
 Cheers,
