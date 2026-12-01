@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137314;
-	b=Kj5TQ2fRCrvXCijAK8cpCC3DgcrWo0wsCVeN7OSbUiZzscCFjGGR6lqehzxhJCWNyG8a
-	 5D4/ecfP37dF5NogMeglwgSAUD5fuSXYiOB9irJJrhSgjLlbdQWnFZhsdqkRiCX0BRViO
-	 ycXf0nPDdJl90YXrsZ6ww/zLj4aVbP8uvFMBlnAKnhRTgBFxmU6YCeeia06qcKmb8uXtq
-	 48HzGuOAobFwHuUxzNoNPqfOVJguruaLMR3t23nb8pDMVm2ITnpNEeBEpCONRg8dJjAk8
-	 v+ydpjvIlWcaDkn5Mb8Nn9+VvAuM0KoU67/+wi9Y54btRKfGqm3sUvkJ57YEZBwjP/g==
+	t=1796137364;
+	b=m1Hoqbf2R822cFZZzSeqwmb+Afs3lPGW9+ZDAe35DgizgZshjpUye2PapiYOjWxi9j0f
+	 1VGjaVfG1ILP2RZH1HnpMaCw9O98Sf5UREtEcz55zJcbLvQRPWK0S0vXQBb8Y1t2i5W/b
+	 r7dWXzWR54UjxUGFRnDApaA0Kz1ocUXHf5qTk9RQCrVqQnDri4+OCr/6KgY1gfbxt7+0N
+	 8jASy3pRWkxVVK526SiEjc2JdEUp/gpkg6tqsNJqkgnpLEGwuQEY1+pIVjRJnkZVIdS6F
+	 2L4H7enu+rmGmKdmTlD0ASRbsqZ6bBmFqBmYofgoXRrtr5iSMdAUm1dLVAZ0dUEppqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137364;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=kPRaPs8yMJ3HLluMcR5hxay1vOxz7H9qtXDkt8X4/6Y=;
-	b=lRkiaj01hQAD9ji/BK96uftG8gaXmjXWeApp6k0uVD4LguI8XFXov92aaYU1XZG0nn+m
-	 T1byYZE1t+EZCfzxIeQkRKEhnWwtU71tt9uQIc21ekJb2K0S+/KisNL6luAHQX1y+AdOB
-	 ictCflVzr/mYr7skgDzTa0ChuTVVsus4a9fa/bTZNf8hOjKhNoN1xPf4kGq/uPXKlq2Qq
-	 lSXbyBPM2mob+TlLfw1dqn1cIDjVNog6jVxAq0brrH2YBki/+qigqYQPaY60TVB/1YPIA
-	 7wFa+UYlxgKU0qzPCF96fcaE7oLKGX8nxMaKDOPD4DjarQmGLqs6li9TN6RggpiIBIA==
+	bh=kXqbP50joKJkWO54mkIrnMHZuZhGJR8/vCZYWuEml1s=;
+	b=E70M1EdSrEUSOKlxTgWTIm3OZFw8OJSX1NHmj5gzinwcHphCet9TmSrPLzZ5iVFZ83zC
+	 z30Gh4YxJ+OKswcCqjmUYvtkHJZnokd1ZlDQjkKQTieghYYKfa053QN2cUf1sfGfrNnEJ
+	 Xy99DOOfMDWHp9rL/KjKx6fSGt2MXsaPbmwYtdsXwG4kZzAUQm5QchGkO88e2B+gP7sGU
+	 s0+kWG43W+ZAaouLUixey34IcEIcmAbwITSzWEhgE+Go7hBhCKLKZfPnGCdpTYKgjmXsX
+	 riK7Bl1Gt3kDYIpu/AD4nHHZ6H8GIF3uy26pIq58CG1cE9rAZTcyhOj6U0SUmW0ff5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDGggl0B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaUZOcQp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C38606A32E;
-	Tue,  1 Dec 2026 15:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA36606A338;
+	Tue,  1 Dec 2026 15:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDGggl0B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82B061F00897;
-	Tue,  1 Dec 2026 15:01:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaUZOcQp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9E81F00919;
+	Tue,  1 Dec 2026 15:02:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137314;
-	bh=kPRaPs8yMJ3HLluMcR5hxay1vOxz7H9qtXDkt8X4/6Y=;
+	s=k20260515; t=1796137364;
+	bh=kXqbP50joKJkWO54mkIrnMHZuZhGJR8/vCZYWuEml1s=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FDGggl0BkpkY8MIyF3SQ5/y6KTHKzR4iESp4IxjSU9EdKj61+SU9FJOKG3bco8IY9
-	 oYDHbvjjweEFQ8dLZJMTe3K/2DYYH8Qj4CKrxMW99eW5M4Ty8AWE0lb1h8daqxdwg0
-	 XSdhuwO5e1D8Ot6OGhWdj1TOenzeqffb1+UJJ+sbWnAggNl2vibbapuUEKKoLtmMP6
-	 fIfchVgib0fxfZQE9B/TMRue3YA/JyPupOuTTvhxSQFUOO6ObXaqFZp61fWk5mqSIW
-	 aeIXY8oksyknflsUkJbYhYel+hTGhrJa+/Y3HqeEy6WR5XQeAQ+a+NUUgLwWXGhgCt
-	 v/taZr/p6HHmg==
-Message-ID: <5c6f0477-546b-470a-9ca0-0a99788bdd22@kernel.org>
-Date: Tue, 1 Dec 2026 16:01:31 +0100
+	b=AaUZOcQptcyDzYhi4vtS9+osX1mW+8YZ0bkTdN3xhN/+eeVT7y3X4tCpELqK1H7RP
+	 7aXNVyXQ4PkU9UOhRxnNyT/SUl6dOti13QLt+OhRSgk2Sfx8fbpZEUwHjqKhLeJXKr
+	 d1uvvz4/zGW8xl5xm3SyqYSKGIz/Kqg3T710+nn7los3xdvLjWa2PRp8+vuQsaBYmc
+	 AQrA5U+UlVL1CUN8j1BFgyvM9sbWBeXvLmPQK2HObMscmlUhhFxEpVHCJ8rmgesaCA
+	 UiJ+qonszDzE+w7/UhjQOmW1T3OlgX08PafEi+nzkEznBvuZW3CjbBSlgzSZbF0B27
+	 QJIgYlKTfejFQ==
+Message-ID: <a35ea282-556b-48e2-beda-ada55d6ff4d1@kernel.org>
+Date: Tue, 1 Dec 2026 16:02:23 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,24 +52,24 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 27/32] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
 To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
  Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
  Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
  Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
  Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
  Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
  Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
  <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
  Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
@@ -98,11 +98,15 @@ Cc: Hugh Dickins <hughd@google.com>,
  Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-27-f66094116801@kernel.org>
- <179613701470.412063.16914787842119276918.b4-reply@b4>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+ <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
+ <179613360848.412063.4518613320510841501.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,71 +153,28 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179613701470.412063.16914787842119276918.b4-reply@b4>
+In-Reply-To: <179613360848.412063.4518613320510841501.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 15:56, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->> From: Chris Mason <mason@kernel.org>
+On 12/1/26 15:00, Gregory Price (Meta) wrote:
+> On 2026-12-01 12:58 +0100, David Hildenbrand (Arm) wrote:
+>> On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
+>>> Gregory Price (Meta) wrote:
+>>>
+>>> I think it's fine. kmalloc_nolock() are usually bpf allocations from
+>>> tracepoints/probes that do their own thing not related to the main code
+>>> and its policies. Preferring local makes more sense for them anyway? And
+>>> if they get remote allocations, the bpf programs will just be a bit slower?
 >>
->> So far we were under the assumption that only VM_MERGEABLE VMAs may
->> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
->> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
->> rmap walks) relies on related properties: for example that a KSM folio
->> is always mapped at rmap_item->address, also in child processes.
+>> Cool, could one of you take care of handling this in slab code then? Would be
+>> appreciated :)
 >>
->> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
->> If the KSM folio is still in the swap cache, swapping it in after
->> clearing VM_MERGEABLE will map the KSM folio in a VMA without
->> VM_MERGEABLE.
->>
->> Consequently, rmap walks can miss such folio mappings, resulting in
->> the KSM folio no longer being reclaimable or migratable.
->>
->> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
->> rmap_item of the process, rmap walks still look for the KSM folio at the
->> old address. If the rmap_item belongs to the parent process instead,
->> that will never happen. If the process calls mremap() while the kernel
->> is migrating the KSM folio, mremap() moves the migration entry that
->> try_to_migrate() installed, and remove_migration_ptes() will not find it
->> at its new address. Once migration frees the source folio, the moved PTE
->> still holds a migration entry that refers to the freed, and possibly
->> already reused, folio: the next access through that PTE will hang, or
->> worse.
->>
->> Let's fix it by copying KSM folios during swap-in if the VMA lacks
->> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
->>
->> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
->> of a KSM folio, as break_ksm() skips swap entries. But in that case,
->> rmap walks will find the KSM folio again once ksmd scanned the new
->> address, and we cannot end up with a stale migration entry, so we'll
->> leave that for another day.
->>
->> This has medium urgency, as an unprivileged process can trigger a
->> use-after-free if KSM is enabled.
->>
->> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: code cleanups; clarify comment and description ]
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> I could reproduce a stale KPF_KSM flag through some convoluted
-> interactions with vmsplice, swap, and toggling ksm.  This patch
-> does fix that.
-> 
-> In theory this could generate a UAF or the hang as suggested, but
-> I couldn't find a way to reproduce that.
-> 
-> This otherwise does seem fine.  I am now a little worried that
-> toggling KSM can generate some other degenerate race conditions
-> that aren't otherwise covered (haven't looked at the other ksm
-> patches yet).
+> still recombobulating from the holiday, but yeah I can.  Vlastimil let
+> me know if you've already poked at it.
 
-I have another fix for something in KSM staged for the next round (it's only a
-handful of patches for now, no need to be afraid ;) ).
+Thanks, so I'll drop this one from my todo list!
 
 -- 
 Cheers,
