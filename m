@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164938;
-	b=p5ZmtrUipweUMZF55cPIxD3jYMygJCmsvekVWy67GcnZbtlqzOIyLHCcLluhXJO/x4CA
-	 zbutnuFiHYCliiPlfmS3k8eNBjZ9mVOLKdqAfu3iuiFT9xl0wMxFTSPPoscpQnAv/I/9T
-	 3yTJG1sPZCnO1BIuvoGcEDqmNQaYKx4LIOZwjqAqCAq+irARboXRvatQXYjliM075lnVy
-	 TU4t4Yvsa2HLPqdazkT44i5DZBrgit40t8s/Gu2UKmLC0AQLuubs1BJoEENJbwSg0llYJ
-	 KhwTZiVuxacOLGImpnWwDLlskhx3JAJY7yfBOxNeoeyL1529DJ63zhzYeZxLmUPmsZw==
+	t=1796167249;
+	b=GsC5vDrt+ogEOq/dwK2c/M8vS9NEc8FN4BQqiWId5/sAnhgJFvrm6E4h1oYEdrI4l+Nd
+	 AdyBe7+de7UeBCWJhu7zHnPlVZz6xNpWHLuQVn5YWrNuVglCeAwDSxrCNHIxDf6VIbwuF
+	 pHVelTqlEJXX4+L8bhMRccZlaJzP8mDZbfqwf8NoBVpld2zOUt/RoDt408cxn+9uC5+Rl
+	 9aAYjtnwkrz2cIjhBLjHQ/cDR9ortDfweB/rn3ujBPwt6HlvnimIYt5AFnZh6Ihl2o5UU
+	 8fLtPqLcrSRzxIBxp+2LJ+JvhCI1A/t41qAzKbbvaEv0wOk+bZfAOZp2sZ+wJhrfXuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164938;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xSlHA7/DmSXqehcBffrMPCHWsxmyK69H64BYh7R0yFY=;
-	b=AHpi4V0mQtoR3Ot8gEJeC68mewbw+NsuzYf7nDyas4d1rW8vW0mpbxJvRGGLzu07KCRA
-	 5WWPAmR/6PQuFxzjRLlxP66S07KkYnb0c/5KDKljHy+uxPs3t3c2GMV10//CYZmXMgEeW
-	 XA0g9q07TcjNtFSCNz2In6rTYHGqzcKkT1Xr8XEL6e1JWA0Pycek1LXAmGNchWFmEw7oz
-	 7kessAzkg/Sn9ixCJZkFwUKvCRnN6wnotdbsIn934LbzFObSRC1Sa4NQtu5reACbFD9s9
-	 X46CkBygLcrG7tzZa4/zAoKYAixyBovboqKUjFoKp6PrOI0UYD7jrg8EIbb06zHw3uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167249;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=mfiH55ppseg0rxU2SvNJ60fqQIfy0MqjUQVfws6Cm/s=;
+	b=e8ZU5ZwX2jH162yaL5WNnywN+evt0srffrH4EH9UsCUcWsBpmeEwJ2DGPaBo498MgFHX
+	 NNKMy0uReUvWzrtuo9ExT5KQrnwpOOUuG/PLUhIjqIJaBinH5KPN2peJl73w0+4FxM0MY
+	 2N42dCeC0SnVGLDhMyJbwCKH22eK14JO6VgEEnNMYcNZRPkVKgG3kvEm8WU0E8sDXfNgp
+	 cXTA3y7YZw5lzWUH0DeIMADAtSsKCgAVjudgot5Rzw0Ib81pe2ctEmzdpxFEfDD4GQUSr
+	 qedZ79ISL3PNqt0x9/zrnYEdHUM8fu+n9ejgqz7j5j7b/eEijAc0jiPXErStw3wZ94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qP78+IL3;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FoaFUiVx;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B32606A31A
-	for <linux-cxl@vger.kernel.org>; Tue,  1 Dec 2026 22:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD817606A31A
+	for <linux-cxl@vger.kernel.org>; Tue,  1 Dec 2026 23:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD817606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qP78+IL3
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-14394530ec6so8078787c88.1
-        for <linux-cxl@vger.kernel.org>; Tue, 01 Dec 2026 14:42:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FoaFUiVx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164937; x=1796769737; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xSlHA7/DmSXqehcBffrMPCHWsxmyK69H64BYh7R0yFY=;
-        b=qP78+IL3aawbpDRJoj9BAwuwTOWnqBVvI1nFzIOSFQj88zKLQn6TODrxJXMC8gJY7k
-         wnB7AF4mFaM3czavosIcXFwkkbQ4SuzvTThu+X0GO0XyV+Wz63A+F9bdTGuWG69gQ841
-         yYkRbIUSrW64orFv94rtMg+RA209BypeHoa1KNBCQzhRGzjIYj+4HY6xWaa68JNXw8aV
-         vLGGGd1K/pKwQmKqyNoqdMkOMPDvNd+nMUpRJ0CMPVlNEVdN0/avUwqEWz5s8NqL55DN
-         zzAu7cDBkewU7Ma1UYZbOHlJwhHiW8GB2Ej391/s64lQLwXXxNYwi6I7R7Kp/IWqmLhm
-         sg/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164937; x=1796769737;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xSlHA7/DmSXqehcBffrMPCHWsxmyK69H64BYh7R0yFY=;
-        b=K4S8B/ZmF26WaAPGvaChz2TqeFx+gbHRcjOoDbbo3j6JM6NcgxtVxknxuQDEbnGClQ
-         CGzPDHte6btm12I3sM/ak4v1ys1O+eSnb6LEqg7nQNy3aGgSWUQfhLJpK84d/3rI3/S7
-         anNt/QM54CDRS6wu/zuMwMwMKClIGPbPSZJmxvRL+oA3WZSRVFdJlqP5m7rSnNUTruhr
-         grkhTOXHogYxCw899xN7oGxZQk/8R8Lmp28kVpUpW9+YKnlGdZuDZndF5/bDx2qGbEjl
-         Jiq3NPm4wbEqdfZMEpKwkWjgQSiNMY9Rm0bZcVew3gux93rDk+prl2JFoRLbFaMjBCRw
-         qZRQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwFAT4pACBOhBVpie86jGf7ySyWD98JL3tOq3jKlN6LnvC3LH0wav6QMvm6jJ5rD9YmjL2YuLE8q0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uzcjAnk92oN3JjlHbCT1Zkz59LC4qMgJhdr3HY1nUiJFUMjDK
-	fljsYtkAZqRutyUuGvouBeZyBZ7U5uaDIm3+MHcsDXfKhQN/widoCuqV
-X-Gm-Gg: AZFdTZfy7GVnrHgC2QM4lyyIdfiE0RzTZNOVDEbxpMWBimsJBrF+sNStUvOxajssqoh
-	IxG3dR0rllACYtEC8VkBb8Hcixk6mCGpA3WQeHAZ3tm8glj8Sw0AeS5IKW+Yv0u2FDhvQrW5Ml3
-	PbNJl9eD0hhZ+Sszj98K5lN9Q3kQjuzawZ+u32ANqp0UhSPEhqkkZUYhfYhGvaA66VYsmpfLYuf
-	+nUBOHprKg9MFN6WLvOUZJBzMT1BhNXlpOMrHaqsRBwxaUfLncFgzc58gwKQqyRzGK6ZOgxeDk6
-	7Fjd5EHiyfAK/MauySGvf4a7QfXCun+3R2nItMcgmV3GuxcUUN8wvLVHCsWbc2Xa6eVrRlt3Q4P
-	T4wYjTseIDBnRvSBkhHXu+WTk1alxbLG8hemXFrzNsiiILriiyN7XLK5hSBDUe3wsnw7qqIPDix
-	HEPyA/g/cQq3br3MMV0r0T2Aojn/y+hNbiUIPT3jyF5qMSXi4CQC4RU1/lWyOmnbq8XwwCTxhEM
-	01mG7jElywGMeize2un31WGuM1URt4zunOakWKsx4Ae5kVOTnlqer7XbEtvdCRbhZeC8/oWAgM3
-	0A2V16J+V/W0SPdoLvVdMfw4+A==
-X-Received: by 2002:a05:7022:1187:b0:1b5:31e4:9970 with SMTP id a92af1059eb24-1b55689ee2dmr38169790c88.8.1796164936940;
-        Tue, 01 Dec 2026 14:42:16 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm80182261c88.11.2026.12.01.14.42.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:42:16 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Wed, 2 Dec 2026 07:44:13 +0900
-To: Davidlohr Bueso <dave@stgolabs.net>
-Cc: mst@redhat.com, jic23@kernel.org, junjie.cao@linux.dev,
-	qemu-devel@nongnu.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH 2/4] hw/cxl: Fix CEL command effect bit positions
-Message-ID: <aw9NvUlRNIfs21rM@cxlqual>
-References: <20261130154517.3480390-1-dave@stgolabs.net>
- <20261130154517.3480390-3-dave@stgolabs.net>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796167249; x=1827703249;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=mfiH55ppseg0rxU2SvNJ60fqQIfy0MqjUQVfws6Cm/s=;
+  b=FoaFUiVxZkOKK2pqef8O+xQpLdodsLTIplfYWHDGzmL59ADa6UOMugId
+   W9PFnUCTCuqccGztc+x0ryHSsAP6RToZX9tPExHg8m6Sp0VBVv7UH13QA
+   qeSk+dKs0I19oTV/0vOMykpklbYufY292NIgPStOrzvi6qW+ipZRxlF+H
+   T0TqjPJeTmdptRlTeKTTWF+5DqZxGsaWfD+QTSbvGPjpVEqZppbFusr9R
+   GSMA1htfhnVbNVGyi0W7kaca+mE/ZERdiu6k+oIx0fvDMeJXrQXG7GNIL
+   PhTvU2UU9FEXkC1bEVpE9PZAbd7BLMKIDziLVyen3xavpBQ8KuWBUEVcd
+   w==;
+X-CSE-ConnectionGUID: WKqt0lXiSICF7zTb6SjJlg==
+X-CSE-MsgGUID: 9r3u1znxSoGnfJYkFgb4NQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977440"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4977440"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:20:49 -0800
+X-CSE-ConnectionGUID: o/Pg22g7S6aW8SixLyx+2g==
+X-CSE-MsgGUID: irTy8523RyWYJBbzz2x0eg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13207552"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.111.29]) ([10.125.111.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:20:48 -0800
+Message-ID: <59a544bf-3897-40c5-bf41-90d9e9806aa2@intel.com>
+Date: Tue, 1 Dec 2026 16:20:46 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -98,53 +72,102 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130154517.3480390-3-dave@stgolabs.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 3/4] cxl/memdev: Add firmware_activate to activate
+ firmware without a reset
+To: Davidlohr Bueso <dave@stgolabs.net>, Unsung Lee <unsung0317@gmail.com>
+Cc: linux-cxl@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
+ Dan Williams <djbw@kernel.org>, John Groves <jgroves@micron.com>
+References: <20261125124358.3583223-1-unsung0317@gmail.com>
+ <20261125124358.3583223-4-unsung0317@gmail.com>
+ <20261127200544.nzz2kbxcwuns5zv6@offworld>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261127200544.nzz2kbxcwuns5zv6@offworld>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 07:45:15AM -0800, Davidlohr Bueso wrote:
-> The command effects from bit 7 onwards are off by one, and one of them
-> is there twice. Per CXL r4.0 Table 8-254 (CEL Entry Structure), bit 7
-> is Secondary Mailbox Supported, bit 8 Request Abort Background
-> Operation Supported, bit 9 CEL[11:10] Valid, and bits 10 and 11 the
-> configuration changes after a Conventional and after a CXL Reset.
-> 
-> As a result every abortable background command advertised Secondary
-> Mailbox Supported instead, so software could not find out that Request
-> Abort Background Operation applies to it, and the FM DCD commands set
-> the reserved bit 12.
-> 
-> Fixes: 98cbac128f1c ("hw/cxl: Support aborting background commands")
-> Fixes: 1befc7bde30d ("hw/cxl: mailbox-utils: 0x5602 - FMAPI Set DC Region Config")
-> Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
 
-Thanks for fixing.
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-> ---
->  include/hw/cxl/cxl_mailbox.h | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
+
+On 11/27/26 1:05 PM, Davidlohr Bueso wrote:
+> On Wed, 25 Nov 2026, Unsung Lee wrote:
 > 
-> diff --git a/include/hw/cxl/cxl_mailbox.h b/include/hw/cxl/cxl_mailbox.h
-> index a05d7cb5b7d1..752758219792 100644
-> --- a/include/hw/cxl/cxl_mailbox.h
-> +++ b/include/hw/cxl/cxl_mailbox.h
-> @@ -15,11 +15,10 @@
->  #define CXL_MBOX_IMMEDIATE_LOG_CHANGE (1 << 4)
->  #define CXL_MBOX_SECURITY_STATE_CHANGE (1 << 5)
->  #define CXL_MBOX_BACKGROUND_OPERATION (1 << 6)
-> -#define CXL_MBOX_BACKGROUND_OPERATION_ABORT (1 << 7)
-> -#define CXL_MBOX_SECONDARY_MBOX_SUPPORTED (1 << 8)
-> -#define CXL_MBOX_REQUEST_ABORT_BACKGROUND_OP_SUPPORTED (1 << 9)
-> -#define CXL_MBOX_CEL_10_TO_11_VALID (1 << 10)
-> -#define CXL_MBOX_CONFIG_CHANGE_CONV_RESET (1 << 11)
-> -#define CXL_MBOX_CONFIG_CHANGE_CXL_RESET (1 << 12)
-> +#define CXL_MBOX_SECONDARY_MBOX_SUPPORTED (1 << 7)
-> +#define CXL_MBOX_BACKGROUND_OPERATION_ABORT (1 << 8)
-> +#define CXL_MBOX_CEL_10_TO_11_VALID (1 << 9)
-> +#define CXL_MBOX_CONFIG_CHANGE_CONV_RESET (1 << 10)
-> +#define CXL_MBOX_CONFIG_CHANGE_CXL_RESET (1 << 11)
->  
->  #endif
-> -- 
-> 2.39.5
+>> +What:        /sys/bus/cxl/devices/memX/firmware_activate
+>> +Date:        November, 2026
+>> +KernelVersion:    v7.6
+>> +Contact:    linux-cxl@vger.kernel.org
+>> +Description:
+>> +        (WO) Write a firmware slot number to activate the firmware in
+>> +        that slot now, without a reset ("online" activation in the
+>> +        Activate FW command). Firmware uploaded through
+>> +        /sys/class/firmware/memX/ is set up for activation on the next
+>> +        cold reset; this attribute lets userspace switch to it earlier.
+>> +        Like sanitize, this requires the device to be disabled, that
+>> +        is, not actively decoding any HPA ranges, so the caller has to
+>> +        take its memory offline and destroy its regions first. The
+>> +        write fails with EOPNOTSUPP if the device does not support
+>> +        online activation, EINVAL for an invalid or already active
+>> +        slot, and EBUSY if the device is decoding memory, a firmware
+>> +        upload or a sanitize is in progress, or a different slot is set
+>> +        up for activation on the next cold reset. Only the decoders of
+>> +        this host are checked. If the device fails the command, the
+>> +        write fails with the error of the mailbox command: ENXIO for
+>> +        most device errors, including a device still busy with an
+>> +        earlier activation, or ETIMEDOUT if the command does not
+>> +        complete in time. While the device activates, committing a
+>> +        region on it fails with EBUSY. If the command times out, the
+>> +        device may still be activating. Until a later write finds the
+>> +        slot running or an activation succeeds, committing a region
+>> +        still fails with EBUSY, a firmware upload fails with the error
+>> +        device-busy, and sanitize and secure erase fail with EBUSY. If
+>> +        the device ends up keeping its old firmware, this lasts until
+>> +        cxl_pci is bound again; firmware can be uploaded again after
+>> +        that. If the device still reports another slot set up for
+>> +        activation on the next cold reset after the online activation,
+>> +        a warning is logged. The firmware_version attribute is read
+>> +        once at probe and is not updated by an online activation; the
+>> +        version of each slot is available from the Get FW Info command.
+>> +        If this file is not present, the device does not support
+>> +        firmware update.
 > 
+> EWAYTOOLONG ... please less specific details about return codes and comparisons
+> with with other ABI files.
+
+Agreed. And it reads AI generated. In general for commit logs, comments, and documentation, AI tends to be way too wordy on the verbiage. Please rewrite it so it's easily readable for a human and gets to the point. Providing a possible example below. I used an agent to rework it. Feel free to modify further with what Davidlohr asked.
+
+What:           /sys/bus/cxl/devices/memX/firmware_activate
+Date:           November, 2026
+KernelVersion:  v7.6
+Contact:        linux-cxl@vger.kernel.org
+Description:
+                (WO) Write a slot number to activate its firmware now, with
+                no reset (online Activate FW). Otherwise firmware uploaded
+                through /sys/class/firmware/memX/ activates on the next cold
+                reset. Absent if the device does not support firmware update.
+
+                Offline the device's memory and destroy its regions first.
+                Only this host's decoders are checked.
+
+                EOPNOTSUPP: no online activation support.
+                EINVAL:     invalid or already active slot.
+                EBUSY:      device decoding memory, upload or sanitize in
+                            progress, or another slot pending for cold reset.
+                ENXIO:      most device errors, including an earlier
+                            activation still running.
+                ETIMEDOUT:  command timed out.
+
+                Region commit fails with EBUSY during activation. After
+                ETIMEDOUT, region commit, sanitize and secure erase (EBUSY)
+                and firmware upload (device-busy) stay blocked until a later
+                write finds the slot running or an activation succeeds. If
+                the old firmware stays, rebind cxl_pci to clear this.
+
+                A warning is logged if another slot is still pending for cold
+                reset afterward. firmware_version is not updated; read slot
+                versions with Get FW Info.
+> 
+> Thanks,
+> Davidlohr
+
