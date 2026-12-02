@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203211;
-	b=rHzr8Csw67smXlzKNM5YRYFiBDhfmC9rhx/TconQpw5ET8qU8yIcW/EX8oKXxTOUN15o
-	 BnogYaDOrsLy20jwLHD8sotTDoouhFUj0ntgGzURBXdO5D5t4e/t/M3fjuFEn35unkAdR
-	 W6+RjuMOhKPeXeDHqlYoYBntedmu4Cjs8tr0/qMaV2pSElJTxuEbdr5RBId+NOXtqyzEH
-	 ZwmrxZPKFxoHa0RuPXII4JsyW18MBj4b4vwr58zeyKWWDPckiJDP5JNiIVd95EzyI4Qjb
-	 Lh39nyeqKePYqEFBwXmSJBEy9aHaKX61bNGvtVhWVePWzkeVeRpjhBPfTNBGbcTl9MQ==
+	t=1796203289;
+	b=lMIdRGJ5f0ABIcQHWP75JixwTCcDOfmVSWmpn7EDp61xwLKKb3BAqfteg9PQGWbjk4aA
+	 scRxgnIJ/xSyvAuS61JBBhcWL+Szp7Xo7ar3VwcRq2tZEC/O7V6Coqb7cOs58zXtH1G41
+	 MPvY3MkZNmIy5kygfd2qxRieKLLtOMUYW2N8GM7z0cJOVk33/z72gPfZqyr3Olb0impUl
+	 FCGvQUTb5dAqpZGmeSfR/2MKgw3oTvradX4nt4diEt0H8pNLunBZKRBurbM5HlRdg5WhQ
+	 1XiZ4XnyJl64XvlGBw3QCXHUfVG0MXI0yTi9VCFiPq9M97FwC0iHrdku1yXht+wdlrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203211;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aUzHNmBMf/janTiyO9ShnEG1c8zq6kC7nWyNPSKuM3Y=;
-	b=mbxmeXAPB4TWOTRtl/RBgVvWI2xbfR2TdJ/54ZBMS5or8kw8M7/aU4iMCtRWDet42Y8z
-	 Xoh0xynfJ+gJRrB3KTET0/ZoaUz7jBD7KrfY4vjyil71rSuFgKOXiestti1XIAOCrJo/V
-	 S+vavCDvW9TGzJmf0vegQO5sIXN4ctN1YGitK46zjhuBnV+Zb8OOgMf1Yt5yf8DwpDqCO
-	 bCCHSCu87cX1sivPZvnpx5y9XZpg0sDeVwir8dS1rqSr3di+b9GNjd3jd/DoZ2AY7RsUE
-	 OlFfqVWdXxw1EMqoQB3vBkX5GjODyE7REHhcPsswcYp2VMP/ALvJhQ252I/T69ML4Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203289;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oKZ6v38FwcONaBVJfNNnwfeFraTkTIA1E/HEVCdU91Y=;
+	b=3RdBQk/p/+C0EHQ+i5dYUNGF3NXljZvi1ixEgdP3xH0RhPFytNxcvrJI0jUzItCjWbuS
+	 C+YGfUFoOo25iarm1/c60T57Ih30GWSC1Ni7thU/FyR3ssfUTN68Y3hMBnba1cgDNO23G
+	 WC6LxecwcK7KK8bmuFRel1E7x5vNvF+dkjydwd+EFX+aD+HGFqav0OLxB+zdVTG2Mfea9
+	 A0YJ2EByRg+uhlIXBjRF1Eu8juDq7TUADk9z8Nub8bAaghj19YTVwOuViKV3tfB+JiM2q
+	 1I0b4+V2DOYJxuLlvkPutwJh61HBZnYnydDp3+1Cp9GbN6stom7QcHqiBnEB3wkpjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SdryhQMe;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwvf3ckI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D06F606A31A;
-	Wed,  2 Dec 2026 09:20:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D06F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B432A606A339;
+	Wed,  2 Dec 2026 09:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SdryhQMe
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796203207; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=aUzHNmBMf/janTiyO9ShnEG1c8zq6kC7nWyNPSKuM3Y=;
-	b=SdryhQMeQt4UMsJP2xVhzJ/8FZbWPSMMUF7xlXt1MHG/ZHhfmsbst/AYmiiR3ES/NfbBA9yFn/EBjQ1vi+sWQUyGKzcSX+AQCqqnv6GFmJCr5a8z2v7XRyvw5CP9iL5WYA3buysc3t2Zegtc30HaL6RrM4G4tHJtdE2+x2aeA4E=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG8khsX_1796203199;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8khsX_1796203199 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:20:02 +0800
-Message-ID: <3385aadc-76bc-4ec5-8062-f52d79b236e8@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:19:58 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwvf3ckI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465321F00896;
+	Wed,  2 Dec 2026 09:21:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203289;
+	bh=oKZ6v38FwcONaBVJfNNnwfeFraTkTIA1E/HEVCdU91Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pwvf3ckIgfyfxzC9GukS7QK5ShP8HGXwtAq8CynmNaDhu/RGVob14n32/p27oLcNx
+	 B9bZiZrPSY984DO7NjMZ80ZMkB4V+XmH1Od8hq+tIFWlLRe/rYrAaVp4D0wKOp98x4
+	 BQ4tb1UvwZT4qQRXW6d41OSdw0M4aTN22N5xXek1X/LHp9CQkF4swYZM/1Usm9n4c7
+	 yq46jzxJWew6QCZwBrXL5T0NxS788N+kr4hX2hL2T1HK6z/E/Hrq1w5FVlIKdMb4jb
+	 JUPfoVXGoJKqZRixAmzdHiiV9Sk+/b0oJb2KcEQDm2RyQolNwXMLWsdEJzqqFFionq
+	 3bEnc8K522hIQ==
+Message-ID: <sashiko-outbox-245288@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] vfio/pci: Find the start of an abutting extended
+ capability
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mhonap@nvidia.com
+Cc: kvm@vger.kernel.org, linux-cxl@vger.kernel.org
+In-Reply-To: <20261202091105.1674275-2-mhonap@nvidia.com>
+References: <20261202091105.1674275-1-mhonap@nvidia.com>
+ <20261202091105.1674275-2-mhonap@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:21:28 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,102 +60,39 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/32] mm/khugepaged: store new folio before adding it to
- LRU
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-11-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-11-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] vfio/pci: missing Fixes trailer for abutting extended capability
+  start lookup
+--
 
+commit e03c58b536a2d7efffec688f5ba3ace062705c91
+Author: Manish Honap <mhonap@nvidia.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> collapse_file() adds the new folio to the LRU before adding it to the
-> page cache. If SHM_LOCKed, the folio will be added to the unevictable
-> LRU. A concurrent SHM_UNLOCK walks the page cache to make all folios
-> evictable again, and can miss the new folio:
-> 
->      collapse_file()                  SHM_UNLOCK
->      ===============                  ==========
->      folio_add_lru(new_folio)
->        /* unevictable */
->                                       shmem_unlock_mapping()
->                                         /* misses new_folio */
->      xas_store(&xas, new_folio)
-> 
-> Consequently, if SHM_UNLOCK races with a collapse in a SHM_LOCKed SysV
-> shared memory segment, the new folio can get stranded on the unevictable
-> LRU.
-> 
-> Let's improve it by adding the new folio to the LRU only after adding it
-> to the page cache.
-> 
-> There is a more fundamental race that must be sorted out to fix this
-> completely: check_move_unevictable_folios() skips folios that are not on
-> the LRU without taking the lruvec lock, while lru_add() checks evictability
-> before marking the folio as being on the LRU. That affects all folios that
-> are added to the LRU, and requires a more generic fix.
-> 
-> This has low urgency, as it only strands a folio on the unevictable LRU.
-> No need to CC stable.
-> 
-> Fixes: a2e17cc2efc7 ("mm/khugepaged: maintain page cache uptodate flag")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description and comment ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> vfio/pci: Find the start of an abutting extended capability
+>
+> vfio_find_cap_start() walks through pci_config_map while the bytes hold
+> same capability ID. When two DVSEC's are back-to-back, we cannot
+> correctly tell what is the start of second capability. Due to this
+> the offset into the second capability resolves to the start of first
+> capability.
+>
+> For above case, walk the extended vconfig capability chain for
+> determining the correct start of the abutting capabilities.
+>
+> Standard capabilities keep the walk back through the map.
+>
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+[Severity: Low]
+This fixes extended capability start resolution in vfio_find_cap_start() wh=
+en
+extended capabilities with the same capability ID abut each other.  Should
+this include:
+
+  Fixes: 89e1f7d4c66d ("vfio: Add PCI device driver")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202091105.1674=
+275-1-mhonap@nvidia.com?part=3D1
