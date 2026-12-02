@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204554;
-	b=I182pNstSV0QSBUJlQRvwRHBWo/QT1wK/MtwNdATYHWJRnRHDkK8YfavVn0zn1fQp4zx
-	 vi75SOeh8NFeVBHlv34kX5OxJiv1otVsCGzIFLyMOox5ODFC7DIT6XP1vM/w/OhfWFg8V
-	 EG18PMnm/51j2nPotUAx0Da9mLsyFHs1dB+FZIXQEW5Ax8NYse/f6AUUTpnqo0FeJtqwm
-	 AfX7PAC4JyBdcbtCiwVgvuQMNgCKNuoiKO07OGDJiaGM61Lpzy9ZIHdp1Gjokhf2AW34U
-	 NYdyiZRI/hBJRMgKzpye342UcuYF8oS7hS1aghQ9LzPN9xZP/7+qNmEx+3f0lZl+slQ==
+	t=1796204568;
+	b=NNKBHGFE3mI0oEWDIcweTUXdu1LjUjz/a2zhR1JGfQtn7HjAd1nBXPgEaTUqjOSNZen1
+	 +1Msv+GYNJkBX4jVQDN+JlUPdxP4t/+WzMVEiFzv8Mc0f2SvgakDnRNWWFS5RKv3UMi9D
+	 0Y1og9kwwGGYW//KpmKlsBi6kseG8SNdDxXglv+XKEVvzFoxQe4HlkGaglrvkAYJ49+zJ
+	 XsaPKAGZHXhrNKfdrqNb9FKiriam+2Vcqxli0s/xNMTlLyWqgxdS3QWPAWvgzaztMn+Cr
+	 zuzF5mq6ZrhP+hWQVzBXPwU/+U7Xy7sd7RtYHltTu0T6OwZg4hl+xdzrzibpWkircKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204554;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6x1YPe8o5YcqKC9fFHwZdJR0V2GcLuVx+7FtSHovUnM=;
-	b=xIAiQfYPvm4aHxP8YHx+8DK8ECTmqIuQYavv4BE3w0ikvMhPpsQ/CEoq+0GpwDJTCJVc
-	 ueVAiuKv35/wQRIBkSlz9PlQ/0NyhGGNOoiItEJk01zY0pCnaZqsrMIli8HsCnpnZlFmg
-	 JACOntGJqprS5p4qPw2WAx3vswqclSGm/Edu+1C0kVIXFs6HcQMMiSwVuIEyT6knxnkaP
-	 aX8OpCR2Ll56kH9/5OrURkA0Jnty2x4QpOk8B0lmwVYyOzQsvCC3E9IVH+bj3R8XL1O3P
-	 OHUeX2RDOk2fPGbscBG0HjDjrkRO4YSJNn6gFPNrCdIapvj/nRkp03hdkzcVUjoMVyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204568;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
+	b=iQt4L+49ej+Guz51pIdkBWzS0DP2DvEeAUeexhGLwDuvwYo/KLf3MbwvFE+hFDUyRwLn
+	 kC17/qJifpCles+DfWHrMyj7HvTTWwGjyrfs34QElrongOSxJWv+SizNMNCSaw2s40oNa
+	 I+Zh4vut5ah4L8zoJ6I/JFLTEtxW4JZN8Tww/c/9wwhpdib82ktu7VvAXIhfmkQvcFomk
+	 mZCnF2apx7eubytGf2ZvpX48znykWLyBnm7Y0+USpNv5GrS9WbWyz2Bv1N9oNBNTNR89a
+	 nlE8O4WK3FNBLYetuLwL1CVD4qIoQvYVHIx/gCzi2a2ammQzua1xTPfdG85SEsX+inw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZoPm2Q2v;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6893606A31A;
-	Wed,  2 Dec 2026 09:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6893606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826EE606A31A;
+	Wed,  2 Dec 2026 09:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZoPm2Q2v
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796204549; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=6x1YPe8o5YcqKC9fFHwZdJR0V2GcLuVx+7FtSHovUnM=;
-	b=ZoPm2Q2vhW+sPF+keu1sRiM6smRKDRR5RYt3bU574og48XD/Jh7SZ9/R7LpJp4p3ce6U94IRN7MXnaivypmz1MzElNOUrvBh29sy/0YACraTzuKSifa16FfmS5Zmn/Yl3TnP2mrOIy/RfVxZPfZ02k708wZOB8m6qZq2+Vwb9ig=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R311e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG9R0E._1796204540;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG9R0E._1796204540 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:42:24 +0800
-Message-ID: <c627f633-f922-4b8c-ad90-78e0fcb825fb@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:42:20 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CF11F000C1;
+	Wed,  2 Dec 2026 09:42:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204567;
+	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T+YVdEZRUCYqq0dq3AuJUbj9PfGkcIqnsFAQeYx7tqQKHE330ITbX3IVhJNRTZeze
+	 sNKLT3j+KjlYW/1/K5AWWMskCFTBDbpEXQYIMn4NZBXkQCEZx2OeLlDSy+6/TiD6zV
+	 FNHTuuv3NutIzt5fQ/INyoga86cg9A4G7zWe+k/Vli7gNOyi05ZoEfwlji5O5liK90
+	 XcMwe6TogH+7DnE2k0L9p0LTTmocYg/2D0kRXw1rSHsBwRs6nm9Fd4aYaRg+O8nnSA
+	 1+YVn7JJYeDqNj2m+3GPJv6CEtTwWpAgPpd4orFy1BEfkgAHHfbGOCT5SpPD3S7jub
+	 zGIe3+tsnRETQ==
+Message-ID: <sashiko-outbox-245340@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
+ over excluded ranges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mhonap@nvidia.com
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261202093250.1683744-6-mhonap@nvidia.com>
+References: <20261202093250.1683744-1-mhonap@nvidia.com>
+ <20261202093250.1683744-6-mhonap@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:42:47 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,151 +61,56 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
- locked
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] vfio/pci: missing alignment check in vfio_pci_ioeventfd()
+  [1]
+--
 
+commit a0e0e83a63bca771356893cca68d9c824c8b8bc6
+Author: Manish Honap <mhonap@nvidia.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
-> 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
-> 
->      madvise_collapse()                ext4_change_inode_journal_flag()
->      ==================                ================================
->      mmap_read_lock()
->      file_thp_enabled()
->      mmap_read_unlock()
->                                        filemap_invalidate_lock()
->                                        truncate_pagecache()
->                                        ext4_set_inode_mapping_order()
->                                        filemap_invalidate_unlock()
->      collapse_file()
->        page_cache_sync_readahead()
->        xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->   mm/khugepaged.c | 26 ++++++++++++++++----------
->   1 file changed, 16 insertions(+), 10 deletions(-)
-> 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index c25f732f2bf84..091e4136ba037 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -2300,13 +2300,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
->   	bool readahead_done = false;
->   	bool any_non_shmem_dirty = false;
->   
-> -	/*
-> -	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
-> -	 *
-> -	 * TODO: once shmem always calls mapping_set_large_folios() on its
-> -	 * mapping, the shmem check can be removed.
-> -	 */
-> -	VM_WARN_ON_ONCE(!is_shmem && !mapping_pmd_folio_support(mapping));
->   	VM_WARN_ON_ONCE(start & (HPAGE_PMD_NR - 1));
->   
->   	result = alloc_charge_folio(&new_folio, mm, cc, HPAGE_PMD_ORDER);
-> @@ -2542,9 +2535,22 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
->   	 */
->   	try_to_unmap_flush();
->   
-> -	if (result == SCAN_SUCCEED && nr_none &&
-> -	    !shmem_charge(mapping->host, nr_none))
-> -		result = SCAN_FAIL;
-> +	if (result == SCAN_SUCCEED) {
-> +		/*
-> +		 * A filesystem can lower the maximum folio order only once the
-> +		 * page cache is empty. Recheck now that all old folios are
-> +		 * locked and still in the page cache.
-> +		 *
-> +		 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem.
-> +		 *
-> +		 * TODO: once shmem always calls mapping_set_large_folios() on its
-> +		 * mapping, the shmem check can be removed.
-> +		 */
-> +		if (!is_shmem && !mapping_pmd_folio_support(mapping))
-> +			result = SCAN_FAIL;
+vfio/pci: Refuse ioeventfds and dma-buf exports over excluded ranges
 
-I sent a patch[1] earlier to clean up the shmem comments. While you are 
-touching this part, could you remove those obsolete comments and check 
-for shmem?
+This commit rejects ioeventfds that overlap write-excluded BAR ranges and
+dma-buf exports that overlap mmap-excluded BAR ranges.
 
-[1] 
-https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com/
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci=
+_rdwr.c
+> index 04aed725325c4..e620798f90078 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *=
+vdev, loff_t offset,
+>  	if (pos + count > pci_resource_len(pdev, bar))
+>  		return -EINVAL;
+> =20
+> -	/* Disallow ioeventfds working around MSI-X table writes */
+> -	if (bar =3D=3D vdev->msix_bar &&
+> -	    !(pos + count <=3D vdev->msix_offset ||
+> -	      pos >=3D vdev->msix_offset + vdev->msix_size))
+> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
+> +					VFIO_PCI_EXCLUDE_WRITE))
+>  		return -EINVAL;
+> =20
+>  	io =3D vfio_pci_core_get_iomap(vdev, bar);
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but should
+vfio_pci_ioeventfd() reject an offset where pos is not naturally aligned
+to count [1]?
+
+Without an alignment check (such as !IS_ALIGNED(pos, count)), userspace
+can register an ioeventfd at an unaligned BAR offset.  When the eventfd
+fires, vfio_pci_ioeventfd_do_write() passes the unaligned io + pos address
+to vfio_pci_core_iowriteN(), which triggers an unhandled alignment fault
+on device memory on architectures with strict MMIO alignment such as
+arm64.
+
+[1] https://sashiko.dev/#/bug/linux-37b4aa33-2a11-48a3-939f-b70ba1577441
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202093250.1683=
+744-1-mhonap@nvidia.com?part=3D5
