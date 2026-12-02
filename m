@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225602;
-	b=2TLPkFDKPKOg3PS6vIFVA4VG8o5SWXpSXC+k+B81WUI7avBObXnL2BgHjQ6eP2ljCrjO
-	 Q/bWWdLiOF6p5mj0M4/i1yjXBRvh5TI7D/FGV1vg0KzQ1HKFF900ls8JllV+dE7F+i7oR
-	 apSlMP9ZTiEBnA6nos1XUpC7Dhl2/5QjabXP0CzueRaz1HC7jRZCaMT0no2ivmaVk8bsG
-	 jZwUTaNOVeT4Dc8ROr0qrlJGTiPVxdp3GBzCxRGUVkQvukiPFtFnCBOjNVC+e40c2ggxn
-	 3rKavVWMR4qbHqQDZavZ3FQCaW/peWERR4OwG8SuwSOpqNkuZopW37VsuDGk2agPldg==
+	t=1796225722;
+	b=WODSCKrdd6bi4CsK7/tHZyuqinccxysX6iXtyPpjOt6KTLcNvNhDA2P2X4H3SvTnBojS
+	 So20hm312E2S0wB83jVUSI0f6pmN6FhLrCYtXWuQDPs2OkcpyiyTFtkIwdm+LtV/tUhoC
+	 yD01QUvQEJX5p4Jjbvt5MWEaCOS4cRkFbACNfVzj1GWex3M4VTAQaFDf+K90v4tHAiJs1
+	 4s5SUtAyL5jVF7er5bvz33iR9KNVaQUhqJepbw1WOXf80BJ9KU9pIWUFPitB7MPDGewgc
+	 pjiX/jAoIVnh4JMmTioP2J2rMIyebhTTbfseqxm8TSsKOYEMagcmMZQQhjlfpt2wYqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225722;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2VBR+Ej3lMq3r1HVsEOZL5M9FZrt4VWeoJwpm0sx5u0=;
-	b=JD3hoX1s6GT+bp2uRxd41pxke6T1MLZVCNLK7Mwu4xlSdJc3pymzUF6OuYGTehGxOUiE
-	 ETkq1WCT4p+a6mpH+TVC2f186OYWmuwDfcs+bCbIfvIpHJzaYmkwlM5LWSdKHSwRa6y6Y
-	 AvV7Kz4+Ba+Y3mIEcHhxB7hjEhze+Q140ZIVY9utODFn7/Hv4XAKL5jM4zx/XIo2CYKVy
-	 2zOvWWz5UoLxI71tjBkKrjW0OFYmc2N4Zvni/c0PCpsAJvuH0oTlr9sswZZNF8v8OCiFd
-	 01caOGzYRGiLnEcsXAmbikyZ9BvA07aDuG48vI9V/6ef22Es9RU8SgFr/Utb4J1PRuQ==
+	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
+	b=cOzQM7yL+pSAUqcJTLKQCAPM0XpQCWp1VbL611zVbNWT79CNhMOrN8VXwOJcmZVRPNSO
+	 68019yUm+k1CtminqcawVlN47lB8m957tjfTuMkYpP3FUS/3Jzbpi/vnRISrRHe+4za4L
+	 cpWyoZ4+7hV+tPwfeLAh5qvnk45RY89mHuXMtHoad759iNjptUXCBGYQFvobyg5LOMLRG
+	 LhcylZfm2FiLX7UrReLNZc++X4iSVx6mRFOrkJV9FHscx6llwBYs6RM46CVSFzVh8SS/x
+	 EDxWcCq1pVoAuhcLOY/+soR5+DWf2fLuxCfrwpjULsX7RbxhV4GwzfTAYAAiINcOEGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZsCHMt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QzKnY/OL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9A606A32A;
-	Wed,  2 Dec 2026 15:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B338606A31A;
+	Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZsCHMt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589191F00925;
-	Wed,  2 Dec 2026 15:33:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzKnY/OL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2041F0089A;
+	Wed,  2 Dec 2026 15:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225601;
-	bh=2VBR+Ej3lMq3r1HVsEOZL5M9FZrt4VWeoJwpm0sx5u0=;
+	s=k20260515; t=1796225721;
+	bh=zQYqXbzfc165QZlWz2FUx1yGrlPvOMRKr+MnrQ1kbCU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=d0ZsCHMtUL/xujSeum9C/MOCBkNzsPA7Nvwktp/EFK/fUzAXXQ9kJEp50DZZIBQMg
-	 rmQ0jqC+FMI8n+YIuR603Lo1UiWTHo8BkbnlIwusYnTqe37ielX5xA6tGSwGEnRYWg
-	 pQ084ouChXRUv8yeXkQx/z2pYioBKxTr8CwOyl1QxieXb3vJ4+Uit7wklPmeUNy/XM
-	 99wqSMvqVecyqrb3cvoVqkb8UB4HgcwslLBu2aL5gnHFdl3kZ7otoVOhZCMwEnUfkG
-	 KJfb4FC9OXUmBbVh3+dbEalo2FaZXes2yMFzNvM+bSoNd0gDdM2o0B3xxLjGgqZDWb
-	 omTi1GQ5qlOeg==
-Message-ID: <a2888085-a347-42ab-a9fa-d2415b5e6056@kernel.org>
-Date: Wed, 2 Dec 2026 16:32:57 +0100
+	b=QzKnY/OLj0m3juzUERiNF5IMjocXiiOD0zV1fx8IzWcAbHdRrkQhbbCWWuYwnldot
+	 q4SKRVIO16KDeyHKxMmLVXLd6ddOkh1yYGIrYWefnf02G0RcsvHCIOvwcV09pu1AN5
+	 +0T7YbtYL7IdY9DTMX4EfS191ty8qH7yHxneKVgnlCGSKza8vFlap+Z7uUNiMTmncw
+	 /x26Dk1+f6UPGZZhxtMEBUQL+1Fm5sDyK0qtBKcRbWC/0LXYs5lWzEaQskBvFTiYTq
+	 PuwNHf5PJt7FCgg1SCoeDBq2HZeIPyIvt4aixLiRPbQYJLmHo56AUFUSJEJ3fOKTOi
+	 dSFG4WaXyjCVQ==
+Message-ID: <2a677bfa-6800-4c83-a5dc-bc791cdbb24a@kernel.org>
+Date: Wed, 2 Dec 2026 16:34:56 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,7 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
+Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
+ memory dirty
 To: Alistair Popple <apopple@nvidia.com>
 Cc: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
@@ -97,11 +98,11 @@ Cc: Hugh Dickins <hughd@google.com>,
  Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
- <aw-XP6biCIj93iW3@nvdebian.thelocal>
+ <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+ <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,77 +149,41 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <aw-XP6biCIj93iW3@nvdebian.thelocal>
+In-Reply-To: <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 05:03, Alistair Popple wrote:
+On 12/2/26 05:15, Alistair Popple wrote:
 > On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
->> From: Chris Mason <mason@kernel.org>
->>
->> secretmem folios are removed from the directmap. GUP refuses secretmem
->> VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
->> to drivers.
->>
->> Consequently, drivers that are not aware of this might access these
->> folios through the directmap, resulting in a kernel page fault. For
->> example, test_hmm copies the folio content using copy_highpage(), and
->> nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
->> reads the folio through the directmap.
->>
->> Note that migrate_vma_pages() refuses to migrate file folios to device
->> memory, but only after the driver already copied the folio content.
+>> Device-private page table entries are weird: they are non-present page
+>> table entries, and the device can write to the memory without the CPU
+>> noticing or the CPU page tables reflecting it.
 > 
-> Ouch.
-> 
->> Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
->> just like GUP refuses them.
-> 
-> Sounds good, but I think we should actually do that in migrate_vma_setup() not
-> migrate_vma_collect_pmd().
-> 
->> This has low urgency, as it requires a driver to migrate secretmem to
->> device memory.
->>
->> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: adjust description and comment ]
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>  mm/migrate_device.c | 8 ++++++++
->>  1 file changed, 8 insertions(+)
->>
->> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->> index a953e7acbea61..4d1b2067b60aa 100644
->> --- a/mm/migrate_device.c
->> +++ b/mm/migrate_device.c
->> @@ -13,6 +13,7 @@
->>  #include <linux/oom.h>
->>  #include <linux/pagewalk.h>
->>  #include <linux/rmap.h>
->> +#include <linux/secretmem.h>
->>  #include <linux/leafops.h>
->>  #include <linux/pgalloc.h>
->>  #include <asm/tlbflush.h>
->> @@ -244,6 +245,13 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->>  	struct folio *fault_folio;
->>  	pte_t *ptep;
->>  
->> +	/*
->> +	 * secretmem folios have no directmap and drivers are not aware of
->> +	 * that; don't collect them, just like GUP refuses them.
->> +	 */
->> +	if (vma_is_secretmem(vma))
->> +		return migrate_vma_collect_skip(start, end, walk);
->> +
-> 
-> Ie. I think this should be in migrate_vma_setup(), as there is already a
-> nice long list of things we don't support migrating there. It serves as nice
-> documentation when trying to debug "why on earth did my driver refuse to migrate
-> this thing".
+> However the device itself could know.
 
-Makes perfect sense, thanks!
+Right.
+
+> 
+>> So there is no dirty bit on the PTE we could sync to the folio. And
+>> usually, nobody cares about the dirty bit for these folios, as these
+>> folios are not on the LRU. Device-coherent memory has the same problem:
+>> it is mapped through present PTEs, but the device writes through its own
+>> page tables and does not set the PTE dirty bit.
+>>
+>> There is one problem, though: when we migrate such a clean folio back
+>> to system RAM, the new folio will be clean, and will be mapped through
+>> clean PTEs.
+> 
+> Unless the driver marks it dirty before finalizing migration. So this could
+> be part of the driver contract - it has to copy a dirty flag into the folio if
+> the page might be dirty. Of course no driver I looked at actually does that, so
+> until such a driver comes along I think this fix is fine.
+
+Yeah. But the question is also what it buys us. ZONE_DEVICE doesn't really need
+the dirty flag. It's only relevant once we move back to anon memory ... so any
+such change would need a proper motivation in why we should care.
+
+Thanks a lot for the review!
 
 -- 
 Cheers,
