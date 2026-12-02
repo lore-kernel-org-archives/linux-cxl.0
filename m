@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167402;
-	b=TXIpIDLsVbplf+SR8Me3P/ufi30NgXgVfMcx14LnQIBat12LrVG6bcupiZvFSeAVmLk/
-	 7qZAi3zdNW3+reJXVOQXk713FNjZ4sQ/fL09gX+rMF9GyXRmKQCbfuSOtSVM7m4FcLc1P
-	 mx7jIF1HDiY/NMAYd/gTvyCueWGT8CtxmRKQ4iKhiZl0G2vKT/iJgXQ8gLZs9MtRk2iS6
-	 zQ0KnhH+P6ld9ZdESOk/z/R3hVmMTipym6SLsYXxLJMYeT689yJ2cs0JjOZNSFI2RCzsZ
-	 EA//XxHxqB5i2ePq4/tp4XcLhP1AzEpe3C4jHIJAFdbh3r4K7LGhWP/Hc3pYKhRHhwA==
+	t=1796170799;
+	b=cOYfWF5CGwGE4gHzy0CUOs5lg8AIYjsqAjqprGurNoBjHWmD8M3EN8jrztmEXskRor9S
+	 CtA1Yq51p6gcsX51J/40J8M6501gu7HXexhD0M0StS6cP6rnfb1SwicRLLs5hrAYUDJpt
+	 fL1xgPamCMx1kJo6tAfthuGGFCUxy7sYeXFWVxGwktWrL8XA5xIX75z4T+XrirzxH9IA7
+	 D4nCgQlzC0JI2rGyqlOwXuSvcumOdfKRy5ARopGtl4X8h4L80meT0a/1idHQaryy7DZFE
+	 HqQTYUIzs+15DsZKmrDap5aUDIfzGG5CkR8lndNNZGeqCSHv+4eFk3+LVnRkEDKphvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170799;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vNHfWSic28m+MIjduYr0wGz2/qgt10BI8kGTPVw6pF8=;
-	b=fHzvZ7hAoYIUS6n5e+gyItDFhYbC607ltbs7UwMwAYYsMBezxcfpLc0j1RwS+HrODeTR
-	 yBkzHtlcQdN0p0zcAME/zrtxbu2s9E1pQte3+CL3pgn2flM/V1Attp2MqZFOZg3LW0A+t
-	 bMKd4qMuqP6FV/TFeB/DvdOUDwT443U55HDsCxNcL/4Tia73bit0ZcfZvqJSYUCBLsIn2
-	 +j7IkwNXX6dtPF7lhbeXQvcDaorNtqRgwPCmAKyU/DH68tsXH0z6eDdPkWeUOLNIjGG1w
-	 Xa7C3eu5nWlNRI1NUKoO+WnUaXJxWUWEAWkkbGQM5tM9gWV0It55u+j3a9Ov0eyPwLA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+	b=ZvQa2YWZBTg3SoMZjroLOQe/6kTNtdpUrf4QII8aNJV80MMaD3w73P63tQ2Y/FViaqeq
+	 eCGUmyBBLXN0pjSu5tNcn1HfjQSG3zoiO3dcOQnZCnnVlIEEelMefQys+Gkt8S4bAvS56
+	 jSu9YTZ+aqEPOPLCul++VRszEl1cfIjJPtpWcvmnfc8l5DDfGAcmhkjBKPbposrcgvpWs
+	 5/Ew1Kq0MtOVOh3EFCzu1Sn0xXKuu4OeLVaQDry7bWmSbxdvf1dyxa448j/8kfwsJ91+6
+	 +ycWQJ71Zn1HoaJnD0N0yFRSLjO3BjIqXwH/YnRH7wTTv29NeZLRiFVTGjnm1WSTOLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBx1C59j;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hXkeXBzX;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B030A606A31A
-	for <linux-cxl@vger.kernel.org>; Tue,  1 Dec 2026 23:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B030A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4CD606A322
+	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 00:19:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C4CD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBx1C59j
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7503582eec.0
-        for <linux-cxl@vger.kernel.org>; Tue, 01 Dec 2026 15:23:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hXkeXBzX
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b647bbf8a9so11132004b3a.0
+        for <linux-cxl@vger.kernel.org>; Tue, 01 Dec 2026 16:19:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796167401; x=1796772201; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vNHfWSic28m+MIjduYr0wGz2/qgt10BI8kGTPVw6pF8=;
-        b=XBx1C59jNOBY+SRbb2h23QYbAkpXggnUAudwKho8EdI2/lNQntvpr60WILFQSbv91V
-         +eeV8ivqxvRPf3EbXfKFBzynv5pGXDn7vvvTnt+eXRNG3adITsJaKPICP5yNKwCusKtC
-         581FaEYhcdEmOFZy6/vstLxuyQynvEwv7kQ2mc3KZEqP4ILbrX+BFHTI1mAIg58IJL5M
-         CtTwJGU2Y1eFyRaI2PAzeKnp4eKa2sHij5lEiioqYTlI918JTkwLV5lfKcw0jJNwHmb5
-         AcQbcfu20dSGqwa9tEOeb4+zXasE6qE2oU7iWHfK/xjSSmP+Xn7Qbg7XTER+oB47N9J2
-         nA3Q==
+        d=google.com; s=20260707; t=1796170798; x=1796775598; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=hXkeXBzXtC8D4RZo5x0Zs1MePHlLxWaCpNYrHqV4HemxIvmWvxdBKe3Bp36lIjkZ57
+         sgTkMOY1dsYVFn/6Woh1YpKXrcaO51oj1JMmRtYcKcz8GvBJbgonY41LZdNDNvuKOfy2
+         jdiKxUPf7AC8+Beq0Ty8LhbVyhPKGEEUFBDsDMUYwN5TiEwmz26Klga0iOxOaS371jBY
+         tJPTO/HLm7vw3lbDRod1rc5t0wOqSSYOn/NUyDVyk2ruzJ8lgjKaKvcfiRw1ROgZbkc6
+         gLh12lDnUiikSv8asKt8pTr27P+sNOZc8EbVEw83PQ3+ZgcaJPPZRReuCDmEohmAKMwA
+         c6HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167401; x=1796772201;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796170798; x=1796775598;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vNHfWSic28m+MIjduYr0wGz2/qgt10BI8kGTPVw6pF8=;
-        b=W3dhhW25ISIBlCB4r+k4Q7M8/n1uZEX5pnsTCQs+EXSBjqlb0coF0shASa10ECPrsn
-         fRwu2b+mvbBxrve8Tzkrz4QsZKcsF2iXyamkInY0Wwkg4LeHB4f1vOVBe722BK+1Lt/G
-         lxA8qcPBG6fusMjAc4WrHHtMQAmCxPHZhfXzX87jWeHJwaG8kJU3Jtsjc1hR5qZMpWlo
-         ldBCOCnjlyKvmCPJZgXe14ZXEOt0Gd/zyMWAyRCiXj31L+81lAGs0/qIFKQV1166JHXR
-         o2iZpVf1vGzmCvrNAeNhte7TkbJNV2+d3T+JUc7hgcG2BdGQwTbRGctcme2SKovuPzHp
-         RnTQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9xk1v8Tg9UgftAhbdRvDKz+IjbXWqSTpdJ8pDrMQ6WTsdbxn4U6iX5Tdgb7ydohv59m+YgdDxaGo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Xqe9Lv1OwoJylPIEmmq1Zql+yy89rCuqCDExp2bM4vRpJTrJq
-	fd8fhyrvSHSaU7Xetta2nFP64hNqVDs2z5r1NOBo4dtx0gNfNy5MnNYz
-X-Gm-Gg: AZFdTZdTC92wXP83bVpUv5nnSmcdEMDIT1+t2SzXkQKmNByInndka7pegBSM8g1KblE
-	298rMWiHKyqbg7fchomLhqLfusUrTOIWDrr7n/vi0vuBtOfQDIngAGzeC2soCyb7A0Oy2KGmLWV
-	uVXDyAd6ZIe/lzBfY+YLI0QdogI5mpX3i5PNYXR96M4K+HL3cRwW6nqXPnd5agJNiVWr7Rc4OWD
-	cEUTIAcjoA1BO66wFmFsRTkShRV3g+oPDB17VMGLQTpTaL5/cw9PlZm3IIOu9o/uXbMsvQb7XXy
-	5iufeEmtVyVQCQJ9aWcgi7HKW9VumU1gMgiJIg0YAubJ9X1EPLQZm4qb9Xyrp+/SIlFVjDX5gS4
-	J5xWE2EENqwWtaDf5KsTVpqKRJ4hYf6qrfuTtrK+fKi1EJGvBsemSi4Cozst0iFvQpJOevQHNuI
-	wgFwhAkwbPaTgjOxypVJ0JF0Vx5fwFb2fZgh0c+45artGkmiPsSCFXma7Tng+tzrZ5VLdYDETMR
-	9PqImfbdmHtHlmxvccGN6N4A/jHCPpays9CZoovpkUNp0J3VE3aSjoNx+mrrfwpv8/onj/ZT1yr
-	+v88L7CHCZLzaYZDt6EnN1yiQg==
-X-Received: by 2002:a05:7300:c3aa:b0:385:c28b:a4d5 with SMTP id 5a478bee46e88-385c28baffbmr39066041eec.17.1796167400705;
-        Tue, 01 Dec 2026 15:23:20 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm138344159eec.10.2026.12.01.15.23.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:23:20 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Wed, 2 Dec 2026 08:25:17 +0900
-To: Davidlohr Bueso <dave@stgolabs.net>
-Cc: mst@redhat.com, jic23@kernel.org, junjie.cao@linux.dev,
-	qemu-devel@nongnu.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH 3/4] hw/cxl: Set CEL[11:10] Valid for the FM DCD commands
-Message-ID: <aw9XXfR26uLdgQ4h@cxlqual>
-References: <20261130154517.3480390-1-dave@stgolabs.net>
- <20261130154517.3480390-4-dave@stgolabs.net>
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=Y3THpECPx9JxbnrjLCAmOHUMfAjyU+v0Y7C94RloGELtZWSllBpr41M6fxcpwoLCmZ
+         F7/gtAUqohp5+ChdWn2yU+CXBODf1w9bPJwK4RO6mTxNx8mVthkCu/Z3m382/dtk+qWz
+         GuH7M7yCXOJEga3FjXDZ3/nScdqp9SBNw38uEg513IbV8BnLNhpj5ZlnXsSquOEJOirr
+         Zo9pF+vOFPR+PSJkNBWelbs4Ffw0hfWozGiY2NmDra6UuDay3H8Hz+MWkHXBKnbqCQea
+         V+isIc5vRrHXXihFZez7MdR6aFZuspP1q8UxUo3EVwmMLcpiLnPiOZNFuImxwamaFouv
+         mqkA==
+X-Forwarded-Encrypted: i=1; AL+hErFrg2HyS2hPcEedJu0a89JgAByggU6JLn3thVY/C25FByS28lEyitjFDz3AY+H1ywK66G/u4pG0URg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TBonX9SAXu9CqVd1qeLJ6Fils7Qn5swV56fYGUcg369QzYPIa
+	NKtK1uDF1W6udr4XbNAR4iWkoNQgpMbsNmJRW/EjkvLogN/vm6TMYiokIBTR+NW+Ltxu810c+1Z
+	1yyQBodHVxar19bHlaPkckBtzVg==
+X-Received: from pfob25.prod.google.com ([2002:aa7:8719:0:b0:8a0:91b7:e7b9])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43226017637.22.1796170798131;
+ Tue, 01 Dec 2026 16:19:58 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:35 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -97,57 +75,227 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130154517.3480390-4-dave@stgolabs.net>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202001946.1226273-1-suseendranb@google.com>
+Subject: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org, 
+	Suseendran Bhaskaran <suseendranb@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 07:45:16AM -0800, Davidlohr Bueso wrote:
-> Set DC Region Configuration, Initiate Dynamic Capacity Add and Initiate
-> Dynamic Capacity Release report a configuration change after a
-> Conventional and after a CXL Reset, bits 10 and 11 of their command
-> effects. Per CXL r4.0 Table 8-254 (CEL Entry Structure) those two bits
-> are only valid when bit 9, CEL[11:10] Valid, is set as well.
-> 
-> Fixes: 1befc7bde30d ("hw/cxl: mailbox-utils: 0x5602 - FMAPI Set DC Region Config")
-> Fixes: 42cbc937d4f6 ("hw/cxl: mailbox-utils: 0x5604 - FMAPI Initiate DC Add")
-> Fixes: fdd48ce20ce1 ("hw/cxl: mailbox-utils: 0x5605 - FMAPI Initiate DC Release")
-> Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+Many server workloads need a portable, NUMA-aware way to carve out large
+aligned regions of DRAM at boot -- keeping only a modest pool of System
+RAM per NUMA node for the host kernel while handing the rest off to
+external memory consumers outside the buddy allocator and boot vmemmap.
+Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+across KHO live updates, /dev/pmemX block devices backing fsdax
+filesystems, and other driver-managed memory pools.
 
-Thanks for fixing.
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-> ---
->  hw/cxl/cxl-mailbox-utils.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-> index cbd6ebf9fea2..5d225ff4dd28 100644
-> --- a/hw/cxl/cxl-mailbox-utils.c
-> +++ b/hw/cxl/cxl-mailbox-utils.c
-> @@ -4571,6 +4571,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
->      [FMAPI_DCD_MGMT][SET_DC_REGION_CONFIG] = { "SET_DC_REGION_CONFIG",
->          cmd_fm_set_dc_region_config, 16,
->          (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
-> +         CXL_MBOX_CEL_10_TO_11_VALID |
->           CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
->           CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
->           CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
-> @@ -4580,6 +4581,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
->      [FMAPI_DCD_MGMT][INITIATE_DC_ADD] = { "INIT_DC_ADD",
->          cmd_fm_initiate_dc_add, ~0,
->          (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
-> +        CXL_MBOX_CEL_10_TO_11_VALID |
->          CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
->          CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
->          CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
-> @@ -4587,6 +4589,7 @@ static const struct cxl_cmd cxl_cmd_set_fm_dcd[256][256] = {
->      [FMAPI_DCD_MGMT][INITIATE_DC_RELEASE] = { "INIT_DC_RELEASE",
->          cmd_fm_initiate_dc_release, ~0,
->          (CXL_MBOX_CONFIG_CHANGE_COLD_RESET |
-> +         CXL_MBOX_CEL_10_TO_11_VALID |
->           CXL_MBOX_CONFIG_CHANGE_CONV_RESET |
->           CXL_MBOX_CONFIG_CHANGE_CXL_RESET |
->           CXL_MBOX_IMMEDIATE_CONFIG_CHANGE |
-> -- 
-> 2.39.5
-> 
+Today there is no portable way to establish that split at boot across
+x86_64 and arm64:
+
+ - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+   absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+   dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+ - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+   For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+   node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+ - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+   ~16 MiB/GiB of boot struct page arrays upfront and preventing
+   ZONE_DEVICE or driver-managed attachment.
+ - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+   after early allocations (and boot RAM cannot be offlined on arm64).
+
+Design
+------
+This series adds CONFIG_EXTMEM and a single boot parameter:
+
+  extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
+
+  <nid>|all    target node, every node with RAM, or any node if omitted
+  <size|max>   bytes to carve (multiple of <align>), or "max" for all
+               available aligned RAM above 4 GiB and keep=<size>
+  <align>      power-of-two alignment >= section size (default: 128M on
+               4K/16K pages, 512M on 64K pages)
+  keep=<size>  minimum System RAM to leave uncarved on the target node(s)
+
+The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+than introducing a workload-specific allocator:
+
+ 1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+    cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+    aligned ranges per NUMA node right after SRAT/DT parsing -- before
+    NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+    keep=<size> of System RAM on each node.
+ 2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+    map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
+ 3. Each carved range is split out of System RAM in /proc/iomem and
+    published as a neutral "extmem" platform device:
+    - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+      2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+      leaves the DAX region unallocated for daxctl reconfiguration).
+    - Alternatively, unbinding hmem and binding ramdax via driver_override
+      exposes /dev/pmemX block devices for fsdax filesystems.
+ 4. Across KHO kexec, extmem preserves its region table in a small KHO
+    subtree and revives the exact same physical ranges before
+    kho_memory_init_early() marks unpreserved RAM allocatable.
+
+Series layout (11 patches)
+--------------------------
+ - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+   multi-range CMA search, then factor that range picker into memblock
+   so CMA and extmem share one implementation (plus memblock tests).
+ - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+   arm64.
+ - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+   and "extmem" platform device registration.
+ - Patch 6: dax_hmem binding for "extmem" devices with per-region
+   alignment.
+ - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+   support binding "extmem" devices via driver_override.
+ - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+   extmem= is set.
+ - Patch 11: KHO kexec preservation and revival for carved regions.
+
+Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+bugfixes included here so the RFC applies and runs cleanly as one series;
+happy to send them separately for review if that is preferred.
+
+Validation
+----------
+Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+
+ - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+   * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+     System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+   * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+ - Direct/linear-map unmap and alignment:
+   * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+     dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+     carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+     1 GiB DirectMap2M with zero 4 KiB fragmentation.
+   * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+     PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+ - Driver handoff and KHO kexec:
+   * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+     and bare-metal KHO kexec byte-for-byte preservation on both
+     architectures.
+
+Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+
+  dmesg:
+    extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+    extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+
+  /proc/iomem (above 4 GiB):
+    100000000-8bfffffff : System RAM
+    8c0000000-603fffffff : External Memory
+      8c0000000-603fffffff : dax0.0
+    6040000000-6075ffffff : System RAM
+    6080000000-687fffffff : System RAM
+    6880000000-c03fffffff : External Memory
+      6880000000-c03fffffff : dax1.0
+    c040000000-c077ffffff : System RAM
+
+Things I would like feedback on:
+--------------------------------
+
+ 1. Driver binding: extmem registers neutral "extmem" platform devices
+    matched by dax_hmem by default and claimable by ramdax via
+    driver_override (like e820_pmem and pmem-region). Does this match
+    DAX/nvdimm expectations?
+ 2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+    runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+    x86 and arm64 maintainers prefer this over teaching runtime hotplug
+    to split/overwrite boot mappings?
+ 3. Syntax and alignment: any concerns with the extmem= syntax or with
+    requiring at least sparsemem section alignment (128 MiB on 4K/16K
+    pages, 512 MiB on 64K pages)?
+ 4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+    slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+    splitting a node's carved region around a random high kernel
+    placement. Would x86 maintainers prefer this, or accepting split
+    extmem regions around high KASLR slots?
+
+Based on akpm/mm-new (872ceec1e3ca).
+
+Suseendran Bhaskaran (11):
+  mm/cma: clamp multi-range search to 4G and honor memblock flags
+  mm/memblock: factor out multi-range contiguous reservation helper from
+    CMA
+  x86/mm: add early direct-map unmap helpers for boot carveouts
+  arm64/mm: support unmapping boot carveouts from the linear map
+  mm/extmem: add architecture-neutral external memory subsystem
+  dax/hmem: bind extmem platform devices with per-region alignment
+  nvdimm/ramdax: manage bus and DIMM allocations with devres
+  nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+  nvdimm/ramdax: support binding extmem platform devices
+  x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+    is set
+  mm/extmem: preserve carved regions across KHO kexec
+
+ .../admin-guide/kernel-parameters.txt         |  23 +
+ Documentation/core-api/kho/abi.rst            |   5 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/mm/init.c                          |   3 +
+ arch/arm64/mm/mmu.c                           |  56 ++-
+ arch/x86/boot/compressed/kaslr.c              |  30 +-
+ arch/x86/mm/init_64.c                         |  87 ++++
+ arch/x86/mm/numa.c                            |   3 +
+ drivers/dax/Kconfig                           |   2 +-
+ drivers/dax/hmem/hmem.c                       |  27 +-
+ drivers/nvdimm/Kconfig                        |  15 +-
+ drivers/nvdimm/ramdax.c                       | 135 +++---
+ include/linux/extmem.h                        |  21 +
+ include/linux/kexec_handover.h                |   6 +
+ include/linux/kho/abi/extmem.h                |  55 +++
+ include/linux/memory_hotplug.h                |   4 +
+ include/linux/memregion.h                     |   1 +
+ kernel/liveupdate/kexec_handover.c            |  31 ++
+ mm/Kconfig                                    |  12 +
+ mm/Makefile                                   |   4 +
+ mm/arch_numa.c                                |   3 +
+ mm/cma.c                                      | 102 ++---
+ mm/extmem.c                                   | 424 ++++++++++++++++++
+ mm/extmem.h                                   |  29 ++
+ mm/extmem_kho.c                               | 188 ++++++++
+ mm/memblock.c                                 | 120 +++++
+ mm/mm_init.c                                  |   2 +
+ mm/mm_init.h                                  |  17 +
+ tools/testing/memblock/Makefile               |   2 +-
+ tools/testing/memblock/main.c                 |   2 +
+ tools/testing/memblock/mm_init.h              |  23 +-
+ .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+ .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+ 33 files changed, 1373 insertions(+), 179 deletions(-)
+ create mode 100644 include/linux/extmem.h
+ create mode 100644 include/linux/kho/abi/extmem.h
+ create mode 100644 mm/extmem.c
+ create mode 100644 mm/extmem.h
+ create mode 100644 mm/extmem_kho.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+
+
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
