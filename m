@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203337;
-	b=Jwx006019F+gp5edk4dIMfHJQ90RO6iQPWx3gJfzSeBulDpY7S1dkLlbpxMLp+sJmeIL
-	 AShiqg2DXt2uAfjB9z2Xlj35phFdhg8cYX+w032OpO3+keEb4fDTzO/lFlx705p2ELRtd
-	 Usw1chn5P2sMhEVLut7ZjakHVezOUKMfqA24s2B7gqT0uZrDtBCJicNUG5W8haWyNnTPW
-	 3rTfF95ASuXGiNv4wA5VHk4y7Mhy9NC5SRbcQE6ANiSBnQQJI9nCHg3tKkV2YR+DlAySs
-	 1bwvUZccmqyd4F9CQGxu2XdlPD/yr85IaZrYeSMyylSrgVai89sprFVDMtbQfq3y/vQ==
+	t=1796203343;
+	b=Wq6pRhS3d8WXoXYeg58+4v3AWEr2K5KuoLsYnPkYs8jOEq44bIBEH1jLLgy0J7oB1/oX
+	 fBLXQPxOur58TusMeUT5fJRn39dk4ZWmMjHUflb49laAlov9Bp+cSc8QSZICr53pF90uK
+	 tfQHs76JKvcx9Erb7CBT6AAH9u8Tp8G6mb2hR365BuTxJsc2mmnd2+xqPTPfhUD0LjYGQ
+	 Z9sQUhtimrnrH4GIlNk5Lk/pe/wo/I3pTQsUfCdqz9YTYgbNB930PKoy5ESMevbSsuSdo
+	 e//uXrxx8yUbHcxZ/UV/9CCJcT+rPyPmvHmkYrK1QoKP711nJB1soi4YFAggRWU4ykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203337;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
-	b=FR+EyzZdwyCZa39TyPiF5LOVxE8yyX0Tl0cRpPYCLhAbYtKYRzVNqr1eULeZs8w1kASS
-	 9x5sV5SnPccvCj1T/NHm1ex5+2ug0TCXP72h+RvCbiEToF5F2eEJ55HDsIkguJZMggkYz
-	 yqBKObqsFxb5foEk66jTBHWXIwFyH65vpaN48bhTDwgKS2JVcld+b73I3z9sN0tVT0vux
-	 PIqmxKwG/strZmFAe6eAjd2SSd1hgR6x2rzMH026KHXP9QShRCsY3iTp2OUN3RcHpUjHq
-	 ghzEKsDdeNx4dJl5Y1Fgdhwy0vUtqzJD3DzEhllChXCieWVmwN8EmJY8yZPKx9mHQPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203343;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0eChLPGhRJNfXRHHuwGQDx1ZvpJ0IQtzFwpGjAYjsZs=;
+	b=peDP0IhqK8qxRj5UHmFLXZf2YOx2eUCA5pxSlE6mkiBdCeljrVcFwQ7v2kge/orWxpe3
+	 krv50kOptUaff7Gqi10Od1Z7UxnAavcaB3f3REJ/vNXcrYaVtVWe0Jpm0Li+ZIrSaduRR
+	 GuUVbsQEN+skg8Wa0358DafLHPdlrbHdikYQDh60AtFdfYQK4BAPOWonqSc1CiHknyYWX
+	 5n1vb1rXSolpIoxJbxAamC7C1hfSLkvTvKIyzvyj7ghqFMRf20XJwUe+sIhloIr9F9qPE
+	 11zafC/zoc/joBpaf7wcSI2LIdfGASEY31TnYdAfECtn8GsUdqC4PhRfQQkPnaLctig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/eoRFlC";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CED606A31A;
-	Wed,  2 Dec 2026 09:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3FA606A32F;
+	Wed,  2 Dec 2026 09:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796203331; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
-	b=F2p74ST3vqk2tU6qJ6EUXsuruleNZY0UKtAry2uaqbwRsB90DjfCT9HlYPDLoxKiQglhQLFH764xWDmSWb4Lz1nGAvCV0ujHzSsWJoY+XKSirHBVnfyEFQMBB20mrSOBOhPnrH4szoG91zl2V8zzpJabB4Shs6ajI7/mWKlLzig=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG8pckW_1796203322;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8pckW_1796203322 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:22:05 +0800
-Message-ID: <7031e253-5d74-45dc-bcea-010572c9b0ee@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:22:02 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/eoRFlC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04DC1F0089B;
+	Wed,  2 Dec 2026 09:22:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203342;
+	bh=0eChLPGhRJNfXRHHuwGQDx1ZvpJ0IQtzFwpGjAYjsZs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y/eoRFlCvA7/4gx/xs1aAr7moaqw12CSo8UtG+wIo9Pg0wByjhRkatd/88mARdZS+
+	 vKvrnRQO5QdqM6Qw10vO6v874zVtwH4CBzQQY6/jBC6cgbAb3Yt7igpwrf6UIKxmEP
+	 iPYt4iUePZnO8bqrI6f0AwCAmULyqYyQKz4Lqw70aQrWJiiltUSquloEASeO6WkuDb
+	 fD+CLaEHzciGUzRE6zH5UUWpOwiQSqzyiOyqfggYLpPpxclj2CAJeIFpVLFXOeNUSe
+	 7rqvTun/peZ7Btv9R1v2Q2a7OMCxADUVtqIc7pP33VTaLlMTE4K43RtLo2gRtxYM9B
+	 v0TqYQ4ScxV3Q==
+Message-ID: <sashiko-outbox-245290@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] vfio/pci: Make the CXL DVSEC read-only
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mhonap@nvidia.com
+Cc: kvm@vger.kernel.org, linux-cxl@vger.kernel.org
+In-Reply-To: <20261202091105.1674275-3-mhonap@nvidia.com>
+References: <20261202091105.1674275-1-mhonap@nvidia.com>
+ <20261202091105.1674275-3-mhonap@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:22:22 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,80 +59,56 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] vfio/pci: vfio_pci_cxl_dvsec() leaves single-capability CXL
+  DVSECs writable
+--
 
+commit 19e2a95ba8c72061f8495872d7deca8225c841c5
+Author: Manish Honap <mhonap@nvidia.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-> the rest of the range. Consequently, the exit of the task can be delayed
-> for a while for a large range.
-> 
-> Let's fix it by checking for a fatal signal before each PMD, simply
-> breaking out of the loop. User space will never see the return value,
-> so no need to return -EINTR.
-> 
-> This has low urgency, as it only delays the exit of the task. No need to
-> CC stable.
-> 
-> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+vfio/pci: Make the CXL DVSEC read-only
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+This commit locates the PCIe DVSEC for CXL Devices capability during
+config space initialization and switches its permissions to read-only.
+
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
+ci_config.c
+> index dd0b899fbdfdf..2bc0c7cbc4b7b 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+> @@ -1746,6 +1746,23 @@ static int vfio_ecap_init(struct vfio_pci_core_dev=
+ice *vdev)
+>  	return 0;
+>  }
+> =20
+> +static u16 vfio_pci_cxl_dvsec(struct pci_dev *pdev)
+> +{
+> +	u16 dvsec, cap;
+> +
+> +	dvsec =3D pci_find_dvsec_capability(pdev, PCI_VENDOR_ID_CXL,
+> +					  PCI_DVSEC_CXL_DEVICE);
+> +	if (!dvsec ||
+> +	    pci_read_config_word(pdev, dvsec + PCI_DVSEC_CXL_CAP, &cap))
+> +		return 0;
+> +
+> +	if (!(cap & PCI_DVSEC_CXL_CACHE_CAPABLE) ||
+> +	    !(cap & PCI_DVSEC_CXL_MEM_CAPABLE))
+> +		return 0;
+
+[Severity: High]
+Does vfio_pci_cxl_dvsec() leave PCI_DVSEC_CXL_DEVICE writable on CXL
+functions that advertise only CXL.mem or only CXL.cache?
+
+Using || requires both capability bits to be set, so Type 3 (CXL.mem-only)
+and Type 1 (CXL.cache-only) functions return 0 and keep
+vfio_raw_config_write(), allowing userspace to modify Mem_Enable or
+Cache_Enable, trigger an uncoordinated CXL reset, or set Config Lock.
+Should this check !(cap & (PCI_DVSEC_CXL_CACHE_CAPABLE |
+PCI_DVSEC_CXL_MEM_CAPABLE)) instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202091105.1674=
+275-1-mhonap@nvidia.com?part=3D2
