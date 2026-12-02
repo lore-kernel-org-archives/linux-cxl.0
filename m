@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225055;
-	b=W+3OyExlwb7jKwdNJQDCjCCNnr77JZ32b/jkNrZECu1nB/YVLckjgab0N3eWguyTNJXd
-	 TQP/MpzuNNSZIRIY9WPVwKzivYCzLb56D9TgkOXETH2dws6tXc35K3tRw4lwonhwQqmKV
-	 8/vk/ALDBqVO5/PRP4cvBSK2gURke81f6/aQPL0j0Ye3KTEaK0RC1U2rx2i9a9Vodkh9/
-	 3X3K7elFKSLITy5fwc2veiZ++wc5HWsWNZDWSlf8zA5MR5uC/CmTuREhCP7of9XnDE1W6
-	 U3odFXqlIbeZMpm3/5caPj+4xeZiG7lSpJc5rylPtazbVa+yH6qRm4jdlppiWITLiIg==
+	t=1796225419;
+	b=pLPSr+L/mIUhf2opwfygAowdy+BCHcCRd14pRKL6gdOGUJWu5kcGLHIBHupPzrkNAR+Z
+	 CUDyQjFCa5uluJTIFnIELRlbiQ0gFynf9fbm++y9GNIRB35FkyYgnYUi9K0g4eRdq23PU
+	 GSzT+Yc4QehCB/WLpgH1+iP60g0mcaDQDkgrHn5fWFtma232fOUFlLEL7gTya8jSLtheS
+	 Zs5Ljih/kbmBLovGG16wvaKXoG7yaU21oZZmsydyc+UCOi7tf54oQ960VEszB11zmcvQC
+	 SU7V4fs7NvZCxS2r0chxGjX91TinjDewC7sUk1UIPHxWkcTba6x0VDwbymvs5/zLYag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225419;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
-	b=kXbIrwujW16/aUhtMp7h4CS1GEyXJmdK1dXSxG4E/xZWbs060BuH/2UE556Cj2CUPdef
-	 L5imrIrfwTZff9EuiBCNKIhBe70mh+0xQO/C97BrE0qMl6TEj8rExUYgJekevXMFbfT7L
-	 yzkDkDEJjgcMc+yu6zltbGyIKCYGxuVEL4I/JShuxJdQAIptBFIRa2Ty1hMcV+ZnvtuO4
-	 bpYFOJc4ENDsuEn9tmunZKiuLGabXaBNWKpiMwtnkfnigmk6bBD/oLIRPy2koCu/gtJrA
-	 /jsT2h4PdKEywO+1p2YaqRJV4o1fX7RrD0ugBB3UNHfQUFtBwRjlPwrjs+d3keL84hw==
+	bh=YwYnhQdVFLkSEuCU0ymjB8hlWdG4bnJBDR8FTaarVbg=;
+	b=JREHYYVHK6rdGzGOFYIH08ixatEUYYEE60mT+PM7Tj0H1w+MCBp8KhyN518zIfF5M5gO
+	 6bf1Rw0cDGsFgYTSCuVRKSNv5SuVl8JBxLtlJkxd4QRYWfr2lD0+2SgavQ/TOSJDN7YSX
+	 x+RbVjX125TcO0934uDkDmsJjb0ove53ZHMaNXQ20YbKzDNXoHDVGtAglS4kMTQzdWMah
+	 WcV241yUrXVvYNodBue4y8IyosABQRgE3MVij1hk7lvTtlu9Ee5uQ/AXQvvXoq33iM5cP
+	 5h0Isp1ZhjNZcOLuZTaQUQzC/LKYrgbjgn6ZqVnm3EG0M4gV4hF1RxCFashsJ7jY/2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyumktUI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F29606A333;
-	Wed,  2 Dec 2026 15:24:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07A9606A323;
+	Wed,  2 Dec 2026 15:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54F11F00896;
-	Wed,  2 Dec 2026 15:23:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyumktUI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EB91F00896;
+	Wed,  2 Dec 2026 15:29:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225055;
-	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
+	s=k20260515; t=1796225419;
+	bh=YwYnhQdVFLkSEuCU0ymjB8hlWdG4bnJBDR8FTaarVbg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MH7Hg1yE9jhcgQfeKcWZ3z/yN93u0I3sxzHkUC4k2eRWnc+ffuCLCljHxYBXBoHvQ
-	 KH6hK7APDD+bnop+3dNRDSteC3bYJCugdCH5nnir56kMRGVDvSgLbLk4WQ01UtOSbM
-	 Zq2H5Pd9IpgwzZSBJYHvbRpEKOaelmzkOaMPDzTDPXZ9cMaZTK8mK4W9ffRrCP1Ias
-	 CMPsrcoEAiNGaYEecjUIoFum7UEWgSsXU27a1uzzgAimVOE0xui3cGGa8AAuiCPnRR
-	 S378bvVnM4OdjwSRfslFBajtxWKZwOABux8io2KuaHMPj1LTRDF9brUvaKJFV/gCmf
-	 vzgy2XimFgkeA==
-Message-ID: <ed0707dd-16c0-4f65-acd9-f6f779671fcf@kernel.org>
-Date: Wed, 2 Dec 2026 16:23:52 +0100
+	b=gyumktUI0r/lEX0GQoQa9psHWDus/R70T1lzZbcCeA3nYWaU4o/Rf98czEeLCL6mT
+	 fngx+m8td04Nx/ew2uPmnvGTM0iZekqOcuDvYSPQHW5Lwyc2OGjONVBkP6KhM5vhvP
+	 LQyL9rB1fGjCNEH6lQz/JszehK5i1LCRKNJ8tJ73bbvu5vkL2qvqBZYeTTcsDpmh7V
+	 tgGWc9pKaSIs9IArWjXB++d+dUq5lzs331iic87nMu0MM5YvYU5w/Mn5kMfPWwe5Bo
+	 TwE94elTssvVCucff0FOFwvkxNWhL4rXlIGMvBMTlmDfsp2AoW6scrV7cZbtpkw6Kw
+	 wJBevy+QhQ8Hw==
+Message-ID: <4f294d03-9c14-48fc-b100-3ae96c939c7f@kernel.org>
+Date: Wed, 2 Dec 2026 16:29:54 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,22 +52,23 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: Dev Jain <dev.jain@arm.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
+ locked
+To: Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
  Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
  Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
  Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
  <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
  Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
@@ -98,10 +99,10 @@ To: Dev Jain <dev.jain@arm.com>, Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
- <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+ <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
+ <c627f633-f922-4b8c-ad90-78e0fcb825fb@linux.alibaba.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,48 +149,104 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+In-Reply-To: <c627f633-f922-4b8c-ad90-78e0fcb825fb@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 06:18, Dev Jain wrote:
+On 12/2/26 10:42, Baolin Wang wrote:
 > 
 > 
-> On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
->> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
->> through find_pmd_or_thp_or_none() before verifying that the VMA is still
->> as expected.
+> On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+>> From: Chris Mason <mason@kernel.org>
 >>
->> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
->> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
->> a pointer to a PMD table.
+>> A collapse that races with chattr +j on an ext4 file can store a PMD
+>> folio in a mapping whose maximum folio order no longer allows it, as
+>> the maximum folio order can change once the page cache is empty.
 >>
->> Consequently, we can end up interpreting the memory mapped by a PUD leaf
->> as a PMD table.
+>> ext4_change_inode_journal_flag() empties the page cache and then lowers
+>> the maximum folio order under the invalidate_lock. But collapsing only
+>> checks early, in file_thp_enabled() under the mmap_lock, and
+>> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+>> triggers:
 >>
->> Let's fix it by performing the thp_vma_allowable_order() check before
->> the page table walk.
+>>      madvise_collapse()                ext4_change_inode_journal_flag()
+>>      ==================                ================================
+>>      mmap_read_lock()
+>>      file_thp_enabled()
+>>      mmap_read_unlock()
+>>                                        filemap_invalidate_lock()
+>>                                        truncate_pagecache()
+>>                                        ext4_set_inode_mapping_order()
+>>                                        filemap_invalidate_unlock()
+>>      collapse_file()
+>>        page_cache_sync_readahead()
+>>        xas_store(new_folio)
 >>
->> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
->> by rejecting any pgd/p4d/pud leaves.
+>> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+>> out of journal credits, resulting in SIGBUS and an ext4 file system error.
 >>
->> This has high urgency, as unprivileged users can trigger it, although
->> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
->> in most setups.
+>> Let's fix it by checking again once we have the page cache folios locked,
+>> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+>> the race now fails with -EINVAL, like one that starts after the chattr.
 >>
->> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+>> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+>>
+>> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
 >> Cc: stable@vger.kernel.org
->> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: Chris Mason <mason@kernel.org>
+>> [ david: rework code; adjust comment and description ]
 >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >> ---
+>>   mm/khugepaged.c | 26 ++++++++++++++++----------
+>>   1 file changed, 16 insertions(+), 10 deletions(-)
+>>
+>> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+>> index c25f732f2bf84..091e4136ba037 100644
+>> --- a/mm/khugepaged.c
+>> +++ b/mm/khugepaged.c
+>> @@ -2300,13 +2300,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+>>   	bool readahead_done = false;
+>>   	bool any_non_shmem_dirty = false;
+>>   
+>> -	/*
+>> -	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
+>> -	 *
+>> -	 * TODO: once shmem always calls mapping_set_large_folios() on its
+>> -	 * mapping, the shmem check can be removed.
+>> -	 */
+>> -	VM_WARN_ON_ONCE(!is_shmem && !mapping_pmd_folio_support(mapping));
+>>   	VM_WARN_ON_ONCE(start & (HPAGE_PMD_NR - 1));
+>>   
+>>   	result = alloc_charge_folio(&new_folio, mm, cc, HPAGE_PMD_ORDER);
+>> @@ -2542,9 +2535,22 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+>>   	 */
+>>   	try_to_unmap_flush();
+>>   
+>> -	if (result == SCAN_SUCCEED && nr_none &&
+>> -	    !shmem_charge(mapping->host, nr_none))
+>> -		result = SCAN_FAIL;
+>> +	if (result == SCAN_SUCCEED) {
+>> +		/*
+>> +		 * A filesystem can lower the maximum folio order only once the
+>> +		 * page cache is empty. Recheck now that all old folios are
+>> +		 * locked and still in the page cache.
+>> +		 *
+>> +		 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem.
+>> +		 *
+>> +		 * TODO: once shmem always calls mapping_set_large_folios() on its
+>> +		 * mapping, the shmem check can be removed.
+>> +		 */
+>> +		if (!is_shmem && !mapping_pmd_folio_support(mapping))
+>> +			result = SCAN_FAIL;
 > 
-> So for retract_page_tables(), when we use the struct address_space to traverse
-> the VMAs, we cannot get a hugetlb or DAX VMA.
-> 
-> But for the case described here, vma_lookup() can perhaps get a completely new
-> VMA.
+> I sent a patch[1] earlier to clean up the shmem comments. While you are 
+> touching this part, could you remove those obsolete comments and check 
+> for shmem?
 
-Yes, quite scary ... :)
+Ack, that makes sense. Was a bit careful about including a cleanup in the fix
+first, but both relevant commits went into 7.2, so it's just fine.
+
+Thanks!
 
 -- 
 Cheers,
