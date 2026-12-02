@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224253;
-	b=BZ9cf3yLZqw/uHVyu8laF1BK6mp6uRJnPVyLP0zG6grx4//Ogei/Pm6vtzCyfs+/6NEk
-	 m7B0Hm0bHgFaHi9kgo57NQYVjoqcDUqF9i3HR+MWoNCMJn9qFdJaaKNn/eYBe7VeV4hfE
-	 Zbr3BNW4k7WYNwRd39ajbh9Cxdi7rp2tHZO0YiBvR+SKH9tUUClhCnksoiRpL2YPDrtnC
-	 ji9E74rlfaKZUi+tq2v9tktR9uSCY3lJYgcpEDXYZMb1FfZJUfWf00Qvfdv2UyRkw0BoN
-	 35vNw/TmqYvINCTJcrQRAhNKdDhPsVNr2e5Noq13O3spoZ8gtl9Jzz90LgEYVBcZTaQ==
+	t=1796224964;
+	b=e5AHIa2ZtxED+0O99NETkUCvT+QdndLQqIkTj7bpfsJeD2LGpFgp1SsxhzzZXBfnzlXF
+	 6+dFHUUop1OYxSQ2CA5brkjHyNZrMg9yeHga5gbv7Kb2o8Nib7K5JZiEMslqxMhy7KoFI
+	 FacyxIDu6oXFYGbKzGu7ATwTLYt72ydGAAhlZg35WyAhH03n5vKxsUu2Tjuu4LXFusA0d
+	 R0hrbQVOYR2NlVYVm1DtIOEnWLoCvdxsMz3Lazo/zcOtAYKIu+YkA3ou/76BUS+7oEr+F
+	 EJxqbE6yt9TRrbqRkuCTpXCOSSXyD/OngOOf9lNpEfHFidSAO1jrA1T9p3Z0QQRuzyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224964;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
-	b=yXwG1JUzy/gcPWj6nXdbRG3BeeoRH0Y42okaOWr9Gu1K9yyaSiQY2JNMO7EOpkXJH8o4
-	 U01GZaRB5M6K4dInKJV0e02Wu3PVHOToK7R6j3te5ZmMK79Rjjbi5RNJQ3e3pXR5flNwK
-	 irdno+28YYUa5XdrvSU0PYpFnzNyZN6svvtE6K8Ba8ZP40PTJ0TyiyXdCAp0Nu4hkzANH
-	 REUrUivxD87f7cY2hUOx1Ub4ORuMnbt/4UOGpkaLz9An40H1/mAEdLLW8V31R9KEGJVT7
-	 NS2dErJHmWSbjjYC1W41cUhK4kLwVZX83mDOKkqHc9Wz6aRUUJDgtWkJIDtc+wgS7FA==
+	bh=rUJ5qH51A5viYuzfhTnNNm0KianPc8KOgLOu1IdwvB4=;
+	b=CMA82h5lDB4Lmbs/fB0UxJVmMC9fu7SsSD5W3Z3A1bReO0I0fg8VXeV6b1JB1ExONFO6
+	 bXtk1vLVYAb54sNOpbFm5Hs3wSCamDu53gmn1YNzSyJnOjH4zyyZpMEdgvjm5yWag8uG2
+	 KiydIyfBjW+bIhOuLD/uPSzqgYRV2tuCGfWSKI7Dd1YUfqSbfEk9su7iEGtGcbjSv64/d
+	 G4Prk54Wtk7PooJjPyfpnaTtqQG/6t64NThMa/F3nzYSJ6kMtofGI9yXZnr/EYDN4QACH
+	 5HDjDYscC76IHCZm7iv3nLrxUTQK509p2OwwgJlu4s10c5nZMSclKAoshvXcyh6lStQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpzRMAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27FE606A32D;
-	Wed,  2 Dec 2026 15:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09AF606A327;
+	Wed,  2 Dec 2026 15:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2241F000C1;
-	Wed,  2 Dec 2026 15:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpzRMAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94D21F0089B;
+	Wed,  2 Dec 2026 15:22:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224253;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
+	s=k20260515; t=1796224963;
+	bh=rUJ5qH51A5viYuzfhTnNNm0KianPc8KOgLOu1IdwvB4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mgP4+jPYd+J4+LwtWH9kW3SjqqPG+gPwKZwJfsWeeoHXGvr4hMJ9zR7sghA/g8iNO
-	 YXmvhOIGzX7fXNlbnEGI1zw0vOX3vdpgyuaPUkpdXnSbRRiv4q2do5X26ZhHQimj1r
-	 nq/CeUcuS6oWWCLvl413ElTzz191GdaSNxWdPLjtaX32Egwh/jCAmr8I7EAjZOvwol
-	 0fArR7Xr/vmy0zGi/bcTpgXy8eoklGJL1GE2i/ho4A+GRksgHXkX0sj4s0iDSO0duB
-	 SqqFEYN0Koj6G937htFJwSrKRdzpKvRq+LXpNOXA4be/cu3Z4gRehpVsijWUk3vftT
-	 DVSa+mRwJTd1Q==
-Message-ID: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-Date: Wed, 2 Dec 2026 16:10:37 +0100
+	b=LQpzRMANZtj5XB6eCAQJpAEMWs1xCBqiqcTdgMWFlw4UbGjGeP3MfHQBlcFQFMsHP
+	 Df6Y4qpgyTEIge0se+7nrFu5Sbk0xzukF4U7KUxpY4+IHiZGriDLcFOS2O81BHQ+Rh
+	 OR65/R5WSM3ofR6INUn8WWVugfeNHspRmBWEcx4hnDwLMVDBNnSgwzk6575M/KmzBM
+	 2/qzF5wXPJgdaGghmoOR9KS2x+q7BHlD6NF0UTWkGoqbXaNyP5KIb8HPN99al2pMr3
+	 SkjVt8w6Rky4pg76fWiiQRni7LrDy5bGzyXSdtjWdHQfs95seSl7ZyxGg+v8MWCZXJ
+	 eMvpWAVsiuWpg==
+Message-ID: <f9d8fa13-171f-4243-94ce-2ac92f0ceb1c@kernel.org>
+Date: Wed, 2 Dec 2026 16:22:22 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,34 +52,57 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-To: Mike Rapoport <rppt@kernel.org>,
- Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
- <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Changyuan Lyu <changyuanl@google.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
- <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
- Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
- Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
- Oscar Salvador <osalvador@suse.de>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
- <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
- <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
- kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
- x86@kernel.org
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org>
+Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
+To: Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+ <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -126,56 +149,41 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <axAvBGwomUIAwRLo@kernel.org>
+In-Reply-To: <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 15:45, Mike Rapoport wrote:
-> Hi Suseendran,
+On 12/2/26 08:29, Baolin Wang wrote:
 > 
-> On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
->> Many server workloads need a portable, NUMA-aware way to carve out large
->> aligned regions of DRAM at boot -- keeping only a modest pool of System
->> RAM per NUMA node for the host kernel while handing the rest off to
->> external memory consumers outside the buddy allocator and boot vmemmap.
->> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
->> across KHO live updates, /dev/pmemX block devices backing fsdax
->> filesystems, and other driver-managed memory pools.
->>
->> Today there is no portable way to establish that split at boot across
->> x86_64 and arm64:
->>
->>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
->>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
->>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
->>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
->>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
->>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
->>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
->>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
->>    ZONE_DEVICE or driver-managed attachment.
->>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->>    after early allocations (and boot RAM cannot be offlined on arm64).
->>
->> Design
->> ------
->> This series adds CONFIG_EXTMEM and a single boot parameter:
->>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
->>
->>   <nid>|all    target node, every node with RAM, or any node if omitted
->>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
->>                available aligned RAM above 4 GiB and keep=<size>
->>   <align>      power-of-two alignment >= section size (default: 128M on
->>                4K/16K pages, 512M on 64K pages)
->>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
 > 
-> I agree that we need a generic way to define memory carve-outs, but I doubt
-> that a command line parameter is the way to go.
+> On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+>> shmem_partial_swap_usage() counts whole swap entries even when only part
+>> of an entry falls within the requested range. Further, when a walk
+>> starts inside a large entry, xas_pause() can resume beyond its end and
+>> skip subsequent entries.
+>>
+>> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+>> smaps_rollup, especially for private writable mappings where the
+>> function can be called once per empty PTE, but we can also undercount
+>> it.
+>>
+>> Let's fix it by clamping each entry to the remaining range and advancing
+>> "start" to avoid counting pages twice, and by using xas_set() to resume
+>> at the first uncounted index after cond_resched_rcu().
+>>
+>> This has low urgency, as it only affects the "Swap" statistics in
+>> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+>>
+>> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+> 
+> Agree, this is not a stable fix. I remember I discussed with Hugh early 
+> on that the smaps accounting is tolerable here, since xas_get_order() in 
+> this function is not reliable either. 
 
-+1
-
-And I am also not convinced that we want more of special+weird core-mm
-infrastructure KHO for ("mm/extmem: preserve carved regions across KHO kexec").
+Thanks for confirming!
 
 -- 
 Cheers,
