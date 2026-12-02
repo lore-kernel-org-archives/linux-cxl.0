@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225477;
-	b=lozRZ/Sfl76TNGKNFKuLO9HbKgzbOd6Y0+IIg/wv5eXLbDytsZLbQZaviYUzMU0aQvzH
-	 LhuExm959HwA5Cf828fB2B6cFTuOGslc0E7njR5r8mt/bYg50/vfIDRVYGinEvldptRBZ
-	 jyJNeMlaIX6aFd155pJOS2HrfX0eUsA6IKhF+DpNe13pnGUFCLEYYuHug5n+xRPSf6zFw
-	 PrD+giWypCfYJ2MgFquyICCleIBEXreaJ+8SS+c5i8sYLiuzbSffVMqKfy6FF2tIHwnD1
-	 37uJmSiovLiO2ZBnesdqZXOWjqzRc4WtzMjofQhXX6fQlrSboOF3hzcnSE5gl/fZdhA==
+	t=1796225500;
+	b=MxULvl4iIM9nDxDp0ux8fyXlwFMymMWYeki/FE8XVnTl4tXn1rJuF3vxq+qIkytJMY/T
+	 9ZTfNXXnMV5wdZY/F9ddcMGPG+57kjoyU+uZ2adR6nUovM62Dxl7IWR/6GYjC663zXYWf
+	 xLAplrllo6GpvcyPL3Dhs0/YUXSLTV+z9saPho+xX+IvTad4TnN3pRvlcKsf0A2zTwEkc
+	 KeYfTmtqpyHtSzWRftSygNbc5Blm/RyS1uBwOKMnzbLKz8H5xg342lArlPNTQbcHogLLG
+	 iH9rctKXmhPVKbhzLzXI55QuO6nwO+uTE3m/q2D/y2eZUDVzs7wi8lXX6SzdflmMHuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225500;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BmXxLt52MneCK+g/Vy83h6J+XK6R7Ya2VYy71mfb4gY=;
-	b=WdRkkAjFDEC/nzhrUspikQoALLVYTPgIFIg7hqcW91rRJ27w4uyJ90W1DlXu0UsW/23Q
-	 HIXnTyu7z7Wr/V2qQBF/EsHGjpmlfcaaNlJtxDU0J3IBxb2Z2fhN3ISeEgkJ37FiRbPPy
-	 v3lvCJJHI83XykbLnzmQ6dmIP88uVSwMSb5yMyBIBBVgDSsaEdaTpmKcuPbWndLsh//nr
-	 oFdDPRno26geN1s4i97Z9wAnPHmdwYezNtByi7BOxuWEpoTYME9hHZFpdZGDeVkZT1z3A
-	 T4aJwHFKBMAOZNvI/aaKiofnGjXf/qpuYIuqPrAG8DqraH7i5T6BAfDWbrPAKNIqs0Q==
+	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
+	b=hs1vplJHCzrhn+RWmIStyrFnCDS8pEAshYWA301TOUHTcJHb+jbEnyzjzTlJYe0yQbdJ
+	 tk/2gVpBge1s12Bt8vsShyTQtGlFIWmXMM1xLq3wwnJ+0w19bVUvubOWMzyx7kpKoqHhn
+	 8p+8+Jl9rH4CH+DLHYaV0z4r1/wDF3f1dX2GqdKQiNBECV8SyQzVIM71/1jMUlYHPXuhc
+	 jyrOnnIhFBgzpIhH86LSOEXeCM3gc8wJeuhUdpOIzLLRMScrXLozsiaHDGRnKcGKmL3V/
+	 XKbPQe63g1ItaWUn5lh0AsgcyP9A+lh3sg4tBP9jC4oU4wpJAzDQ6B1iN9cSmzdK1jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anss9yYn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DAB606A31A;
-	Wed,  2 Dec 2026 15:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F1A606A31A;
+	Wed,  2 Dec 2026 15:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anss9yYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B02FA1F00893;
-	Wed,  2 Dec 2026 15:30:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7761F00897;
+	Wed,  2 Dec 2026 15:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225476;
-	bh=BmXxLt52MneCK+g/Vy83h6J+XK6R7Ya2VYy71mfb4gY=;
+	s=k20260515; t=1796225500;
+	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=anss9yYnXcNdgn4t2d1AQgA4j7E8mx7alNc2S8OXvyS52JbANY8ysUadfNJHh0oSW
-	 wtsU23YAqi1HpHoqABkKNPglhsFz6N/0jO/1uOZYdOd5kC8W2HUPxFYj3KfXXusZK/
-	 +Xn5ijt1g0oZFVPzFB97TR4+/CqWsrCdii7mx4DJsK3L56QD+f67LDv3lygd9O2gPl
-	 2NWBfaDzo3oWQV1v0JW4XXBCeCiLrBe2Wmnhozf/neDvWhCuSG13wNpjGW0o9gEtUP
-	 RRajpeVxglT3jQ3S/GHeXuM7pR8CdGaRLllYu6/8NwMIJmiWuDZkkRbGEIOqnbpLmC
-	 Y6z6R9DFhZrWg==
-Message-ID: <e58223cd-cf93-4dc5-98e4-064a2732a766@kernel.org>
-Date: Wed, 2 Dec 2026 16:30:48 +0100
+	b=JRI3Q8rEvnNNMfVMap+E8hfYVXOrOCbgTsZtvBYlQFqRKE9iZ8XpT8Gla7gbw8aWf
+	 IJTy0siYprdGKeimSm5xjCpxjiG/furlQrHmFlmMUkPitrmknxroR6k05Ty71PlZyb
+	 TTMN7AjGy2V8VM+/0/krSfd88Bkyl8B41p6kAFQLl5C6fsdaiI3eXWXDh4605z/+R/
+	 iPSSLBCK9wtTpxR21NDkqsxFPd210irUpGEucO+lNWtx0EqHy71CB6WKtjUhXbdWgf
+	 pBmyLk3xU0mr2rnebJMsAga4XSdeSK6KEu9WG3mt2HzGQiuraFp89PNDdMrmFGHuuX
+	 Zq8A9PZPi6SbQ==
+Message-ID: <d643f040-29e2-4ef9-865e-af1b9f5cf76b@kernel.org>
+Date: Wed, 2 Dec 2026 16:31:11 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,7 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
+ faults
 To: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
@@ -99,8 +100,8 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
  SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
- <179618987921.1767256.8729691793498955965.b4-reply@b4>
+ <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+ <179613309561.412063.10046964756705914254.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -147,36 +148,41 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179618987921.1767256.8729691793498955965.b4-reply@b4>
+In-Reply-To: <179613309561.412063.10046964756705914254.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 06:37, Gregory Price (Meta) wrote:
+On 12/1/26 14:51, Gregory Price (Meta) wrote:
 > On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
->> the rest of the range. Consequently, the exit of the task can be delayed
->> for a while for a large range.
+>> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
+>> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
+>> that a later write still faults.
 >>
->> Let's fix it by checking for a fatal signal before each PMD, simply
->> breaking out of the loop. User space will never see the return value,
->> so no need to return -EINTR.
+>> A read-only long-term pin can trigger an unshare fault on a huge zero
+>> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
+>> replacement THP dirty, makes it writable if the VMA allows writes, and
+>> drops any UFFD write protection.
 >>
->> This has low urgency, as it only delays the exit of the task. No need to
->> CC stable.
+>> Consequently, a later write no longer faults, which, for example,
+>> bypasses UFFD write protection.
 >>
->> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+>> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
+>> caller splits the PMD. The PTE fault path already handles unsharing
+>> while keeping the mapping read-only and preserving UFFD write protection
+>> and soft-dirty state.
+>>
+>> This has low urgency, as it requires a read-only long-term pin of a huge
+>> zero PMD. No need to CC stable.
+>>
+>> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
 >> Reported-by: Chris Mason <mason@kernel.org>
 >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> I enjoyed this test.  mapped 16TB sparse and the collapsed it.
+> I continue to think UFFD is the un-gift that keeps on un-giving :[
 
-:D
 
-> 
-> before: 4.5 seconds to exit
+You're not alone brother ... :)
 
-4.5s, still surprising fast. Did you populate a lot of page tables such that not
-that much can actually be skipped easily?
 
 -- 
 Cheers,
