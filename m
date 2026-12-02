@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.212.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226286;
-	b=m6c7sGcFlE/6lt4JGzV/BmwwQm1twti5zui2ai1Ik+47T+g8Afor1V3CSz5NMFE/5lSL
-	 GdeVne4ghR0V46NRPRaNSaENczHS7hdFOvgh6/SfFng//O/TD1w/Ru2L3O8Sk/Jxo9+AR
-	 f5ccWRIirVag1/ZwL8OvR7sMIOlOpDgN8ZreoQZhF8FHKUez7b0Xh03pwECFuZnS4rARV
-	 XaBWIgVeGZUzzImGv9HxzdHLOpzwL7l+mpEoH99Pt68865upvThYPjnMha+zfsqFEl8JA
-	 MNdyCD8jn/l6KNtGgx/iBx0Uqfs3TceZy+KoY0rJKrKBHnzBn5QD3CX8jzmaDnmDUCw==
+	t=1796226287;
+	b=gke+sASebUT1wxx1TAKqNVSHu457BQ91nYxskb6ziCeR5rl9V3D+eESDKTSZeoukUA1H
+	 h1BwN5Y4XfefboG1rFrmTbliwRWIV4j6uTWWrK1K1OXrXRs3da5Dz5T5ZdeeCgxt0u2oM
+	 cP4eaTnGUwI0LO0yPRzBbedBgvI9/ys5zTVRbzC0uCuur1uM9C6kAPFrRIuEN9vNVrkJt
+	 2bNV605cJ/XrEhsbtgK4CNx3CQtkb46AGJi2rFc045+iwOus7SfoyIXogig0C8wrXgxbM
+	 Mwz//li8oPDTavpm4C0lT3VxnC9Fxa5QjHjmViN0PmAKczqDJZR2yM+zBFpK9X45tog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226287;
 	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Left-Broad:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Keen-Desert:
 	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
 	 DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S+cV6/+INRj6lTrsc/6C6JPVYg08Bi9gcepneKymE9w=;
-	b=Z6iUYZn1OSrnVp3Wmvjw3/ruJPozNzcSln3I8uleWVRVmaaWSw4kHvjVQDqzWLoPYPTU
-	 wrx6eOfqlyJs6O6HoHmwRMgG2XfiTneIeiRdqRy+ba1jFvobwXDqO4QyyZrBDLLAANZ2s
-	 cO7GTIL+ip7FKjAvnqujR+yQdADIctbAktG7C4r9Obs+7ANU+1yol1DpyFeuTfNy0JkHq
-	 PC2ZWVSlDQ0pGjRiF2py2Z16uNJM0zlyNfzBM6BQZqtsNecyepwYePq+K5Frbw6szJqI9
-	 IEgAAfz46ro/I4Q2ynudvSBnrIC5qbT5WmymEH0VRbtxX1oZAYhgL9Kjj37Z6Dlfrzw==
+	bh=c0aqjhJBRIJReB9Qz5YU+X2PyGk/5mp/EnsO3tpIFFE=;
+	b=JpA4C3uStCOdy6YqllkYw/ufwtPqvZR3oDeiTAFPrRZya5A3cW3gsSXT/ZzgzFqkurfj
+	 2NcIFQXNde/huZ4jSWuyfD9ThWyQ3vj5dX01NjHL+G5pWR7TVttFYpbUC7aa3264tuzf2
+	 J/m5G6sXo0sl3H5jYQ3huCCiC0NPM2/nSI944QjK664snxrr54y66bV3zkW36xGhrmU8T
+	 UsIPenXFqrxK8q1vEgmwknDqHVAXSJklB+sQ7n3hJBQ8FnaeScTrtXbahA+ccOxKmeBpb
+	 t8RYKVmALY0+E6bkWFhplpEZyPjpW6lP4am+fc9AcrKy+cr/vKFIyx4OZ4xqbFz6FpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stgolabs.net;
 	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=rXGwcoI0;
-	arc=none smtp.remote-ip=23.83.222.66
-Received: from gecko.ash.relay.mailchannels.net (gecko.ash.relay.mailchannels.net [23.83.222.66])
+	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=pu4sx24s;
+	arc=none smtp.remote-ip=23.83.212.17
+Received: from bird.elm.relay.mailchannels.net (bird.elm.relay.mailchannels.net [23.83.212.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7295606A329
-	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 15:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7295606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855C1606A333
+	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 15:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855C1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=rXGwcoI0
+	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=pu4sx24s
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 2EF7D162C16;
-	Wed, 02 Dec 2026 15:44:38 +0000 (UTC)
-Received: from pdx1-sub0-mail-a229.dreamhost.com (100-96-12-11.trex-nlb.outbound.svc.cluster.local [100.96.12.11])
+	by relay.mailchannels.net (Postfix) with ESMTP id 7CF8B4C15A4;
+	Wed, 02 Dec 2026 15:44:40 +0000 (UTC)
+Received: from pdx1-sub0-mail-a229.dreamhost.com (100-96-7-102.trex-nlb.outbound.svc.cluster.local [100.96.7.102])
 	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id F19971628DE;
-	Wed, 02 Dec 2026 15:44:37 +0000 (UTC)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 4E7B34C349A;
+	Wed, 02 Dec 2026 15:44:40 +0000 (UTC)
 X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
 X-MC-Relay: Neutral
 X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
 X-MailChannels-Auth-Id: dreamhost
-X-Left-Broad: 38042fbc261182cf_1796226278091_1286007207
-X-MC-Loop-Signature: 1796226278091:2570407999
-X-MC-Ingress-Time: 1796226278091
+X-Keen-Desert: 3bbea2e37b0e7bd4_1796226280417_3428388425
+X-MC-Loop-Signature: 1796226280417:1909151344
+X-MC-Ingress-Time: 1796226280416
 Received: from pdx1-sub0-mail-a229.dreamhost.com (pop.dreamhost.com
  [64.90.62.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.12.11 (trex/8.0.2);
-	Wed, 02 Dec 2026 15:44:38 +0000
+	by 100.96.7.102 (trex/8.0.2);
+	Wed, 02 Dec 2026 15:44:40 +0000
 Received: from offworld.tailf5af7a.ts.net (unknown [76.167.199.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a229.dreamhost.com (Postfix) with ESMTPSA id 4jfhs129D5zV3;
-	Wed,  2 Dec 2026 07:44:37 -0800 (PST)
+	by pdx1-sub0-mail-a229.dreamhost.com (Postfix) with ESMTPSA id 4jfhs33X5yzTC;
+	Wed,  2 Dec 2026 07:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1796226277;
-	bh=S+cV6/+INRj6lTrsc/6C6JPVYg08Bi9gcepneKymE9w=;
+	s=dreamhost; t=1796226280;
+	bh=c0aqjhJBRIJReB9Qz5YU+X2PyGk/5mp/EnsO3tpIFFE=;
 	h=From:To:Cc:Subject:Date:Content-Transfer-Encoding;
-	b=rXGwcoI0ClY0ZGQ0pf8lhGRb/EPtFvJFehkQv9BdeWTJg0i9E07WH/P1CftIuUz1H
-	 hrvsExsG/UbhDlzus2chW+LQ8uy5i+81wb609Wz3pLzVFxz0MmSoSv2CJ+VHvAgLYV
-	 fXUtB/Uk3voHy/M5lE7xnTNgg4w1wrOTwRriawvN386hRQzoF4tNnqB58kfAoxD+xw
-	 YQ1KhSgqUUNtECcoIp6WUU9PTCBHJt3lWz8Y5R5YqUGameviU8Yekynqvaz77H6nZj
-	 36/mk/YuiVIyRkPDFMUrK/C4H8sl/6WuXnV1LuBCcuoZKN69BJC35pZoTCvrYoovTL
-	 v09LZ4WEOqJww==
+	b=pu4sx24siMl4sLJo2kggD77pU6rcGELuLsqFTfb67+9chHf4k/Zx3K0I9VYh6aqQp
+	 horAr6UyqvPE0mlQt7Ddlt3rE+pyg+DbjdQPi2c2jBpcXqFjSgqUYg0PxbGl6A2qku
+	 UXvbFGoxSEWprjismYoDTk5bATRLiL9XfWKEqyM+03OJ3Oaoejjt0zHyev/+6+QrI8
+	 bX3+4LZ/x8/1ijEMvVCic13z50gtA8AWmmj+CNz6oSfSEZ6vXDJcIbqHsDpHkIl++S
+	 Dzm2ZomB90tlnVCJqiIGgqTj6PeBify2AmYayXWpcloumRamCalfc5uQK6GX0DVtOm
+	 ujzk5OMmOvaNA==
 From: Davidlohr Bueso <dave@stgolabs.net>
 To: dave.jiang@intel.com
 Cc: jic23@kernel.org,
@@ -82,9 +82,9 @@ Cc: jic23@kernel.org,
 	unsung0317@gmail.com,
 	linux-cxl@vger.kernel.org,
 	dave@stgolabs.net
-Subject: [PATCH v2 06/10] cxl/mbox: Stronger cxl_mbox_background_complete() semantics
-Date: Wed,  2 Dec 2026 07:44:00 -0800
-Message-Id: <20261202154404.4016305-7-dave@stgolabs.net>
+Subject: [PATCH v2 09/10] cxl/mbox: Shout upon async bgcmd race
+Date: Wed,  2 Dec 2026 07:44:03 -0800
+Message-Id: <20261202154404.4016305-10-dave@stgolabs.net>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261202154404.4016305-1-dave@stgolabs.net>
 References: <20261202154404.4016305-1-dave@stgolabs.net>
@@ -99,82 +99,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Account for all situations where hw has no on-going background
-command. Current semantics do no change with this patch, but will
-serve for later supporting cancel requests. As such rename the
-helper accordingly.
+By the time a command answers Background Command Started, any
+operation the driver was tracking has been ended, either by the
+poller or by cxl_try_to_cancel_background() on behalf of the new
+command. Finding one still tracked means the driver's view of the
+background operation no longer matches what hardware is running.
 
-Reviewed-by: Jonathan Cameron <jic23@kernel.org>
+This is not expected to happen. Make the condition a warning
+instead of quietly returning an error, as it is the kind of thing
+that is harder to debug further down the line.
+
 Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
 ---
- drivers/cxl/pci.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/cxl/pci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index 8cb9c5e48489..ef4853296e86 100644
+index 1cacc9e90a31..a036f327ec7d 100644
 --- a/drivers/cxl/pci.c
 +++ b/drivers/cxl/pci.c
-@@ -112,12 +112,12 @@ static int cxl_request_irq(struct cxl_dev_state *cxlds, int irq,
- 					 dev_id);
- }
+@@ -344,7 +344,7 @@ static int __cxl_pci_mbox_send_cmd(struct cxl_mailbox *cxl_mbox,
+ 		    mbox_cmd->user) {
+ 			int timeout;
  
--static bool cxl_mbox_background_complete(struct cxl_dev_state *cxlds)
-+static bool cxl_mbox_background_done(struct cxl_dev_state *cxlds)
- {
- 	u64 reg;
+-			if (mds->bg.opcode)
++			if (WARN_ON_ONCE(mds->bg.opcode))
+ 				return -EBUSY;
  
--	reg = readq(cxlds->regs.mbox + CXLDEV_MBOX_BG_CMD_STATUS_OFFSET);
--	return FIELD_GET(CXLDEV_MBOX_BG_CMD_COMMAND_PCT_MASK, reg) == 100;
-+	reg = readq(cxlds->regs.mbox + CXLDEV_MBOX_STATUS_OFFSET);
-+	return FIELD_GET(CXLDEV_MBOX_STATUS_BG_CMD, reg) == 0;
- }
- 
- static irqreturn_t cxl_pci_mbox_irq(int irq, void *id)
-@@ -129,7 +129,7 @@ static irqreturn_t cxl_pci_mbox_irq(int irq, void *id)
- 	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
- 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
- 
--	if (!cxl_mbox_background_complete(cxlds))
-+	if (!cxl_mbox_background_done(cxlds))
- 		return IRQ_NONE;
- 
- 	reg = readq(cxlds->regs.mbox + CXLDEV_MBOX_BG_CMD_STATUS_OFFSET);
-@@ -159,7 +159,7 @@ static void cxl_mbox_bgpoll_work(struct work_struct *work)
- 	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
- 
- 	mutex_lock(&cxl_mbox->mbox_mutex);
--	if (cxl_mbox_background_complete(cxlds)) {
-+	if (cxl_mbox_background_done(cxlds)) {
- 		mds->bg.poll_tmo_secs = 0;
- 		if (mds->bg.opcode == CXL_MBOX_OP_SANITIZE &&
- 		    mds->security.sanitize_node)
-@@ -371,7 +371,7 @@ static int cxl_pci_mbox_send(struct cxl_mailbox *cxl_mbox,
- 
- 	scoped_guard(mutex, &cxl_mbox->mbox_mutex) {
- 		/*
--		 * Ensure cxl_mbox_background_complete() checks are safe
-+		 * Ensure cxl_mbox_background_done() checks are safe
- 		 * amongst each other: no new bg operation can occur in
- 		 * between while polling.
- 		 */
-@@ -397,7 +397,7 @@ static int cxl_pci_mbox_send(struct cxl_mailbox *cxl_mbox,
- 		timeout = cmd->poll_interval_ms;
- 		for (i = 0; i < cmd->poll_count; i++) {
- 			if (rcuwait_wait_event_timeout(&cxl_mbox->mbox_wait,
--				       cxl_mbox_background_complete(cxlds),
-+				       cxl_mbox_background_done(cxlds),
- 				       TASK_UNINTERRUPTIBLE,
- 				       msecs_to_jiffies(timeout)) > 0)
- 				break;
-@@ -408,7 +408,7 @@ static int cxl_pci_mbox_send(struct cxl_mailbox *cxl_mbox,
- 		 * until the next successful command submission and the driver
- 		 * can get back in sync with the hardware state.
- 		 */
--		if (!cxl_mbox_background_complete(cxlds)) {
-+		if (!cxl_mbox_background_done(cxlds)) {
- 			dev_err(dev, "timeout waiting for background (%d ms)\n",
- 				timeout * cmd->poll_count);
- 			rc = -ETIMEDOUT;
+ 			/* give first timeout a second */
 -- 
 2.39.5
 
