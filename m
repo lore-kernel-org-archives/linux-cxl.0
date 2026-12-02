@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225500;
-	b=MxULvl4iIM9nDxDp0ux8fyXlwFMymMWYeki/FE8XVnTl4tXn1rJuF3vxq+qIkytJMY/T
-	 9ZTfNXXnMV5wdZY/F9ddcMGPG+57kjoyU+uZ2adR6nUovM62Dxl7IWR/6GYjC663zXYWf
-	 xLAplrllo6GpvcyPL3Dhs0/YUXSLTV+z9saPho+xX+IvTad4TnN3pRvlcKsf0A2zTwEkc
-	 KeYfTmtqpyHtSzWRftSygNbc5Blm/RyS1uBwOKMnzbLKz8H5xg342lArlPNTQbcHogLLG
-	 iH9rctKXmhPVKbhzLzXI55QuO6nwO+uTE3m/q2D/y2eZUDVzs7wi8lXX6SzdflmMHuQ==
+	t=1796225602;
+	b=2TLPkFDKPKOg3PS6vIFVA4VG8o5SWXpSXC+k+B81WUI7avBObXnL2BgHjQ6eP2ljCrjO
+	 Q/bWWdLiOF6p5mj0M4/i1yjXBRvh5TI7D/FGV1vg0KzQ1HKFF900ls8JllV+dE7F+i7oR
+	 apSlMP9ZTiEBnA6nos1XUpC7Dhl2/5QjabXP0CzueRaz1HC7jRZCaMT0no2ivmaVk8bsG
+	 jZwUTaNOVeT4Dc8ROr0qrlJGTiPVxdp3GBzCxRGUVkQvukiPFtFnCBOjNVC+e40c2ggxn
+	 3rKavVWMR4qbHqQDZavZ3FQCaW/peWERR4OwG8SuwSOpqNkuZopW37VsuDGk2agPldg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225602;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
-	b=hs1vplJHCzrhn+RWmIStyrFnCDS8pEAshYWA301TOUHTcJHb+jbEnyzjzTlJYe0yQbdJ
-	 tk/2gVpBge1s12Bt8vsShyTQtGlFIWmXMM1xLq3wwnJ+0w19bVUvubOWMzyx7kpKoqHhn
-	 8p+8+Jl9rH4CH+DLHYaV0z4r1/wDF3f1dX2GqdKQiNBECV8SyQzVIM71/1jMUlYHPXuhc
-	 jyrOnnIhFBgzpIhH86LSOEXeCM3gc8wJeuhUdpOIzLLRMScrXLozsiaHDGRnKcGKmL3V/
-	 XKbPQe63g1ItaWUn5lh0AsgcyP9A+lh3sg4tBP9jC4oU4wpJAzDQ6B1iN9cSmzdK1jw==
+	bh=2VBR+Ej3lMq3r1HVsEOZL5M9FZrt4VWeoJwpm0sx5u0=;
+	b=JD3hoX1s6GT+bp2uRxd41pxke6T1MLZVCNLK7Mwu4xlSdJc3pymzUF6OuYGTehGxOUiE
+	 ETkq1WCT4p+a6mpH+TVC2f186OYWmuwDfcs+bCbIfvIpHJzaYmkwlM5LWSdKHSwRa6y6Y
+	 AvV7Kz4+Ba+Y3mIEcHhxB7hjEhze+Q140ZIVY9utODFn7/Hv4XAKL5jM4zx/XIo2CYKVy
+	 2zOvWWz5UoLxI71tjBkKrjW0OFYmc2N4Zvni/c0PCpsAJvuH0oTlr9sswZZNF8v8OCiFd
+	 01caOGzYRGiLnEcsXAmbikyZ9BvA07aDuG48vI9V/6ef22Es9RU8SgFr/Utb4J1PRuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZsCHMt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F1A606A31A;
-	Wed,  2 Dec 2026 15:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9A606A32A;
+	Wed,  2 Dec 2026 15:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7761F00897;
-	Wed,  2 Dec 2026 15:31:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZsCHMt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589191F00925;
+	Wed,  2 Dec 2026 15:33:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225500;
-	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
+	s=k20260515; t=1796225601;
+	bh=2VBR+Ej3lMq3r1HVsEOZL5M9FZrt4VWeoJwpm0sx5u0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JRI3Q8rEvnNNMfVMap+E8hfYVXOrOCbgTsZtvBYlQFqRKE9iZ8XpT8Gla7gbw8aWf
-	 IJTy0siYprdGKeimSm5xjCpxjiG/furlQrHmFlmMUkPitrmknxroR6k05Ty71PlZyb
-	 TTMN7AjGy2V8VM+/0/krSfd88Bkyl8B41p6kAFQLl5C6fsdaiI3eXWXDh4605z/+R/
-	 iPSSLBCK9wtTpxR21NDkqsxFPd210irUpGEucO+lNWtx0EqHy71CB6WKtjUhXbdWgf
-	 pBmyLk3xU0mr2rnebJMsAga4XSdeSK6KEu9WG3mt2HzGQiuraFp89PNDdMrmFGHuuX
-	 Zq8A9PZPi6SbQ==
-Message-ID: <d643f040-29e2-4ef9-865e-af1b9f5cf76b@kernel.org>
-Date: Wed, 2 Dec 2026 16:31:11 +0100
+	b=d0ZsCHMtUL/xujSeum9C/MOCBkNzsPA7Nvwktp/EFK/fUzAXXQ9kJEp50DZZIBQMg
+	 rmQ0jqC+FMI8n+YIuR603Lo1UiWTHo8BkbnlIwusYnTqe37ielX5xA6tGSwGEnRYWg
+	 pQ084ouChXRUv8yeXkQx/z2pYioBKxTr8CwOyl1QxieXb3vJ4+Uit7wklPmeUNy/XM
+	 99wqSMvqVecyqrb3cvoVqkb8UB4HgcwslLBu2aL5gnHFdl3kZ7otoVOhZCMwEnUfkG
+	 KJfb4FC9OXUmBbVh3+dbEalo2FaZXes2yMFzNvM+bSoNd0gDdM2o0B3xxLjGgqZDWb
+	 omTi1GQ5qlOeg==
+Message-ID: <a2888085-a347-42ab-a9fa-d2415b5e6056@kernel.org>
+Date: Wed, 2 Dec 2026 16:32:57 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,9 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
- faults
-To: "Gregory Price (Meta)" <gourry@gourry.net>
+Subject: Re: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
+To: Alistair Popple <apopple@nvidia.com>
 Cc: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
@@ -80,9 +79,9 @@ Cc: Hugh Dickins <hughd@google.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
  <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
@@ -98,10 +97,11 @@ Cc: Hugh Dickins <hughd@google.com>,
  Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ stable@vger.kernel.org
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
- <179613309561.412063.10046964756705914254.b4-reply@b4>
+ <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
+ <aw-XP6biCIj93iW3@nvdebian.thelocal>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,41 +148,77 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179613309561.412063.10046964756705914254.b4-reply@b4>
+In-Reply-To: <aw-XP6biCIj93iW3@nvdebian.thelocal>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 14:51, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
->> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
->> that a later write still faults.
+On 12/2/26 05:03, Alistair Popple wrote:
+> On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
+>> From: Chris Mason <mason@kernel.org>
 >>
->> A read-only long-term pin can trigger an unshare fault on a huge zero
->> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
->> replacement THP dirty, makes it writable if the VMA allows writes, and
->> drops any UFFD write protection.
+>> secretmem folios are removed from the directmap. GUP refuses secretmem
+>> VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
+>> to drivers.
 >>
->> Consequently, a later write no longer faults, which, for example,
->> bypasses UFFD write protection.
+>> Consequently, drivers that are not aware of this might access these
+>> folios through the directmap, resulting in a kernel page fault. For
+>> example, test_hmm copies the folio content using copy_highpage(), and
+>> nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
+>> reads the folio through the directmap.
 >>
->> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
->> caller splits the PMD. The PTE fault path already handles unsharing
->> while keeping the mapping read-only and preserving UFFD write protection
->> and soft-dirty state.
->>
->> This has low urgency, as it requires a read-only long-term pin of a huge
->> zero PMD. No need to CC stable.
->>
->> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> Note that migrate_vma_pages() refuses to migrate file folios to device
+>> memory, but only after the driver already copied the folio content.
 > 
-> I continue to think UFFD is the un-gift that keeps on un-giving :[
+> Ouch.
+> 
+>> Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
+>> just like GUP refuses them.
+> 
+> Sounds good, but I think we should actually do that in migrate_vma_setup() not
+> migrate_vma_collect_pmd().
+> 
+>> This has low urgency, as it requires a driver to migrate secretmem to
+>> device memory.
+>>
+>> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Chris Mason <mason@kernel.org>
+>> [ david: adjust description and comment ]
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>>  mm/migrate_device.c | 8 ++++++++
+>>  1 file changed, 8 insertions(+)
+>>
+>> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+>> index a953e7acbea61..4d1b2067b60aa 100644
+>> --- a/mm/migrate_device.c
+>> +++ b/mm/migrate_device.c
+>> @@ -13,6 +13,7 @@
+>>  #include <linux/oom.h>
+>>  #include <linux/pagewalk.h>
+>>  #include <linux/rmap.h>
+>> +#include <linux/secretmem.h>
+>>  #include <linux/leafops.h>
+>>  #include <linux/pgalloc.h>
+>>  #include <asm/tlbflush.h>
+>> @@ -244,6 +245,13 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>>  	struct folio *fault_folio;
+>>  	pte_t *ptep;
+>>  
+>> +	/*
+>> +	 * secretmem folios have no directmap and drivers are not aware of
+>> +	 * that; don't collect them, just like GUP refuses them.
+>> +	 */
+>> +	if (vma_is_secretmem(vma))
+>> +		return migrate_vma_collect_skip(start, end, walk);
+>> +
+> 
+> Ie. I think this should be in migrate_vma_setup(), as there is already a
+> nice long list of things we don't support migrating there. It serves as nice
+> documentation when trying to debug "why on earth did my driver refuse to migrate
+> this thing".
 
-
-You're not alone brother ... :)
-
+Makes perfect sense, thanks!
 
 -- 
 Cheers,
