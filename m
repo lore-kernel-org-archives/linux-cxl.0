@@ -1,85 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247675;
-	b=kxwFipDqs2iCwnR4w2yY08NxgqPMzjHYdTbObanqB9NEA4u1xRDY0aLaB1JtL48Ksa15
-	 3tHMn/zaITWtZxrIoC2Q9ileqvUdX3wCKfhLKmXo9SOvb+efV3cQiqKnNh62RJ7io9mrZ
-	 7ePzKAm1WhOVDf0wThuuiypgMCVTJh/6ZD8rgriTBs6cCfAHXMSTf5kgyQqyNx9Tpf5iQ
-	 hyjfhWxOivrgMf+7KNRQ3pxgz1E7UlGGnp7hxKccWMVftz1dww1n2ahlMGF2xv2Rv7fpJ
-	 kyDlW2n54pvMQs7/7EOpQxcVJNMYRSYRVrSjaS5QjpToCNT7cZMLyZBEDNQzXYbVLIA==
+	t=1796247826;
+	b=SSTKcpuqS5pgJ/yeUL/zBrT/2ogSQTVrFoyka3BX6v9JFKEbsk06ZDjCgEw2mFTE75P5
+	 WKrGx5CHBX2WCUbOTrZxjSctLPDXRxiYdFk3ZYBoRjb8Q7K7Ab68o7NnYwxdexhAKLz5M
+	 MtvQG8Lce/VvEi2ulxLA70ULZ9Sg8UlED4WUDuy4RpvnVkOhPXGCdiaRMkdMljyQigXFu
+	 DM4L3A8LVQilyQY12KIAMaKJ4E+FkPfXmlPrP0g/JvEqiV/j55i4CfFGAoXFVgTz7hf+O
+	 YcGa0t8PtCi2NOrr0HgZZ+CnB+Ga5q+JJcfd1PoZ0aDzsP3oQAQomQk/wt+GOk81ZWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-	b=qbfgsEgWCgAJsTDrrS2o3AVvOWPc5Mqdd4ZP7LEUyg3rx0TpVbnQUR+qkhTTuwVrdfmm
-	 VywIsH12qBXO/HmZ2rSQR/0v4jWt+gAzbp2ZHLeceX3WwvZG2UIfDLGju0ZlsSap8MnCv
-	 Kl7AJJ6Yk/fb6XQQerlZB2Tskd1Zz8Ccln966tP7Zq1ZfOTzTxnaeicYRgcpbwlsW4t4o
-	 arSbmglQmQsEMywrhlzddLXPOGatH5RKBt9vRJsF89rFabKtFk9zE2VVGreE7y3aHdwTY
-	 ObWcmv0EHoffKWoWmpVMpPIiGbgKUYTL1frcmwOkDlTU7Nr53N7GdLuZVW6LTSdBh+Q==
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NE50f6QG2D5f0q81T230b1z2+tRy/4P6BWc3/8XupLY=;
+	b=3t/yWucUiQapbAlzC64Biev+KWrnRvv1HYDqqs+cY4NnI5LZzTK0MLvsUNz5nlnAgsXj
+	 vr7iJzdtCio4KcLw43W/zxV9kmWs2Ki9ilxVAfc6vz76JaBGjqZC3hNdCG+R7Gn5F1znm
+	 Mv7bhxKjDZzWYo0o7tPVJi7MXy51KFIRSfvro1FvC8J4JrDsW/hEox8HaUiCZw7L2AUHN
+	 0Wuy/FKRFJiSV5MLSREQ5SafrDd92RN0qugL3tB1IZwOgaQmNlc77SrUzTFdRA1CR4Y+j
+	 zSp7QV5GscT+urY20/3PclTY41r6TTvh0GExdwQcj6fWyjUgmnRdC0f+GTUfHLdW4Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBSeKInp;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475D3606A338
-	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 21:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475D3606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78C3606A322
+	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 21:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78C3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9495c633eb5so765507285a.1
-        for <linux-cxl@vger.kernel.org>; Wed, 02 Dec 2026 13:41:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBSeKInp
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c336eab8so393628eec.0
+        for <linux-cxl@vger.kernel.org>; Wed, 02 Dec 2026 13:43:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796247673; x=1796852473; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-        b=TAIi23Ca2YD4F1Rs72Z/KciWxyCU18n5MWIoFEAfqPRF7oyPFLtGTVJmcl2jmAZAvH
-         3blBwan21c1YliAOazkOWgTH5SCFFWbV9jVSv0OeY0q8NDQRQuZdJiwcP4S6kCzcjNUT
-         rdIxGKbOEqI3JI/4aCKIkbN0yoGaYDDECpvDkMaX0koWbir35DniSutEsIn7XM/Jt4yl
-         qXaNYVIPwA/D11kkcJl2seW04EIXw2OwUmHaygqoIYoldvPsKA+sRF8hkR0GITxOwZZ4
-         FUVKv9qVwc9No/4Ki2MOl4kLqAhXTihQHr0x2gexli20YFohrFx1ifO7IQO8HwNWpt+y
-         XS9w==
+        d=gmail.com; s=20260707; t=1796247825; x=1796852625; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NE50f6QG2D5f0q81T230b1z2+tRy/4P6BWc3/8XupLY=;
+        b=XBSeKInpotxqxOxqfTl8mVxtUQeJ0ETTDOs4Q2DCj6I4QNqQXU2hLTWBzlfb6OCuW2
+         im78XGxufLCYrfbI+ZvcL64oD6a6ItSV/bXBPil25ZvQZcuiqGWD3WZEZFFsb1ged0w/
+         fF4RDlBCHAhP+a0jr1IbJ7s84/3lG97OPLTqux7ujsS3YgydLWQtTkEXqKUJcC5q3sVp
+         62tKsS/6WUFx21TF7DdqtniBaOihT1oU5G4SJj1bUz/kMG7cCfAWx6uE8SRxib0xMTX1
+         AaNmUcT5DSSuqVL/wRPvsxxBtmOCAwAoPKqI/LjR5aXlP2SDkzSUjx49Ypl32G9GHe5+
+         2WPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247673; x=1796852473;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796247825; x=1796852625;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-        b=A2Yo8KZsh9FDaU63csPglJ7odVsP7gd5fZCzgxA7hp+DxTQg1TuIkb1mjuHfy1PzYV
-         yt7LGqsP/rpPa+1ip/8sD+F+sa706RSetl2pTHmTxezHFwaR+WI1OMbVzeOjJPxGPBB6
-         QlhWeEnF3SbJXalgHWvz/Oq7TW0Yr7auTs/t3rp+t/733DMUWd2Fa3Qn6y1Xrn9m8LW5
-         yYP2EAtJ5wYhKh71JypbYfS+ubn1pPokF+Jx9iLsmaVZATv4iGl/GiVyTMtdKYclc5p+
-         zcrhUdvCuPCBrA4Rpog9UnzK4VZ80hUF5m/sdxpdRsvawYljdvMHCYusemLlsQvlzhjl
-         rmcA==
-X-Forwarded-Encrypted: i=1; AL+hErFoAIWpgdCL0FZgJZnx6ZNXnbET9i8CeCpHuCGwXKmMkc5ErYKuUetXtPTwyMv1atXNmeOF8E9pYIw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZMsF/ZbOTDjqKzSw9xOQaYfXz2qqiHQDcpHzofL/+3HqOXN7C
-	GaRt7dExWZrIwEUzRk6mOYMChztu/vx1E/bp3SdXaSK8zYRvSadJ34+515BxEy7+GjI=
-X-Gm-Gg: AZFdTZdgmRAs4Y/m0LE24NvngNTe37vY2OGLop+BQv51nG3l6PiicgwUq8jv9AooRWf
-	SH6GVGuBdECKZeg98NK7WGEJMTN9W8CFSGIcTUnhqmT/LMQz2k6xpyjdbKcdmm6SLEQX4giOLK/
-	Z/bdBUziKYo2aifZraQ5eKoqYtuiTFfBxrT68EXixfVvq5lRZagQR/ceckbBKaqzDKxbx9QG8Dt
-	nipEtfbKmYem4x2TmeLU/hRCVBWuP3NHGCmXMmI9kKxeLes4bDY1530aO2teh6M5mRT10hZMVEn
-	QusXs20t5UwWJBQuXYDaIn/Gw/IuK1+TR/fiG393rXVEk59mbqrLF0KNx/qBqafdTsI/icJGyP+
-	etOvAwaauxBNelNm8J4sfd7zyH+CzPPqnkxqM0nPh+Gb+DJlX3FJPwWi6YA6zsMACsHNCWLLkv/
-	KSUbi2FlTYVeiC4Mcx7kqhVV9Q3xMWLWFNU9/bkD9L9G8ZHYGbOeFOx866zW5K5otoT/rNe7nup
-	crLyaOuwcIeD3M7XcMnD3EnFmSx3+Lly2erHJmhsxNMUwgR22uZhiiIuj1vwGSzEOUo7+hyNIZp
-	B2IHhvJNHthuuWC8vH2+3DgChAawkYbyvR3RaYM0hP50orEc0AX5a1kVOhl/oQrUdWb9YIulVpt
-	LqdNEHdiJ
-X-Received: by 2002:a05:620a:2b9a:b0:93c:62c4:e2e2 with SMTP id af79cd13be357-949ba8246e2mr7380654085a.12.1796247673001;
-        Wed, 02 Dec 2026 13:41:13 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3bec3dsm3193207585a.23.2026.12.02.13.41.11
+        bh=NE50f6QG2D5f0q81T230b1z2+tRy/4P6BWc3/8XupLY=;
+        b=WXr+JIcT17tQ9qT/khMb5fdBm60g4yBynsnMz2F3Rk9ySlaIWukdNJ/jqnOvYB7YW7
+         1m5U0I4o6f9tFVrTI9V0gxuBilQPJV8QJaR6Mh/5OAzX7SyXwjjQqwgTbjqXpWlas3LB
+         4b90CEsZOia/7D/3txR9IgmoZKBhimShvFKdm37hLn0auA+wsRJJ6Byx+CGHq2UAjY3b
+         g0niwsY4wU4qwU2KhTkNQsbAou/GTIT9MQCb3wViYuoVffsM3Oag2nYik4tHzow3m2SX
+         WiM2UlZf/nYDFZ3Sd2KFL2f8KfHXsVKTqXZoXT8zC4pLvnGsPAplsebTBAudNagoS7Rl
+         a5pg==
+X-Forwarded-Encrypted: i=1; AL+hErEd7aw04r/Kartw7nH3Vvr7zPfdMC0EycSJ1Eq7nrC6hDpyIynEGbSAuLPYh8QLSJDpT2kdgD1Mwog=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tD8shZzDm2yHyd61z0rLOIRiJVPQ/2vHrSrtsajXPglgP04Nk
+	Log9RVbyShLk1Vwel8sPJUzDhhoLX5LEfh6gyr6KJUhTxNLzMvpKyKF9
+X-Gm-Gg: AZFdTZc7kBVXhv65yeA1KtLn2ELL6Xbt1+sBTQAas9Po5hWSy5tpcNBWCuEWjBBvyZZ
+	lbCiBx3STBRpa9v5t465FCB34r+MEG2wwfoJtyYhQ/ZHHXPvXPlyhDTZm0i/RM8HMDbYcB+SPJV
+	43ZZDLi/lxpkLMbXsKlHxy0WheizJ43+dV+4rtIP5LiFFYmU7vURBO1r/978nKgSGRRBkhhaMtB
+	H/pCAFVLZJNOUyIR2WHDSCh7Q8m4cQ/x2wnktcQV3+bFL8xy3ju4LqeN9EBG2Ds5lNIySd4ztnt
+	gptLyPcqzCXCLtn3GxtxgY88B8uYB6rvDXiiUOzD2v1IKJ+G8sdLx2D/jkhjfSUtzGmIGXfoFfk
+	GoS+DDgtAenxIy823W9EXuwIDHOU9DQA9ur38Dt2gnjZnlygFBx7ENR0/JNOYeNU1dtImIP0ud/
+	VZMh56rV6hl2X9IegcG6CuOnCYRK7GFeTmGlrC0oUo3j2h1kJSoKoD+llHSejF50FrcV4ct/3Ge
+	h+KF2mlt+XgFSDZ5BL6P7Z/4nGw/W7MsdVbJQB4fOD5WTl4EGBAjZT9PaApU+wNwjkfg1VAkbxd
+	vIDBgoMOhOakThrrmiNMw5IGxg==
+X-Received: by 2002:a05:7301:1526:b0:36a:79cd:12df with SMTP id 5a478bee46e88-38742bee19emr91085eec.9.1796247824634;
+        Wed, 02 Dec 2026 13:43:44 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm135912221eec.21.2026.12.02.13.43.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:41:12 -0800 (PST)
+        Wed, 02 Dec 2026 13:43:44 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Thu, 3 Dec 2026 06:45:39 +0900
+To: Davidlohr Bueso <dave@stgolabs.net>
+Cc: mst@redhat.com, jic23@kernel.org, junjie.cao@linux.dev,
+	qemu-devel@nongnu.org, linux-cxl@vger.kernel.org
+Subject: Re: [PATCH 4/4] hw/cxl: Fix out of bounds read of the CEL in Get Log
+Message-ID: <axCRgxV6Mc1Zuxop@cxlqual>
+References: <20261130154517.3480390-1-dave@stgolabs.net>
+ <20261130154517.3480390-5-dave@stgolabs.net>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -89,112 +98,82 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
- locked
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:41:10 -0500
-Message-Id: <179624767073.2841792.12585377635940907983.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130154517.3480390-5-dave@stgolabs.net>
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Mon, Nov 30, 2026 at 07:45:17AM -0800, Davidlohr Bueso wrote:
+> Get Log treats the Offset of a Command Effects Log request as a number
+> of entries, not of bytes: it is added to a pointer to the four byte
+> entries. It is then checked, as bytes, against the size of the whole
+> cel_log array, when the log is only as large as the entries built for
+> the CCI, which is what Get Supported Logs reports.
 > 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
-> 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
-> 
->     madvise_collapse()                ext4_change_inode_journal_flag()
->     ==================                ================================
->     mmap_read_lock()
->     file_thp_enabled()
->     mmap_read_unlock()
->                                       filemap_invalidate_lock()
->                                       truncate_pagecache()
->                                       ext4_set_inode_mapping_order()
->                                       filemap_invalidate_unlock()
->     collapse_file()
->       page_cache_sync_readahead()
->       xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+I was somewhat thrown off by "It is then checked, as bytes..." since
+that check comes before the offset calculation. If there is a v2, the 2 issues
+can be distinguished more clearly:
 
-reproduced the warn, stopped short of the SIGBUS but looks straight
-forward either way
+Two issues in Get Log currently return the wrong entries and permit out of
+bounds reads.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+First, CXL r4.0 Section 8.2.10.5.2 requires returning invalid input "if
+the offset or length fields attempt to access beyond the size of the log
+as reported by Get Supported Logs". Currently, the check compares offset +
+length against the whole cel_log array instead of the log actually built for
+this CCI, which permits reads past the end of the log.
 
--- 
-~Gregory
+Second, the log is copied incorrectly to the return payload. Offset is a
+byte count, but gets added to cci->cel_log, a pointer to four
+byte entries without a cast to uint8_t*, resulting in the offset being treated
+as a number of entries. This returns the wrong data for any offset but zero
+and the guest can read up to four times the cel_log array.
 
+Check the actual size of the log and calculate the offset in bytes.
+
+> So a read at any Offset but zero returns the wrong data, one beyond the
+> log succeeds when the spec asks for Invalid Input, and the guest can
+> read up to four times the size of the array, most of it past its end.
+> 
+> Use the Offset in bytes, and check it against the size of the log.
+> 
+> Fixes: 056172691bbf ("hw/cxl/device: Add log commands (8.2.9.4) + CEL")
+> Fixes: a3de73c2a835 ("hw/cxl: Avoid accesses beyond the end of cel_log.")
+> Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
+> ---
+>  hw/cxl/cxl-mailbox-utils.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
+> 
+> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+> index 5d225ff4dd28..f2dfdb9ca4eb 100644
+> --- a/hw/cxl/cxl-mailbox-utils.c
+> +++ b/hw/cxl/cxl-mailbox-utils.c
+> @@ -1206,18 +1206,19 @@ static CXLRetCode cmd_logs_get_log(const struct cxl_cmd *cmd,
+>       *   fields attempt to access beyond the size of the log as reported by Get
+>       *   Supported Log.
+>       *
+> -     * Only valid for there to be one entry per opcode, but the length + offset
+> -     * may still be greater than that if the inputs are not valid and so access
+> -     * beyond the end of cci->cel_log.
+> +     * The log is as large as the entries built for this CCI, which is what
+> +     * Get Supported Logs reports, not the cel_log array that holds them.
+>       */
+> -    if ((uint64_t)get_log->offset + get_log->length >= sizeof(cci->cel_log)) {
+> +    if ((uint64_t)get_log->offset + get_log->length >
+> +        sizeof(cci->cel_log[0]) * cci->cel_size) {
+>          return CXL_MBOX_INVALID_INPUT;
+>      }
+>  
+>      /* Store off everything to local variables so we can wipe out the payload */
+>      *len_out = get_log->length;
+>  
+> -    memmove(payload_out, cci->cel_log + get_log->offset, get_log->length);
+> +    memmove(payload_out, (uint8_t *)cci->cel_log + get_log->offset,
+> +            get_log->length);
+>  
+>      return CXL_MBOX_SUCCESS;
+>  }
+> -- 
+> 2.39.5
+> 
