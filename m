@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224964;
-	b=e5AHIa2ZtxED+0O99NETkUCvT+QdndLQqIkTj7bpfsJeD2LGpFgp1SsxhzzZXBfnzlXF
-	 6+dFHUUop1OYxSQ2CA5brkjHyNZrMg9yeHga5gbv7Kb2o8Nib7K5JZiEMslqxMhy7KoFI
-	 FacyxIDu6oXFYGbKzGu7ATwTLYt72ydGAAhlZg35WyAhH03n5vKxsUu2Tjuu4LXFusA0d
-	 R0hrbQVOYR2NlVYVm1DtIOEnWLoCvdxsMz3Lazo/zcOtAYKIu+YkA3ou/76BUS+7oEr+F
-	 EJxqbE6yt9TRrbqRkuCTpXCOSSXyD/OngOOf9lNpEfHFidSAO1jrA1T9p3Z0QQRuzyA==
+	t=1796225055;
+	b=W+3OyExlwb7jKwdNJQDCjCCNnr77JZ32b/jkNrZECu1nB/YVLckjgab0N3eWguyTNJXd
+	 TQP/MpzuNNSZIRIY9WPVwKzivYCzLb56D9TgkOXETH2dws6tXc35K3tRw4lwonhwQqmKV
+	 8/vk/ALDBqVO5/PRP4cvBSK2gURke81f6/aQPL0j0Ye3KTEaK0RC1U2rx2i9a9Vodkh9/
+	 3X3K7elFKSLITy5fwc2veiZ++wc5HWsWNZDWSlf8zA5MR5uC/CmTuREhCP7of9XnDE1W6
+	 U3odFXqlIbeZMpm3/5caPj+4xeZiG7lSpJc5rylPtazbVa+yH6qRm4jdlppiWITLiIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225055;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=rUJ5qH51A5viYuzfhTnNNm0KianPc8KOgLOu1IdwvB4=;
-	b=CMA82h5lDB4Lmbs/fB0UxJVmMC9fu7SsSD5W3Z3A1bReO0I0fg8VXeV6b1JB1ExONFO6
-	 bXtk1vLVYAb54sNOpbFm5Hs3wSCamDu53gmn1YNzSyJnOjH4zyyZpMEdgvjm5yWag8uG2
-	 KiydIyfBjW+bIhOuLD/uPSzqgYRV2tuCGfWSKI7Dd1YUfqSbfEk9su7iEGtGcbjSv64/d
-	 G4Prk54Wtk7PooJjPyfpnaTtqQG/6t64NThMa/F3nzYSJ6kMtofGI9yXZnr/EYDN4QACH
-	 5HDjDYscC76IHCZm7iv3nLrxUTQK509p2OwwgJlu4s10c5nZMSclKAoshvXcyh6lStQ==
+	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
+	b=kXbIrwujW16/aUhtMp7h4CS1GEyXJmdK1dXSxG4E/xZWbs060BuH/2UE556Cj2CUPdef
+	 L5imrIrfwTZff9EuiBCNKIhBe70mh+0xQO/C97BrE0qMl6TEj8rExUYgJekevXMFbfT7L
+	 yzkDkDEJjgcMc+yu6zltbGyIKCYGxuVEL4I/JShuxJdQAIptBFIRa2Ty1hMcV+ZnvtuO4
+	 bpYFOJc4ENDsuEn9tmunZKiuLGabXaBNWKpiMwtnkfnigmk6bBD/oLIRPy2koCu/gtJrA
+	 /jsT2h4PdKEywO+1p2YaqRJV4o1fX7RrD0ugBB3UNHfQUFtBwRjlPwrjs+d3keL84hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpzRMAN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09AF606A327;
-	Wed,  2 Dec 2026 15:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F29606A333;
+	Wed,  2 Dec 2026 15:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQpzRMAN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94D21F0089B;
-	Wed,  2 Dec 2026 15:22:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54F11F00896;
+	Wed,  2 Dec 2026 15:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224963;
-	bh=rUJ5qH51A5viYuzfhTnNNm0KianPc8KOgLOu1IdwvB4=;
+	s=k20260515; t=1796225055;
+	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LQpzRMANZtj5XB6eCAQJpAEMWs1xCBqiqcTdgMWFlw4UbGjGeP3MfHQBlcFQFMsHP
-	 Df6Y4qpgyTEIge0se+7nrFu5Sbk0xzukF4U7KUxpY4+IHiZGriDLcFOS2O81BHQ+Rh
-	 OR65/R5WSM3ofR6INUn8WWVugfeNHspRmBWEcx4hnDwLMVDBNnSgwzk6575M/KmzBM
-	 2/qzF5wXPJgdaGghmoOR9KS2x+q7BHlD6NF0UTWkGoqbXaNyP5KIb8HPN99al2pMr3
-	 SkjVt8w6Rky4pg76fWiiQRni7LrDy5bGzyXSdtjWdHQfs95seSl7ZyxGg+v8MWCZXJ
-	 eMvpWAVsiuWpg==
-Message-ID: <f9d8fa13-171f-4243-94ce-2ac92f0ceb1c@kernel.org>
-Date: Wed, 2 Dec 2026 16:22:22 +0100
+	b=MH7Hg1yE9jhcgQfeKcWZ3z/yN93u0I3sxzHkUC4k2eRWnc+ffuCLCljHxYBXBoHvQ
+	 KH6hK7APDD+bnop+3dNRDSteC3bYJCugdCH5nnir56kMRGVDvSgLbLk4WQ01UtOSbM
+	 Zq2H5Pd9IpgwzZSBJYHvbRpEKOaelmzkOaMPDzTDPXZ9cMaZTK8mK4W9ffRrCP1Ias
+	 CMPsrcoEAiNGaYEecjUIoFum7UEWgSsXU27a1uzzgAimVOE0xui3cGGa8AAuiCPnRR
+	 S378bvVnM4OdjwSRfslFBajtxWKZwOABux8io2KuaHMPj1LTRDF9brUvaKJFV/gCmf
+	 vzgy2XimFgkeA==
+Message-ID: <ed0707dd-16c0-4f65-acd9-f6f779671fcf@kernel.org>
+Date: Wed, 2 Dec 2026 16:23:52 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,23 +52,22 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
- requested range
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
+Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
+To: Dev Jain <dev.jain@arm.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
  Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
  Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
  Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
  Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
  <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
  Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
@@ -99,10 +98,10 @@ To: Baolin Wang <baolin.wang@linux.alibaba.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
- <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
+ <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+ <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,41 +148,48 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
+In-Reply-To: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 08:29, Baolin Wang wrote:
+On 12/2/26 06:18, Dev Jain wrote:
 > 
 > 
-> On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
->> shmem_partial_swap_usage() counts whole swap entries even when only part
->> of an entry falls within the requested range. Further, when a walk
->> starts inside a large entry, xas_pause() can resume beyond its end and
->> skip subsequent entries.
+> On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
+>> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+>> through find_pmd_or_thp_or_none() before verifying that the VMA is still
+>> as expected.
 >>
->> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
->> smaps_rollup, especially for private writable mappings where the
->> function can be called once per empty PTE, but we can also undercount
->> it.
+>> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+>> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+>> a pointer to a PMD table.
 >>
->> Let's fix it by clamping each entry to the remaining range and advancing
->> "start" to avoid counting pages twice, and by using xas_set() to resume
->> at the first uncounted index after cond_resched_rcu().
+>> Consequently, we can end up interpreting the memory mapped by a PUD leaf
+>> as a PMD table.
 >>
->> This has low urgency, as it only affects the "Swap" statistics in
->> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+>> Let's fix it by performing the thp_vma_allowable_order() check before
+>> the page table walk.
 >>
->> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+>> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+>> by rejecting any pgd/p4d/pud leaves.
+>>
+>> This has high urgency, as unprivileged users can trigger it, although
+>> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+>> in most setups.
+>>
+>> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+>> Cc: stable@vger.kernel.org
 >> Reported-by: Chris Mason <mason@kernel.org>
 >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >> ---
 > 
-> Agree, this is not a stable fix. I remember I discussed with Hugh early 
-> on that the smaps accounting is tolerable here, since xas_get_order() in 
-> this function is not reliable either. 
+> So for retract_page_tables(), when we use the struct address_space to traverse
+> the VMAs, we cannot get a hugetlb or DAX VMA.
+> 
+> But for the case described here, vma_lookup() can perhaps get a completely new
+> VMA.
 
-Thanks for confirming!
+Yes, quite scary ... :)
 
 -- 
 Cheers,
