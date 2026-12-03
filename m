@@ -1,96 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331915;
-	b=ejZf5CVUWyP2EB6I2ujHPWNPRuNBG73pA0dkfpD/mBGG3RC4fQ9fKjxNDKibP8BUs8Tn
-	 h7fFgO9ius8UtfJxxQ2FU0KyFiqZxft+AvHJcQ7mqTQ0ntn1FlEisoxF6UTiHwbW/EZop
-	 1w0K/kDp5+drhjPhs0nusJrWvpOVy6eMo7xghZ3IEiLaBhU0L21Zs0WpsjpWssQN7Y+Au
-	 JWKOvrEWIYW//b310Y+RECDAdbMaiZSQ8scncA4Vf2p0opJ3jkjCy7KCV5vTMM5dvdF7J
-	 HDSqbrCzqCKvE/5fk4A6GO+ysf8Pg+LP0i5DYktkw1/L3vUs3W+VFYw4/5ceXEQ+wcA==
+	t=1796332160;
+	b=P5/YrfZekPysXB6gohhRDg62gDAA39ZexF8cP2YHVzkyMTj70JfDxmdcuFBnH3SUdZdX
+	 78Uo6ZcfGrzuDEMiPRSdQLrAoo8tgp6PagifewrRnryD8WdvmnWs3MT4cRT2SxgHEgqpj
+	 RsMnjWuUB+BzlSO1/XrJ8gbgimT8Ebqj4mTFWN3fU3lgo/4uV0SLxrmnOZjv8bjWtvxUl
+	 5br/uF0+tMSuFyfGNBorhy8gX8AkjggQQMKEu5D9ImJ2aomSpOlMPSlq4sjDerP6WGq9v
+	 GrjDCwhimeLQ/YAcBcdj2SM189H+TXylax8L70YJwNfA0/MJp08SKnGN8mOSvEY1chw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=5EdS1l8BlEqmR9X9YocggHe0V/2j4Mmf/ZoGXEANNhs=;
-	b=h9qYUXTVXZrZGxJAvXEBiCEUqBQuPKh5aNfSBuRoT4E3YfsCwoiHjUi1DpgwJCuEz7uK
-	 aJ/TxvbT6sIQhMM9oVycsAwC/bumQJN+pf+Ht6Oiw1IUqzeiS17So2O1qd+5PBBLC56uF
-	 8s/Ge24ArDkVs0LpLsG5ORpChi4Fm77bg7vlr6O+kVnPCyDM/pvIjqOnJ0eQL4f9f6q2g
-	 eiYcSE4WqfLXYFHdtRFk7d3HZK55GX6PR8Zw5AdK3c3DqBcibbPxL4kc8yF4Zfu76gCOL
-	 EwiKB23t5tQF58V7cZxBJJs0yZXT5vRSghU/Na04QWSQs91FWwXCeHghnY/BRrKBKbA==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
+	b=qDppuhEqNZbzaLw9RiabP0cRfQ/c56D0J102/AXcM8yppPB8BLY9x80Bx2RnUtgkupwc
+	 Xrekq6N+s/eLol5YugsEuZ2/IablT1Bg0yMgaVBZioxGlned09HZWZYmgzNFTUO5bZXon
+	 vBS0DQcDs0IlwHc7n47amq18O0n4B8UPnOzpOsNETR2BZX+ixTm/vVigJqgij2F1wbTqJ
+	 S1tE4s+DZUA1p0osG+pab1U/6onoclwPKTTzudDrcKYOpfxJI1mSZnzK6SLBAavHNJzb0
+	 eC9V3grrhckUJMdn7CLwYqTvGkJqKEI3YJ2nBBW4xbzgT5duDc+OY9q9FulbCZhgrKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQ0UHuOg;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMrSnSOz;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B776C606A322
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 21:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B776C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26740606A322
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 21:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26740606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQ0UHuOg
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso204107a91.0
-        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 13:05:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMrSnSOz
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso218981a12.0
+        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 13:09:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796331914; x=1796936714; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5EdS1l8BlEqmR9X9YocggHe0V/2j4Mmf/ZoGXEANNhs=;
-        b=nQ0UHuOgXZyNJTvDHCGWicJbw7ar1CzIUCTR56TZBBbEcsyG20Lk9+2/23+04UvRL3
-         6LH4MHbxFSvK7KaxCaWZCPyZoXzXp6NB8n9204X1Qzjb8xDKnr/Y0KVa6hlO4sjHOduH
-         sMX731Zip1Ht0o3+tltnhKYaIenw+GFahWOFF0+COg7tzPW3Tfsg78e7ER5pEcyL1aA/
-         xlGjhpgOpIBpQos19U458tbneoJq3JFhSCZlhj2vZO44vthms0ROp2OPm8GKTboO66C8
-         XW3zoPskv0wRvh7z+iD61Mtn0Z7bKu7e5zdZCyKYqLxT79T+oQs0dr0W2bF4suxrPLbT
-         7OyA==
+        d=gmail.com; s=20260707; t=1796332159; x=1796936959; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
+        b=LMrSnSOz/LL2gE9pEN3OWRX8YLdtPxu4M0p8xQsM3SS++ikCH+TINecHQ8AwSKzsUp
+         BueydHaqEOeBZpKUsqmZi5p0r2VdiP56X5BBJ3SGVic4NA8nBbc9LvluCr2FF9nuGD++
+         SjFObQk/Mv1CmOPRmhjzGmQwcizRT0V8v/kiuEBU72EnPoRksrlRAcpGZr09vffHGqZS
+         QmiyME4dEy3lf+8YNSNBdMFP2sQ/eJAzZfdZFSc64yP2ALmsN5PYQaCjZwEoiwRf/EeD
+         NY8d1VETWStuRhFN+yiqNwB4NbZRv+ljQmCAMZBkUfLlWn57l95wBZ+OnY/c7o7r8+40
+         ChAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796331914; x=1796936714;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5EdS1l8BlEqmR9X9YocggHe0V/2j4Mmf/ZoGXEANNhs=;
-        b=d2Lwm1K7w6CyCjw/v67Nd/VVCbqOQk9FtvfIG5QvDae3s3BZOQMp67nWDSBf2bCSgK
-         j5J0WgPMQLKxItTZBuocehDeZBnb+bDUI4wpuDl7SUrsjEbd/HviYCszwWvLHA8yHZYr
-         RreQ+rAPgRL1AHZwcJaTbCNivpqNtDNsELH+nJvPa1NyyKJNtlh/d4X0oGKFfQ6B392H
-         GpdWUSwgvl0Py5i0NvnHOecVcMagtZiF/5IJ+y6aKX4TmLueiFy9eayDxJQ/I/hXRzai
-         9kpZ4UrhZ8/fJ54Df5Sh7ua6vvumvtY5+WAUmxSKXSUoBmkzydrA+nT5uOGBSKscSmke
-         O8EA==
-X-Forwarded-Encrypted: i=1; AL+hErEpRJNl3f0RmtJBiPNEXwNsiW2KxtBnxu9iXdLBwoW0wv232gYPTg1BR+9Mi3ARhrSMZs3fmAwrOBQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q9JKvmkJuLsvjSGk1ajhUgyLkwbWNtm8dxtahxzeUe+6K6y0a
-	72iVKlorZ7xtJuONXedvQ3Vy5JrszqWhfCTunimuE7kfWvzT16G+DByR
-X-Gm-Gg: AZFdTZe/DgBofWFa8xbTA8EyFaV5ythuk0947JVPW4AZhmXJtFKx6cwMjYFsdcwit8A
-	2/bk19+3rlv4f3Gk/wS1nQIzxhv7fcUrGCq08MGvVE1CcwQkFq9Lk2d2vEWgCcOKhnjoL6wUpVr
-	+zo3JXoeiRdeS4B5PAlu4rE95BrnAz50I7uOOZGAqt6empkh+WPtPFE2Z02HaDeMu7pHH4zPrcj
-	b2Zt3ZIn8NBu6OqjuRFlG18gJzExGzXHxH6GUHKrKRnMMZjyXG9oIjXGlxvJ/YgsIHHl7Ulx/3D
-	vIBGSmecZZvawgTdPY7ESgk92BD/xV1NSYVZQNZGNboxkm0KM4tEpGvqlzptlwXE30hBdknwjkv
-	TR6bNuIosYJQB0D5VdPkppRA2Zk5wTymkNNON0ZiSdzwEuJ4xcRtHVy2dYbpB3QtXDJeiJJYyaZ
-	c7imn0FToCB/MPOjqFgs74fKHtD2TtnT+2/GJLUl/kQY5VpYUs4K0b3hWP8lKufONawYi6OiS4H
-	MXDf0n22c4Y2yLlGtOdlhH2n1pkkO/j5a9sKQKVS6Y3dZclnBbDJCeks05rn5wXEq09LjcAaIZ1
-	nW2zH+LSRk/Gc79spV0+Q/gNLg==
-X-Received: by 2002:a17:90b:3810:b0:3b0:9a13:c5d5 with SMTP id 98e67ed59e1d1-3b41c8fed56mr48424849a91.16.1796331913760;
-        Thu, 03 Dec 2026 13:05:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796332159; x=1796936959;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
+        b=XIM+3w/JLrZdLge8Md8AXzCAko7nrm3Dhch0bLHnerVYX/YqJuUdIO3YDGxzHQw6gq
+         o3iXGpOwS+I9L0OuxVMaQGXRyu1IXVen6rKnj9oKVJbnnMacYQ0Cyuh/PyrUVCXkFkUI
+         KQKYv42mwNQIaGoTqKRYPax6klJRMD/CnXPyKM/uKg4Svs/kOJDxt5hiALQbtKryBwun
+         PB4vICK+W0o/4jRdw0Xl003SWGQrnyLkvnPpeICiUf3Ptfzv7nLirAWvCggIb5dRbj1g
+         SI0iA/59d0tQy78v+1tGALjKd1wbvgtY1p6ZtQdHFrFScp378ie16aDrk0I0KMveqdUh
+         9Nig==
+X-Forwarded-Encrypted: i=1; AL+hErGmlebb4shwrZdX5ryNa6GJ3tE4FzYLgdWvmb7IzSnGz8ZT/AYWSAfkcJscS5r3zncBN+8azCkxRdw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OVGyRkxo1MVe4VgmxuTOWiLwSCvKPj4wS9p7g3BZEAAktzxIu
+	UBZQKSY/akwNEiaqmXTeBXuzMd3Zsjasq8XYlNFJwQ7zvslZBBqBZsLC
+X-Gm-Gg: AZFdTZcs4ZOIN8YQiioxRBm6wPrW4DXGGdxg5cGM6HVZi+o9jV7z8XIEFEyZZQKbPkT
+	6Hqi1Qy272AzeCBZBOBiyvcZB51g8a2TNzBoO7TID+Jm2Lw1yTd8wDPxTtLemWmW789DieyUUMF
+	PfeTXmqbUfaOfh58ZpT8MKfgi3Em5j3GkQMj1XZayt4TsbgrFOKufBJAMNOG2XmN6pMYIJR6q1Q
+	P6SE5I5a4y+XYYpZfIoHFwoNx2CwAdA0PR2ibgPAZtzNL9xHbGwsXStmZTr/AOQiB63iitDHwRM
+	n+4S0xM2dw4TaJvnloV9hDlIogn/KXQIPgXhOPKkMmRCLSPF/ZRO4O5rLJnmpNMs1Ffj40JrMyn
+	ACUpkgY1QYraV+a4uF6NFGIx6sGNa6I6jGQj2n1xRud5SPXamjY95yy3p2sZUbMVEvmqfQvPQlM
+	ZOM37Tf/bdXsg/lmJcWiIHb2n9YYjTMMlgYbnCqPM4ljtmlnTHnm50uL22WebdQhIh3sD4m42qE
+	6uOtnG/1XNwTJb87t+xzzv6mEZYOE8X46YGs89Zq1Kr2sNg/hGnuhxWL5j7eAz+pMVO9WYi5dng
+	qcTWoD3ksaeLR7me7b5UBUF/Aw==
+X-Received: by 2002:a17:90b:5346:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b41c9bbe00mr42387506a91.66.1796332159286;
+        Thu, 03 Dec 2026 13:09:19 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54cc1sm479609a91.12.2026.12.03.13.05.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm340977a91.6.2026.12.03.13.09.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 13:05:13 -0800 (PST)
+        Thu, 03 Dec 2026 13:09:18 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 4 Dec 2026 06:07:07 +0900
-To: sashiko-reviews@lists.linux.dev
+Date: Fri, 4 Dec 2026 06:11:11 +0900
+To: Alison Schofield <alison.schofield@intel.com>
 Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v1 03/14] cxl/region: Add dynamic DAX region support
-Message-ID: <axHZ-_CNLLmWYT8N@cxlqual>
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
+Subject: Re: [PATCH v1 02/14] cxl/port: Add dynamic capacity options to
+ endpoint decoder mode
+Message-ID: <axHa740VyWaeqiJC@cxlqual>
 References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-4-anisa.su@samsung.com>
- <sashiko-outbox-198290@kernel.org>
+ <20261104230445.66625-3-anisa.su@samsung.com>
+ <awXZItm1EwH2Qd5i@aschofie-mobl2.lan>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,133 +108,93 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198290@kernel.org>
+In-Reply-To: <awXZItm1EwH2Qd5i@aschofie-mobl2.lan>
 
-On Wed, Nov 04, 2026 at 11:21:39PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
-> - [Medium] cxl/region: missing cxled_dcd_enabled() check in cxl_region_attach()
-Fixed. See below.
-
-> --
+On Tue, Nov 24, 2026 at 10:36:18AM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:26AM +0900, Anisa Su wrote:
+> > Endpoints can now carry a dynamic ram partition following the
+> > persistent memory partition. A DC partition is further described by
+> > two properties reported in its CDAT DSMAS entry: shareable and
+> > read-only.
+> > 
+> > Expand the decoder mode to accept 'dynamic_ram', 'dynamic_ram_shared',
+> > 'dynamic_ram_ro' and 'dynamic_ram_shared_ro'. cxl_dpa_set_part()
+> > selects the first dynamic ram partition whose properties match exactly.
+> > 
+> > DCD may be disabled during validation after the DC partition(s) were
+> > added to the DPA layout, so a decoder may only be assigned to a DC
+> > partition while DCD is enabled for its memdev. Add a helper,
+> > cxled_dcd_enabled(), to check cxl_dcd_supported().
+> > 
+> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
+> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
+> > Tested-by: Junhee Park <jh9934.park@samsung.com>
+> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
+> > ---
+> >  Documentation/ABI/testing/sysfs-bus-cxl | 25 +++++++----
+> >  drivers/cxl/core/core.h                 | 23 ++++++++++-
+> >  drivers/cxl/core/hdm.c                  | 21 ++++++++--
+> >  drivers/cxl/core/port.c                 | 55 ++++++++++++++++++++++---
+> >  4 files changed, 105 insertions(+), 19 deletions(-)
+> > 
 > 
-> commit fbb76db124dfcb143d519163ab21665f41cdcfa6
-> Author: Ira Weiny <iweiny@kernel.org>
+> snip
 > 
-> cxl/region: Add dynamic DAX region support
-> 
-> This commit introduces dynamic DAX region support for CXL dynamic capacity
-> devices (DCD), tracking shareable and read-only partition properties on
-> CXL_PARTMODE_DYNAMIC_RAM regions and creating DAX regions with
-> IORESOURCE_DAX_DCD and a zero-sized seed device.
-> 
-> > diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> > index f4a9839c73d2e..fc9139ce358fe 100644
-> > --- a/drivers/cxl/core/region.c
-> > +++ b/drivers/cxl/core/region.c
-> 
-> [ ... ]
-> 
-> > @@ -2080,6 +2087,20 @@ static int cxl_region_attach(struct cxl_region *cxlr,
-> >  		return -EINVAL;
-> >  	}
+> > diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
+> > index 8a81be004d00..24fbb5718abc 100644
+> > --- a/drivers/cxl/core/core.h
+> > +++ b/drivers/cxl/core/core.h
+> > @@ -6,6 +6,7 @@
 > >  
-> > +	/* A DC region's flavor is fixed; every member partition must match */
-> > +	if (cxlr->mode == CXL_PARTMODE_DYNAMIC_RAM) {
-> > +		struct cxl_dpa_partition *part = &cxlds->part[cxled->part];
+> >  #include <cxl/mailbox.h>
+> >  #include <linux/rwsem.h>
+> > +#include <cxlmem.h>
+> >  
+> >  extern const struct device_type cxl_nvdimm_bridge_type;
+> >  extern const struct device_type cxl_nvdimm_type;
+> > @@ -18,6 +19,25 @@ enum cxl_detach_mode {
+> >  	DETACH_INVALIDATE,
+> >  };
+> >  
+> > +static inline struct cxl_memdev_state *
+> > +cxled_to_mds(struct cxl_endpoint_decoder *cxled)
+> > +{
+> > +	struct cxl_memdev *cxlmd = cxled_to_memdev(cxled);
 > > +
-> > +		if (part->shareable != cxlr->shareable ||
-> > +		    part->read_only != cxlr->read_only) {
-> > +			dev_dbg(&cxlr->dev, "%s: partition is %s, region is %s\n",
-> > +				dev_name(&cxled->cxld.dev),
-> > +				cxl_dc_mode_name(part->shareable, part->read_only),
-> > +				cxl_dc_mode_name(cxlr->shareable, cxlr->read_only));
-> > +			return -EINVAL;
-> > +		}
-> > +	}
+> > +	return to_cxl_memdev_state(cxlmd->cxlds);
+> > +}
 > > +
-> >  	/* all full of members, or interleave config not established? */
-> >  	if (p->state > CXL_CONFIG_INTERLEAVE_ACTIVE) {
-> >  		dev_dbg(&cxlr->dev, "region already active\n");
-> > @@ -2411,6 +2432,7 @@ static size_t store_targetN(struct cxl_region *cxlr, const char *buf, int pos,
-> >  	if (sysfs_streq(buf, "\n"))
-> >  		rc = detach_target(cxlr, pos);
-> >  	else {
-> > +		struct cxl_endpoint_decoder *cxled;
-> >  		struct device *dev;
-> >  
-> >  		dev = bus_find_device_by_name(&cxl_bus_type, NULL, buf);
-> > @@ -2422,8 +2444,14 @@ static size_t store_targetN(struct cxl_region *cxlr, const char *buf, int pos,
-> >  			goto out;
-> >  		}
-> >  
-> > -		rc = attach_target(cxlr, to_cxl_endpoint_decoder(dev), pos,
-> > -				   TASK_INTERRUPTIBLE);
-> > +		cxled = to_cxl_endpoint_decoder(dev);
-> > +		if (cxlr->mode == CXL_PARTMODE_DYNAMIC_RAM &&
-> > +		    !cxled_dcd_enabled(cxled)) {
-> > +			dev_dbg(dev, "DCD not enabled\n");
-> > +			rc = -ENXIO;
-> > +			goto out;
-> > +		}
-> > +		rc = attach_target(cxlr, cxled, pos, TASK_INTERRUPTIBLE);
-> >  out:
-> >  		put_device(dev);
-> >  	}
+> > +/* Type-2 devices have no memdev state; nothing else leaves @cxlds NULL here */
+> > +static inline bool cxled_dcd_enabled(struct cxl_endpoint_decoder *cxled)
+> > +{
+> > +	struct cxl_memdev_state *mds = cxled_to_mds(cxled);
+> > +
+> > +	return mds && cxl_dcd_supported(mds);
 > 
-> [Severity: Medium]
-> Should the cxled_dcd_enabled(cxled) check live inside the
-> cxlr->mode == CXL_PARTMODE_DYNAMIC_RAM block in cxl_region_attach() instead of
-> store_targetN()?
+> Same as Jonathan here.  It is mds, not cxlds, that is NULL for a Type-2
+> device, so maybe:
 > 
-Yes, although not a reachable issue today because interleave is unsupported
-on DC regions, so each region can only have 1 endpoint decoder.
-construct_region() checks cxled_dcd_enabled(), preventing firmware
-committed decoders to be attached when dcd is disabled. However, that
-only works while DC regions are not interleaved.
+>   /* Type-2 devices have no memdev state, so @mds is NULL for them */
+> 
+Yep, reworded. Thanks!
 
-So for v2, the cxled_dcd_enabled() check is moved to cxl_region_attach().
-The check in construct_region() remains, even though it eventually calls
-cxl_region_attach(), so we refuse before creating a region if dcd is
-disabled.
+> 
+> > +}
+> > +
+> > +const char *cxl_dc_mode_name(bool shareable, bool read_only);
+> > +int cxl_dc_mode_parse(const char *buf, bool *shareable, bool *read_only);
+> 
+> cxl_dc_mode_parse() is only called from mode_store() in port.c, here and
+> for the rest of the series. Can it be static in port.c, with no
+> core.h declaration?
+> 
+Yes, changed to static and dropped from core.h.
 
-- Anisa
-> In the auto-discovery path, cxl_add_to_region() looks up an existing region
-> before calling construct_region():
+Thanks,
+Anisa
+> snip to end
 > 
-> drivers/cxl/core/region.c:cxl_add_to_region() {
-> 	...
-> 	struct cxl_region *cxlr __free(put_cxl_region) =
-> 		cxl_find_region_by_range(cxlrd, &ctx.hpa_range);
-> 	if (!cxlr)
-> 		cxlr = construct_region(cxlrd, &ctx);
+> -- Alison
 > 
-> 	rc = PTR_ERR_OR_ZERO(cxlr);
-> 	if (rc)
-> 		return rc;
-> 
-> 	attach_target(cxlr, cxled, -1, TASK_UNINTERRUPTIBLE);
-> 	...
-> }
-> 
-> When cxl_find_region_by_range() returns an existing region, construct_region()
-> is skipped and cxl_add_to_region() calls
-> attach_target() -> __attach_target() -> cxl_region_attach() directly.
-> 
-> For example, if an auto-discovered DC region has its endpoint detached (where
-> __cxl_decoder_detach() lowers p->state to CXL_CONFIG_INTERLEAVE_ACTIVE while
-> leaving cxlr registered under cxlrd) and DCD is not enabled when the endpoint
-> port rebinds, or if a second endpoint with DCD disabled matches a region
-> created by an earlier endpoint during multi-way auto-discovery,
-> cxl_add_to_region() will find the existing cxlr and attach and commit cxled
-> without checking cxled_dcd_enabled(cxled).
-> 
-> Checking !cxled_dcd_enabled(cxled) in cxl_region_attach() (alongside
-> construct_region()) would cover all target attachment paths under
-> cxl_rwsem.region and cxl_rwsem.dpa and avoid duplicating the check in
-> store_targetN().
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=3
