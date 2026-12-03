@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796335316;
-	b=alH0VWiEg9rHmNdpl3X5FWB8nzp+Z1qB10TMMhqxhA/gNs+ZuVzFc7RymUyHHCzMPmor
-	 MGxvejK2VRoXl98xSszSYpUjaTIqnKPcPm4Ekklc9qahevVEbY50uvEpZF9IKXVps4DJO
-	 wPc1MROV3SNwZ7tAE5yKjalutN4/42+tCQvD5LiGSgVC25DAUfLoWeRWrH02Gsx1vNWRs
-	 RsNRtlGKBfovKX0qbOwg5AUHpgsOqGTcaZIG2xPshDPXQoepCYlxhftkmP9bdQUVoMB77
-	 0p2H3cgFlj9nrUjSA2Db9yMDl3o5O3pqlV6F6GGW7L0LqhRk+7ExyuNuW3duOpHv2Cw==
+	b=vSN12xO4FDSEe+whSSVbIQP24J9J5XcwCcjCKyNkTgsUge/xgLAA2kEtSeLfcoRRfy32
+	 jxNlspK9D3w64EQrBNzUBHfEso2mcHSbOgfi5WEtIP7KdXiBIV33Xx0iHweOOJPkT69k7
+	 90iHXgxiSIGIgra9yqRlJGFBxTdTDmOPA8j4lG9qsjsgCjFdUvuKTPXcb5u4JpuVQnmAo
+	 tvAqPQa+QCmNwkdjQNzZbNmPKgDkPhihvrQJKUGDWtERzWvaLal7Wb3n7Ru6FaM499X5y
+	 ZKbbMMRlydDzLmxmF2TQWJGeUUYPDuTkapaBPAqU2lRBBB5EuKybGtdnl9BzXpqWE4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796335316;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-QCInternal:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TzYmZXY/BlGzeSYcyeej6Vd8F0o9QqJG8cB+kWDCOmA=;
-	b=hZiPN8cBHUBFuRuo4/QWY3DqCGDip/mTpPbTvfj7IdypJ/6vAyeDarYJ7UXJbqwtOJlO
-	 /wkCvg7+/4a1UxBDBKLxy2uryVHo+0LMtIiofIQS36AfxdQftqjY/HlutpihvMb2xnVQI
-	 Ya/2TNhdPcOM9RCk/h8EO8aC4rQt/SlFVQh8yPEt6mx/2hA4ZLIMK5KoAS8meWVN/Wp5k
-	 jmzqCQ4euVPKbFkY/pj4B85r3NNFUlNUxc9twzKUEV15bqZnpPCRYLHrXNjk+ISjE8H2E
-	 wMexTQodwyCArZAF3y9eFbpfY0mFvN+nnIrZWsKVrfgMuy/i9xm51XOfp/GOqWf9mMw==
+	 MIME-Version:Content-Transfer-Encoding:X-QCInternal:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4u6Azu9vntEcO1EeAcmfcg0bvPVLO8ope5QTmm+tSjY=;
+	b=VPp11WA6LnVd4VzeTs1eIDqZs7LbeZZtfBZ0kXaxVLwA6a4dBadCy0GeRKieKaoiJ+Oz
+	 ZtEyQ5vAu4cOaNvfvWVcsRfFg5tzzVMplyT5sEomFbGdzPggPDEGt0uSQz3GnfdH0caRL
+	 ni7pGJH96aB6SXGiytsYKyOdaupFjIs1er3uhIUYmNW9CwpdFZopxI0PEJcdsj2FzVqYk
+	 cNcxz/ih9GVNXfTxG5QQsgV2ACKTo6MZi3p4+Vhd52vNJ/xupnZ6lb81Q/epO+rejiCKW
+	 MLZRco/hf9lReROaDrOBg7Hj1oVl4u/amE9/ftt25Fj227pFPVMYZm48NISBUnSZWNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="NWXQO/HF";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lltIMvtZ;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEF8606A332
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 22:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEF8606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FD5606A338
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 22:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FD5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NWXQO/HF
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6VAx450148;
-	Thu, 3 Dec 2026 22:01:25 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lltIMvtZ
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6Bno605336;
+	Thu, 3 Dec 2026 22:01:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=TzYmZXY/BlG
-	zeSYcyeej6Vd8F0o9QqJG8cB+kWDCOmA=; b=NWXQO/HFY1BkGOY8wdDqZjdu7bw
-	h/gnnrv1Bmzf+QoOltqB4V5xYxIhpYl59L1qqT2e9oRkFzvtqLTqlSyqMK0Cz/Ol
-	ILafwsx/RQDwl/P4igZCTzfzgBvkmTl+JvWo4nMrLod16RoE6GXBs3gKz4QNwgM8
-	d6a2Za7D90TeQrm1rlo4oO28xvnWj5gwM9VmO+mG3cOcsDnskYfHus6tLkNjgVTk
-	SxagqJKNOU12/3wo93mCIsgFsfFWH/6znT4F1174dN5fSrBwtVKFNe4jAniJ9C9c
-	TPzSIV2iwOJzp176mly1jnjrm2hFzCQAwVrpDtPEriOgX3BgpwXPFZEj0bg==
-Received: from nalasppmta05.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg22860q-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=4u6Azu9vntE
+	cO1EeAcmfcg0bvPVLO8ope5QTmm+tSjY=; b=lltIMvtZwUrsZz+44TPOpcZhLEb
+	RxTRzI2ZpalSKe3YFnIKQLhnjW1720noEKh76chJOOjgVjamm3FYqbXSlIOC7PCL
+	gnrTXkhmFoEC6cKXFO6W0eWp3QIndGn+Va1jS659qHD92lTcPHnYitECmcgdZK/K
+	FGcUCKBg3TmSRteQrcpd1zCaoRbySPqEduMcdspiPUyyv/bD2pgoPQj2CFDdAyoH
+	OZ3Q0DnAdxVTPOTc4kZ+N4v7hH5eRN0uxDGOhLp8izNSTQGpf5BSePf2c9VBwPKr
+	ZuhqxP4RbkRC29+0gScBpSW655NLAj2hFozYMScS3DglqfAW2/IDeSSg4Sg==
+Received: from nalasppmta02.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20g5rs-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Thu, 03 Dec 2026 22:01:24 +0000 (GMT)
 Received: from hu-devc-lv-u24-a.qualcomm.com (hu-jcameron-lv.qualcomm.com [10.81.84.69])
-	by NALASPPMTA05.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id 6B3M1NeU4067512
+	by NALASPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id 6B3M1NBh4159198
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 3 Dec 2026 22:01:24 GMT
+	Thu, 3 Dec 2026 22:01:23 GMT
 Received: by hu-devc-lv-u24-a.qualcomm.com (Postfix, from userid 4846927)
-	id ED10424DB7; Thu,  3 Dec 2026 14:01:23 -0800 (PST)
+	id AFD0A229DB; Thu,  3 Dec 2026 14:01:23 -0800 (PST)
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 To: Junjie Cao <junjie.cao@linux.dev>, Anisa Su <anisa.su@samsung.com>,
         linux-cxl@vger.kernel.org, "Michael S . Tsirkin" <mst@redhat.com>,
         qemu-devel@nongnu.org
-Subject: [QEMU PATCH 13/13] hw/cxl: Fixes for multipart set feature
-Date: Thu,  3 Dec 2026 14:01:23 -0800
-Message-ID: <20261203220123.3082009-14-jonathan.cameron@oss.qualcomm.com>
+Subject: [QEMU PATCH 01/13] hw/cxl: Reject any commands with a len_in greater than payload_max.
+Date: Thu,  3 Dec 2026 14:01:11 -0800
+Message-ID: <20261203220123.3082009-2-jonathan.cameron@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
 References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
@@ -79,86 +79,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QCInternal: smtphost
-X-Proofpoint-GUID: xO-YcsHpWhOo2fJXMJ22mAin30W56eD6
-X-Authority-Analysis: v=2.4 cv=Rf4FmFtv c=1 sm=1 tr=0 ts=6b11e6b4 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b11e6b4 cx=c_pps
  a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8 a=VoiLvOrikwrOPNCf7twA:9
-X-Proofpoint-ORIG-GUID: xO-YcsHpWhOo2fJXMJ22mAin30W56eD6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX6Wa9fWDn9L3T
- aJxcxLDgjlk96MT8d8O8sYxAkAQT32LJwsqVeXDBNAoMgpum2sOoUkl/b3LWJRVjjbQYAn8wsCT
- +5KOorI5qgBLvRrE9C8VeRXr5LUqtOI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX9X2GRSMypYIL
- 7u0M6PaxQ+tJX/e77LFyGbTl7vYMQpA+6upD8xlcJ2BdwiY9JWoRy68ELe4kKxGZvGV/PZJiFuD
- jC37F8yDbCt+Yn/R2wVkkGDS4/fv7jFs4edXK0+jIKlqPMYhaHSOegeWWITfmqYYkzhAzcDz32X
- 01vOqbwmempeH6EGjGNuByoak3kmUXKcQ7INnGQaTNZFxWAObQTzB99fD+kvxsTASwWS257q5J3
- ktjIUj3RNkOQEhN6FCUARyfMctqb0VF4RpyUUGGEqC5XowEftrMJHNhyf9O+iT3cINOkyoI2u1s
- 6DtAFFFe0gcrQI98UOizfMVAZFubOjdgPJlgppjsE2hnl1zIUSpLxiYhJaJRoCn3/Yv731/pms/
- dDC2p5tF+k/Zq1pTbUuxIMDe/uvIOm+mTkjdqwNO12U/P5YVFdTzfStmKvzi9Is4MKKhMflfwAu
- h0DubMLxPAxKR3P60RA==
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=zZOoUUD3w0oU6qw0MKYA:9
+X-Proofpoint-ORIG-GUID: -NrARk5vA5qDie7nBi3I1epzmNjLGRzi
+X-Proofpoint-GUID: -NrARk5vA5qDie7nBi3I1epzmNjLGRzi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX6X0ZsEkzkJR5
+ fVHfbfZBYFSNaLDIcBG08Ypi6uQt3Z/EQdlfto73CfRmOm0t6FMfMHDxppRDsuNKjLd3nW/Xn6I
+ 7pm/5s68AGCuxc70YOMAO1XgHXpjaeE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfXxyytOrGfIlqL
+ AuF82N9Yz11cWAwlBomPwibf+Bcm4FcKBHSoez5Z42nlIeuOmdzKSzykM0n8KaujfknP10GhwZ2
+ rkRld/ELU5rMrB3fvBpYceIkG5jcR0g1ffQVHH17b9A/NE2qRV/9o5WeQSN/8zV2OhSKirnDZTs
+ j9XvoFSN+CE/BSMrMpmLfYi03a04JpmkRumZY99/sHxIuwIu3S9TCJ2Y/f7WDdq5JVAtMqZru5L
+ ML7vXD0QIWjx+czuiiPNn4ijbUbXCRbhDr4Pi06WyDec8Oypo0h35anoFOYjJuycQ1/AXsP11ms
+ VKv6uWrvOkufSZVcfiJCwMeSuiADyzGQxPXr3Vo5NGKz53Vlk1xyjBnxFWK+EjvWF/SgHusbEhe
+ HVkUx3ElEGI1SULs6jnBVuy5RgykvD8/7NsRRd/0mfR4PZ/xHmgLIitX/syPaYeF+o+S6Hmxi36
+ tuM6Ot2zI0BIHFOTNuw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 impostorscore=0 spamscore=0 bulkscore=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ clxscore=1015 phishscore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ bulkscore=0 suspectscore=0 adultscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030087
 
-The flow for these commands when using multiple messages to send the
-full comamnd is initiate, continue x n, finish.
+Oversized variable length commands are not validated elsewhere so put a top
+level limit in place. For the mailbox accessed via OoB interfaces the host
+may request a smaller size for traffic being sent to it. Until now the two
+values have been identical but this is incorrect as that request should
+not affect traffic from host to device. If the host wants that to be
+smaller it can just send less!  Fix that by introducing a size that
+applies only in the response direction.  For normal inband mailboxes
+the two values will always be equal.
 
-There are two bugs around deviations from this ordering.
-- If initiate is called before either an abort or finish has cleaned
-  up the previous multipart message, then should return
-  CXL_MBOX_FEATURE_TRANSFER_IN_PROGRESS error code.
-- If an abort happens, then everything should be reset similarly to
-  what happens on finalize. That then needs to return success.
-
-Make those two cases work as expected.
-
-Fixes: d80378943a6b ("hw/cxl/cxl-mailbox-utils: Add support for feature commands (8.2.9.6)")
-Fixes: d88f66741410 ("hw/cxl/cxl-mailbox-utils: Add device patrol scrub control feature")
+Fixes: 464e14ac438e ("hw/cxl/device: Implement basic mailbox (8.2.8.4)")
+Fixes: 1000158f0318 ("hw/cxl: Support get/set mctp response payload size")
 AI-used-for: Test that found the bug
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- hw/cxl/cxl-mailbox-utils.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ hw/cxl/cxl-mailbox-utils.c  | 19 ++++++++++++++-----
+ include/hw/cxl/cxl_device.h |  1 +
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-index 3187adc311..129f238587 100644
+index f2dfdb9ca4..1bc3c6757a 100644
 --- a/hw/cxl/cxl-mailbox-utils.c
 +++ b/hw/cxl/cxl-mailbox-utils.c
-@@ -1768,7 +1768,19 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
+@@ -457,7 +457,7 @@ static CXLRetCode cmd_get_response_msg_limit(const struct cxl_cmd *cmd,
+     } QEMU_PACKED *get_rsp_msg_limit = (void *)payload_out;
+     QEMU_BUILD_BUG_ON(sizeof(*get_rsp_msg_limit) != 1);
  
-     data_transfer_flag =
-               hdr->flags & CXL_SET_FEATURE_FLAG_DATA_TRANSFER_MASK;
-+    if (data_transfer_flag ==  CXL_SET_FEATURE_FLAG_ABORT_DATA_TRANSFER) {
-+        memset(&set_feat_info->uuid, 0, sizeof(QemuUUID));
-+        set_feat_info->data_transfer_flag = 0;
-+        set_feat_info->data_saved_across_reset = false;
-+        set_feat_info->data_offset = 0;
-+        set_feat_info->data_size = 0;
-+        return CXL_MBOX_SUCCESS;
+-    get_rsp_msg_limit->rsp_limit = (uint8_t)log2(cci->payload_max);
++    get_rsp_msg_limit->rsp_limit = (uint8_t)log2(cci->response_payload_max);
+ 
+     *len_out = sizeof(*get_rsp_msg_limit);
+     return CXL_MBOX_SUCCESS;
+@@ -471,6 +471,7 @@ static CXLRetCode cmd_set_response_msg_limit(const struct cxl_cmd *cmd,
+                                              size_t *len_out,
+                                              CXLCCI *cci)
+ {
++    size_t new_size;
+     struct {
+         uint8_t rsp_limit;
+     } QEMU_PACKED *in = (void *)payload_in;
+@@ -484,7 +485,11 @@ static CXLRetCode cmd_set_response_msg_limit(const struct cxl_cmd *cmd,
+         return CXL_MBOX_INVALID_INPUT;
+     }
+ 
+-    cci->payload_max = 1 << in->rsp_limit;
++    new_size = 1 << in->rsp_limit;
++    if (new_size > cci->payload_max) {
++        return CXL_MBOX_INVALID_INPUT;
 +    }
-+
-     if (data_transfer_flag == CXL_SET_FEATURE_FLAG_INITIATE_DATA_TRANSFER) {
-+        if (set_feat_info->data_size) {
-+            return CXL_MBOX_FEATURE_TRANSFER_IN_PROGRESS;
-+        }
-         set_feat_info->uuid = hdr->uuid;
-         set_feat_info->data_size = 0;
++    cci->response_payload_max = 1 << in->rsp_limit;
+     out->rsp_limit = in->rsp_limit;
+ 
+     *len_out = sizeof(*out);
+@@ -607,7 +612,7 @@ static CXLRetCode cmd_get_physical_port_state(const struct cxl_cmd *cmd,
+         return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
      }
-@@ -1972,8 +1984,7 @@ static CXLRetCode cmd_features_set_feature(const struct cxl_cmd *cmd,
+     /* Check if what was requested can fit */
+-    if (sizeof(*out) + sizeof(*out->ports) * in->num_ports > cci->payload_max) {
++    if (sizeof(*out) + sizeof(*out->ports) * in->num_ports > cci->response_payload_max) {
+         return CXL_MBOX_INVALID_INPUT;
      }
  
-     if (data_transfer_flag == CXL_SET_FEATURE_FLAG_FULL_DATA_TRANSFER ||
--        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_FINISH_DATA_TRANSFER ||
--        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_ABORT_DATA_TRANSFER) {
-+        data_transfer_flag ==  CXL_SET_FEATURE_FLAG_FINISH_DATA_TRANSFER) {
-         memset(&set_feat_info->uuid, 0, sizeof(QemuUUID));
-         if (qemu_uuid_is_equal(&hdr->uuid, &patrol_scrub_uuid)) {
-             memset(&ct3d->patrol_scrub_wr_attrs, 0, set_feat_info->data_size);
+@@ -1192,7 +1197,7 @@ static CXLRetCode cmd_logs_get_log(const struct cxl_cmd *cmd,
+ 
+     get_log = (void *)payload_in;
+ 
+-    if (get_log->length > cci->payload_max) {
++    if (get_log->length > cci->response_payload_max) {
+         return CXL_MBOX_INVALID_INPUT;
+     }
+ 
+@@ -1610,7 +1615,7 @@ static CXLRetCode cmd_features_get_feature(const struct cxl_cmd *cmd,
+     if (get_feature->selection != CXL_GET_FEATURE_SEL_CURRENT_VALUE) {
+         return CXL_MBOX_UNSUPPORTED;
+     }
+-    if (get_feature->offset + get_feature->count > cci->payload_max) {
++    if (get_feature->offset + get_feature->count > cci->response_payload_max) {
+         return CXL_MBOX_INVALID_INPUT;
+     }
+ 
+@@ -4626,6 +4631,9 @@ int cxl_process_cci_message(CXLCCI *cci, uint8_t set, uint8_t cmd,
+     if (len_in != cxl_cmd->in && cxl_cmd->in != ~0) {
+         return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
+     }
++    if (len_in > cci->payload_max) {
++        return CXL_MBOX_INVALID_PAYLOAD_LENGTH;
++    }
+ 
+     /* Only one bg command at a time */
+     if ((cxl_cmd->effect & CXL_MBOX_BACKGROUND_OPERATION) &&
+@@ -4785,6 +4793,7 @@ void cxl_init_physical_port_control(CXLPhyPortPerst *perst)
+ void cxl_init_cci(CXLCCI *cci, size_t payload_max)
+ {
+     cci->payload_max = payload_max;
++    cci->response_payload_max = payload_max;
+     cxl_rebuild_cel(cci);
+ 
+     cci->bg.complete_pct = 0;
+diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
+index 608d05165a..d961f06993 100644
+--- a/include/hw/cxl/cxl_device.h
++++ b/include/hw/cxl/cxl_device.h
+@@ -208,6 +208,7 @@ typedef struct CXLCCI {
+     } fw;
+ 
+     size_t payload_max;
++    size_t response_payload_max;
+     /* Pointer to device hosting the CCI */
+     DeviceState *d;
+     /* Pointer to the device hosting the protocol conversion */
 -- 
 2.43.0
 
