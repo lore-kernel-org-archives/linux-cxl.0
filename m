@@ -1,126 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253587;
-	b=3exmsWEEi7/A0v3NGUIVnW5BzDk5Nt6YZxTI3GvppqXyQ/SS+Tty88nXoFGcAxDjuJxq
-	 MW79C+pAG4m5AVip4mPxLvkew4bEzVbcm1wBUDr5RIqliOFdwo+stuo5xcTWm3FlYhKmG
-	 ETb5PJKk+N1sMLNQzU6BWPS92ocG7F8j3ym0S/q8psxODQi1Xw3lghrCXfBaEJ5p8/r5I
-	 k89bTZAaQu+6rW9QcESI95SF2a3Z3idJwU4Dx26wZ/5gxpzuv8EdvMZyuQp9IMkCD7hRn
-	 XsKqtV/Ms1cI4+iImjnbBIbVdU8JAthdrEzIfyti4EikbCtVRe+XlRSN7i48vDamWPw==
+	t=1796257513;
+	b=zKZeukk5tE9E865yslAvsfVfi7XYPL0AcivYpsWHsUX+kVtuCXoB973AMSQQYRFWwrFZ
+	 2JmDij3TtBts/AP7X2Zq9KdDl+nx34NXB3Ee7hf91n56rNewNtXdn4/rzUp/yR9Pll4s/
+	 gjvgrAyV09BGK8e7tQJZdPpsOhG86NXLkSdR3y9HjOon/oqyoj9zn8Ou1y+eLQj838AzE
+	 fC4E139TPBhSCRGSZeuyjJgQOgoZAxZXpZUweEmiDClviNjANqQeduZGvLxWzGy1qSLtI
+	 YHZRBs0hjmuwykMCoMZzECsKHzToBF4pYZugiBearWP6AtZ9AAI18Y63DgWVDzOTABg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253587;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=abDu2bx5g7+RgxQM4+GHvjf+WhQIoFTEsax6R3eIkcM=;
-	b=iYoMMVH5taQVrKZbaIQO6gUgunSR24jmGjHE9T8fGJqrt16kQV3oqqhlf3Jleavyn5Qh
-	 gtL9by+8j5oFmhHJ8YIYNvD6UHAO0QGl+nTjlKbl/yZTKHTMZ4I37HacGLFZxjUeJSQgN
-	 As1ITgtnPZ6J5+qX4VFnmgRnYmt5pzj4xJjSPGKRqOk8mYZQRuTARFzi7XQotMkndEIWu
-	 X7qKH5sKoqMP7kUNuMEMGtqtt6u1Si2tYVtIu2/CkCy6IpN7AjWtM3gSMSFAGfT+RiNUe
-	 OefXBJ1FuwMLVKW7I8XuSisuas6KhwIWxmVHKkOiD7S24HtcMuw36QmlhPGZuwWNafg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
+	b=DxqghQGG1UBzXJeb87udVTlFmY82jKQpmcqYdc5j/RimW3hdLSyRE1PFGAzMRhrULlpZ
+	 5upQh1xEQ2SyWXJTZF2pHg+oYZWm7vBebQHNwIFmM/9yNlNK9Qp4i64Ge+3SeZU8giLxP
+	 6hjVaCF2vNQhnC/LAIudwuTSdHHVAdTe+F6ZE0O6Z+qvExopXwkATO06dBxqY7vu8Pqhu
+	 IPs1rlwwT7AUiKXvTRLx52PyJO+Qc7zw7ebVkuzz030SkvDX5hIK6CDV4E6W3xBtGMEw5
+	 bLBqA8JPuvQwcxh+l7tYYAS6Ybe6NGD7kzaF9TwLqbbkJ+UWim6E7Km8QwzLFAnp/gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=OFtnjpQ1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NRES69dk;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9DD606A69B
-	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 23:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF9DD606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF6C606A32D
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 00:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF6C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=OFtnjpQ1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NRES69dk
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 2FA7E1400159
-	for <linux-cxl@vger.kernel.org>; Wed,  2 Dec 2026 18:19:46 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 18:19:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796253586;
-	 x=1796339986; bh=abDu2bx5g7+RgxQM4+GHvjf+WhQIoFTEsax6R3eIkcM=; b=
-	OFtnjpQ1F5eiIP0G2MuiL2+mPsKKJYpTrVcIeJL4IjepCyz3tHcBG7Fv8uTOQ+6c
-	euSEZFtvbQX4l7sZ9VC/Ac7VV2Mk8I0tYT2PIhiT4JN8k87wcg50MxeGIqpOFNN+
-	Zrcxr0LuH0Dwabs5/1K47qAHXmRMTWD9ksJmE455L3qpM46ix85IEd1gRUBuZXGq
-	mAXnC3Eg2C1v1j6QsBKR+Xbnm+TCSZogqI6xth0vYcw2g9b4EmSDVGn9ouYYF6dV
-	/Gk8hox019M2vQrpnbnTF4xZ88pSEILZquTaqDqAszw6w0/BPONpBN9ptdYqFRP1
-	eUhXkw4QCbV6FT9YxH/zbw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796253586; x=
-	1796339986; bh=abDu2bx5g7+RgxQM4+GHvjf+WhQIoFTEsax6R3eIkcM=; b=N
-	RES69dk8YV21OlzOVMuX1owrujclVuHqUGLNBylw/KIQGJfaWHsj0ZliHt59fKl2
-	mJv182pyNzn1PALCdHNt05cCrhko4jNZFHEXYvPnzYVgwxym7qgfhxl+DgTvhKDZ
-	LyUhA3TAMxhYsli90GFb60X/YNPJX1w36AI7l1PqnJeMcBxwBQOyWhtJlceqQr1A
-	mGWYDrje11jWc4ricfH4Rg9EtI5SdSBHLofSf1rs9f7sxr0tCJ0AcScVsTIYJfsK
-	hpVWOCs1UK464KpNXUXu7jdYePvRlPczI6ZQjuo6xrI6KxPSiXvTXj/oSFk2odut
-	6M24u3D2Mb8E0C2o/vH3w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796253586; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:DI/CL6WzGDrwKJGJ8S9A/cCUdEBQNgXaknfWaePxB2WHEQY
-	EcFrBZou210XAar/kquSGuhW0OUQBDAQDq5xry6h77GcqLQvmwO4tr5ojBCVONlN
-	S6g8kFrBqgNlXgsKNwWKkwVBRbsSAhqtkSaMTH6yHhDn69rkI4gsW56N6DyOpyWT
-	kvxw44BoAScx6DlBMoB+rrVV42QUOyR1j00RCFgmcG9/Vo9utYO4fkaAWq3i/6TX
-	hq1HFlSma7IP1gQuUyxnhb6mRJjeynA0+7i4DpcD5+gDAPcY6fkzOMhtEtFR1fRL
-	ofPYepDRSFrSvrhjTCImDL2Yh+IaBUKc9dY218Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VdkMEKqB0nVjxnz1KcToRkW46TD5ah+FrQFTkcpBgek=:9LV8F3kla2dw2hU8kWocUiPEFlOVWj98XnPQKI92muQ=;
-X-ME-Sender: <xms:kacQaz73evb4yBqdG0-_q4I5s5ooEs4JRHZ-ikZ5YTL1LLr0oq0A_A>
-    <xme:kacQaxDLo0hedql1bvCrgBERuPoGbt7tdKDPKXm8Njuk8t8tdbSG7fkwiewaNz1FV
-    1NuqQ_3rAgKuUHSJ_9lz1hmVJ_yIXbzPFxV2PSIyf6Yx8SQ9Vz_QbQ>
-X-ME-Received: <xmr:kacQa5_jhvI_xGjuk8SNO1TLdnL1suBex2SRuirotu95UgzTKFh0TbzcQ6qeyQ>
-X-ME-Proxy-Cause: dmFkZTEXyJb/eDIsSuK7ylBpLNPCpyBiPHtP5oCEDymQX6axQbKaf//wvBpF5DodnHZQmQ
-    CPcje2n4s4+jBJlsN5S4zJn5/+3MY94vy8XAJ5zfIVL9vALh9DKVxdzS4+p+FXyDMg3Qq5
-    gCv7O1RNVQoPOK2cUfwQx8KrqlLE4ZKVuVahi8OTwdk1v0o4xuAJX32kPNM9Xxlm4sugYa
-    hQIMy30wwn1jJAIi93mvI3Mj2yo8Ks3GSQbaVyIrn2V/fXGk345CghTD8xQ3I8y68y1+bp
-    bwCW9rFjOYYdIvmp2b3gUCcXkFG16jep2G4r/+dNf77mkLDHUv/rGMo3vDMdWkfP5DoASr
-    qBWcxEBWT8iu0wAYjyr2Sv+5OijNkiLn40bfucCdSFgRZPa5XOKin7cN4uvXOX+e+mTkQo
-    FI3z2udHA+DWglBW9gjaZpgClFnoLEbDaWaoVTE08X3Oq4K1E5qQR+z0OTAOKqaYoFebr6
-    s3A1IHrT5oVX/HTZHDeiTZpouxKKSHhYR8j/Z5yPLWe1ilDaTw5W0lOp6WnjQ17mHNUQY8
-    jr7T0dJ3DE8LESAGXqTQ2sYXZJi0pBVhOZBRkBohR/dfrIqJ89k0Pej7E5VZPu0mzfTaDo
-    uyUoQ2yvdh9xEOy+ro8a3CrHGSFuxc3WpChXw2bciHdvs4Sk+85kNS/CxBnA
-X-ME-Proxy: <xmx:kacQa0FD7n4epXt1GL1tq_U-lABedJZ5n8V1YAkGzIkIX9vlTO4j4w>
-    <xmx:kacQazQqu_Y-eBifT2gMdJzrfT-aaGDEaj8Z5nzUdnXVyhAX_VikoQ>
-    <xmx:kacQa7RP-ZpnmBRybx4yexaH0e2KVX3PRWRZ4xQtIGYs6JOCbnm5ww>
-    <xmx:kacQa22ynCTKihSL2yEibgd-bMWk4_4USHs_EM7auI18qvHh5QiWyQ>
-    <xmx:kqcQa2aAFO5ksg5gQSsu14n6d2OQvbreH_r9RyRO8m4C7DOYam9wm8km>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 18:19:44 -0500 (EST)
-Date: Wed, 2 Dec 2026 16:19:29 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
- <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
- alex@shazbot.org
-Subject: Re: [PATCH 1/5] vfio/pci: Move the excluded windows out of
- vfio_pci_core_do_io_rw()
-Message-ID: <20261202161929.77d44151@shazbot.org>
-In-Reply-To: <20261202093250.1683744-2-mhonap@nvidia.com>
-References: <20261202093250.1683744-1-mhonap@nvidia.com>
-	<20261202093250.1683744-2-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a0619b1fe5so11179414b3a.3
+        for <linux-cxl@vger.kernel.org>; Wed, 02 Dec 2026 16:25:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796257512; x=1796862312; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
+        b=Qc33hpPMX/AuMtfePlZg/qFYLi+oncWtZ/re/X1tpssntEVyL9BqrxSJdREvWlwB04
+         RCW4p8UVENtETwBKT14k/IVr5HzJSDDYHv4DOD/IOfMV4/+/d36KNSQbsc+oMXInscR4
+         TWDRmY1L1Vyud7mZ8dZ2V4F5lh4h6RqksnZOtuNmbexgZCUtWfB61ollQlvN01jfEzP7
+         z6hnBEl0bpcrSqPdtlFddhZ52fiRoeqHe2weokbgxMetqxCpt5LjjJVTHSxOHPmtTobN
+         qKiM6IsLHEz5GeNx1EnT5J1tFWZiBw7F83oIvrZlexls1AhJ6dVHZ4JN9881xf1s6q4g
+         9+wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796257512; x=1796862312;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
+        b=kV8mDFciTbGlpFP66rflwKHOecqySe2NYTEyUzCoVfsd9YhUebl00QVXmW8X0S6JQ+
+         0w2pos2sb7IACSv+/6p14EvA3wLi+ZSeWFH1kW26s1YKaJO9JaJmNYbCLm2ckb+yZXHL
+         ftRjsGfiUazr1Zo+NfcPfOaUXZi/8Wr2Asm+KElbXED20d6nBMouvVKASl1rHNGetdHR
+         IjLPM9qTVwS4y7i5QHghJFJmjasrP7563yL/tSoCCkVeU5tCWr1KkmCiOmxK/PN1ceEO
+         qYIwE//YNZOy6GjFtstUP69dRoOlXRlMFS/+G8bliUNZWQDbdvF5P3fSDR1uNfFTBH0t
+         CCxA==
+X-Forwarded-Encrypted: i=1; AL+hErGWrboQBP+meNvWAQO+v2RMyiHfY5zn9uu9SvhD4vjj7pagZJ+29MvWFLDwr/Amx3BAwTdsRw5zJzs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96pjh3Wb2vvEX0pWuJrrnfaGDvaQ1CueYvO7hJ9L61T+Bd/ywk
+	MFR2ZpGvFDvg5ubqb7EYNrKSYsI0zAQfuQn/LO8HYia/YjObUWYX/1scCiCdce2scQ7NKibXtKz
+	+fIKnGVPwIWnORqPyVvg6p7UdNw==
+X-Received: from pfoa6.prod.google.com ([2002:aa7:8646:0:b0:8a1:6f:7af2])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:2c94:b0:893:32df:ebdd with SMTP id d2e1a72fcca58-8c8792a48d8mr40145387b3a.4.1796257511490;
+ Wed, 02 Dec 2026 16:25:11 -0800 (PST)
+Date: Thu,  3 Dec 2026 00:24:37 +0000
+In-Reply-To: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -129,114 +78,84 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org> <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203002447.1164611-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams <djbw@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 2 Dec 2026 15:02:46 +0530
-<mhonap@nvidia.com> wrote:
+Hi Mike, David,
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio_pci_core_do_io_rw() fills reads with 0xff and drops writes in one
-> excluded window given by its caller. vfio_pci_bar_rw() sets it to the
-> MSI-X table or to the part of a ROM BAR past the ROM image.
-> vfio_pci_vga_rw() and nvgrace-gpu pass an empty window.
-> 
-> The next patch for vfio-cxl series puts the MSI-X table on
-> a per-BAR list of excluded ranges, and a BAR can then have more than one
-> such range (CXL component register region range)
+Thanks for taking a look and sharing your feedback.
 
-The "next patch" reference should be avoided in commit logs, series are
-an ephemeral thing that exist on the mailing list, and especially here,
-it's not even referring to the next patch in this series.
+On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
+> I agree that we need a generic way to define memory carve-outs, but I
+> doubt that a command line parameter is the way to go.
 
-> Add a helper in vfio_pci_bar_rw() that sends the bytes before a range to
-> the device in a call of their own, so no device access runs into the
-> range, and fills or drops the bytes of the range. Use it for the MSI-X
-> table and for the ROM BAR past the ROM image. Remove the window
-> arguments from vfio_pci_core_do_io_rw() and its callers.
-> 
-> No functional change.
-> 
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/nvgrace-gpu/main.c |   4 +-
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 115 ++++++++++++++++++----------
->  include/linux/vfio_pci_core.h       |   3 +-
->  3 files changed, 76 insertions(+), 46 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 5ddec340b73b..432f6b9c2842 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -787,7 +787,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     buf, offset, mem_count,
-> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +					     false, VFIO_PCI_IO_WIDTH_8);
->  	}
->  
->  	return ret;
-> @@ -925,7 +925,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     (char __user *)buf, pos, mem_count,
-> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +					     true, VFIO_PCI_IO_WIDTH_8);
->  	}
->  
->  	return ret;
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index df8848087681..68008f28bcbe 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -12,6 +12,7 @@
->  
->  #include <linux/fs.h>
->  #include <linux/pci.h>
-> +#include <linux/range.h>
->  #include <linux/uaccess.h>
->  #include <linux/io.h>
->  #include <linux/vfio.h>
-> @@ -126,66 +127,41 @@ VFIO_IORDWR(16)
->  VFIO_IORDWR(32)
->  VFIO_IORDWR(64)
->  
-> -/*
-> - * Read or write from an __iomem region (MMIO or I/O port) with an excluded
-> - * range which is inaccessible.  The excluded range drops writes and fills
-> - * reads with -1.  This is intended for handling MSI-X vector tables and
-> - * leftover space for ROM BARs.
-> - */
-> +/* Read or write from an __iomem region (MMIO or I/O port) */
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
-> -			       loff_t off, size_t count, size_t x_start,
-> -			       size_t x_end, bool iswrite,
-> +			       loff_t off, size_t count, bool iswrite,
->  			       enum vfio_pci_io_width max_width)
+The primary requirements I am trying to address are:
+ 1. An arch-agnostic way to carve out memory across ACPI x86_64,
+    ACPI arm64, and DT arm64 without per-host firmware changes.
+ 2. NUMA-aware carving without hardcoding machine-specific physical
+    addresses or firmware holes.
+ 3. Preserving the exact carved ranges across KHO kexec.
 
-I think there's a better shape to this series, and I think we should
-keep vfio_pci_core_do_io_rw() as the variant driver facing API.  I'd
-propose the following sequence replacing 1 and 3, interleave the virtio
-patch as necessary:
+Specifying the carveout via the kernel command line was the most
+straightforward way I could see to satisfy those across both ACPI and
+DT platforms. If you have a different mechanism in mind, I would be
+glad to hear it and explore that direction.
 
- 1. Simple conversion from x_start, x_end to a range.  Pass NULL for an
-    empty range rather than {0, 0}.
- 2. Split static __vfio_pci_do_io_rw() from vfio_pci_core_do_io_rw() as
-    the helper that reads contiguous chunks, called by the original
-    function that retains the range information.
- 3. Convert from a range to a list_head.  Callers allocate the list on
-    the stack and vfio_pci_core_do_io_rw() learns to iterate a list of
-    excluded ranges.
- 4. Introduce the per BAR excluded range list, populating MSI-X.  ROM
-    remains a stack allocated list based on pci_map_rom().  Common
-    vfio_pci_core_do_io_rw() call sites now use the list_head on the
-    BAR, while ROM, VGA, and variant driver decide whether to use a
-    list_head or NULL.  For example the nvgrace use case could pass the
-    list_head from the BAR index or NULL.
+> That sounds backwards to me. These ranges should not be mapped from
+> the start.
+
+Agree that not mapping them in the first place would be much cleaner.
+Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
+run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
+kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+
+Please let me know if there is a cleaner way to avoid mapping them from
+the start (for example, parsing NUMA topology before setting up the
+direct map, if that's an option).
+
+On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
+> And I am also not convinced that we want more of special+weird core-mm
+> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
+> kexec").
+
+The motivation here is live-updating hosts where carved regions back
+running VMs and the exact same physical ranges and contents must survive
+KHO kexec.
+
+Existing KHO preservation mechanisms (reserve_mem= and
+kho_preserve_pages()) operate on System RAM tracked in memblock.memory
+with boot struct page arrays, whereas carved external regions are
+removed from memblock.memory before struct page allocation. Because cold
+boot specifies sizes rather than fixed physical addresses, Patch 11
+saves the resolved region descriptors in a KHO subtree so the next
+kernel revives the exact same ranges.
+
+If there is a cleaner way to preserve those resolved ranges across kexec
+without adding KHO support to core mm, I would be happy to explore it.
 
 Thanks,
-Alex
+Suseendran
