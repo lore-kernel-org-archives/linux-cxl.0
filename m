@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307559;
-	b=eS6RMCpjr06COHJH8pMic9JHoJ9QdFDYCiaNHYOC1GDdEmloUgyORaFGq4CDJFxlpqEE
-	 Mii4Oc7aNaEtyAQhyeYMizcciV2DqszyDOLTlI7Cvt34UL2G4MBppmRfdk7wGXM+4tH/0
-	 VKRO8nlFhBmOLqc8UZhwS4a7JCwOxSMpvpkGMtNi/AhndrsNVwmqTFpdfcfX2PRv1GYYl
-	 K/w3xBdpfzqZx6/5ztY67nyyN4FGAiRuKBFZBDBUsOG5T/1Vo7O+OeSsRXPwj9PztvO6m
-	 rVNcGhZsr27Y5SUhGIrdU6Fj7qtbFBphVzirkCYzgGwSUkwC/mcB9z4QeTgyLy+hzTg==
+	t=1796307833;
+	b=cvv4Qu71BZgBPD2EKHFtTeikECDH1YCfV/UAt8qZiQwmr62+Cc/gVyEJijxVbca6WRto
+	 PjGSqKxoy+dfBXPwGa1WDx7le6gmKDSazkdvwjyi1kYP0lM1ndlbyE+8SObOW+71UlfVL
+	 /4MCRfZoD/A55WYpwHUetZRyJvD3kKB1hbHc7oWupbi8qqKTr9OXPnBQtkQGFk5oe4K5L
+	 2KHsd/Gd9dWZuJNwZ314TyILza50CZjxSIn1J39gfmZN4m1cDUj5RxC/rZItO1tkaxAq/
+	 6u+/KzBjOJT6kHuSokpxMGZFFlrDPA/IiypEdDqh2GX7vr4Q7eXoWtbIrbiKimvEOIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307833;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
-	b=PnEdZDr+CddEGC/cm26HF8zO0h8w5gKVl1Pu16E+oTWxWM7bprqOGrPCKku75mM2kKFG
-	 +j0VXSDTIfQSAZ4Ku8YK/RBK3zNMLvSczOK8pfUB9611AU1hOSHsPaVmFtC9PI1ZfgOwQ
-	 aqO+EJ9AEoqVPwtNX0XfvWFpMZJDRMG4zbWkjJ6YrVohwCLba2N8vs9LDc37z6ovrHj4X
-	 /ZYHmIIKBvcAb2sFZgTs8W14IW0vkxQEkfviqhaeApZgspBb0eJRfiFBZDNVZO5w/WVLD
-	 hprtlwLfK69owcpH+EibzPNJQhbvvK1QvHmsLhHl1f+zVty8mL9Y3afS/a0vwoA9ygQ==
+	bh=V/0yQU1GxUsMXgnWSiIMrPmvhhrXSJ8ZsCr4JnzEKcM=;
+	b=wpLTy1xdhHNScSTP1jOuVMXzJR18Tru5ulO57idelQVN6Daw2R4n8Z19pccDF9WWOwK7
+	 QZuge3MZE9yVp6SyYbSu4rxdFdM+r9Cs/LTBnGcAW9dAv70wkMgIoAqe/K92SJZ5mzKCn
+	 izDoTQpdolEqWAw2gw73hYlEEmGlgWKpMlDHARgh1fAYRdm+bOCSdiVln1cGvmmi0Q48C
+	 sYeN8GMlUfxRXBPVJ7DmC8AWiCoT+Qxdbp+wl+tR3mJckigNXu9eGf18RpxxXyBumuF/w
+	 RNdVLpt7tiewBBshLFR1UMixw4TXk+Cv7NWNTiIhKbx9tgWDvO3/sqh1thVAg5KFaUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8cW++M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B87C606A322;
-	Thu,  3 Dec 2026 14:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE43606A322;
+	Thu,  3 Dec 2026 14:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633071F000C1;
-	Thu,  3 Dec 2026 14:19:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8cW++M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CFB1F000C1;
+	Thu,  3 Dec 2026 14:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307558;
-	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
+	s=k20260515; t=1796307832;
+	bh=V/0yQU1GxUsMXgnWSiIMrPmvhhrXSJ8ZsCr4JnzEKcM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WuPQifyrblVFoNJEnOmxAI3LFw2gWz3TnNOqTxhBCDgn32XOv3McwI0hlo0ej8cLQ
-	 yzr2Aw6imc+3VKsIshSpIIW+xsVHPLNUYNNURRBYK5jmonfY2kRz+OCZMLDdQ517z2
-	 FwO/g3qMMZFiGCwEyCc1y4k2S1/9MGXd2PKNpZ31nUw+jsAtYQYAGc9IEqgwUx/QyT
-	 8MjJU+p00Y4Fw6Wr8GJ8rX0Tfy++FYwF242CqnqE5VU0ZNUsq6FNt4phuH8rGf4O7d
-	 J/y4zc8uYNS4SdT5Yh7F4hEgWMeQQgMMpzpvU/A2jOKoBrpgdkdNuTYgaqruRXzpsl
-	 Id2H11b+AY4fg==
-Message-ID: <sashiko-outbox-247946@kernel.org>
+	b=Vb8cW++Mr0nDKVlL5AjIqM5gA7YkL+86Cndz5bP7MdfQ++v86aZwfnb5yZRX8PD9T
+	 v5JxG9YhBuk3sDXCsFF+wHxOFDlDIW7c3hGWYLpCi9wqh4R3WEaEg2Kh/Ik4n9usSk
+	 cK9YLad1rqnmOFYZYGElyKjQPtdXS2vqtd0+YkOkje88R2VBhWBBZOfI6brPXttvMX
+	 26fSSbm2jMVQmpOhXfFRrtglJb9vUho/OnReiAhQrIwoZ9mSsG/UbtRQAHmxGhw63a
+	 fiNQsIM9wuTHdNmrJxiS8MyGjwR3g/y1qt8ZmLcBYO/ZJZMxKRBXFnuBpWCnuAYA7N
+	 OaiJ/AFoBA4hw==
+Message-ID: <sashiko-outbox-247954@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 19/22] ACPI: APEI: introduce GHES CPER helper
- configuration
+Subject: Re: [PATCH v8 20/22] ACPI: APEI: share GHES CPER helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed Tiba" <ahmed.tiba@arm.com>
 Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-20-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
- <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-20-157aac88560b@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:19:18 +0000
+Date: Thu, 03 Dec 2026 14:23:51 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -61,111 +60,139 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ACPI: APEI: GHES_CPER_HELPERS Kconfig hidden on non-ACPI
-  architectures
-- [Medium] ACPI: APEI: unconditional acpi_io.h include breaks non-ACPI
-  builds
-- [Low] ACPI: APEI: direct ghes_cper.o build in drivers/Makefile breaks
-  Kbuild
+- [Medium] ACPI: APEI: KASAN workaround left on ghes.o after moving
+  ghes_do_proc()
+- [Medium] ACPI: APEI: unconditional acpi/acpi_io.h include breaks
+  non-ACPI builds
+- [Low] ACPI: APEI: ghes_report_chain moved without registration helpers
+- [Low] ACPI: APEI: unused generic param and globals in
+  ghes_cper_handle_status()
 --
 
-commit 99a3ea65531ce94ebb1d728428b0a385d9b7dd27
+commit b4cf2660e10f22a18061dfcca8c5c5bef17e5dd0
 Author: Ahmed Tiba <ahmed.tiba@arm.com>
 
-ACPI: APEI: introduce GHES CPER helper configuration
+ACPI: APEI: share GHES CPER helpers
 
-This commit adds a GHES_CPER_HELPERS Kconfig symbol selected by
-ACPI_APEI_GHES, builds ghes_cper.o from drivers/Makefile under that
-symbol, and updates the public declarations in ghes.h and cxl/event.h to
-follow it.
+This commit moves the remaining GHES CPER status-processing and
+error-status pool helpers from ghes.c into ghes_cper.c, replacing
+ghes_do_proc() with a wrapper around ghes_cper_handle_status().  It also
+exports ghes_estatus_pool_init() and guards the ACPI APEI fixmap and GAR
+I/O helpers under CONFIG_ACPI_APEI.
 
-> diff --git a/drivers/Makefile b/drivers/Makefile
-> index 0841ea851847e..27a664cb45ea7 100644
-> --- a/drivers/Makefile
-> +++ b/drivers/Makefile
-> @@ -31,6 +31,7 @@ obj-y				+=3D idle/
->  obj-y				+=3D char/ipmi/
-> =20
->  obj-$(CONFIG_ACPI)		+=3D acpi/
-> +obj-$(CONFIG_GHES_CPER_HELPERS)	+=3D acpi/apei/ghes_cper.o
-> =20
->  # PnP must come after ACPI since it will eventually need to check if acpi
->  # was used and do nothing if so
-
-[Severity: Medium]
-Can ghes_cper.c build when CONFIG_GHES_CPER_HELPERS=3Dy and CONFIG_ACPI=3Dn?
-
-ghes_cper.c unconditionally includes <acpi/acpi_io.h>, which pulls in
-<asm/acpi.h> and defines a fallback acpi_os_ioremap() calling
-ioremap_cache().  On RISC-V with CONFIG_ACPI=3Dn, ioremap_cache() is
-undefined, breaking compilation.
-
-On architectures outside arm64, loongarch, riscv, and x86, <asm/acpi.h>
-does not exist at all.  Guarding <acpi/acpi_io.h> under CONFIG_ACPI_APEI
-would also require guarding apei_unmap_generic_address() in
-apei-internal.h or relocating cper_estatus_len().
-
-> diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
-> index fa3eb52b22cd8..3cec674cf788d 100644
-> --- a/drivers/acpi/Kconfig
-> +++ b/drivers/acpi/Kconfig
-> @@ -6,6 +6,10 @@
->  config ARCH_SUPPORTS_ACPI
->  	bool
-> =20
-> +config GHES_CPER_HELPERS
-> +	bool
-> +	select UEFI_CPER
-> +
->  menuconfig ACPI
->  	bool "ACPI (Advanced Configuration and Power Interface) Support"
->  	depends on ARCH_SUPPORTS_ACPI
-
-[Severity: Medium]
-Is GHES_CPER_HELPERS visible on non-ACPI architectures when defined in
-drivers/acpi/Kconfig?
-
-drivers/acpi/Kconfig is only sourced by arm64, loongarch, riscv, and x86,
-unlike UEFI_CPER in drivers/firmware/efi/Kconfig which is sourced on all
-architectures.
-
-When a globally sourced Kconfig such as drivers/ras/Kconfig selects
-GHES_CPER_HELPERS on an architecture like 32-bit ARM, Kconfig treats the
-symbol as undefined, omits CONFIG_GHES_CPER_HELPERS and CONFIG_UEFI_CPER,
-and leaves the build with link failures for the missing helper objects.
-
-Moving GHES_CPER_HELPERS to a globally sourced file such as
-drivers/firmware/efi/Kconfig (or restricting consumers to
-ARCH_SUPPORTS_ACPI) would avoid this.
+> diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
+> index 2037046d9be8b..bceac27ac2747 100644
+> --- a/drivers/acpi/apei/ghes_cper.c
+> +++ b/drivers/acpi/apei/ghes_cper.c
 
 [ ... ]
 
-> diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
-> index f57f3b009d8e8..66588d6be56fe 100644
-> --- a/drivers/acpi/apei/Makefile
-> +++ b/drivers/acpi/apei/Makefile
-> @@ -1,6 +1,6 @@
->  # SPDX-License-Identifier: GPL-2.0
->  obj-$(CONFIG_ACPI_APEI)		+=3D apei.o
-> -obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o ghes_cper.o
-> +obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o
+> @@ -21,11 +23,20 @@
+[ ... ]
+> +#include <linux/vmcore_info.h>
+> +#include <linux/vmalloc.h>
+> =20
+>  #include <acpi/apei.h>
+>  #include <acpi/acpi_io.h>
+
+[Severity: Medium]
+Should #include <acpi/acpi_io.h> move inside #ifdef CONFIG_ACPI_APEI?
+
+Unlike linux/acpi.h, include/acpi/acpi_io.h unconditionally includes
+asm/acpi.h, which only exists on arm64, loongarch, riscv, and x86.
+Building ghes_cper.o without ACPI on other architectures (such as 32-bit
+ARM) fails to compile with a missing asm/acpi.h.
+
+> @@ -36,9 +47,500 @@
+> =20
+>  #include "apei-internal.h"
+> =20
+> +ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
 
 [Severity: Low]
-Does moving ghes_cper.o out of drivers/acpi/apei/Makefile into
-drivers/Makefile break Kbuild subdirectory and single-target builds?
+Should ghes_register_report_chain() and ghes_unregister_report_chain()
+move to ghes_cper.c alongside ghes_report_chain?
 
-Subdirectory builds (make drivers/acpi/ or make drivers/acpi/apei/) will
-now skip ghes_cper.o.  Also, full builds from drivers/Makefile set
-KBUILD_MODFILE to drivers/ghes_cper instead of
-drivers/acpi/apei/ghes_cper.
+Leaving them in ghes.c forces ghes_report_chain to be non-static and
+declared extern in ghes_cper.h, and leaves non-ACPI builds
+(CONFIG_GHES_CPER_HELPERS without CONFIG_ACPI_APEI_GHES) with no way to
+register on ghes_report_chain even though ghes_cper_handle_status() calls
+it.
 
-When CONFIG_ACPI=3Dy, make drivers/acpi/apei/ghes_cper.o delegates into
-drivers/acpi/apei/Makefile where ghes_cper.o is no longer in real-obj-y,
-so is-kernel-object evaluates to empty and silently drops instrumentation
-flags such as KASAN and UBSAN.
+The commit message also says it exports the notifier interfaces, though no
+notifier registration helper is moved or exported here.  In addition,
+ghes_estatus_pool_init() is exported for modules while the companion CPER
+status-handling, printing, and notifier interfaces are not.
+
+[ ... ]
+
+> +void ghes_cper_handle_status(struct device *dev,
+> +			     const struct acpi_hest_generic *generic,
+> +			     const struct acpi_hest_generic_status *estatus,
+> +			     bool sync)
+
+[Severity: Medium]
+Does moving the body of ghes_do_proc() into ghes_cper.c reintroduce the
+Clang < 18 KASAN stack-frame build failure?
+
+Commit b584bfbd7ec4 ("ACPI: APEI: GHES: Disable KASAN instrumentation when
+compile testing with clang < 18") added KASAN_SANITIZE_ghes.o :=3D n in
+drivers/acpi/apei/Makefile because ghes_do_proc() exceeded the 2048-byte
+frame limit (2768 bytes) on ARCH=3Darm64 allmodconfig with CONFIG_KASAN and
+-Werror.
+
+ghes_do_proc() is now a two-line wrapper in ghes.c, while its body and
+CPER section handlers live in ghes_cper.o, built from drivers/Makefile
+without a KASAN_SANITIZE override.  That leaves KASAN_SANITIZE_ghes.o :=3D n
+stale on ghes.o and re-exposes the -Wframe-larger-than failure on
+ghes_cper.o.
+
+[ ... ]
+
+> diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
+> index 5821eca46d63d..eb07ec98cc94f 100644
+> --- a/include/acpi/ghes_cper.h
+> +++ b/include/acpi/ghes_cper.h
+
+[ ... ]
+
+> @@ -107,6 +110,23 @@ void ghes_estatus_cache_add(struct acpi_hest_generic=
+ *generic,
+>  			    struct acpi_hest_generic_status *estatus);
+>  void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
+>  				   int sev);
+> +int ghes_severity(int severity);
+> +bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
+> +				int sev, bool sync);
+> +bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
+> +			      int sev, bool sync);
+> +void ghes_handle_aer(struct acpi_hest_generic_data *gdata);
+> +void ghes_log_hwerr(int sev, guid_t *sec_type);
+> +void __ghes_print_estatus(const char *pfx,
+> +			  const struct acpi_hest_generic *generic,
+> +			  const struct acpi_hest_generic_status *estatus);
+> +int ghes_print_estatus(const char *pfx,
+> +		       const struct acpi_hest_generic *generic,
+> +		       const struct acpi_hest_generic_status *estatus);
+> +void ghes_cper_handle_status(struct device *dev,
+> +			     const struct acpi_hest_generic *generic,
+> +			     const struct acpi_hest_generic_status *estatus,
+> +			     bool sync);
+
+[Severity: Low]
+Can the unused generic parameter in ghes_cper_handle_status() be dropped?
+
+ghes_cper_handle_status() never references generic, which triggers
+-Wunused-parameter warnings under W=3D2 and forces non-ACPI callers to pass
+an unused ACPI HEST descriptor pointer.
+
+Also, ghes_handle_memory_failure(), ghes_handle_arm_hw_error(),
+ghes_handle_aer(), and ghes_log_hwerr() have no callers outside
+ghes_cper_handle_status() and can stay static instead of being declared in
+ghes_cper.h.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
-tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D19
+tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D20
