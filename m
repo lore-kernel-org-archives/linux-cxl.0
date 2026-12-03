@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292793;
-	b=mXV+d2ziqvOXbLat+Hyk+6GouMbXQoj5aRCKcpuKqRChyHsKD0h88ynxCvRPz6byHGVT
-	 yoowk5f0ol2jKhRxE6CGEiW3E7gnfzsOgzRB0b76vD4IL63vEpgPEj00iX24Nxo9vLXIN
-	 6jLLbeD1f5Vhhljb1zgIQS+yrZR2MND1EDbt5ixzSqPKZcgJ5Nx0akE9OPcE3FJyjvNCN
-	 GJLiNutHGP/dAmDNdBlKwft4q5gy0S6OP/EraNtQQerBljzl1/Z0Lq/1hyjUtTvhvex82
-	 5r6TtocbAH7s6XXxHdY2a0Ge4Hytbolbe97Iqar0dBKvgR84uzmMHNrdWUZk+4vOgQw==
+	t=1796301435;
+	b=OIuVanWvGa5A6x5QRHhcyYxWRDPNV3O1IJVPwCP78v4Fknk3ZHjkRjY4oWL2PfWj0sVb
+	 GfCOSjGyKLwP+DmMl7QhYm5j0HWiW8RVcVnqL0QIDe7Z4uaOiVDh38gh9wKsgujVGMxyW
+	 xL0164otqEdlyf/E9kdrM5wl1RDXl3kNt4ce0D597RDsA8aLo3XRN8VkylNVV2q2CK9vP
+	 7rncozeihdgAQgsWFQh4TE9ZwdNk0jsjSAtNzoH/NbXhsA8YS7ikErVzne8BXEupuVem9
+	 M/wO7tgjAzcoAfGEmgoeFkCGfFTVu/xLpjcInrcPDx5DVQT5WiEAIzY3GY0XaXxJlLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301435;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+zEl96ZthCLab/3483sX2fIbsyxRRI1Y3nzMkfpNVAY=;
-	b=BynBSAWAvjYWiohhu/szGU9bA8hn/fa8Xvhn2qCN2cyxRTw0J/eJCSVfNVx65omHVpB5
-	 SzJY37vtLhPLDM5iiRLK2FjhxifUwhlu458fiytE7JE0nIkuGDrBUiYDim9NjQxCYxX/N
-	 Pa8b4dvLqMJAep97NKXA9mbKZd81OdFKDfXyjNpxtl5i6F3wsfYKkcpElnrwruHavB8+d
-	 kyhfkYIXnCumtgGxBL7CVvDHJe6G0jrDrZ+TtaPGkDJf4gl12F41NU1YddZNQK7HS5km0
-	 +NiySkqlFoY1DuxmvfWQ+JMjcbXY/KFRZCtAvpXir5tu1wFUNS7Oz197FWtp3bLsfTA==
+	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
+	b=EziHbNyW6UPmyS1+B8B6Pwcr/mgRw0MhV/fKFpYwRSU62FjP+9+4B9WGoqcuXpSLFKOm
+	 8JMkXZ5eSEImDDikIFaZ5p0Izu7feE1kPlE2RRZ3p77rFmLYR/OTwNdVq/r9UTz+QuiR/
+	 z0SYeBIiy1vOtKbYttNvFdRUekedOPJThcF/nmDXFvzi5c01buuySUEu3sYmlCtuvQUDy
+	 rA/hxu/V87jTU8TssbU4B008QI0wy6SIxGwyXYltouyrqkL72NgzgrAZHPFo1lp3t37Tx
+	 BS8uCeIjnx+L17KofDDI6DvPyFkWIHRJTzIV0rJuJhP4N36Szrs3SxWzoxS2+f/ESXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzR7f6gS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C8F606A322;
-	Thu,  3 Dec 2026 10:13:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A788606A332;
+	Thu,  3 Dec 2026 12:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzR7f6gS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BB411F00893;
-	Thu,  3 Dec 2026 10:13:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B961F00893;
+	Thu,  3 Dec 2026 12:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292793;
-	bh=+zEl96ZthCLab/3483sX2fIbsyxRRI1Y3nzMkfpNVAY=;
+	s=k20260515; t=1796301434;
+	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NzR7f6gS9H1WR4xivPyDY2o60pAXHIm5kEsz8FySym0uYgMe/Fh2Ear46U5rEzrx3
-	 9w7zWwLp88PrNXSjsqPz09LfmsnBf6RMa7bibA9ijt6GEDs67tEkV9J+vCwck0+bgC
-	 Qrqqx8x07CgufQhXqLAr4Nh/XrjEOlO4C3yEXMPYl5ygvLBlLtoM82aVfdPMAOCHtH
-	 R9t+NOwUvUeHO65Q2GOn/7JMv9aMj7Wd/t/ccq4tkCVzyLnJx4dDV6EpD5ek8oVDVG
-	 +YJ7FNEFSxS92RT/LDaRoB9Us/MwLcJvnaz6bcwO5JB2GxSMKDcaO0YSmfb63+HGiS
-	 5zDrs/xCLVNTw==
-Message-ID: <61ae71d8-4697-429b-a857-6b7d56198f4b@kernel.org>
-Date: Thu, 3 Dec 2026 11:13:04 +0100
+	b=ji6QtGd+xy1cBoWCaLsc1sI0fe+fHCpqU+lMYzFIl2KRr/CoCqcJOPCfn7Bb3NVIT
+	 v7erjE1oHiSUyGCAojegvwFr9Vh4fBOgwzhKrcv3L2ex4BEOj5c6hL+vu0H/ZS0CRU
+	 7IFwyTS7ibXLV6luRW5Yz2kJT3x8bMoPwFWF2bFOO+ln9rPirHqIJrfQ4ieiSMcQb7
+	 Ch0ViDJ6R5xeedmXPRLvl67Cid1/kbk3ENItiF1BSK0S4dBb/F1Z6lgnvSAcsCb0gI
+	 RxhkvTltuwm0zE5CRRYDuKl9ci0PSuPS4rQ7gR+fA0t0C+r4G1w6mY5MRgVePz+L4o
+	 VuFZP9h2s289Q==
+Message-ID: <dca1acb0-df43-49ba-a0f3-f65b674bb8fd@kernel.org>
+Date: Thu, 3 Dec 2026 13:36:48 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,18 +52,56 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-To: Christoph Hellwig <hch@lst.de>
-Cc: Naman Jain <namjain@linux.microsoft.com>, axboe@kernel.dk,
- akpm@linux-foundation.org, viro@zeniv.linux.org.uk, osalvador@suse.de,
- logang@deltatee.com, leon@kernel.org, kbusch@kernel.org,
- ssengar@linux.microsoft.com, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
- <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
- <20261203100355.GA6235@lst.de>
+Subject: Re: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM folio
+ migration
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
+ <179627564549.2841792.13187972375134523049.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,68 +148,79 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261203100355.GA6235@lst.de>
+In-Reply-To: <179627564549.2841792.13187972375134523049.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 11:03, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 11:02:29AM +0100, David Hildenbrand (Arm) wrote:
->> On 12/3/26 09:43, Naman Jain wrote:
->>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>> in a single bio") made bio_add_page() reject pages from different
->>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>> with compatible DMA mapping requirements.
->>>
->>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>> compatible zone device pages") allows these pages in separate bvecs.
->>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>> prevents physically contiguous bvecs from different pgmaps from being
->>> merged into one segment.
->>>
->>> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
->>> without checking their DMA compatibility. Direct I/O uses this helper,
->>> so a non-atomic request submitted as a single bio transfers only the
->>> data before the pgmap boundary and returns fewer bytes than requested.
->>>
->>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
->>> zone_device_pages_dma_compatible() to make its purpose clear.
->>>
->>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>> ---
+On 12/3/26 06:27, Gregory Price (Meta) wrote:
+> On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
+>> ksm_get_folio() holds no reference on the folio referenced by
+>> stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
+>> folio, it was either freed or migrated. When freed, we can drop the
+>> stable node; when migrated, we have to look again for the migrated
+>> folio.
 >>
->> [...]
+>> However, a second migration might have migrated the KSM folio back to
+>> the very same page in the meantime: stable_node->kpfn would be
+>> effectively unchanged and the KSM folio is still alive.
 >>
->>>  static inline bool folio_is_device_coherent(const struct folio *folio)
->>>  {
->>>  	return folio_is_zone_device(folio) &&
->>> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
->>> index 56c59a2b589d3..32b57f5747782 100644
->>> --- a/lib/iov_iter.c
->>> +++ b/lib/iov_iter.c
->>> @@ -4,6 +4,7 @@
->>>  #include <linux/fault-inject-usercopy.h>
->>>  #include <linux/uio.h>
->>>  #include <linux/pagemap.h>
->>> +#include <linux/memremap.h>
->>>  #include <linux/highmem.h>
->>>  #include <linux/slab.h>
->>>  #include <linux/vmalloc.h>
->>> @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
->>>  		unsigned int nr_to_add;
->>>  
->>>  		if (*nr_vecs > 0 &&
->>> -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
->>> +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
->>>  				pages[i]))
+>> Consequently, we might remove the stable node of a KSM folio that is
+>> still mapped, resulting in a use-after-free of the stable node, for
+>> example, in rmap_walk_ksm().
 >>
->> Nit: ^ I'd just fit that into a single line to de-uglify.
+>> Let's fix it by storing a migration counter in the upper bits of
+>> stable_node->kpfn, incremented on each migration of the KSM folio. The
+>> existing check whether the value changed will then also detect a KSM
+>> folio that migrated back, and a freed KSM folio will still be detected
+>> as such.
+>>
+>> As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
+>> stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
+>> least 12) for the counter. A wrap-around would require 4096 migrations
+>> of the KSM folio while ksmd is between two reads in ksm_get_folio():
+>> not relevant in practice, because even two migrations back and forth
+>> would be hard to hit.
+>>
+>> This change doesn't grow the size of a stable node on 64-bit, which is
+>> what we care about. We don't care about 32-bit and likely we should make
+>> KSM 64-bit-only soon.
+>>
+>> Note that on 32-bit, the pfn will always reside in the lower 32 bits,
+>> and every update changes the upper 32 bits, which hold the counter. So
+>> even if we read a value torn by a concurrent update (2x32-bit accesses),
+>> the pfn will be valid, and due to the existing barriers, the value
+>> cannot look unchanged after a migration.
+>>
+>> Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
+>> and add helpers to access the pfn.
+>>
+>> This has low urgency, as it should be extremely hard to hit in practice.
+>> As this was not reproducible and wasn't reported so far, and the change
+>> is not trivial to backport, let's not CC stable.
+>>
+>> Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> No, avoid ureadably long lines.  This is excactly as it should be.
+> Did finally reproduce the UAF.  It was very convoluted and required
+> root to get there.
+> 
+> I don't love the new counter but i don't have a better suggestion so
+> bleugh.
 
-lib/iov_iter.c, your rules ;)
+Yeah, I don't like it as well, but I didn't find something nicer. I had two
+alternatives:
+
+1) Use a seqcount: increases the size of an rmap_item, which we don't want.
+
+2) Use a global seqcount: we then need locks and deal with concurrent migration,
+   turned nasty real quick.
+
+I also played with the idea of detecting just a single move back and forth by
+using a single bit, but it didn't really improve things compared to the more
+generic version.
+
+Thanks!
 
 -- 
 Cheers,
