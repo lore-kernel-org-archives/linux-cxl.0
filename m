@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796286672;
-	b=2A45jZT+runMU/4je6FeDseTs7Os9Cs+EeM54q4C/2sFQ43hlzsdXmIITR7FSDVw4ERv
-	 W+oA9c6iPad2Pvfi9cO5UoVca16Ci1EkhuhvpYpksO2Fi6stgzsowaVsf9QQiwHaH4+ET
-	 cHpI5PEexoyaDG4GV+1Pl+glVw0vuS1SEMX+z3CnIVqO1JfIMCdYFtjDZHX/W6xQrUYsp
-	 BV48sFqDks3+Y83rcX6K0HjuiLS0yupv4Q0U6e6/cK/G7ojgb0Vd9/BGP6f6dQyu6mC6S
-	 j1HArELAIbft1nOFN12hIK3vs68TwM5gxcIzeE1vlIXC64sntBuDAwATcdUWNSY/Sbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286672;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p4CgIpgzPIfWkIrS9n9aU0ZVTT7YGw2BqyZmjQ1hrzQ=;
-	b=LIHesjb1N1NVj+CLSAUP/i/a63kZFt4Jm0FElebIh4Q6YcVC/DyFKzjSSMh1kqL4Rr4c
-	 X87CNtf4jwLOk9P5D4BrczMrBC7M09+iDM4KuupvPRf5L9/OEqQmP+AfEUqlgtY4pRwiv
-	 GegXvbG5CTok90HMhVbW7ewu/xoSJeKKRig330MdOoqZ/dk5JFYaxuFMDphY3YYFi+nAO
-	 6z1LXMIoiJZsu3jp0zAYURvwQtADX89L1o0sWQLGX8BzwnaDwpxgFyD1khc0Scz9Eqk2u
-	 06cR/KRHwfFxMtRAjXCBNZB4x99WW6gyr+FoYEkc8aTQlevLW5fcQ0qh19j33TG4YAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbJDxO9y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12A3606A322;
-	Thu,  3 Dec 2026 08:31:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796287404;
+	b=oNJbzNzvbfQ4l4wbqnYWkTGRpuLlRcXlTwiDHrGL/hHST2C4vtdycgA90r9k33F11DE9
+	 hv+jZBB3L8w0q8zepTBYPckKNnVjQ09nT7HGySfHnVrLlaKISND5CPkdsUK7q3gqJjqBQ
+	 VLyYRcllEvsRa+qA2qQZT/6j52JqS2DZgDIlsU2u4zPsh8dFZY49bsdiW5LnYNvdPSsZb
+	 6o+j4pFGr6RiQ51HlXxWtu6AJr9Jt+1uD4hs2+nceZ5GJdzZc5QGM2kUoCZmZPnBTuyPQ
+	 9/it6nMnXn2rExzBdk+NfUZHah2mjfyzR6FgjrUKxq9aKlmLHD06v0JPwKcQ0Ff+ZRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287404;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
+	b=zLe8cGFTUdfeKgz/phkTL4eKehaBvAGUxhulmalHngi03q8MZjWtp6U863ub2QzwpP9q
+	 Mmy5362s3AymyNjx6XljmyRY88/mNK9PnxHM2eeDBSe2MAwvfbqc0fyG55nur8ezAqAc/
+	 bgwm2vS7HezY1lN8G67wdTqcNkXgefgQpy5EqvqGLgU0wZYGen1A7JdfBh4j391rePa68
+	 dm8/ylVjiJoH/0gqDL6X5UxqeN+X5pgKbciUtwEIhHgdmwujWmB47Cjjl7KLzItlZw13i
+	 Htv6vQP5bRYxEnNeHUxdZE7Yw6Ehb4URl0mnxyChKQttEqkl/WaG8cUtO3Rvp5LAUUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="V/EVB6Qg";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B633606A32C;
+	Thu,  3 Dec 2026 08:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B633606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbJDxO9y
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796286672;
-	b=M5THhS3JGTGmSfr4fyHoYEkcSPp1ueA+XoZXQAlaZYLiAHM+b9tTKo62DSZsgo65u9jx
-	 L1CXpIfjZmFA/mhwqmLpjeu2N7nZPgLYiHmZmif5D+NuSQiEZVUScfw//14YNzAgcfmAp
-	 jYjbV25nwrmojydwc4KiltyrViNGMcwbbUNo+NxeC7g8+EDk3FiWAqRXAPe/PS077uSBJ
-	 ejZh5QH7pA8w5YyOOytS95nUyoOy4GafUs3Z/UkkOW2m0eMV54zm52W1k6vTLy0+KaVnI
-	 ec+LiqLY44IPtA4lBN2pYqXjCf46H/rsEHoLFPdbj0ABnUJB8ZxsnGqfgZony/zf1gw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796286672;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p4CgIpgzPIfWkIrS9n9aU0ZVTT7YGw2BqyZmjQ1hrzQ=;
-	b=UHTbnEjtzoDCZXP4GaRVUhMZ9aNLOtEZT74adaTt4XzW6wx2yvcQYBMqT26bOd75NxJw
-	 +2udS+ZrrTk1eVUx10XOAxgz6pBeQowPRgw4D++p6Hqv80NgRICQo5jYcOipF1Aa8tZN6
-	 DrzVFFwwzl56AkRmwzvdXxqafwyIj/ZNiri/MG0IUYLf+2oGTlcaNk70Tuf4mlg9HuBsm
-	 eYgOOS08dVdoPdNF34n+N565tYc9BhxJTg6QaJtKX9urcvS1jAD136Aefy588sKGnDeZq
-	 wugRKYbR7oQQjCrpli9oQ3emUOD4Bh0AdEh8DfHW18Vfeo6eKcINAX3+QkpPI340DZA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DECA21F00896;
-	Thu,  3 Dec 2026 08:31:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286672;
-	bh=p4CgIpgzPIfWkIrS9n9aU0ZVTT7YGw2BqyZmjQ1hrzQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QbJDxO9ySwauPyZyT8Rd2bb3K4gkr9aITE+D+FrINfubFiH1vM1uU9TMyJdRGNqhN
-	 OwFGvGX3SS8WoH3twApaSRx81Zu8jlgIK/ysp3yAE3YMIJx7fbC4w7iBBpPYeEtsF5
-	 ijF0475NXLjgOmrvMJHKF3f2MeSdGNXaU32rncMJGviEH3uAlyP9/d+5NDN8p8GBHB
-	 Cv6ceqoW2ffDL85ETzsUUxVrv9KP7nK7O0ON3b5C6vV2gNiSHLkkw7PH8uh/NB4pTW
-	 IgMJRPZl1ndwHHRq00omcWrecsmjQOvyDQ8gGrvRLMRrVmfwtYaP2MS19X+ZF0+jjH
-	 b1GaG3F3dFHVw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6DD034F874;
-	Thu,  3 Dec 2026 08:31:11 +0000 (UTC)
-From: Junho Cha via B4 Relay <devnull+junho.cha.xcena.com@kernel.org>
-Date: Thu, 03 Dec 2026 17:31:09 +0900
-Subject: [PATCH v2] cxl/region: Reject freeing the HPA of a region with
- attached targets
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V/EVB6Qg
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.22])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6EB0120B7166;
+	Thu,  3 Dec 2026 00:43:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6EB0120B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796287402;
+	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=V/EVB6QgMs3OmxurG9h2C1nKQVyavIQRarby3Yk12i44BeiFfpQZeRaDyDMCnVybM
+	 xz8sbiUWIUSBbXPbC9p1VCNYo2SzpR4O/90/2vCmnI8gsm1cRW7h3atxkX/0ax93zT
+	 76i94zNe8hu3mCCUrT1lHlMpKmduKosH6Gg1tHKw=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: hch@lst.de,
+	david@kernel.org,
+	axboe@kernel.dk,
+	akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de,
+	logang@deltatee.com,
+	leon@kernel.org,
+	kbusch@kernel.org,
+	ssengar@linux.microsoft.com,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	stable@vger.kernel.org,
+	namjain@linux.microsoft.com
+Subject: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec extraction
+Date: Thu,  3 Dec 2026 08:43:15 +0000
+Message-ID: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -83,92 +72,167 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-junhomax-fix-cxl-region-free-hpa-targets-v2-1-a2d3f70ceed8@xcena.com>
-X-B4-Tracking: v=1; b=H4sIAMwoEWsC/52OQRLCIAxFr9JhbbTQasWV93BcpJgWHAUHsIPT6
- d2FegOXL8l/+TML5A0Fdqpm5mkywTibQWwqpjTakcDcMjNRiwPnooX722r3xASDSaDSAzyNOQO
- DJwL9QojoR4oB6mNzxA5bks2NZd3LU46sry7XH4d3fycVi79c9BgIeo9W6TLK8p2lFMtKmxCd/
- 6w1J14UfzSaOHCQQkiktu72cn9OiixulXuy67IsX0Eh8+kNAQAA
-X-Change-ID: 20261124-junhomax-fix-cxl-region-free-hpa-targets-0838a7a4e93d
-To: Dave Jiang <dave.jiang@intel.com>, linux-cxl@vger.kernel.org
-Cc: Ira Weiny <iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Jonathan Cameron <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, 
- linux-kernel@vger.kernel.org, Ben Cheatham <benjamin.cheatham@amd.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796286669; l=2357;
- i=junho.cha@xcena.com; s=20261113; h=from:subject:message-id;
- bh=HRUBGGftw62IazKssDJPleZHWprIGmgafQUjyUSc7iU=;
- b=Ej1OCYjcOzIHSj47XLU5r3kuO++XM6eS0b8JfbzaVijaCMsViT1wEkpGm7s/stj4eMdbLmP62
- hYAo4pt8T0JDrXZ9BvkhPKRxuXcWzm4bY8hTRGuccKwhUF4hhR7ka24
-X-Developer-Key: i=junho.cha@xcena.com; a=ed25519;
- pk=OkFm4PnuJSze1AVqDdvnpHO7nnDQIheH2qYwg2a6Dyc=
-X-Endpoint-Received: by B4 Relay for junho.cha@xcena.com/20261113 with
- auth_id=1507
-X-Original-From: Junho Cha <junho.cha@xcena.com>
-Reply-To: junho.cha@xcena.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Junho Cha <junho.cha@xcena.com>
+Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+in a single bio") made bio_add_page() reject pages from different
+dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+with compatible DMA mapping requirements.
 
-free_hpa() only refuses once the region is CXL_CONFIG_ACTIVE. With
-some targets attached, root can write 0 to size, which returns the
-region to CXL_CONFIG_IDLE and lets interleave_ways,
-interleave_granularity and size change while the attached endpoint
-decoders keep their old settings.
+Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+compatible zone device pages") allows these pages in separate bvecs.
+Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+prevents physically contiguous bvecs from different pgmaps from being
+merged into one segment.
 
-The region can then be committed with endpoint decoders that do not
-match it. If interleave_ways shrinks so that an attached target's
-position is out of range, attaching targets until nr_targets reaches
-the new interleave_ways can lead to a NULL dereference in
-cxl_region_setup_targets(). Deleting the region and later unbinding
-that target's memdev can lead to a use-after-free in
-__cxl_decoder_detach(). All three were reproduced with cxl_test.
+But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+without checking their DMA compatibility. Direct I/O uses this helper,
+so a non-atomic request submitted as a single bio transfers only the
+data before the pgmap boundary and returns fewer bytes than requested.
 
-Refuse to free the HPA while any target is attached, and drop the
-CXL_CONFIG_ACTIVE check, since a region reaches that state only once
-all of its targets are attached. libcxl never writes 0 to size, so
-cxl-cli is not affected.
+Fix this by moving zone_device_pages_compatible() from blk.h to
+memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+zone_device_pages_dma_compatible() to make its purpose clear.
 
-Fixes: 384e624bb211 ("cxl/region: Attach endpoint decoders")
+Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junho Cha <junho.cha@xcena.com>
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 ---
-Tested with cxl_test on cxl/next. Writing 0 to size after detaching all
-targets still works. Before commit b3a88225519c ("cxl/region: Consolidate
-cxl_decoder_kill_region() and cxl_region_detach()"), the use-after-free
-case only triggers a warning.
----
-Changes in v2:
-- Drop the CXL_CONFIG_ACTIVE check, which the new check makes dead code
-  (Alison).
-- Link to v1: https://patch.msgid.link/20261124-junhomax-fix-cxl-region-free-hpa-targets-v1-1-9229ae407595@xcena.com
----
- drivers/cxl/core/region.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes since v1:
+https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
+Address David and Christoph's comments:
+- Rename the helper to zone_device_pages_dma_compatible() and update
+  all callers.
+- Convert the comment to kernel-doc and explain DMA mapping compatibility.
+- Reword the subject and commit message around DMA compatibility, with
+  direct I/O as an example of the failure.
+Other changes:
+- Correct the kernel-doc: COHERENT pages can appear in bios and use the
+  normal DMA mapping path.
 
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 237172b33f55..8b5a69490c7a 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -772,7 +772,8 @@ static int free_hpa(struct cxl_region *cxlr)
- 	if (!p->res)
- 		return 0;
+ block/bio-integrity.c    |  2 +-
+ block/bio.c              |  2 +-
+ block/blk.h              | 19 -------------------
+ include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
+ lib/iov_iter.c           |  3 ++-
+ 5 files changed, 32 insertions(+), 22 deletions(-)
+
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index b23e2434d80c2..031967e623fc9 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -230,7 +230,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
+ 	if (bip->bip_vcnt > 0) {
+ 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
  
--	if (p->state >= CXL_CONFIG_ACTIVE)
-+	/* Attached targets hold the current geometry, detach them first */
-+	if (p->nr_targets)
- 		return -EBUSY;
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
+diff --git a/block/bio.c b/block/bio.c
+index f95b63c0604af..dcc83de3ab701 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -1057,7 +1057,7 @@ int bio_add_page(struct bio *bio, struct page *page,
+ 	if (bio->bi_vcnt > 0) {
+ 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
  
- 	cxlr->hpa_range = DEFINE_RANGE(0, -1);
-
----
-base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-change-id: 20261124-junhomax-fix-cxl-region-free-hpa-targets-0838a7a4e93d
-
-Best regards,
---  
-Junho Cha <junho.cha@xcena.com>
-
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_page(bv, page, len, offset)) {
+diff --git a/block/blk.h b/block/blk.h
+index 50abfd9328861..460c064f1d1b0 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+ 	return true;
+ }
+ 
+-/*
+- * Check if two pages from potentially different zone device pgmaps can
+- * coexist as separate bvec entries in the same bio.
+- *
+- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+- * state from the first segment and applies it to all subsequent segments, so
+- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+- *
+- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+- */
+-static inline bool zone_device_pages_compatible(const struct page *a,
+-						const struct page *b)
+-{
+-	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+-		return zone_device_pages_have_same_pgmap(a, b);
+-	return true;
+-}
+-
+ static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+ 		struct bio_vec *bprv, unsigned int offset)
+ {
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index c8a4979d4c780..ff2f7868081ae 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -202,6 +202,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+ 		folio_is_pci_p2pdma(page_folio(page));
+ }
+ 
++/**
++ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
++ * @a: First page
++ * @b: Second page
++ *
++ * Check whether two pages have compatible DMA mapping requirements.
++ * The block DMA iterator determines the P2PDMA mapping state from the
++ * first segment and reuses it for subsequent segments. If either page
++ * is P2PDMA, both must belong to the same pgmap.
++ *
++ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
++ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
++ * pages are not CPU-addressable and are not valid inputs to this helper.
++ *
++ * Pages from different pgmaps must still remain in separate physical
++ * segments.
++ *
++ * Return: %true if the pages have compatible DMA mapping requirements,
++ * otherwise %false.
++ */
++static inline bool zone_device_pages_dma_compatible(const struct page *a,
++						    const struct page *b)
++{
++	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
++		return zone_device_pages_have_same_pgmap(a, b);
++	return true;
++}
++
+ static inline bool folio_is_device_coherent(const struct folio *folio)
+ {
+ 	return folio_is_zone_device(folio) &&
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index 56c59a2b589d3..32b57f5747782 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -4,6 +4,7 @@
+ #include <linux/fault-inject-usercopy.h>
+ #include <linux/uio.h>
+ #include <linux/pagemap.h>
++#include <linux/memremap.h>
+ #include <linux/highmem.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+ 		unsigned int nr_to_add;
+ 
+ 		if (*nr_vecs > 0 &&
+-		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
++		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+ 				pages[i]))
+ 			break;
+ 
+-- 
+2.43.0
 
