@@ -1,56 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282220;
-	b=KL6zVPVHKvqu289MyQ/wcScKNOUh7euCm+hasnarJz4lf8H7Z7CHnlhzNt9TSW5Dlbp1
-	 b2pWqdjge5D0UM0SSsi9GfzzAJ4guGEjGGaoJhl4wPMN7BgW1nptrOnpJ09r4BiCGxx5U
-	 Mh2c3bGniGD05hsGb8EtJp6R4pjdTEVxoA+qDZa6MY/kbgw3umlbMmDChkaZZxAB8AOTs
-	 5v00PazYjDD84CRglOOWeqaWrwaD3vbc5WX6CO2SaHTAgZhGhhPogEWW+gly9mM4t83xY
-	 CoPZVgX/wwNV/uX7lj6CjfiVvUireuQmieB8cyl7y1iLRIgEEc4n8EDZjmKYxSGFX0Q==
+	t=1796284317;
+	b=tqJJLLVSI0DiVJ0pt7bxMdKFIL1MqWJIJbS+wKxlEAZ/F3vhSy63ulaUpMvpESlsY1lL
+	 9PQ7uSNczUQNB0SM5JG9FGn+T+TW2lap0sNUelYXNoLQwkV/L61c4yxrMuEeX0x2vSPtV
+	 7xSGr3CeHz+BNmePgQX/voc07jbIrX6Zm0/cxMJPVjySB23DwcD9fqkoqiEpHR5bKzpdG
+	 kFqK+DGY6DEFDCAHjyyhXVV3aBuJ7qcteN5OHzi4H74wzrALWU3oHF5vYxS+3Yljv4EeJ
+	 BExtyxoShvBdC4ZwtCKKFWkiuHHgIOM665DGgbXGwPnZb9DW/rp7KUoOLOUdrVlJYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282220;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UyD3Vs9SvlShj/3vgHI96PDc61P3ULPb5uDSlG5oUjU=;
-	b=YYRf3rrBwugoa7uvrKVbl8e0q0C9l/MRYY7j/Gs37ErZnXb5GIrrvo+79/3oxZyMqQ9V
-	 De1ZEqnp9BPs6XQ5wZf5oOABqC0bzdTdT/nxSH2qbBOOkGRMwCv+L42MZQ4IPvKwKcR1S
-	 ACZcxnyzYvNrXzjyhQ8PmMsY7N6+YTuZm9zE2ZhMk+H8xReJ7q3W7QHbkvW77Q2+vLDcz
-	 zkigyeuzz/CI+NzQ3HNV9pYLzc9ZmCA08QXEL/kizs2kevwN3BrSK4UH8kVKDStTZvVII
-	 ytBjp8jVQqBoPje3gEDIFezBn8XgodGvjn9/HXIXOD+Gu5uvDFdT0r2JxYYmmL9e/sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284317;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	b=5bIMy5gRa51ikwKrmf8kc3tptj1E+GtmjDUtLiGHlRt5cDgZJt+HogVMdDDZkAgZGPJZ
+	 6kAxlhxfep04uBdFc1aaAmvy4n0Jfm/Xx5v6XIHes1BQrUMz+CXqi4JOjPBFAeR4nPHlP
+	 7VXAkmYPz3FIrCRMsCUbhtqvoSs0SreMfQmJsjB8mFS5q1ubYqMD8mVmkfHgEdiF0wqQl
+	 pN+CCjdPoSyXD2G5PWF+vYjqR9o9YKrwf91tXBuMNpYOJg+EehdaGZmHAqFdfzM1HDMyu
+	 Axxm8xGLe9DCYxjhHH6HBavfmMwKVDCbJpTeFyHhfLowqtRn2NIjRtjCss7zQUAB1UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbFxLJo1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R5/laW4K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6449606A322
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 07:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B953606A322;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbFxLJo1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD6E1F00896;
-	Thu,  3 Dec 2026 07:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282220;
-	bh=UyD3Vs9SvlShj/3vgHI96PDc61P3ULPb5uDSlG5oUjU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RbFxLJo1EWdHInnP3IkuA64LUHtH2Ilk0PpZ5RJaSpIXCu5fNp/TVwYsONE7U1SMB
-	 GDrMBfQCeMCoBD+LgqpbgEuu+uBHiVpwcTY1CVin9IVZTtvoUr2W1kgIMQeLCm8zh2
-	 TkX09YtM0u59H2qnJUFv5mlvIAWnwmSqJcp9/u0p1j0YU9KLIKaEhDxl9Nf4SVdlst
-	 ylDSJeOCiCu0MNH6xOlhhaRa40+SBvl9YE2QhXWRM4FdLUSceBLSfECU/H3Zsq/sTs
-	 ShzQrQUjfkg8NiEp40O+luEvzQEH9+LGZ0rHDEQeS1ezGdV2TrDVYhYZm3cfKTuoxZ
-	 AjhT6JE1fQIbA==
-Message-ID: <sashiko-outbox-247273@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9] cxl/core: Create EINJ debugfs files when EINJ is
- initialized
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yongxin Yang" <yangyongxin@kylinos.cn>
-Cc: linux-cxl@vger.kernel.org
-In-Reply-To: <20261203065904.1554483-1-yangyongxin@kylinos.cn>
-References: <20261203065904.1554483-1-yangyongxin@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:16:59 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5/laW4K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACF51F000C1;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796284316;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R5/laW4KlTPFsnym+69XpD7HzgcMuwFrJnQCevaXs+u8o7eeDQYJQ1oB+Olm8w/iW
+	 VH0ADCoDBZpBA1xxlHMTUJncy49Fr+fUdG8yB4nLqoLm10VkqGXQghcXTI9ESYb74e
+	 3rC2MuC9vlwJogZTd9+9UFzWJXNHz/wHF2oaZUqo=
+Date: Thu, 3 Dec 2026 02:51:55 -0500
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
+	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, Himadri Chhaya-Shailesh <himadrics@protonmail.com>, 
+	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
+Message-ID: <20261203-eccentric-industrious-zebu-603cbc@toolbx>
+References: <20261202182648.2239421-1-arighi@nvidia.com>
+ <20261202182648.2239421-4-arighi@nvidia.com>
+ <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
+ <axESaU7dczuVf6Jt@gpd4>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -59,122 +70,60 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] cxl/core: missing root host lock in
-  cxl_einj_debugfs_create_dport_dirs()
-- [Low] ACPI: APEI: EINJ: undocumented constraints on
-  einj_cxl_register_ready_cb()
---
+On Thu, Dec 03, 2026 at 07:55:37AM +0100, Andrea Righi wrote:
+> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
+> ...
+> > Only half of the patches reached bpf list.
+> > In this shape is unreviewable.
+> 
+> I'm hitting this issue quite often recently with kernel.org addresses
+> that forward to Gmail. I checked the bounces and Gmail rejected your
+> copies of the cover letter, 2/5 and 5/5 after forwarding through
+> ast@kernel.org, reporting an SPF failure for kernel.org.
+> 
+> But it looks like all five patches and the cover letter reached the BPF
+> list:
+> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+> 
+> Konstantin, is there anything we can do on our side to avoid these
+> delivery failures?
 
-commit 63612c001bb6f8f3cf3912f918dc83156766933d
-Author: Yongxin Yang <yangyongxin@kylinos.cn>
+Unfortunately, no. Gmail is pretty awful these days.
 
-cxl/core: Create EINJ debugfs files when EINJ is initialized
+Take this particular case:
 
-This commit defers CXL EINJ debugfs file creation to a callback invoked
-once EINJ is initialized, and walks cxl_bus_type to create any dport
-debugfs directories that were skipped before EINJ came up.
+    Dec  2 18:27:25 ... postfix/smtp[207088]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a]:25, delay=0.44, delays=0.03/0/0.27/0.14, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 41be03b00d2f7-cde6ceca70csi69339089a12.1 - gsmtp (in reply to end of DATA command))
 
-Link: https://lore.kernel.org/all/20261104061256.1449275-1-yangyongxin@kyli=
-nos.cn/
+"This message exceeded its quota for sending messages" is just chef's kiss.
+Even when worded properly, it's just a completely arbitrary metric invented by
+Gmail to stop legitimate mail from getting delivered.
 
-> diff --git a/drivers/acpi/apei/einj-cxl.c b/drivers/acpi/apei/einj-cxl.c
-> index e70a416ec9256..93003fe4527e6 100644
-> --- a/drivers/acpi/apei/einj-cxl.c
-> +++ b/drivers/acpi/apei/einj-cxl.c
-[ ... ]
-> +static void (*einj_cxl_ready_cb)(void);
-> +
-> +/**
-> + * einj_cxl_register_ready_cb - run a callback once EINJ is initialized
-> + * @cb: callback to invoke, or NULL to cancel a pending registration
-> + *
-> + * cxl_core cannot tell at init time whether EINJ will come up.  If EINJ=
- is
-> + * already initialized, @cb runs immediately.
-> + */
-> +void einj_cxl_register_ready_cb(void (*cb)(void))
-> +{
-> +	if (cb && einj_cxl_is_initialized()) {
-> +		cb();
-> +		return;
-> +	}
-> +
-> +	einj_cxl_ready_cb =3D cb;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(einj_cxl_register_ready_cb, "CXL");
+    Dec  2 18:42:03 ... postfix/smtp[235252]: C0BE3455DF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, delay=0.32, delays=0.01/0.01/0.06/0.24, dsn=2.0.0, status=sent (250 2.0.0 OK  1796236923 d9443c01a7336-2f0472a7856si957428775ad.47 - gsmtp)
+    Dec  2 18:43:15 ... postfix/smtp[235251]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=7, delay=951, delays=950/0.42/0.15/0.16, dsn=5.7.27, status=bounced (host gmail-smtp-in.l.google.com[74.125.195.26] said: 550-5.7.27 Your email has been blocked because SPF authentication didn't pass 550-5.7.27 for this message. Gmail requires all bulk email senders to 550-5.7.27 authenticate Authentication results: 550-5.7.27  SPF [kernel.org] with ip: [172.234.252.31] = did not pass 550-5.7.27  550-5.7.27  To set up SPF for your sending domains, visit 550-5.7.27  https://support.google.com/a?p=setup-spf  550-5.7.27 To learn more about Gmail requirements for bulk senders, visit 550 5.7.27  https://support.google.com/a?p=sender-guidelines. d2e1a72fcca58-8c872c5153csi91938962b3a.70 - gsmtp (in reply to end of DATA command))
 
-[Severity: Low]
-Should the kernel-doc for einj_cxl_register_ready_cb() document its
-single-registrant and serialization constraints?
+This one is my favourite -- two back-to-back messages with one passing the SPF
+check and the other, from the exact same IP a minute later, failing the SPF
+check. I'm guessing because some lookup failed and Gmail doesn't believe in
+caching? And then immediately at that exact second:
 
-Because it is exported and updates an unlocked global pointer without
-checking whether one is already registered, a second caller would silently
-overwrite the existing callback, and callers rely on initcall and module
-dependency ordering to avoid racing with einj_cxl_notify_ready().
+    Dec  2 18:43:15 ... postfix/smtp[230805]: 450BA441EF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=2, delay=923, delays=922/0.69/0.16/0.1, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[74.125.195.26] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 d9443c01a7336-2f12cd525e6si301869005ad.31 - gsmtp (in reply to end of DATA command))
 
-[ ... ]
+SPF passes again! But only to trip on the same "too many messages with this
+message-id".
 
-> diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-> index 625e4aa427db0..4f6137651ca4c 100644
-> --- a/drivers/cxl/core/port.c
-> +++ b/drivers/cxl/core/port.c
-[ ... ]
-> +static int cxl_einj_debugfs_create_dport_dirs(struct device *dev, void *=
-data)
-> +{
-> +	struct cxl_dport *dport;
-> +	struct cxl_port *port;
-> +	unsigned long index;
-> +
-> +	if (!is_cxl_port(dev))
-> +		return 0;
-> +
-> +	port =3D to_cxl_port(dev);
-> +
-> +	guard(device)(dev);
-> +	xa_for_each(&port->dports, index, dport)
-> +		cxl_debugfs_create_dport_dir(dport);
-> +
-> +	return 0;
-> +}
+I wish everyone could stop using Gmail as it's rapidly approaching unusable
+for any serious work. Unfortunately, I can't make this happen, and there is
+also nothing I can do to stop Gmail from arbitrarily rejecting legitimate
+mail.
 
-[Severity: Medium]
-Can iterating port->dports under only device_lock(&port->dev) race with
-root-port dport teardown and cause a use-after-free on struct cxl_dport?
+My best recommendation is to switch to using korgalore for mail delivery if
+you must use Gmail.
 
-For a CXL root port, dport_to_host() hosts cxl_dport_remove() and
-free_dport() on port->uport_dev rather than &port->dev, and
-__devm_cxl_add_dport() drops &port->dev right after add_dport().  With
-driver_async_probe, cxl_acpi_probe() can run alongside einj_init():
+https://korgalore.docs.kernel.org/
 
-CPU0 (cxl_acpi_probe)             CPU1 (einj_init)
-device_lock(port->uport_dev)
-__devm_cxl_add_dport()
-  cond_cxl_root_lock(port)
-  add_dport(port, dport)
-  cond_cxl_root_unlock(port)
-                                  cxl_einj_debugfs_create_dport_dirs()
-                                    guard(device)(&port->dev)
-                                    xa_for_each(&port->dports, ..., dport)
-                                      cxl_debugfs_create_dport_dir(dport)
-probe fails -> devres unwind
-  cxl_dport_remove(dport)
-  free_dport(dport) -> kfree()
-                                        debugfs_create_file(..., dport, ...)
-                                          <-- use-after-free
-
-This dereferences a freed dport and can leave einj_inject pointing to freed
-memory.  Because __devm_cxl_add_dport() also creates the debugfs directory
-without &port->dev held, both threads can race past debugfs_lookup() and
-collide creating the same directory for a CXL 1.1 RCH dport.
-
-Acquiring guard(device)(port_to_host(port)) before guard(device)(dev), as
-find_or_add_dport() does, would serialize against root-port dport setup,
-debugfs creation, and devres teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203065904.1554=
-483-1-yangyongxin@kylinos.cn?part=3D1
+-K
