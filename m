@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286531;
-	b=arWq27BGfpIxR5Fxow9CoSgl07go27/mCgx4iPxaLcOXIg6v6SH7ggDNxL4mcFggYRw2
-	 BntVEPVtgUtYAEXlc09okwLnTSSDTHdZDtmrO/QJ+ITBuYdQwG025fS4xTxLEQAauSAHp
-	 GBIvYHc3wZ6Laj2p1ks3uvSAI4A0bHsrnU9JsykS5VB9+N/Pc0DMXMZkEIMg2WceT7Ike
-	 oqHxuLu/sPU0Swbys/AhjrcgLCXK6pNte8kGebLS9rbelYAiswSysHaM2+Cg6dv13enKI
-	 og14TF+6stk7vkzRpIhJEmJtri0qXF0wG+AlOeYBl2ORjYDaasoNIBgzRMYFybY072g==
+	t=1796286541;
+	b=kuZiftCvJhLLrSuKl5GYkMiGnPdFy8MypBxtuKa6KKoL0NQJnrVkvpOmGdFOX/XEKTuF
+	 RHWNyX98FHEp7kZ5AijPgY9MebRd8h6kYXhfyK5gL2Mzm9LX6kVhje8nkyhbM2j5oFf8h
+	 UHiFqS25u/J7O+sj/2h1zmK3BF3GA6h+03ijTZVIfFTmy9acDPakm5wJ199LRRFdnUz17
+	 K1LWk1kMmMVMvCcJInYSgLeuq9lQX7FABeVv38zGh0vPpzCYnvdRvyfV25O2CGqJ1p5BT
+	 C4dJ0mhJiEZSubWDZ3jQdtIvqYtvpD24YVoaWLkmLZOs1xa4wxY8tISYG+R2z2kRRHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-	b=qnwMG7YNMEeDnr/C6xJwuYRWJoemgOfw20JXf5fR8Al2e9a3vt2VK2KoQkzT3ii/C+M8
-	 MCaBgW9LfoE0eRRLUvSW80S60zvRBcE5nvMwr+hELfG2dlB3qSoNfDRhMWPtB9hoEjBxJ
-	 6yNPMREBOy0rPb6w1gpEKNTo6EVUQDKy2IoZuY3vTwCsAxZPkMh8P8etsn12CxHR5sash
-	 rNmIUKh93sDJ3TtkFVPbwI7wIUpXPmjLaqUFOgbdhhudfulTFqaADNLoTjEKuyRzaL9vV
-	 RJxfkx00C8FQG38Uf6fbTMUYQdZMifIte74NVavhyMioVoL2xHyTzDhJcLlcVDudgQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286541;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=06hKHSyiEFEL3I0vkRj4++B9SBKq+qn2MKARgCUxE/A=;
+	b=sZnDpvnRnMila/sYyZ9DwYcI6eL5iZgeAARSIuBIEh1N6M/sXiP+mPXV50jTFtj+cFxF
+	 vmT5EmDlAgeNmAt3bN2C+GtlvvxReXKDMHaHTga9u+wPIXYCPU2uqG5qPSA8Zr4faj6cH
+	 r96GhoIe/EkzaqbZVTzDMvGZU951kYuTVM30/KXnZptYiQTmW8UCdQjlgmyhC+pye7ru4
+	 32DK+y/lfGYV7AbXdx0zZEvAFbM1n3vubHDPo758+avzJbUA7WKLlB6+fBeMfEmrjQ+vN
+	 Ng9ru6Co8XvF8idFWgpWVXpm6spisCoMBn/UytvQ96V/JglaFiZOHa+pq0A8E8cjL9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPcIBVtE;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ORUOZlDz;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCF3606A32C
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 08:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCF3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56411606A332;
+	Thu,  3 Dec 2026 08:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56411606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPcIBVtE
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cddc597d062so8320724a12.3
-        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 00:28:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796286530; x=1796891330; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-        b=IPcIBVtEefMXz86jhJOUWFOQ5lntYWXK2v2eFeMqC+nFcdtCqJvcAdjLmc6H0hMhEy
-         uYGJQbaeb2NanR6KB6POvJWFkk15EdkW82TyjUoyk/oICmLgcITx4ZzDAkqL+s55DFJ6
-         sSxzxYrtYuXvNz+7YusDzExHCChouXIdMsdUImp4csQwRyw98tQfX3skpI95ucWH94Yg
-         oHhuQSVl+rJq7k5KgGKa6NUuvosl45sT9IiRcmuyGfogWEXPKy8v4xWvaclexbNVsNyO
-         cUxm04XVaFVr2ODDBXaYEJPdZcyzR2j5f+SIJgID8o/4pKHtc0RNP3a+rmvLPgyco2rs
-         DNYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796286530; x=1796891330;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5P5Lw55XCQ/Sr08xJ4A5iXrOsh4e69PWvuok+TALh0U=;
-        b=SbKWhNMpTEUT1HOR45qSZL/DQ9VHON2oaV0y4/yPiKWzY7fKNg9AAbA8L9UF5baSBK
-         RCK3gzhTJx0Y/bClor0eeGlt9eYfUnELA0Tm7VTIrEbzocauNMbRjt/FpOWINXfFzz2m
-         UeU7N40dzu+Op0SEcpVh5hE3SznCW2nnb8yuywPkgkvzEiEGM8NtDbZn/VKsve+iBKMX
-         NAWdLhUb++1OaRMASQTjxe3jiZdz5A/u+vDFgjA016b3/5ToYF/BiZEfAuoPyZsuea4u
-         tA3zdSpUcyYGMmOsr18OosvOojLlmUwwWUg8ntheKzg5cK6hX87Y5QiuwmLPR3b+5er1
-         etuQ==
-X-Gm-Message-State: APuU4Z+ZTF0jAQF23XZEuIpH/GzSTc3RJ1BgQvtfxfBU4t40Vf1IFpcD
-	XAhqDC1Kqs12nak8gNwXI6Jrht1WjA3d8fwgrERh2M+BNo7NUsm+rhT7iecucrkWSwvHUQ==
-X-Gm-Gg: AZFdTZdT1qxSskhNrnEZ+AXu8jv9w+gBZVwZN6F1pGi69YpR3anNej/J2Wb6ctkWkm+
-	dx+VPVCINLIzAY1BV2yTwxhmw9Zv6tyIJXsVzEy1kx8MbSPdDpnrC8Xk9QXnxV/seOzZQLcFlOs
-	L1aZTcuB+LWACMTkxmHgMPkPGE7r1GddjWDmqTo+lKod6WBfqiDo5BI3xMa/+n+H+J54sggiGPf
-	nes1BMB2r7qLtRFLCoQmts+mIJhPyCocwOX/JXJOKCtqt1sBr9EHCpcin7Z3afhtQxjwVKS1b6M
-	fYEvwjYwyAtlIFgk5nOkyP7qsBAbLpYHEexHO1vPV0hOCOUTzJnWkbuM9jVCEl8fQC7NrunnOAk
-	hxm1ETnJuw9P81mFqdp304E2SWqrNW5dH4fNUmqqUAq5EkWmtOfMdaIFoLbzt+c8gBhdV+iBwuO
-	SvAWRokELHw2+j3Jf65CLFuCv/2aqZ3sV5F9miRQ3U1fMoTHNkUexrgtg6Gh0+FyrtSlq3pYHlV
-	Zd4J7KdYApEaNq4du2SYTrRPi/INBwWYPo+go9mY07TiZwccwF2a2T0ApUX5xaggqkd8OBxEKw5
-	e/Ifi/iIQOrvlfJMJymDBI+sbf6y1mPqPw==
-X-Received: by 2002:a17:90b:5346:b0:3b3:ab74:74f7 with SMTP id 98e67ed59e1d1-3b41c955bc5mr44401281a91.39.1796286530262;
-        Thu, 03 Dec 2026 00:28:50 -0800 (PST)
-Received: from Yee-680G4.lan ([152.175.65.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c731e338sm3347495a91.0.2026.12.03.00.28.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:28:49 -0800 (PST)
-From: YeeLi <seven.yi.lee@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
-	yeeli <seven.yi.lee@gmail.com>
-Subject: [ndctl PATCH v2] cxl/filter: reject trailing characters in identifiers
-Date: Thu,  3 Dec 2026 16:28:37 +0800
-Message-Id: <20261203082837.238868-1-seven.yi.lee@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
-References: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ORUOZlDz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=06
+	hKHSyiEFEL3I0vkRj4++B9SBKq+qn2MKARgCUxE/A=; b=ORUOZlDzU62xjFgAdN
+	3BCunAbk/ndfqpVCYEyYJ0xirad3HR3HiKBEV2hslottX+5SJLw6j5BNG2FqJsiD
+	nmcOvI7OxnxkZ3KDFQx148NF0KYlHumSs1UYyKDg0pVTQ/qRTVqUf/bG51f+ORv4
+	w+yasW/9QB8XE9GmdiFQsMiGY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3P9YRKBFr0ok8LQ--.18330S2;
+	Thu, 03 Dec 2026 16:28:02 +0800 (CST)
+From: Yongxin Yang <yangyongxin@kylinos.cn>
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Len Brown <lenb@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Robert Richter <rrichter@amd.com>,
+	Ben Cheatham <benjamin.cheatham@amd.com>,
+	linux-cxl@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v10] cxl/core: Create EINJ debugfs files when EINJ is initialized
+Date: Thu,  3 Dec 2026 16:28:00 +0800
+Message-Id: <20261203082800.1661949-1-yangyongxin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -97,355 +77,332 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P9YRKBFr0ok8LQ--.18330S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3CF4UJF4DCFWfuF4UCF1DAwb_yoWkXF1xpa
+	yUA3s5A3y8Aay2kr13Ar9rXa4rKr4kWa4DCr98W34aka1DCrs8GF1kta4j9a4DWFW5Ja40
+	q3Z8tF1UCw4UAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5iSdUUUUU=
+Sender: yang_yongxin123@163.com
+X-CM-SenderInfo: 51dqwsp1rqw5tlqrjji6rwjhhfrp/xtbC-xQuy2sRKBRvrgAA3J
 
-From: yeeli <seven.yi.lee@gmail.com>
+einj_types under /sys/kernel/debug/cxl/ and the per-port einj_inject files
+are how ndctl learns that CXL protocol error injection is available, so
+they must exist where it works and stay absent where it does not.
 
-The CXL filter helpers parse identifiers with sscanf("%d") and
-prefixed variants such as "mem%d".  These conversions stop at the
-first non-digit, so "0abc" and "mem0abc" match object 0.
+With cxl_core built in, cxl_core_init() runs at subsys_initcall and
+einj_init() at device_initcall, so the is_initialized() check there
+always reads false and einj_types is never created.  Register
+cxl_einj_debugfs_setup() with einj_cxl_register_ready_cb(); EINJ invokes
+it from einj_cxl_notify_ready() once it is up, which creates einj_types
+and the dport directories skipped before that point.  The three helpers
+check einj_cxl_is_initialized() and return -ENODEV until then.
 
-The same issue affects PCI host identifiers: "0000:0d:00.0" is
-parsed as ID 0 before the host comparison, so it selects mem0 in
-addition to mem1.  The same extra match can affect disable-memdev
-when it is given a host identifier.  A port BDF can similarly match
-root0 and pull in its descendants in ancestry mode.
+The dport walk runs from an initcall and can overlap with a cxl_acpi probe
+that is still in flight.  Root-port dports are released by devres on the
+upstream port device rather than on the cxl_port device, so take the dport
+host lock as well as the port lock; otherwise the walk can dereference a
+dport that probe teardown is freeing.
 
-Make spaces and commas both list separators before tightening the
-match.  With "mem0, mem1", which_sep() previously chose space,
-leaving "mem0," and "mem1"; the old numeric conversion accepted the
-trailing comma.  Add cxl_list_sep() in cxl/filter.h and use it in
-cxl/filter.c and cxl/region.c, so mixed lists keep selecting both
-devices.
+Test on a host with an EINJ table.  With CONFIG_CXL_BUS=y and
+CONFIG_ACPI_APEI_EINJ=y (CONFIG_ACPI_APEI_EINJ_CXL defaults to y),
+einj_types and the dport directories are missing before the change and
+appear after it, and writing a type from einj_types to a port's
+einj_inject reaches the dport path.  With both set to m, cxl_core depends
+on einj, so einj comes up first and the files appear when cxl_core loads.
+On a host without an EINJ table neither file appears.
 
-Then require the whole token to be consumed by adding a trailing %c
-and checking that the conversion returns only the expected fields.
-The intended host-name match is unchanged.
-
-After the fix, cxl disable-memdev mem0abc reports "no memdev
-matches mem0abc" and leaves mem0 alone; the exit status remains 0.
-
-Tested on a system with mem0/mem1, region0/region1, port1/port2 and
-endpoint3/endpoint4:
-
-  - filters covered: memdev (0/1, mem0/mem1, host), bus (0/root0),
-    port (1/2, port1/port2), endpoint (3/4, endpoint3/4),
-    decoder (0.0, 3.0/4.0), region (0/1, region0/region1);
-  - comma-only, space-only and comma-plus-space lists select both
-    objects for memdev, port, endpoint, decoder and region;
-  - "0abc", "mem0abc", "region0abc", "0x0" and "0.0" select
-    nothing;
-  - decoder "0.0" still matches decoder0.0, "decoder0.0abc" does
-    not; "0abc" already failed to match;
-  - "0000:0d:00.0" selects mem1 only, not mem0 by ID 0;
-    "0000:0f:00.0" selects mem0 only.
-
-AI disclosure: the analysis, reproducer and initial fix were produced
-with an AI coding assistant (DeepSeek V4.1 Flash, OpenCode).  The
-submitter reviewed and verified the change and added the sign-off.
-
-Signed-off-by: yeeli <seven.yi.lee@gmail.com>
+Link: https://lore.kernel.org/all/20261104061256.1449275-1-yangyongxin@kylinos.cn/
+Fixes: 8039804cfa73 ("cxl/core: Add CXL EINJ debugfs files")
+Signed-off-by: Yongxin Yang <yangyongxin@kylinos.cn>
 ---
 
-Changes in v2:
-- Preserve mixed comma/space list separators with cxl_list_sep() in
-  cxl/filter.h, used by both cxl/filter.c and cxl/region.c; the
-  generic util which_sep() is left unchanged.
-- Update the commit log with the positional disable-memdev syntax,
-  host identifier impact and the expanded test matrix.
-- Add a before/after comparison against the pre-fix binary:
+Changes in v10:
+- Take the dport host lock while walking port->dports, so the walk cannot
+  race with root-port dport teardown (reported by Sashiko AI review).
+- Document that einj_cxl_register_ready_cb() takes a single registrant and
+  relies on initcall ordering.
 
-    selector                  before        after
-    0abc                      mem0          none
-    mem0abc                   mem0          none
-    0000:0d:00.0              mem0, mem1    mem1
-    "mem0, mem1"              mem0, mem1    mem0, mem1
-    decoder3.0abc             decoder3.0    none
-    "decoder3.0, decoder4.0"  both          both
+Changes in v9:
+- Add the v7 -> v8 changelog that was missing from the v8 posting.
+  No code changes.
 
-  The mixed region, port and endpoint lists selected both objects
-  before and after.
+Changes in v8:
+- Go back to einj_cxl_is_initialized() as the creation condition and drop
+  the IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) test from v7. The files must
+  exist where injection works and stay absent where it does not.
+- Move the creation out of cxl_core_init() (subsys_initcall, always runs
+  before einj_init()) into a new einj_cxl_register_ready_cb() callback run
+  from einj_cxl_notify_ready(). This makes einj_types appear in the
+  built-in case.
+- From the same callback, walk cxl_bus_type to create the dport
+  directories skipped before EINJ came up, skipping any that already
+  exist (debugfs_lookup()).
+- Move the einj_cxl_is_initialized() check into all three helpers and drop
+  the duplicate check in cxl_einj_inject().
+- Add einj_cxl_register_ready_cb() in include/cxl/einj.h and
+  einj_cxl_notify_ready() in apei-internal.h with a !CONFIG stub;
+  cxl_core_exit() cancels the registration.
+- Move the static cxl_debugfs definition above its first user.
+---
+ drivers/acpi/apei/apei-internal.h |  7 +++
+ drivers/acpi/apei/einj-core.c     |  4 +-
+ drivers/acpi/apei/einj-cxl.c      | 42 ++++++++++++++++++
+ drivers/cxl/core/port.c           | 71 ++++++++++++++++++++++++++++---
+ include/cxl/einj.h                |  3 ++
+ 5 files changed, 120 insertions(+), 7 deletions(-)
 
-The mixed-list verification uses cxl list.  Without the separator
-change, the stricter parser would leave "mem0," unmatched; because
-"mem1" still matched, disable-memdev would silently operate on mem1
-only.  With both separators handled, both memdevs are selected.
-
-Trailing-character checks per filter: memdev 0abc/mem0abc, bus
-0abc/root0abc, port 1abc/port1abc, endpoint 3abc/endpoint3abc,
-decoder decoder0.0abc, region region0abc.
- cxl/filter.c | 75 +++++++++++++++++++++++++---------------------------
- cxl/filter.h |  5 ++++
- cxl/region.c | 10 +++----
- 3 files changed, 46 insertions(+), 44 deletions(-)
-
-diff --git a/cxl/filter.c b/cxl/filter.c
-index 5d634d3..31932ea 100644
---- a/cxl/filter.c
-+++ b/cxl/filter.c
-@@ -12,15 +12,6 @@
- #include "filter.h"
- #include "json.h"
+diff --git a/drivers/acpi/apei/apei-internal.h b/drivers/acpi/apei/apei-internal.h
+index 77c10a7a7a9f..5fb28cb4c7aa 100644
+--- a/drivers/acpi/apei/apei-internal.h
++++ b/drivers/acpi/apei/apei-internal.h
+@@ -137,6 +137,13 @@ int einj_error_inject(u32 type, u32 flags, u64 param1, u64 param2, u64 param3,
+ int einj_cxl_rch_error_inject(u32 type, u32 flags, u64 param1, u64 param2,
+ 			      u64 param3, u64 param4);
+ bool einj_is_cxl_error_type(u64 type);
++
++/* Notified from einj_init() once the CXL side may set up its debugfs */
++#if IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL)
++void einj_cxl_notify_ready(void);
++#else
++static inline void einj_cxl_notify_ready(void) { }
++#endif
+ int einj_validate_error_type(u64 type);
  
--static const char *which_sep(const char *filter)
--{
--	if (strchr(filter, ' '))
--		return " ";
--	if (strchr(filter, ','))
--		return ",";
--	return " ";
--}
--
- bool cxl_filter_has(const char *__filter, const char *needle)
+ #ifndef ACPI_EINJ_CXL_CACHE_CORRECTABLE
+diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
+index 1f3fa2278584..a3e7185f1e5a 100644
+--- a/drivers/acpi/apei/einj-core.c
++++ b/drivers/acpi/apei/einj-core.c
+@@ -1187,8 +1187,10 @@ static int __init einj_init(void)
+ 
+ 	einj_dev = faux_device_create("acpi-einj", NULL, &einj_device_ops);
+ 
+-	if (einj_dev)
++	if (einj_dev) {
+ 		einj_initialized = true;
++		einj_cxl_notify_ready();
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/acpi/apei/einj-cxl.c b/drivers/acpi/apei/einj-cxl.c
+index e70a416ec925..154004ef2740 100644
+--- a/drivers/acpi/apei/einj-cxl.c
++++ b/drivers/acpi/apei/einj-cxl.c
+@@ -30,6 +30,9 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v)
+ 	int cxl_err, rc;
+ 	u32 available_error_type = 0;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	rc = einj_get_available_error_type(&available_error_type, ACPI_EINJ_GET_ERROR_TYPE);
+ 	if (rc)
+ 		return rc;
+@@ -72,6 +75,9 @@ int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
  {
- 	char *filter, *save;
-@@ -36,8 +27,8 @@ bool cxl_filter_has(const char *__filter, const char *needle)
- 	if (!filter)
- 		return false;
+ 	int rc;
  
--	for (arg = strtok_r(filter, which_sep(__filter), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__filter), &save))
-+	for (arg = strtok_r(filter, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save))
- 		if (strstr(arg, needle))
- 			break;
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -90,6 +96,9 @@ int einj_cxl_inject_error(struct pci_dev *dport, u64 type)
+ 	u64 param4 = 0;
+ 	int rc;
  
-@@ -53,6 +44,7 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
- 	char *ident, *save;
- 	const char *arg;
- 	int endpoint_id;
-+	char c;
- 
- 	if (!__ident)
- 		return endpoint;
-@@ -61,13 +53,13 @@ struct cxl_endpoint *util_cxl_endpoint_filter(struct cxl_endpoint *endpoint,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
--		if ((sscanf(arg, "%d", &endpoint_id) == 1 ||
--		     sscanf(arg, "endpoint%d", &endpoint_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &endpoint_id, &c) == 1 ||
-+		     sscanf(arg, "endpoint%d%c", &endpoint_id, &c) == 1) &&
- 		    cxl_endpoint_get_id(endpoint) == endpoint_id)
- 			break;
- 
-@@ -90,6 +82,7 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 	char *ident, *save;
- 	const char *arg;
- 	int port_id;
-+	char c;
- 
- 	if (!__ident)
- 		return port;
-@@ -98,8 +91,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
-@@ -112,8 +105,8 @@ static struct cxl_port *__util_cxl_port_filter(struct cxl_port *port,
- 		if (strcmp(arg, "endpoint") == 0 && cxl_port_is_endpoint(port))
- 			break;
- 
--		if ((sscanf(arg, "%d", &port_id) == 1 ||
--		     sscanf(arg, "port%d", &port_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &port_id, &c) == 1 ||
-+		     sscanf(arg, "port%d%c", &port_id, &c) == 1) &&
- 		    cxl_port_get_id(port) == port_id)
- 			break;
- 
-@@ -185,8 +178,8 @@ struct cxl_dport *util_cxl_dport_filter(struct cxl_dport *dport,
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, cxl_dport_get_devname(dport)) == 0)
- 			break;
- 	}
-@@ -213,6 +206,7 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
- 	char *ident, *save;
- 	const char *arg;
- 	int bus_id;
-+	char c;
- 
- 	if (!__ident)
- 		return bus;
-@@ -221,13 +215,13 @@ struct cxl_bus *util_cxl_bus_filter(struct cxl_bus *bus, const char *__ident)
- 	if (!ident)
- 		return NULL;
- 
--	for (arg = strtok_r(ident, which_sep(__ident), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (arg = strtok_r(ident, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(arg, "all") == 0)
- 			break;
- 
--		if ((sscanf(arg, "%d", &bus_id) == 1 ||
--		     sscanf(arg, "root%d", &bus_id) == 1) &&
-+		if ((sscanf(arg, "%d%c", &bus_id, &c) == 1 ||
-+		     sscanf(arg, "root%d%c", &bus_id, &c) == 1) &&
- 		    cxl_bus_get_id(bus) == bus_id)
- 			break;
- 
-@@ -312,8 +306,8 @@ util_cxl_memdev_serial_filter(struct cxl_memdev *memdev, const char *__serials)
- 	if (!serials)
- 		return NULL;
- 
--	for (arg = strtok_r(serials, which_sep(__serials), &save); arg;
--	     arg = strtok_r(NULL, which_sep(__serials), &save)) {
-+	for (arg = strtok_r(serials, cxl_list_sep(), &save); arg;
-+	     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		serial = strtoull(arg, &end, 0);
- 		if (!arg[0] || end[0] != 0)
- 			continue;
-@@ -334,6 +328,7 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
- 	char *ident, *save;
- 	const char *name;
- 	int memdev_id;
-+	char c;
- 
- 	if (!__ident)
- 		return util_cxl_memdev_serial_filter(memdev, serials);
-@@ -342,13 +337,13 @@ struct cxl_memdev *util_cxl_memdev_filter(struct cxl_memdev *memdev,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
--		if ((sscanf(name, "%d", &memdev_id) == 1 ||
--		     sscanf(name, "mem%d", &memdev_id) == 1) &&
-+		if ((sscanf(name, "%d%c", &memdev_id, &c) == 1 ||
-+		     sscanf(name, "mem%d%c", &memdev_id, &c) == 1) &&
- 		    cxl_memdev_get_id(memdev) == memdev_id)
- 			break;
- 
-@@ -432,6 +427,7 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 	int pid, did;
- 	char *ident, *save;
- 	const char *name;
-+	char c;
- 
- 	if (!__ident)
- 		return decoder;
-@@ -440,8 +436,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
-@@ -452,8 +448,8 @@ struct cxl_decoder *util_cxl_decoder_filter(struct cxl_decoder *decoder,
- 		if (strcmp(name, "endpoint") == 0 && cxl_port_is_endpoint(port))
- 			break;
- 
--		if ((sscanf(name, "%d.%d", &pid, &did) == 2 ||
--		     sscanf(name, "decoder%d.%d", &pid, &did) == 2) &&
-+		if ((sscanf(name, "%d.%d%c", &pid, &did, &c) == 2 ||
-+		     sscanf(name, "decoder%d.%d%c", &pid, &did, &c) == 2) &&
- 		    cxl_port_get_id(port) == pid &&
- 		    cxl_decoder_get_id(decoder) == did)
- 			break;
-@@ -668,6 +664,7 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
- 	char *ident, *save;
- 	const char *name;
- 	int id;
-+	char c;
- 
- 	if (!__ident)
- 		return region;
-@@ -676,13 +673,13 @@ struct cxl_region *util_cxl_region_filter(struct cxl_region *region,
- 	if (!ident)
- 		return NULL;
- 
--	for (name = strtok_r(ident, which_sep(__ident), &save); name;
--	     name = strtok_r(NULL, which_sep(__ident), &save)) {
-+	for (name = strtok_r(ident, cxl_list_sep(), &save); name;
-+	     name = strtok_r(NULL, cxl_list_sep(), &save)) {
- 		if (strcmp(name, "all") == 0)
- 			break;
- 
--		if ((sscanf(name, "%d", &id) == 1 ||
--		     sscanf(name, "region%d", &id) == 1) &&
-+		if ((sscanf(name, "%d%c", &id, &c) == 1 ||
-+		     sscanf(name, "region%d%c", &id, &c) == 1) &&
- 		    cxl_region_get_id(region) == id)
- 			break;
- 
-diff --git a/cxl/filter.h b/cxl/filter.h
-index 70463c4..54cd6b6 100644
---- a/cxl/filter.h
-+++ b/cxl/filter.h
-@@ -7,6 +7,11 @@
- #include <util/log.h>
- #include <util/json.h>
- 
-+static inline const char *cxl_list_sep(void)
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -111,3 +120,36 @@ bool einj_cxl_is_initialized(void)
+ 	return einj_initialized;
+ }
+ EXPORT_SYMBOL_NS_GPL(einj_cxl_is_initialized, "CXL");
++
++static void (*einj_cxl_ready_cb)(void);
++
++/**
++ * einj_cxl_register_ready_cb - run a callback once EINJ is initialized
++ * @cb: callback to invoke, or NULL to cancel a pending registration
++ *
++ * cxl_core cannot tell at init time whether EINJ will come up.  If EINJ is
++ * already initialized, @cb runs immediately.
++ *
++ * Only one callback is supported: a later registration replaces the earlier
++ * one, and callers serialize with einj_cxl_notify_ready() through initcall
++ * ordering or the module dependency between cxl_core and einj.
++ */
++void einj_cxl_register_ready_cb(void (*cb)(void))
 +{
-+	return " ,";
++	if (cb && einj_cxl_is_initialized()) {
++		cb();
++		return;
++	}
++
++	einj_cxl_ready_cb = cb;
++}
++EXPORT_SYMBOL_NS_GPL(einj_cxl_register_ready_cb, "CXL");
++
++void einj_cxl_notify_ready(void)
++{
++	void (*cb)(void) = einj_cxl_ready_cb;
++
++	einj_cxl_ready_cb = NULL;
++	if (cb)
++		cb();
++}
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index 625e4aa427db..bfb65181b2c9 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -802,6 +802,8 @@ static int cxl_dport_setup_regs(struct device *host, struct cxl_dport *dport,
+ 
+ DEFINE_SHOW_ATTRIBUTE(einj_cxl_available_error_type);
+ 
++static struct dentry *cxl_debugfs;
++
+ static int cxl_einj_inject(void *data, u64 type)
+ {
+ 	struct cxl_dport *dport = data;
+@@ -822,6 +824,17 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 	if (!einj_cxl_is_initialized())
+ 		return;
+ 
++	/*
++	 * Skip dports that already got a directory when they came up.  The
++	 * lookup returns an ERR_PTR when CONFIG_DEBUG_FS is off, so it must
++	 * not be handed to dput() unchecked.
++	 */
++	dir = debugfs_lookup(dev_name(dport->dport_dev), cxl_debugfs);
++	if (!IS_ERR_OR_NULL(dir)) {
++		dput(dir);
++		return;
++	}
++
+ 	/*
+ 	 * Protocol error injection is only available for CXL 2.0+ root ports
+ 	 * and CXL 1.1 downstream ports
+@@ -836,6 +849,55 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 			    &cxl_einj_inject_fops);
+ }
+ 
++static struct dentry *einj_types_dentry;
++
++/*
++ * einj_types cannot be created from cxl_core_init(): EINJ is not up yet at
++ * that point, so create it once EINJ reports it is initialized.
++ */
++static void cxl_einj_debugfs_add_types(void)
++{
++	if (einj_types_dentry)
++		return;
++
++	if (!einj_cxl_is_initialized())
++		return;
++
++	einj_types_dentry = debugfs_create_file("einj_types", 0400, cxl_debugfs,
++						NULL,
++						&einj_cxl_available_error_type_fops);
 +}
 +
- struct cxl_filter_params {
- 	const char *memdev_filter;
- 	const char *serial_filter;
-diff --git a/cxl/region.c b/cxl/region.c
-index 85d4d9b..03d996f 100644
---- a/cxl/region.c
-+++ b/cxl/region.c
-@@ -140,8 +140,8 @@ static const char *to_csv(int *count, const char **strings)
- 		if (!list)
- 			return NULL;
++static int cxl_einj_debugfs_create_dport_dirs(struct device *dev, void *data)
++{
++	struct cxl_dport *dport;
++	struct cxl_port *port;
++	unsigned long index;
++
++	if (!is_cxl_port(dev))
++		return 0;
++
++	port = to_cxl_port(dev);
++
++	guard(device)(port_to_host(port));
++	guard(device)(dev);
++	xa_for_each(&port->dports, index, dport)
++		cxl_debugfs_create_dport_dir(dport);
++
++	return 0;
++}
++
++/*
++ * Called from einj_cxl_notify_ready(), or directly from
++ * einj_cxl_register_ready_cb() when EINJ is already up.
++ */
++static void cxl_einj_debugfs_setup(void)
++{
++	cxl_einj_debugfs_add_types();
++	bus_for_each_dev(&cxl_bus_type, NULL, NULL,
++			 cxl_einj_debugfs_create_dport_dirs);
++}
++
+ static int cxl_port_add(struct cxl_port *port,
+ 			resource_size_t component_reg_phys,
+ 			struct cxl_dport *parent_dport)
+@@ -2501,8 +2563,6 @@ const struct bus_type cxl_bus_type = {
+ };
+ EXPORT_SYMBOL_NS_GPL(cxl_bus_type, "CXL");
  
--		for (arg = strtok_r(list, which_sep(list), &save); arg;
--		     arg = strtok_r(NULL, which_sep(list), &save)) {
-+		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
-+		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 			len += strlen(arg);
- 			new_count++;
- 		}
-@@ -161,8 +161,8 @@ static const char *to_csv(int *count, const char **strings)
- 			return NULL;
- 		}
- 
--		for (arg = strtok_r(list, which_sep(list), &save); arg;
--		     arg = strtok_r(NULL, which_sep(list), &save)) {
-+		for (arg = strtok_r(list, cxl_list_sep(), &save); arg;
-+		     arg = strtok_r(NULL, cxl_list_sep(), &save)) {
- 			cursor += snprintf(csv + cursor, len - cursor, "%s%s",
- 					   arg, i + 1 < new_count ? "," : "");
- 			if (cursor >= len) {
-@@ -184,7 +184,7 @@ static struct sort_context {
- static int memdev_filter_pos(struct json_object *jobj, const char *_csv)
+-static struct dentry *cxl_debugfs;
+-
+ struct dentry *cxl_debugfs_create_dir(const char *dir)
  {
- 	struct cxl_memdev *memdev = json_object_get_userdata(jobj);
--	const char *sep = which_sep(_csv);
-+	const char *sep = cxl_list_sep();
- 	char *csv, *save;
- 	const char *arg;
- 	int pos;
+ 	return debugfs_create_dir(dir, cxl_debugfs);
+@@ -2515,10 +2575,6 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_debugfs = debugfs_create_dir("cxl", NULL);
+ 
+-	if (einj_cxl_is_initialized())
+-		debugfs_create_file("einj_types", 0400, cxl_debugfs, NULL,
+-				    &einj_cxl_available_error_type_fops);
+-
+ 	cxl_mbox_init();
+ 
+ 	rc = cxl_memdev_init();
+@@ -2541,6 +2597,8 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_ras_init();
+ 
++	einj_cxl_register_ready_cb(cxl_einj_debugfs_setup);
++
+ 	return 0;
+ 
+ err_region:
+@@ -2554,6 +2612,7 @@ static __init int cxl_core_init(void)
+ 
+ static void cxl_core_exit(void)
+ {
++	einj_cxl_register_ready_cb(NULL);
+ 	cxl_ras_exit();
+ 	cxl_region_exit();
+ 	bus_unregister(&cxl_bus_type);
+diff --git a/include/cxl/einj.h b/include/cxl/einj.h
+index 624ff6ff41f9..af2af62c8eaa 100644
+--- a/include/cxl/einj.h
++++ b/include/cxl/einj.h
+@@ -21,6 +21,7 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v);
+ int einj_cxl_inject_error(struct pci_dev *dport_dev, u64 type);
+ int einj_cxl_inject_rch_error(u64 rcrb, u64 type);
+ bool einj_cxl_is_initialized(void);
++void einj_cxl_register_ready_cb(void (*cb)(void));
+ #else /* !IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) */
+ static inline int einj_cxl_available_error_type_show(struct seq_file *m,
+ 						     void *v)
+@@ -39,6 +40,8 @@ static inline int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
+ }
+ 
+ static inline bool einj_cxl_is_initialized(void) { return false; }
++
++static inline void einj_cxl_register_ready_cb(void (*cb)(void)) { }
+ #endif /* CONFIG_ACPI_APEI_EINJ_CXL */
+ 
+ #endif /* EINJ_CXL_H */
+
+base-commit: bc35965f6940a9bf834d54187b6088b8eb09206d
 -- 
-2.34.1
+2.25.1
 
