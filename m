@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259717;
-	b=fKoqrVm13/WMo+P1rKsWcBmoCKC/1Xz2uNulLcY6DIbGv5tVRBzUd0d/9cvYtB9nh7YR
-	 aDLytY9WXG8eaqsT+MpEDeyCHslRtEUsKXHbIWrYS2Fsw50w0TZeJeXmx/k7rcPgagkIS
-	 +MbQNpldGnfHRoNRu4fCHln9eQ78N2S0ooiCuVrMROyIOdoBJys6crLnPc4gb8kA9DVzq
-	 onGwB+0AxICvAbhadUOp9FQ/jRRCgG4Mn9MIqScEd/P+Gl1Yq1rWwXFhhKgDZt41+vhDu
-	 0pDr5QQqab2JwvmhviRhTkgwvku2quXMZrlDMlmxVkwguMSRlh1NIH16PBZ31RHGoVA==
+	t=1796259868;
+	b=eccw7P7HhePvzvjU0BeyqagZ+6JSHUZmcUSwyKQRIkEalX7zL0onhydihLxLtxPRNhUM
+	 gqBCx2uMhJPueDIQmHxkX69xj6Ombb/qeQfD1YQOQyTcFhPRnSbUiHxdoNkccUEig7Ad8
+	 dwzjC+0IyUf0ODb9j+E7mTrc25bK96Aa9cmaZq4JVZbO/49/eewx4DjVGryCmBmCEx8ue
+	 ktdLniIMDqENV+mqT+1kqbxPx2CVrlYb4P/WC7KAkt+W3VsoPy+ohM3BxVoy/OEiXQiEM
+	 r43be2edTC7y0WslhK6Uy9u+j8euU/1WgE6eDRxxJwU7bknc5pz+AaFPvzx4FKrtwLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259868;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nvd4uG0lDcyEfLjM0kk945k91lIRSMDiALt2y/Gwuok=;
-	b=OUDa86+tNT1hWTvvch+Gs5Gnk9/uNYf30c95G7VdX6yaxQCjLnPq2WtUdmp9cc+bcv0P
-	 IXML0OwPsApRR6gGTXifxqGwDj3DwtHhqigJEkRG2FnH3pa8jgUTTj4oDQ66fOgnOJ4n5
-	 mCHQ336kDaTV/DXilUT0m7jaz7oUH6qEKX5uJsjz03jB94qLzwlbnIRn2pk+g9QARpOIA
-	 upl8Plivzjg6B17OA6rLlI31/c9G5sqx0yKgF34lK6Bg7tMhj0+eHUo42IBLu1DJwxVu2
-	 QIkV25SLQcLRdOAOUziGzbg+O3v4EO3YtrDrSNq2/aV+GQPCbwupx/HqAmhSORHFQjA==
+	bh=1kkfQ7Z7prSn7G+zmFFW7mkaZGOuVkXX51LnpkfYoM8=;
+	b=kzDMu0c37W7ts8Sg+jd/xsBmgF8A35MnAe5JUEOkYQSxjHQgwRJo7mI0mTCANm3YKQcx
+	 Q0umy6jIw1HAqaF/eBrqeMkvLB+RpKDpDDyl9O/eQSh/pg7tO/r6lRXPw198TY6sRK5Yn
+	 xD5Qdmu95O4ZXMZAZtVw0SZN5ye3Q3w3u1RvbrYGEF+a76H8GeGb7Z+JJ58VbWG0fsmeb
+	 ejj/lf0BdxIKWUlo08OgrYJGyBwHd6tNGB2lQ+IHlzv3bH4EQnHsBSslv3M+AlmoEG+S4
+	 KAqPq32/yiafWaC3A3JMiuT+F5fLrgzqbAr0PBuZ5iFnQknro4PM8LJeLFhOG73vyfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5uMfuLv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLtEibEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E833606A322
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 01:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB7B606A334
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 01:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5uMfuLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CD01F000C1;
-	Thu,  3 Dec 2026 01:01:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLtEibEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C541F00893;
+	Thu,  3 Dec 2026 01:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796259717;
-	bh=nvd4uG0lDcyEfLjM0kk945k91lIRSMDiALt2y/Gwuok=;
+	s=k20260515; t=1796259867;
+	bh=1kkfQ7Z7prSn7G+zmFFW7mkaZGOuVkXX51LnpkfYoM8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Z5uMfuLvaYRJX+v+S09UUupOQRVocq9tlIpNC4q7eqUqxfVELML78T9+vDc/tRe+v
-	 titlVn31JNATK3rOFu+1qvlFUH/PMHA5kFz65qYi9jeDzAQHdjSBwRigHcKhyRs0OS
-	 Zx0ZgVL2W28n3It+XBMiEE/Zs73XEaAFs1kmGws3qr4WKp3/eOlNVbqKbu0JxQoE7y
-	 j6IZvk0UiHHnIBokKO3aTwvEp+/4LhAyMV3tu0EIIA4FSKD8NnuEIJWKRa6kLEm+zV
-	 Gnpi1kjH5v8Xu4/x/SQyXKmg2Sf7KDCNEBPKJfkLlkVpoPFHhwqHTFYzc6ah/7GJDQ
-	 gQrikuwH0NyZQ==
-Date: Thu, 3 Dec 2026 01:01:51 +0000
+	b=HLtEibEp6cAa93QQWPgfYb+DEXQF6N40TN7iPYBs3UZqlEhoX1NmvXFduQcO2ez4Q
+	 QNIoQVIsGkHjJ32jmf+1qkVr6xN5LWu6MvcZOYGR93XFz+V7CNCujTr/O5jpIWNnA5
+	 wGp0iOjP8kg4O6lVS+gs99bhFDVz3JWX6MuvXKuCdWNIkN34f3BEV0Cgouh2olX0uW
+	 n96bHP2msUiAuTehLuHyCSHn5RwvUdjmdabpvs9So81mJdCOXHE0QLAnaj2Je/1rST
+	 Del6IfoG1uuF+rqKT1KPVU5SJVoBQBOz0wtXUrQVD9vwUh+uxEeg0KEUOtdXoJMeJC
+	 IaHePKWjbHg9g==
+Date: Thu, 3 Dec 2026 01:04:21 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Anisa Su <anisa.su887@gmail.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>, mst@redhat.com,
- junjie.cao@linux.dev, qemu-devel@nongnu.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH 4/4] hw/cxl: Fix out of bounds read of the CEL in Get
- Log
-Message-ID: <20261203010151.5ff94d0a@jic23-hlaptop>
-In-Reply-To: <axCRgxV6Mc1Zuxop@cxlqual>
-References: <20261130154517.3480390-1-dave@stgolabs.net>
-	<20261130154517.3480390-5-dave@stgolabs.net>
-	<axCRgxV6Mc1Zuxop@cxlqual>
+To: Oscar Alejandro =?UTF-8?B?U8OhbmNoZXo=?= Lucero <aleszlucero@gmail.com>
+Cc: qemu-devel@nongnu.org, Junjie Cao <junjie.cao@linux.dev>, Anisa Su
+ <anisa.su@samsung.com>, linux-cxl@vger.kernel.org, Bin Meng
+ <bmeng.cn@gmail.com>, mst@redhat.com
+Subject: Re: [PATCH v2] hw/cxl/switch-mailbox-cci: Convert to Resettable
+ interface
+Message-ID: <20261203010421.1db2d313@jic23-hlaptop>
+In-Reply-To: <20261202-cxl-resettable-v2-1-18362e101f79@gmail.com>
+References: <20261202-cxl-resettable-v2-1-18362e101f79@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -62,99 +61,123 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 3 Dec 2026 06:45:39 +0900
-Anisa Su <anisa.su887@gmail.com> wrote:
+On Wed, 02 Dec 2026 01:17:55 +0000
+Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com> wrote:
 
-> On Mon, Nov 30, 2026 at 07:45:17AM -0800, Davidlohr Bueso wrote:
-> > Get Log treats the Offset of a Command Effects Log request as a number
-> > of entries, not of bytes: it is added to a pointer to the four byte
-> > entries. It is then checked, as bytes, against the size of the whole
-> > cel_log array, when the log is only as large as the entries built for
-> > the CCI, which is what Get Supported Logs reports.
-> >   
-> I was somewhat thrown off by "It is then checked, as bytes..." since
-> that check comes before the offset calculation. If there is a v2, the 2 issues
-> can be distinguished more clearly:
-> 
-> Two issues in Get Log currently return the wrong entries and permit out of
-> bounds reads.
-> 
-> First, CXL r4.0 Section 8.2.10.5.2 requires returning invalid input "if
-> the offset or length fields attempt to access beyond the size of the log
-> as reported by Get Supported Logs". Currently, the check compares offset +
-> length against the whole cel_log array instead of the log actually built for
-> this CCI, which permits reads past the end of the log.
-> 
-> Second, the log is copied incorrectly to the return payload. Offset is a
-> byte count, but gets added to cci->cel_log, a pointer to four
-> byte entries without a cast to uint8_t*, resulting in the offset being treated
-> as a number of entries. This returns the wrong data for any offset but zero
-> and the guest can read up to four times the cel_log array.
-> 
-> Check the actual size of the log and calculate the offset in bytes.
-> 
-> > So a read at any Offset but zero returns the wrong data, one beyond the
-> > log succeeds when the spec asks for Invalid Input, and the guest can
-> > read up to four times the size of the array, most of it past its end.
-> > 
-> > Use the Offset in bytes, and check it against the size of the log.
-> > 
-> > Fixes: 056172691bbf ("hw/cxl/device: Add log commands (8.2.9.4) + CEL")
-> > Fixes: a3de73c2a835 ("hw/cxl: Avoid accesses beyond the end of cel_log.")
-> > Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>  
-> 
+> Replace the deprecated device_class_set_legacy_reset() with the
+> three-phase ResettableClass interface, chaining the hold phase to the
+> parent class for consistency with other CXL devices.
+>=20
 > Reviewed-by: Anisa Su <anisa.su@samsung.com>
+> Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+Anisa an Bin already have this well covered, but FWIW seems inline with sim=
+ilar
+changes like this.
+Acked-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-One of these I'd already caught with the harness and it got the other
-when I told it to sniff around CEL a bit more.
-So
-Tested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Added Michael Tsirkin who may want to pick this up directly given I've
+been terrible at sending curated sets of patches recently :(
 
-I think it is perhaps worth a v2 for Anisa's commit text rewrite.
-With that, Michael if you an pick these up directly that would be great!
+I'm also fine with this going via another tree if that is simpler
+though I guess next cycle now anyway?
 
-Thanks,
-
-Jonathan
-> > ---
-> >  hw/cxl/cxl-mailbox-utils.c | 11 ++++++-----
-> >  1 file changed, 6 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-> > index 5d225ff4dd28..f2dfdb9ca4eb 100644
-> > --- a/hw/cxl/cxl-mailbox-utils.c
-> > +++ b/hw/cxl/cxl-mailbox-utils.c
-> > @@ -1206,18 +1206,19 @@ static CXLRetCode cmd_logs_get_log(const struct cxl_cmd *cmd,
-> >       *   fields attempt to access beyond the size of the log as reported by Get
-> >       *   Supported Log.
-> >       *
-> > -     * Only valid for there to be one entry per opcode, but the length + offset
-> > -     * may still be greater than that if the inputs are not valid and so access
-> > -     * beyond the end of cci->cel_log.
-> > +     * The log is as large as the entries built for this CCI, which is what
-> > +     * Get Supported Logs reports, not the cel_log array that holds them.
-> >       */
-> > -    if ((uint64_t)get_log->offset + get_log->length >= sizeof(cci->cel_log)) {
-> > +    if ((uint64_t)get_log->offset + get_log->length >
-> > +        sizeof(cci->cel_log[0]) * cci->cel_size) {
-> >          return CXL_MBOX_INVALID_INPUT;
-> >      }
-> >  
-> >      /* Store off everything to local variables so we can wipe out the payload */
-> >      *len_out = get_log->length;
-> >  
-> > -    memmove(payload_out, cci->cel_log + get_log->offset, get_log->length);
-> > +    memmove(payload_out, (uint8_t *)cci->cel_log + get_log->offset,
-> > +            get_log->length);
-> >  
-> >      return CXL_MBOX_SUCCESS;
-> >  }
-> > -- 
-> > 2.39.5
-> >   
-> 
+> ---
+> Changes in v2:
+> - Wrap commit message at 80 columns (Anisa Su).
+> - Chain parent_phases.hold via resettable_class_set_parent_phases() for
+>   consistency with commit ce8cae (Anisa Su).
+> - Link to v1: https://lore.kernel.org/qemu-devel/20261129-cxl-resettable-=
+v1-1-590dac4d72fa@gmail.com
+>=20
+> To: qemu-devel@nongnu.org
+> Cc: Jonathan Cameron <jic23@kernel.org>
+> Cc: Junjie Cao <junjie.cao@linux.dev>
+> Cc: Anisa Su <anisa.su@samsung.com>
+> Cc: linux-cxl@vger.kernel.org
+> ---
+>  hw/cxl/switch-mailbox-cci.c | 15 ++++++++++++---
+>  include/hw/cxl/cxl_device.h |  5 +++++
+>  2 files changed, 17 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/hw/cxl/switch-mailbox-cci.c b/hw/cxl/switch-mailbox-cci.c
+> index 5ba587b..157f6f6 100644
+> --- a/hw/cxl/switch-mailbox-cci.c
+> +++ b/hw/cxl/switch-mailbox-cci.c
+> @@ -19,9 +19,14 @@
+> =20
+>  #define CXL_SWCCI_MSIX_MBOX 3
+> =20
+> -static void cswmbcci_reset(DeviceState *dev)
+> +static void cswmbcci_reset_hold(Object *obj, ResetType type)
+>  {
+> -    CSWMBCCIDev *cswmb =3D CXL_SWITCH_MAILBOX_CCI(dev);
+> +    CSWMBCCIDev *cswmb =3D CXL_SWITCH_MAILBOX_CCI(obj);
+> +    CSWMBCCIClass *ccc =3D CXL_SWITCH_MAILBOX_CCI_GET_CLASS(obj);
+> +
+> +    if (ccc->parent_phases.hold) {
+> +        ccc->parent_phases.hold(obj, type);
+> +    }
+>      cxl_device_register_init_swcci(cswmb, CXL_SWCCI_MSIX_MBOX);
+>  }
+> =20
+> @@ -76,6 +81,8 @@ static void cswmbcci_class_init(ObjectClass *oc, const =
+void *data)
+>  {
+>      DeviceClass *dc =3D DEVICE_CLASS(oc);
+>      PCIDeviceClass *pc =3D PCI_DEVICE_CLASS(oc);
+> +    ResettableClass *rc =3D RESETTABLE_CLASS(oc);
+> +    CSWMBCCIClass *ccc =3D CXL_SWITCH_MAILBOX_CCI_CLASS(oc);
+> =20
+>      pc->realize =3D cswbcci_realize;
+>      pc->exit =3D cswmbcci_exit;
+> @@ -90,7 +97,8 @@ static void cswmbcci_class_init(ObjectClass *oc, const =
+void *data)
+>      pc->device_id =3D 0xa123;
+>      pc->revision =3D 0;
+>      dc->desc =3D "CXL Switch Mailbox CCI";
+> -    device_class_set_legacy_reset(dc, cswmbcci_reset);
+> +    resettable_class_set_parent_phases(rc, NULL, cswmbcci_reset_hold, NU=
+LL,
+> +                                       &ccc->parent_phases);
+>      device_class_set_props(dc, cxl_switch_cci_props);
+>  }
+> =20
+> @@ -98,6 +106,7 @@ static const TypeInfo cswmbcci_info =3D {
+>      .name =3D TYPE_CXL_SWITCH_MAILBOX_CCI,
+>      .parent =3D TYPE_PCI_DEVICE,
+>      .class_init =3D cswmbcci_class_init,
+> +    .class_size =3D sizeof(CSWMBCCIClass),
+>      .instance_size =3D sizeof(CSWMBCCIDev),
+>      .interfaces =3D (const InterfaceInfo[]) {
+>          { INTERFACE_PCIE_DEVICE },
+> diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
+> index 608d051..35a2712 100644
+> --- a/include/hw/cxl/cxl_device.h
+> +++ b/include/hw/cxl/cxl_device.h
+> @@ -827,6 +827,11 @@ struct CSWMBCCIDev {
+>      CXLCCI *cci;
+>  };
+> =20
+> +struct CSWMBCCIClass {
+> +    PCIDeviceClass parent_class;
+> +    ResettablePhases parent_phases;
+> +};
+> +
+>  #define TYPE_CXL_SWITCH_MAILBOX_CCI "cxl-switch-mailbox-cci"
+>  OBJECT_DECLARE_TYPE(CSWMBCCIDev, CSWMBCCIClass, CXL_SWITCH_MAILBOX_CCI)
+> =20
+>=20
+> ---
+> base-commit: 9751c62358073580cbf330a4df22077a7c6a407c
+> change-id: 20261129-cxl-resettable-c40b4642695e
+>=20
+> Best regards,
+> -- =20
+> Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
+>=20
+>=20
 
