@@ -1,104 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332160;
-	b=P5/YrfZekPysXB6gohhRDg62gDAA39ZexF8cP2YHVzkyMTj70JfDxmdcuFBnH3SUdZdX
-	 78Uo6ZcfGrzuDEMiPRSdQLrAoo8tgp6PagifewrRnryD8WdvmnWs3MT4cRT2SxgHEgqpj
-	 RsMnjWuUB+BzlSO1/XrJ8gbgimT8Ebqj4mTFWN3fU3lgo/4uV0SLxrmnOZjv8bjWtvxUl
-	 5br/uF0+tMSuFyfGNBorhy8gX8AkjggQQMKEu5D9ImJ2aomSpOlMPSlq4sjDerP6WGq9v
-	 GrjDCwhimeLQ/YAcBcdj2SM189H+TXylax8L70YJwNfA0/MJp08SKnGN8mOSvEY1chw==
+	t=1796335313;
+	b=k2sL4jPlJnFU2iERJv3Ea+HRcPi/pd492F+dhxrjI31MdooJFSOpUT2lP3vaN3dv9OaU
+	 3GPapjTWZnQxwWC5AA6uu4bMl9g+waPs6OGmMaDltjPptMXs/Jg6bsbxLle2RGjWIOCd3
+	 vMin27x4Cc45oHnWj0J140LBejagTtQCjnijHYnrX1A258e09VCOtFg/+Vy1TA3r/FkwR
+	 jJ5KSM78gH2BI6yTfP3ej4ebSou5owVvrpx8HyRqIyqyOUlbG66PLHEMoC7O6ETFhNnDO
+	 KGexDov53mXzn0kir4KUmvy5aSb5mjw0rbDh27hTtOczi3dN5LrrHTz80dOZBmcUtqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
-	b=qDppuhEqNZbzaLw9RiabP0cRfQ/c56D0J102/AXcM8yppPB8BLY9x80Bx2RnUtgkupwc
-	 Xrekq6N+s/eLol5YugsEuZ2/IablT1Bg0yMgaVBZioxGlned09HZWZYmgzNFTUO5bZXon
-	 vBS0DQcDs0IlwHc7n47amq18O0n4B8UPnOzpOsNETR2BZX+ixTm/vVigJqgij2F1wbTqJ
-	 S1tE4s+DZUA1p0osG+pab1U/6onoclwPKTTzudDrcKYOpfxJI1mSZnzK6SLBAavHNJzb0
-	 eC9V3grrhckUJMdn7CLwYqTvGkJqKEI3YJ2nBBW4xbzgT5duDc+OY9q9FulbCZhgrKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335313;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-QCInternal:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lWy2DEkIkbbVK2Z3FYf18z8tvEmp3PL5A5VYoW+/OEo=;
+	b=qrtimi4q5sZQUjlzCERCoDmoBBoBeiXSG6uTI87bTWkDcV1prYcW5/ktXAMwhAGx07bG
+	 j87NRMFf4irtBVndUVOQ0KuKx3DyLD040ybrlzPw0hLwa3321AkFNvkGTUvyv6wvLA7SS
+	 8Kk+Tgl20+IpHBfZSDpNRPEkX8DfDzuHQAwApqJ0J+MUdZ+HJmGoGb84BmvVuIkyIumpX
+	 2NUFhctpZ/0oXB43hUTLgTGLVlHHjfVjfQY/ESHE5teVrMohs0NyOaqPn50nrO+KgYSvP
+	 DbQmlf4lTkalB/LRvsfGn9iBJnNEvQY9fJmjq+Tx4BLhjTsOkeGjp1kT7afYRmhqKwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMrSnSOz;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LI1NmNMX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26740606A322
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 21:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26740606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C696606A32D
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 22:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C696606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMrSnSOz
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso218981a12.0
-        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 13:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796332159; x=1796936959; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
-        b=LMrSnSOz/LL2gE9pEN3OWRX8YLdtPxu4M0p8xQsM3SS++ikCH+TINecHQ8AwSKzsUp
-         BueydHaqEOeBZpKUsqmZi5p0r2VdiP56X5BBJ3SGVic4NA8nBbc9LvluCr2FF9nuGD++
-         SjFObQk/Mv1CmOPRmhjzGmQwcizRT0V8v/kiuEBU72EnPoRksrlRAcpGZr09vffHGqZS
-         QmiyME4dEy3lf+8YNSNBdMFP2sQ/eJAzZfdZFSc64yP2ALmsN5PYQaCjZwEoiwRf/EeD
-         NY8d1VETWStuRhFN+yiqNwB4NbZRv+ljQmCAMZBkUfLlWn57l95wBZ+OnY/c7o7r8+40
-         ChAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332159; x=1796936959;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TgEr6/4h3lDD24YF4NU72ydjMb9HRle3AKNWsxm7YYE=;
-        b=XIM+3w/JLrZdLge8Md8AXzCAko7nrm3Dhch0bLHnerVYX/YqJuUdIO3YDGxzHQw6gq
-         o3iXGpOwS+I9L0OuxVMaQGXRyu1IXVen6rKnj9oKVJbnnMacYQ0Cyuh/PyrUVCXkFkUI
-         KQKYv42mwNQIaGoTqKRYPax6klJRMD/CnXPyKM/uKg4Svs/kOJDxt5hiALQbtKryBwun
-         PB4vICK+W0o/4jRdw0Xl003SWGQrnyLkvnPpeICiUf3Ptfzv7nLirAWvCggIb5dRbj1g
-         SI0iA/59d0tQy78v+1tGALjKd1wbvgtY1p6ZtQdHFrFScp378ie16aDrk0I0KMveqdUh
-         9Nig==
-X-Forwarded-Encrypted: i=1; AL+hErGmlebb4shwrZdX5ryNa6GJ3tE4FzYLgdWvmb7IzSnGz8ZT/AYWSAfkcJscS5r3zncBN+8azCkxRdw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OVGyRkxo1MVe4VgmxuTOWiLwSCvKPj4wS9p7g3BZEAAktzxIu
-	UBZQKSY/akwNEiaqmXTeBXuzMd3Zsjasq8XYlNFJwQ7zvslZBBqBZsLC
-X-Gm-Gg: AZFdTZcs4ZOIN8YQiioxRBm6wPrW4DXGGdxg5cGM6HVZi+o9jV7z8XIEFEyZZQKbPkT
-	6Hqi1Qy272AzeCBZBOBiyvcZB51g8a2TNzBoO7TID+Jm2Lw1yTd8wDPxTtLemWmW789DieyUUMF
-	PfeTXmqbUfaOfh58ZpT8MKfgi3Em5j3GkQMj1XZayt4TsbgrFOKufBJAMNOG2XmN6pMYIJR6q1Q
-	P6SE5I5a4y+XYYpZfIoHFwoNx2CwAdA0PR2ibgPAZtzNL9xHbGwsXStmZTr/AOQiB63iitDHwRM
-	n+4S0xM2dw4TaJvnloV9hDlIogn/KXQIPgXhOPKkMmRCLSPF/ZRO4O5rLJnmpNMs1Ffj40JrMyn
-	ACUpkgY1QYraV+a4uF6NFGIx6sGNa6I6jGQj2n1xRud5SPXamjY95yy3p2sZUbMVEvmqfQvPQlM
-	ZOM37Tf/bdXsg/lmJcWiIHb2n9YYjTMMlgYbnCqPM4ljtmlnTHnm50uL22WebdQhIh3sD4m42qE
-	6uOtnG/1XNwTJb87t+xzzv6mEZYOE8X46YGs89Zq1Kr2sNg/hGnuhxWL5j7eAz+pMVO9WYi5dng
-	qcTWoD3ksaeLR7me7b5UBUF/Aw==
-X-Received: by 2002:a17:90b:5346:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b41c9bbe00mr42387506a91.66.1796332159286;
-        Thu, 03 Dec 2026 13:09:19 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm340977a91.6.2026.12.03.13.09.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 13:09:18 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 4 Dec 2026 06:11:11 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 02/14] cxl/port: Add dynamic capacity options to
- endpoint decoder mode
-Message-ID: <axHa740VyWaeqiJC@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-3-anisa.su@samsung.com>
- <awXZItm1EwH2Qd5i@aschofie-mobl2.lan>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LI1NmNMX
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6Gad605739;
+	Thu, 3 Dec 2026 22:01:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=lWy2DEkIkbb
+	VK2Z3FYf18z8tvEmp3PL5A5VYoW+/OEo=; b=LI1NmNMX1RQxxBY2sxOnItd0JA9
+	CzYN6lBhTmA0OuzmDeR49FE6ryOzdGzTy9TdGWQpIDjPRTZ0Pm3douhe8IAPeH26
+	CvwLPxCbLHOrf6yBLyZsP9F8HTWy2sGDoEmxbFLnm/0cGZFrxYyIrBqcE2TfoAnk
+	sNUomLCnUw2iebGZPQOM7tT1Iiaafmi8nqc/xiaRNegzWAWji24oFi5j9GDz12xj
+	/3DKLBVdGFz7MMjZzEH3V147wPwNw4C27Xgv1mmVF6Qv6AULbzQpAVzLalIccWQ+
+	tcw2YfssmZS/bj/waac0//ybUDVSF6FR8Qk1lwgVNouKYx6Kk6j00yx0VhA==
+Received: from nalasppmta02.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20g5rt-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 22:01:24 +0000 (GMT)
+Received: from hu-devc-lv-u24-a.qualcomm.com (hu-jcameron-lv.qualcomm.com [10.81.84.69])
+	by NALASPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id 6B3M1NKZ4159215
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 3 Dec 2026 22:01:23 GMT
+Received: by hu-devc-lv-u24-a.qualcomm.com (Postfix, from userid 4846927)
+	id C8F1824F7B; Thu,  3 Dec 2026 14:01:23 -0800 (PST)
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Junjie Cao <junjie.cao@linux.dev>, Anisa Su <anisa.su@samsung.com>,
+        linux-cxl@vger.kernel.org, "Michael S . Tsirkin" <mst@redhat.com>,
+        qemu-devel@nongnu.org
+Subject: [QEMU PATCH 06/13] hw/cxl: Implement missing clear all events support.
+Date: Thu,  3 Dec 2026 14:01:16 -0800
+Message-ID: <20261203220123.3082009-7-jonathan.cameron@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
+References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -108,93 +77,83 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awXZItm1EwH2Qd5i@aschofie-mobl2.lan>
+Content-Transfer-Encoding: 8bit
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b11e6b4 cx=c_pps
+ a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=luhEIVIpyAaMNM-pq3wA:9
+X-Proofpoint-ORIG-GUID: S-vcH3IrDqHec37_gmJ0WgYzhRuOm-7n
+X-Proofpoint-GUID: S-vcH3IrDqHec37_gmJ0WgYzhRuOm-7n
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX9QhLHOtCffxO
+ oQ15WiyHJrCZhIC7hYIbpKWcdlgP9f64jjpDHILOhdVjtGvBEN3ISNev2n3JhH7aZjTyP/D3DsV
+ wyfz6yrPyw/B7qy5DMxq/U57O/AZTn8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NyBTYWx0ZWRfX4uuW3ABhj7zL
+ lOpNpd9xYn5Aua0DHbKBhwY8HaiNROV6eSLBmskaTPyVZxq0XWsbPApWtMHD1OnUSn3Ke/e3wyw
+ uHpftwFkqlibtSnl8oCC4MMnqoaxUmprLEAfD1+CNTzeDdrRpPkNDMW5WqhyFDXr8UKKj7zVppq
+ ulwdoIbPduErAsm+M6HRjYR6guiJW4YSI7irenI2I+O+TXyH4tmetHGl9y1SpaJfJ3DYX19IFwb
+ kf6z3QVup9VNv76VuwHg7AfXpLgDSS4H7ugjRnr0fgypsHMFCRZ1Q0SRRVaiXmKtWd9fKVwq59i
+ hKf84Is9Z0FI+pzKSWsWu4JA+E1K6px7zNhkTfqN6Veo0yF4EuhMWogUOQHqh1AVTM0ypodXvjQ
+ 86L9z3MLsV48O73GjulLptiZsh0JPo+4YRIivKJ8Oz/DZUy6qDU2S+sAeapbrq0VUSXooloSTeN
+ s123EWz/Ou20U4SntZQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ bulkscore=0 suspectscore=0 adultscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030087
 
-On Tue, Nov 24, 2026 at 10:36:18AM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:26AM +0900, Anisa Su wrote:
-> > Endpoints can now carry a dynamic ram partition following the
-> > persistent memory partition. A DC partition is further described by
-> > two properties reported in its CDAT DSMAS entry: shareable and
-> > read-only.
-> > 
-> > Expand the decoder mode to accept 'dynamic_ram', 'dynamic_ram_shared',
-> > 'dynamic_ram_ro' and 'dynamic_ram_shared_ro'. cxl_dpa_set_part()
-> > selects the first dynamic ram partition whose properties match exactly.
-> > 
-> > DCD may be disabled during validation after the DC partition(s) were
-> > added to the DPA layout, so a decoder may only be assigned to a DC
-> > partition while DCD is enabled for its memdev. Add a helper,
-> > cxled_dcd_enabled(), to check cxl_dcd_supported().
-> > 
-> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> > Tested-by: Junhee Park <jh9934.park@samsung.com>
-> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> > ---
-> >  Documentation/ABI/testing/sysfs-bus-cxl | 25 +++++++----
-> >  drivers/cxl/core/core.h                 | 23 ++++++++++-
-> >  drivers/cxl/core/hdm.c                  | 21 ++++++++--
-> >  drivers/cxl/core/port.c                 | 55 ++++++++++++++++++++++---
-> >  4 files changed, 105 insertions(+), 19 deletions(-)
-> > 
-> 
-> snip
-> 
-> > diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
-> > index 8a81be004d00..24fbb5718abc 100644
-> > --- a/drivers/cxl/core/core.h
-> > +++ b/drivers/cxl/core/core.h
-> > @@ -6,6 +6,7 @@
-> >  
-> >  #include <cxl/mailbox.h>
-> >  #include <linux/rwsem.h>
-> > +#include <cxlmem.h>
-> >  
-> >  extern const struct device_type cxl_nvdimm_bridge_type;
-> >  extern const struct device_type cxl_nvdimm_type;
-> > @@ -18,6 +19,25 @@ enum cxl_detach_mode {
-> >  	DETACH_INVALIDATE,
-> >  };
-> >  
-> > +static inline struct cxl_memdev_state *
-> > +cxled_to_mds(struct cxl_endpoint_decoder *cxled)
-> > +{
-> > +	struct cxl_memdev *cxlmd = cxled_to_memdev(cxled);
-> > +
-> > +	return to_cxl_memdev_state(cxlmd->cxlds);
-> > +}
-> > +
-> > +/* Type-2 devices have no memdev state; nothing else leaves @cxlds NULL here */
-> > +static inline bool cxled_dcd_enabled(struct cxl_endpoint_decoder *cxled)
-> > +{
-> > +	struct cxl_memdev_state *mds = cxled_to_mds(cxled);
-> > +
-> > +	return mds && cxl_dcd_supported(mds);
-> 
-> Same as Jonathan here.  It is mds, not cxlds, that is NULL for a Type-2
-> device, so maybe:
-> 
->   /* Type-2 devices have no memdev state, so @mds is NULL for them */
-> 
-Yep, reworded. Thanks!
+When clearing events either they are specified one by one or a flag is set
+that indicates they should all be cleared.
 
-> 
-> > +}
-> > +
-> > +const char *cxl_dc_mode_name(bool shareable, bool read_only);
-> > +int cxl_dc_mode_parse(const char *buf, bool *shareable, bool *read_only);
-> 
-> cxl_dc_mode_parse() is only called from mode_store() in port.c, here and
-> for the rest of the series. Can it be static in port.c, with no
-> core.h declaration?
-> 
-Yes, changed to static and dropped from core.h.
+That flag is not optional and until now QEMU just ignored it.
+Add the rather trivial support for this.
 
-Thanks,
-Anisa
-> snip to end
-> 
-> -- Alison
-> 
+Fixes: 22d7e3be0714 ("hw/cxl/events: Wire up get/clear event mailbox commands")
+AI-used-for: Tests that found the gap
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+---
+ hw/cxl/cxl-events.c         | 12 ++++++++++++
+ include/hw/cxl/cxl_events.h |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/hw/cxl/cxl-events.c b/hw/cxl/cxl-events.c
+index 9302d55321..1e1b230249 100644
+--- a/hw/cxl/cxl-events.c
++++ b/hw/cxl/cxl-events.c
+@@ -208,6 +208,18 @@ CXLRetCode cxl_event_clear_records(CXLDeviceState *cxlds,
+     log = &cxlds->event_logs[log_type];
+ 
+     QEMU_LOCK_GUARD(&log->lock);
++
++    if (pl->clear_flags & CXL_CLEAR_EVENT_FLAG_ALL) {
++        if (!log->overflow_err_count) {
++            return CXL_MBOX_INVALID_INPUT;
++        }
++        entry = cxl_event_get_head(log);
++        for (nr = 0; entry; nr++) {
++            cxl_event_delete_head(cxlds, log_type, log);
++            entry = cxl_event_get_head(log);
++        }
++        return CXL_MBOX_SUCCESS;
++    }
+     /*
+      * Must iterate the queue twice.
+      * "The device shall verify the event record handles specified in the input
+diff --git a/include/hw/cxl/cxl_events.h b/include/hw/cxl/cxl_events.h
+index 89f6aad531..784b7423ae 100644
+--- a/include/hw/cxl/cxl_events.h
++++ b/include/hw/cxl/cxl_events.h
+@@ -81,6 +81,7 @@ typedef struct CXLGetEventPayload {
+  * Clear Event Records input payload
+  * CXL r3.1 section 8.2.9.2.3; Table 8-54
+  */
++#define CXL_CLEAR_EVENT_FLAG_ALL BIT(0)
+ typedef struct CXLClearEventPayload {
+     uint8_t event_log;      /* CXLEventLogType */
+     uint8_t clear_flags;
+-- 
+2.43.0
+
