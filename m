@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284317;
-	b=tqJJLLVSI0DiVJ0pt7bxMdKFIL1MqWJIJbS+wKxlEAZ/F3vhSy63ulaUpMvpESlsY1lL
-	 9PQ7uSNczUQNB0SM5JG9FGn+T+TW2lap0sNUelYXNoLQwkV/L61c4yxrMuEeX0x2vSPtV
-	 7xSGr3CeHz+BNmePgQX/voc07jbIrX6Zm0/cxMJPVjySB23DwcD9fqkoqiEpHR5bKzpdG
-	 kFqK+DGY6DEFDCAHjyyhXVV3aBuJ7qcteN5OHzi4H74wzrALWU3oHF5vYxS+3Yljv4EeJ
-	 BExtyxoShvBdC4ZwtCKKFWkiuHHgIOM665DGgbXGwPnZb9DW/rp7KUoOLOUdrVlJYfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284317;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
-	b=5bIMy5gRa51ikwKrmf8kc3tptj1E+GtmjDUtLiGHlRt5cDgZJt+HogVMdDDZkAgZGPJZ
-	 6kAxlhxfep04uBdFc1aaAmvy4n0Jfm/Xx5v6XIHes1BQrUMz+CXqi4JOjPBFAeR4nPHlP
-	 7VXAkmYPz3FIrCRMsCUbhtqvoSs0SreMfQmJsjB8mFS5q1ubYqMD8mVmkfHgEdiF0wqQl
-	 pN+CCjdPoSyXD2G5PWF+vYjqR9o9YKrwf91tXBuMNpYOJg+EehdaGZmHAqFdfzM1HDMyu
-	 Axxm8xGLe9DCYxjhHH6HBavfmMwKVDCbJpTeFyHhfLowqtRn2NIjRtjCss7zQUAB1UA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R5/laW4K";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796285313;
+	b=wmOXUSVqd5MeeC6z73blG5FgUuNUpqRiTOP2UKkDn/YDfmA7dI6wJPgbcBqqyNSeT6EV
+	 VF5wKt1uZBRN0WOFk+Wt08Xyps8LWZmqVKTvwPJw+ZS+CZRem+CWPQwwXbks64AakZ9I+
+	 yERgvMvh/UO+Wou4xVv9VGcHMlvLyVmCRfVKPMouNxB1OsgHTdiIEdAmKJunr88U33oOl
+	 G52ZSr5mWKMd9VUGk2AuPdAUlSjcWb4YllRDKkJcvsEThiLQTVib9vq6CzRwWFzRPTWSi
+	 WjR/J+NiNi4HYnIv+mYfEwrhidBqjstE2cIn2O1eHm0r/UZ1ThlonNoWtqlyykwyLpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285313;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Z2ZxNxKCXr/mVqNjswfBW0bjc36360TQxB4sSCOoQsM=;
+	b=x7/RYT/LaAO1wK3ggdcQeGnA1XfREzD9NnHW+VoQ9IzX8TfMRPQm+n2tvbQZhkYvR0O9
+	 XIwRDHw/QSkMycEmAbtf/aWvQzJfiyWa5kj/un90L7HTgxyxWzTo22/nJpSOWdalxtAY+
+	 bPSWXQH7N2dO6EpmANxA57dPpFZzWtxDWnH5a0NEQ+Sy1BcsL+E2r0ssQxhCYUxSrLOuP
+	 n+pL3Qq8pN9LXbmo4B+IcD9QnxjmWXYr3KpBZGCxJONGQw/p36/cJEj4ZJfZhRzHsCVxy
+	 /M/h642pdVCdsrB1RlzrImkLYEe7z3hN/wQGdQJOcQz8wZqD5/tJO/P44QY8fGZ5caA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xerVm7kX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B953606A322;
-	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F0C606A32C
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 08:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F0C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5/laW4K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACF51F000C1;
-	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796284316;
-	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5/laW4KlTPFsnym+69XpD7HzgcMuwFrJnQCevaXs+u8o7eeDQYJQ1oB+Olm8w/iW
-	 VH0ADCoDBZpBA1xxlHMTUJncy49Fr+fUdG8yB4nLqoLm10VkqGXQghcXTI9ESYb74e
-	 3rC2MuC9vlwJogZTd9+9UFzWJXNHz/wHF2oaZUqo=
-Date: Thu, 3 Dec 2026 02:51:55 -0500
-From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
-	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
-	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
-	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Shameer Kolothum <skolothumtho@nvidia.com>, Himadri Chhaya-Shailesh <himadrics@protonmail.com>, 
-	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-Message-ID: <20261203-eccentric-industrious-zebu-603cbc@toolbx>
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
- <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
- <axESaU7dczuVf6Jt@gpd4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xerVm7kX
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f066274caeso72146395ad.2
+        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 00:08:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796285313; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LCEHRDQGjdscG+CFFPsGj6SCFQDx9z2N9jJ0mdwvWCcKQ4tppCdKD8GytFr08zZb6S
+         Oss5yC48n0AE8s8HRfAWB5Pu8I2OernmoseeeHj/NZUoP4iTXTICJLtXeQLffewcRxIa
+         raiJzcuSyTN58cjOg+PbW6o7BO4yOhigfxv20mc8Zfj4pPbdINX97dU9RFluBoj+zaPF
+         NtlNJl/LQmTXG9xne8Cq88apofpZgVO3A6XSJslkuiX3Mw9Jk4/MyCgZILlbCPl1Hn74
+         d4yLQWoQdla7oZZRauoeGxCxXKVgfdKWjQKWTdwXxMpRGYG3r5Pjz1CxPLSDuluektX9
+         Z0mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z2ZxNxKCXr/mVqNjswfBW0bjc36360TQxB4sSCOoQsM=;
+        fh=jC5+3sHEn+3MLwdxnuLYHpmTTJz3o2CaPxXvlA1c/is=;
+        b=C4qfYe028cxpjr46SC9ZRdYRzK2jGAg9nfm10MU1yM2K/yiLWemIUlN0E6fk7aBOad
+         Ci1V61r4h2yn+1R8QovAMsKuTxvJZO/DUm43CxpTqLaOZtSuKCW0r7i1URO+XmBpa5aw
+         A26tZmPFiUJ/8zUzsDPgWLRekSwYcoVlts9+k0YPq95tfnbYzcfESACqPnaCAx/Rdsa6
+         cjmF9Rq+Hyy9Q8OmC9+JyjJbRjg0Dm7LzLofHPLweLC5PXLGvGw/GDESdqczlHNNinRF
+         WbAqv7vjJDJv/0nF+X62nLPEVm2paEeW3wQgE1rWXpIRKqAzP6owMGeQVyVqEyCG3eKL
+         OyiQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796285313; x=1796890113; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z2ZxNxKCXr/mVqNjswfBW0bjc36360TQxB4sSCOoQsM=;
+        b=xerVm7kXWrDkrMIFrJFV2+JgsuSLWUU6HWaS17O3UUNeUWmJ6bLbUDwem5lC1p57tf
+         2LjJnol3WCW8xLFC6ZyJK0FwfKe3dvi38RK8HfIAW7Z0NeZYpFr9xjecHYkmSJQQs5MV
+         gS1fLRXX0ZSIkhJ0lE2/4u9LlkGRJdKOfuwZ6m4KOVMUkS7gROKcdDrTdOJcMdPflsxS
+         vWPSSvWZrI2xWCfabDD+/y80jzHevl5YCkJ0FPRyaQYEpPZJGSqXseCD4OpeU1g0Ln/1
+         B2AhTF62hRUZQ4FGyimTvh4r1bdNLuBidKqDOTC8awCmmgFLaYiyZ6mDJ2x0DeoJMubu
+         XQ8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796285313; x=1796890113;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z2ZxNxKCXr/mVqNjswfBW0bjc36360TQxB4sSCOoQsM=;
+        b=laSUu90MYAcRRPxg49TMdxuq8vY33nyUkE8osS2RFwpvxvA5Mz0D2BSZmNH6c5G+b/
+         WVI1oP9pnOpXJNZMMqZnGnOZLPPFGQ+ATKh9UiPNi/fJry0GimIXA3TESvkVLnZlkNUS
+         SmoPa34OGKI+VMzZE8lA3SgHm1KiVB9KEVKN17PVfcdPUFTozGVsJ5GCV1ktBsKZJXlh
+         SylIS2oZn6KPzQifxUHZSfLInpIS9DU7dextmK7GhtYd3jUKRagZnmMQTu32XiODaRRH
+         VAqaUmWiJK1+6roAlXVadQcJn4h8YkscVsYKEJ27n5DZqZbd5WqjqsI5pA5p99nZUxF2
+         cIqg==
+X-Forwarded-Encrypted: i=1; AL+hErGGhhr8cj2JGkeQjFJDzQiGlzzxbGiTr7X+Ncm+AGBJva8gWGX0cKmZ/UU/dzYunCqt0tTmgEE5orQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ch8X6JuGrf/E3p6EQV8E+VmEOUsn1tAJ9yTR9EXWzMFxHOQ67
+	I/DA87/eSRHc0a5u/74A/c+sIvYbNjLUseKxog0x7fDc0wcH2vnawc0B+P6VxAUhdj0nQWQ+1Jw
+	nLf8ViMZsXjB30qJjeG6Q7MB7sZtzubPNrpW62rl+QXVP
+X-Gm-Gg: AZFdTZfmQJpBlOuIOa5edtQiA7R7ahGWwGpKIhBD/5h7NmKfshO9CGfzgKE4hr8oFdA
+	Q/3RUvb0wQKiOVgYZLlO8+Z3rnR95dWAv7GXwDFsdZobOaXkohquPcMt8mMlAJvcty3nMeUlG4w
+	3+0E3SKrYUpHA2/w6h68NUJjfU1tlRGREaBFSLw9fEOjm6x/SHsSRLJ7lVIE7JqBXueJOH4oswR
+	mL8SfPCd4Lw9+PLU+Zr93woqhh5i7Q2s42J0ZwWca8RC0v0ugNWvDtZuheCx7QtZgCsS3GsdEpe
+	ORaleL937GxUYceoXds4YyepIBDzy2+Abiyj/N2zHTuQz19BPJ1CZZ0EACuALNWTAXTef7bVXeF
+	e1RzxaRqfoJy3G6itZKnjg56hOe3E8dGn6CRwsg==
+X-Received: by 2002:a17:902:cec4:b0:2df:8382:918b with SMTP id
+ d9443c01a7336-2f03edd6e5amr460269375ad.0.1796285312655; Thu, 03 Dec 2026
+ 00:08:32 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -71,59 +103,21 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
+References: <20261123024325.2321309-1-seven.yi.lee@gmail.com> <axDdPlR-tdbBPURK@aschofie-mobl2.lan>
+In-Reply-To: <axDdPlR-tdbBPURK@aschofie-mobl2.lan>
+From: Yee Li <seven.yi.lee@gmail.com>
+Date: Thu, 3 Dec 2026 16:07:56 +0800
+X-Gm-Features: Aa3M54pEwqc4-MzP3Z4QfjYclY_dkjBPEQCHYAkAvnk6yFFVnpd0KQ0PgJX84_k
+Message-ID: <CALX8JfR2cBZtMyX=KJ28mX0r6u2LLUrsiC6xzfNVgAy6811Cyw@mail.gmail.com>
+Subject: Re: [ndctl PATCH] cxl/filter: reject trailing characters in identifiers
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 07:55:37AM +0100, Andrea Righi wrote:
-> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
-> ...
-> > Only half of the patches reached bpf list.
-> > In this shape is unreviewable.
-> 
-> I'm hitting this issue quite often recently with kernel.org addresses
-> that forward to Gmail. I checked the bounces and Gmail rejected your
-> copies of the cover letter, 2/5 and 5/5 after forwarding through
-> ast@kernel.org, reporting an SPF failure for kernel.org.
-> 
-> But it looks like all five patches and the cover letter reached the BPF
-> list:
-> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
-> 
-> Konstantin, is there anything we can do on our side to avoid these
-> delivery failures?
+Hi Alison,
 
-Unfortunately, no. Gmail is pretty awful these days.
+Thanks for the review. I'll send v2 shortly with the mixed
+comma/space list handling fixed and the test details you asked for.
 
-Take this particular case:
-
-    Dec  2 18:27:25 ... postfix/smtp[207088]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a]:25, delay=0.44, delays=0.03/0/0.27/0.14, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 41be03b00d2f7-cde6ceca70csi69339089a12.1 - gsmtp (in reply to end of DATA command))
-
-"This message exceeded its quota for sending messages" is just chef's kiss.
-Even when worded properly, it's just a completely arbitrary metric invented by
-Gmail to stop legitimate mail from getting delivered.
-
-    Dec  2 18:42:03 ... postfix/smtp[235252]: C0BE3455DF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, delay=0.32, delays=0.01/0.01/0.06/0.24, dsn=2.0.0, status=sent (250 2.0.0 OK  1796236923 d9443c01a7336-2f0472a7856si957428775ad.47 - gsmtp)
-    Dec  2 18:43:15 ... postfix/smtp[235251]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=7, delay=951, delays=950/0.42/0.15/0.16, dsn=5.7.27, status=bounced (host gmail-smtp-in.l.google.com[74.125.195.26] said: 550-5.7.27 Your email has been blocked because SPF authentication didn't pass 550-5.7.27 for this message. Gmail requires all bulk email senders to 550-5.7.27 authenticate Authentication results: 550-5.7.27  SPF [kernel.org] with ip: [172.234.252.31] = did not pass 550-5.7.27  550-5.7.27  To set up SPF for your sending domains, visit 550-5.7.27  https://support.google.com/a?p=setup-spf  550-5.7.27 To learn more about Gmail requirements for bulk senders, visit 550 5.7.27  https://support.google.com/a?p=sender-guidelines. d2e1a72fcca58-8c872c5153csi91938962b3a.70 - gsmtp (in reply to end of DATA command))
-
-This one is my favourite -- two back-to-back messages with one passing the SPF
-check and the other, from the exact same IP a minute later, failing the SPF
-check. I'm guessing because some lookup failed and Gmail doesn't believe in
-caching? And then immediately at that exact second:
-
-    Dec  2 18:43:15 ... postfix/smtp[230805]: 450BA441EF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=2, delay=923, delays=922/0.69/0.16/0.1, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[74.125.195.26] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 d9443c01a7336-2f12cd525e6si301869005ad.31 - gsmtp (in reply to end of DATA command))
-
-SPF passes again! But only to trip on the same "too many messages with this
-message-id".
-
-I wish everyone could stop using Gmail as it's rapidly approaching unusable
-for any serious work. Unfortunately, I can't make this happen, and there is
-also nothing I can do to stop Gmail from arbitrarily rejecting legitimate
-mail.
-
-My best recommendation is to switch to using korgalore for mail delivery if
-you must use Gmail.
-
-https://korgalore.docs.kernel.org/
-
--K
+Thanks,
+Yeeli
