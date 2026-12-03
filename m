@@ -1,132 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796331078;
-	b=SYgSW0loJRyoBWyhTnnMbKznrpFrgh3IX5xy9uu+MDFOjQFELRdW7P+f3wm6lnb+4/tg
-	 ikZ1h3mhC+q1m1sBox67PQ7dRUXqrpOzPm/2BNpdfyV8xfijbPnecKcLDFFfz1srY/krJ
-	 e7oInOtBzqSkptXE4wAS6exWRPtiiJIS7RKNeLs+LoSbTC5vcDq49HXNplNlk73NbWLzn
-	 +wf2k4OPU7X24bJvjqbEgqpybs1B0zl9o/aO1y3CL0tiXzw4PgGKlsjDIGHgITACROTUd
-	 yB4f6H547XGPXupFEuIXrBbW+kUQzF4xArSFUNbM3bS8YVZvE7DeoM1pd3dLNCjQIgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331078;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=NYcyHhb1Ip/g55yxvXACMNGTSqB9o3FBSgAwf0wFA5E=;
-	b=2iUiVp3fnePSe7THKyNY6rW+H32dUdM+PtQKZ8xGjCmgQsC7r/5c11M3COhTrKK1LXDv
-	 xKxPl0nXiy00L3rtEqgDiWfzKoF19bDw8reS7IOXjfMKIU42T7V48ekA2jBoiw8mnAlAn
-	 +r+Q74QvBdMfxp3WV9gqQ9nYAcbAUoJGMhFPiJ3euPyyrQqu9thdJgFQYS7zhaZGxGrvH
-	 xYnLKuPaJwsYldulgFVlE7mngtgPg10dWDEsbcAiremcuJZz4jbZrLmr9wRHpCHjYOBlq
-	 UB4dKTZhVXyFVdmgOH1mmixjOUVcZYmGrkMpH53QlJCKnkEMZpCKXajc/TnCNoUSAfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loTxVIpJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796331335;
+	b=Kem7Eji0Jf/lVj7tD3yGOt2mezxqHt1nEu3rPnvpmGUUNtYQymoV/5CMEAEBJOV+whZp
+	 NhOw5QIcURtrcJOb+JbvIs+XeQqex+K0jaIl7VQqM4xW1RnoqxtE+Iotg8sMLISpdk0/O
+	 TmRmY2PejJfe/RzyIYPNDJbxJi6gZSssQjd18/P7DWCdCwamOI5NsC1/2UBfy7oHwx44Z
+	 MN4qK60O5Z2tOxm1Uya7sC0trQKBGVhleCqQj2C75+QSWrBuUN2QqlrHsVXTFUfQm88/h
+	 zSTaqKqbYHYUUog8r/Rfvdv0mwwP4+vLlIna9Q8KMwRh9qflBg+XzqVW9Min1pwZfWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331335;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=;
+	b=Khmj3Ls/Guo/55RJAvPYwmIP91IG1kgIDZCGVpSxgtyc++kdNA3ayvC3Ggfb8uICf4+k
+	 moZ0eaKZX2lKwCxvx4Wf5LneAZRcDmyCZuJ8/ZiT513rbmTu1NFmBjXZYIIkXME/eLuTk
+	 icB2wvFI28Wknn4/EcBNNI/uzDXvTMXQvn0RahuD2NSiUiOA7alNzYgatHc69TPlXeGmd
+	 h8ZiydCDkEFinJqJTx7C9gUXBrwgXOl3EFhLhswTqObtx0gwkZ9zyOSgmR8tQOftOBUdb
+	 tLiTlquHe2ajaJDoTjMIuo5yv8YJePPdgxg99frUTYHXOlPew4Snv5fDtyt4A6XwxXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=RjYiSuyM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ItPRGJ0I;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DC3606A698;
-	Thu,  3 Dec 2026 20:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0DC3606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF4E606A681
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 20:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF4E606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loTxVIpJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796331078; x=1827867078;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=NYcyHhb1Ip/g55yxvXACMNGTSqB9o3FBSgAwf0wFA5E=;
-  b=loTxVIpJrMPzgkP+bDntU8xxiSMx1iqGCsge1nQK5x5P9Ol0utvgMzRS
-   JhL4iBaYHRbwq9K5ZWKNiAXAZ/nqR8ud9KZnQstAy6EMThBUyWJakeh+p
-   +rCfRlJ/1/2cscdm0wsqlVyMi7Et1v6WjEAqGpFBzDnm0F/3zsDtTsKa2
-   p+kvX3aQ4q4bUTLeNoxDSMZkocCjhKGs42HlgKGixMERKwnsnEYFzSf9M
-   r7drnUsvVb25epsJ1kOCr2b4ra2TFQ6Sqq6CvvI6u18SzlUR2Vls3ji+k
-   FMMWQ/tnHD31Klto+FRvfZWYWUkjYZS0ITb6fHq2brQagbbDwaT1CZD6V
-   Q==;
-X-CSE-ConnectionGUID: G6ZcjaLjRze9GrH+btsYcQ==
-X-CSE-MsgGUID: n0IKtSguQGeAzt3edsY1vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5192518"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5192518"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:51:17 -0800
-X-CSE-ConnectionGUID: E9Q49AwqRd6No1NGadXjoQ==
-X-CSE-MsgGUID: zou1bUJFTLGTiuloMyx/ng==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13909888"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:51:17 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:51:16 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 12:51:16 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.57) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:51:16 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FWoohj2K7Eq4gZspOjZSpJEKo13upbaslND9Gxywhuf5AD9ihwcjwzvmeYBON3PR8nGRYosjcIeAOTEifctM5uxjMVSZZFxSryTcJj09jlWHQYzgnwvCoherY5zOGAwlyJpxcVY2msq28/SOLhTdA6xmrAeRWFCzdJ8duSCTtXHBEqmuY03Cqf25rO0gC61JeJalV6zQeMd/TPp21beUEf+TuaZj6KBIaCQFgrPld7OktDqQJdvDUNzIzb+svZtf8CjvJisufJ5GdO8zU0PTaoCaZTHVaSQ4Cign0yDNRUdGLXn4ywpfz8nVIapL+xDISVgOxN+nm6TcfiJ14YvTEA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NYcyHhb1Ip/g55yxvXACMNGTSqB9o3FBSgAwf0wFA5E=;
- b=p7fbXijr1JE1tQad3e2PBpKXmy76TpPc4vSSatzIUCZzmWQSieZ+Tp1Vhen0guaZoiRMaPaZ9+beb7s72fJER7/h+pJH6Yl/hXn8HaRD0P/HCHG9+BRLCvKCkh7QQc7AT6lihIBymkiBaJiLc5gI2zE3Fuk1kjEVVnV5Hs8esWZ5U9DLHSXJC7SEfZPnYS7U5oRkkUE+I9PXQr7I5iXTr9UT9DW+TsRvGwoHUSeNcZ2PXaSljZiO4hTNSYMUdYdGHRPKYWT8VK5MokhqxjXGAGzZ0UEHxxU+ClmMSSPsFCkpND9G9gJTQMP1ugTE+Avh03hglXydsAlPiJGZrtOtbQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SJ0PR11MB5790.namprd11.prod.outlook.com (2603:10b6:a03:422::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Thu, 3 Dec 2026
- 20:51:08 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 20:51:08 +0000
-Date: Thu, 3 Dec 2026 12:50:57 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: <junho.cha@xcena.com>
-CC: Dave Jiang <dave.jiang@intel.com>, <linux-cxl@vger.kernel.org>, "Davidlohr
- Bueso" <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>, Vishal Verma
-	<vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
-	<ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>, "Alejandro
- Lucero" <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2] cxl/region: Fix self-deadlock when
- cxl_memdev_attach_region() fails
-Message-ID: <axHWMQy8MnaOjFmn@aschofie-mobl2.lan>
-References: <20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com>
-X-ClientProxiedBy: SJ0PR03CA0125.namprd03.prod.outlook.com
- (2603:10b6:a03:33c::10) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=RjYiSuyM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ItPRGJ0I
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 22CE87A0149
+	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 15:55:33 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Thu, 03 Dec 2026 15:55:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796331332;
+	 x=1796417732; bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=; b=
+	RjYiSuyM7WqfcneRXgvWnqyEgMoNz1zi477Cgdacc+8eyC7ehOvVUENOQAjIfsiq
+	MMYD2FDv2sU7Fy3flqcDUaadaptenxTEsSJJEiPb9csdenPS1b7ttmcmUCFqrwLT
+	6g5QYlmJXg40UVqmgdov5Oas2F94n0u7WK2zoKqDx0Y5X4JrluSh8wMjdJ8AIkUr
+	iUqBITdEddkSk5NJoLqbBfx+v9MKjdEtn4SLZPf+IQ5nbkjYItU6v2PvKi9JHRo9
+	oBamLQ23AeOjeBtfhquBjgXRylP9oS2VujFyHS4eSNVYXUHjWX2tCZWC5SJEeLU/
+	dV6nErdhfR7c8Qs++gnOaA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796331332; x=
+	1796417732; bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=; b=I
+	tPRGJ0I+hhZ2WiuqhK6u7oUKWekBdamQ1FNPcelp3z15uIB9aoF+DgnTb+jp/HkH
+	P+xNLCaVxI9ckgfjIvvW7R8AKpDgVmRa0GlouIzTPRva5aHIDfs+GNEDt1TrBbVJ
+	Twtdal/7ZZUJFRrIeJHD/+OySwWgk2ZMc9g8F2Ve4J/jeWXjnV8hXf8FiGPnMnq4
+	5sBZQcw7e+G8e7DZtvjIf2rvrazJsqTKiLPxZ/OJwTyDFB+1gRoT3Y6L+BgU2yjA
+	xcNu8epEY0nxaKGl2D0BK6C0ta931JeLxbfBeUQmU0T91KIpyw25onm1f43tWPZZ
+	tT7jUARjTAbGhvr0cBlNA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796331332; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:FRUylZYCM3o/9BDD3LwJAq6lwbstCd4AkAaBbOIsBuUPQ3O
+	3lUkr/ZXs+cRSwiByMt3CVnND1XAad3K7Qgz5hrzxlecmm5q8Ba1l2Gkd2nJdSVG
+	2mtVix3RQPVUe+w4o0gWNXWzuHI1ZHH2dyZsOY6TMn+es02sCnCXZ5Mf2brUzFXk
+	yyGplqL54kh2doSPIhgdCy7XnB5yZZai6GMQ5gqXagzSwmMMkLIrmTtApXHMX5T+
+	0dLqgUUjmUGI+5qtpRzEldbKD3ujdVWxHMaaXdNrHzwueUiuti/hq46Hedl9yGfk
+	9upeJg7drAfsZD8j29A38NEXoY1s2GlN4Q+tCuw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QglkG2M004vlCgWks8qFlgl8y2t/ELqCwg+/9OPvTxU=:0k1MLkfIgEOHmCiXhiUl6bp8qVk3dE7nt52PM0FjepY=;
+X-ME-Sender: <xms:Q9cRa3LwIwLQ8izutnApUO5-mO5HczWCDb3h0eEWJmewprxwq9KLZA>
+    <xme:Q9cRa706G0c3PTTROv-ylmzYPpe8oE1QWRJdBnmUaL7tr5xCG_og_I6KAMNqU1zom
+    PiK_RkHDiFyrlvs0y4fXBJ55n_Li_yT3Y-mbCaLea2x3F-XKScxrxE>
+X-ME-Received: <xmr:Q9cRa96kThFEWl1S00z8ai_6f7XFzXqt32bnvWtHBAMLr-yLD_jANGQ6b2yWeA>
+X-ME-Proxy-Cause: dmFkZTF/CsyjeaDabj6XXlTRfqMvZeHAJB1LjZI6Tq2/z/0c+t7p945IB8XFAbLhLWa3GI
+    2veYifFIoAwK0566voAGTXXPbZAaPqBfGygppjumxGDDSv/KY9tMC0J7VFg+y+UrA09FGo
+    FVso++GXmoAswexL2UU5u07n30eanUKFBHOUjtCzl4BtqybPhIGqFVyYMgBDgl3TPKekXE
+    EuZghyp5lVcmHkSNf0UOs0I8gDHEJTyO/KUSBUFLRGkHVZyzwcLmtMvtktYH3Fb8fKXetP
+    PosCKleljG4PnGD0n3zgu+mhoBan4hfvgwR6s6g9pAZ8pGAXQmelri8z4QCyQTJU0IXwXZ
+    +jkxFdV5zO5FxI1BSB2H6qe+ZLGK62xQ0+TWU9ZYtFo3XtEsd8huL0bzHOEGSrdUo07c1s
+    LJXt2QCwa8+fWDNck1PJqAZ8vzL/HzoXvFNt8Iza8mlxnZGYJYpiWijX3HOBP8o2/Owe6d
+    IFRApJ+DZJVlnjihcWCvoww+pmquTJMrjMNNFSlgE4O71ylW2cMOFnEciS4ftLfbkn9eNA
+    UjcEw9daBy6Rtro3t2PT/bt/vOcjVvwNWirllhc2ZYj41s/SXu3JK7glKKXZR9COwMAYJS
+    QId+rEWFU7djAV3fb3SdW64OUSkjB64jOPLMCyGrKsvX3ddVFAMSHrz4nOuQ
+X-ME-Proxy: <xmx:Q9cRa08GkdnGLsw5N3BlYl8fjrtIEBofUfHALivvTuj0kBORvXRMAg>
+    <xmx:Q9cRa0UFGbWCb7j-EhP-_vXDLzVmkK1JPjAvYkc5gauitLSr4bxRWA>
+    <xmx:Q9cRa3o3aNYrulvl5Ak-Qos5QGt8CHoHFfcMqJ3e-EkplMoQ5QW53w>
+    <xmx:Q9cRa-n4O3BH3b9qOR2zDympYdoOF00x5BG-Og7s-as6rgetAyIazg>
+    <xmx:RNcRa3tZ_H5n96CzjWIxkDPBw-nCLwUfoLccCoX9mPt18RsyyOG3MG74>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 15:55:31 -0500 (EST)
+Date: Thu, 3 Dec 2026 13:55:29 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <ankita@nvidia.com>, <satyanarayana.k.v.p@intel.com>,
+ <kjaju@nvidia.com>, <kvm@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH 1/2] vfio/pci: Find the start of an abutting extended
+ capability
+Message-ID: <20261203135529.2f28ff30@shazbot.org>
+In-Reply-To: <20261202091105.1674275-2-mhonap@nvidia.com>
+References: <20261202091105.1674275-1-mhonap@nvidia.com>
+	<20261202091105.1674275-2-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -136,240 +128,93 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SJ0PR11MB5790:EE_
-X-MS-Office365-Filtering-Correlation-Id: b7f20861-9787-41d8-d9f4-08df517f279b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|7416014|366016|261102123227099003|11063799006|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261022105027099003|261102130727099003|261022075727099003|10067099003|261021123027099003|261022113327099003|18002099003|22082099003|261009223027099003|6133799003;
-X-Microsoft-Antispam-Message-Info: C+UC2N2wTvN921dXoJFqKd9IIsDnm5hgfGKRs3z4DlJ+O96DCh8WlmaVuHuDtN9+2at4vOqMv3PSSPw3Cv/ttmbx5sy7E5t6/96zuM+tb5DDILFbl9LPtSPJiPuBb48DYMQx/x0XvgnyAAFTH9hD1WDdNV38P5f8DVfWGsY4/+/Cn1QgwFKJLh+QF4a5iN86aXIoojtRgMBWLkkakMzZxgkPIXdBz7Pkav3Hb8DQI/GC82CC/fQxabA1ukTUcncOvGCUfXrh1bBioc8qZxWecY7IqiE6JjCPAEA2jzlFGJbP7QH4rwUaVES57venirdwnpWC/60oehNvpl+hwVefLrmRkZ4OYTCAJhoSq97ENCXmpt0hm+TlyyVFK7htO20X0wz84couH26ZzC+LKhB9yzRs83NbY8vlj+T3b8CZAfbvhN9CEgm17gUrOLKreC0TPoxO6anuruTXwGGb4qoKbFl8jzmy+OpZQPjfX3W55P+4lQGms/yYLYGCQBYcl7FgT4uzTdmjfZ6i54ab7baTAK1MBki3HZySXn3/dRG9YO/DgwfUZMqCYZWGpzAOjyao5+uvnzSZMV8RS7n00rB2A9PQZDl3IfiB8xeNZpGOwCv+ULdqSY2brkUm2WG4+34f
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(7416014)(366016)(261102123227099003)(11063799006)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102130727099003)(261022075727099003)(10067099003)(261021123027099003)(261022113327099003)(18002099003)(22082099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?TO3PCACwKR4YmoKGeem/4+1+WarQE/k4wM27Odf3gc4BcIu8XHXZ3F51YvS8?=
- =?us-ascii?Q?1uHH2X4THqdOzs6EIyxXqpkpy3O/LKtWqbM4lMKqBAbURfv36pOwfWXBqSAp?=
- =?us-ascii?Q?BgcBp5+x6G1uMtDXBMsU1HA5Y+BYiZ+ZrhTs3QIBsoVLZor9IGpzbydVcETW?=
- =?us-ascii?Q?ejvy5egJvvJbQvn4sUZpm7HoAmnTUcvhlEAEsnoaCNddBt1vKnsliKaGAIqV?=
- =?us-ascii?Q?bjcQK84IE+U/4lMxCDSY4RjxsXN9C4JK8r3FpDiGSW4QgmOU6snWFoxzTzSp?=
- =?us-ascii?Q?6yx20/hZfQNF3PMzOY/jFleaP2N0OfYFQ/hRSRiTWzGdKiVVQEiEBDIdBaTr?=
- =?us-ascii?Q?f2AikUAFBLxjwuREkwyo/Fo8UuLUI6YW4RM3S0qgMlBDlNOBfiDAX9Q0aBlv?=
- =?us-ascii?Q?N1gVNV2biwA+MkaXymz1MZNO3cBnwDpXwFzq1rkxZneeXSlkB3G6QtlgUpOC?=
- =?us-ascii?Q?3oPPecnfzzcZ9KHEn9RI8v7yVXT6T12/Dgp24gcZeLfIg6vh+T+Ek6tA0FsL?=
- =?us-ascii?Q?XLLDOmaCAkLhlWAkLu9ciXOKXxl2WFFy/PfmF/XNBb7bfS+CZsjtT5MTqmyT?=
- =?us-ascii?Q?IK3DLuocRvaHqB2Zud+sZ1h/MxvnpRHNCIjOjx4DbolK0Dzgjsh0P5rAuahN?=
- =?us-ascii?Q?AOfmBn2NXyUIq2HapYqYVR+r95u0R6r6sBddzapEEUHnnDHOp8PhC0XFqbBG?=
- =?us-ascii?Q?BPtlBpJgogB0JDdjzJ/GWA2OlMEaO5bRCrwGCGaLYCfnbgU3pGKbhOGyxu4/?=
- =?us-ascii?Q?WNUQQNNPC3tPggjsmhMPSfeIWnFs2zCg5Idz+3bguMriOFh/+EXuYKYeGPz3?=
- =?us-ascii?Q?eeQN6SpafVO6omg0/LaINqx+2ajNmBz1j/Q+3CExIRTH+j2sfrtjlXm7qVDU?=
- =?us-ascii?Q?4D2yM4OfITPwT1PS69BjnZF9emEDfqOGPz/+1LUGMtbN3t6PMNIgym3l39iC?=
- =?us-ascii?Q?mfFn+XoLTa1BSUIaM1fKaL2Z4aopipgQ6U52uDiJji/02XdgAvseN3Y+rElq?=
- =?us-ascii?Q?YpEWzr3jg7PW3fiWO+T+pHMaMyiodKj9zyRvJvH6Y1xX+x++hQWx5rVXH4xJ?=
- =?us-ascii?Q?yhAPZ54Ia27eLnMlNu2ufUPEqiYP5+Xuy2OSdvZNa5M9vG9ecMTEmOzlPQlZ?=
- =?us-ascii?Q?ATEHQZXojrsSrI5PfJ9WkXha6jJt+uF2nqmUO8KZk8YdyTTjGxtbregZg18a?=
- =?us-ascii?Q?T67oEMCJ24u4aZu3ON4/4J8e578eX/SJfEIbvrT3P7QCvOi0nREEZvaQbHs3?=
- =?us-ascii?Q?6u+Safd+D3mO8gGw7keOtsK4vRUooHG4G/9zx9UJjjtHiNl1g6y55KBRNnRE?=
- =?us-ascii?Q?EFWD02a5Yh4u0TJE7j6RC58hDuNGBI34MHzeua2PqTfbcymPa33LToHyTudd?=
- =?us-ascii?Q?+nms6oC8RWxpA/sQCWG90ETDoG1Qs+y1yQ/Ux07rrvELg7bIfpAHc3DNfhYN?=
- =?us-ascii?Q?8svAZ7gm4sormC0WPNpuhvbPvg4e21wrV5kRD/BDjSSHbe3G8Ma2GQWRurUZ?=
- =?us-ascii?Q?1uV/ETcj3hmoO+IWNJ/wmZ1enshzGES7szXiDzO7qJJ7LpwU7TUDM2lXdzRf?=
- =?us-ascii?Q?gx07r4EcWIBSZBXUwp0PHBjhB6Sth0wHNQEBLftl3aq9XZJpIWzbXny7dUZE?=
- =?us-ascii?Q?IYiLy1P1y70brBI60zq5ggwZF3bO0Op4L6ea7xErcKKmuej7+VkrcRMN0kH2?=
- =?us-ascii?Q?5iIuYFxbT+zQMMEhbwkmZGhJerARNcPEoa5z2ryETG3Op9LhuBinK1IJFZcM?=
- =?us-ascii?Q?Tbr6hT4TO7mLBzWOQvkF6r1NL1/DUjY=3D?=
-X-Exchange-RoutingPolicyChecked: XtKpfeZduuHzmqengAtxaIExOaZxFsyXEetUQFD0GiZN4qpnCSdmOu8XlbH65lRl2QuR9BIlUeK87W5UnIDRidHL/Kun3HixMoU0E77AREZaXLvWSs0jtGdXiDUyf0HaBDaYvIgympJcLgBffEH9cnntr0wZ/tc+VROzxuzr3ZFa+3CztYaSfQlm09FH4Mnswb9zFTd6mvRZspP1mnr6tmVuoxu7C5IhddEyEbqHXTfI1Pbs//sCnPWj1B/Ojtwf9kZ7qWBk6arEJgjQfaFMCQxRBl+C3aWFzH3OoA1IyPCdNXBaXtrrs5N3mIWmv9U9/jhXQNjsoXQIZkYL34lf2w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7f20861-9787-41d8-d9f4-08df517f279b
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:51:07.9600
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ebd6wlHZNpnkxEDqurfLBj2MhKnmc0AkdtUt8vJuFnGCNCVaf6e6xnVYa18ToaD9wV0yRScTVsemgRHcotZKdwUyxZEp9RmX5rWKAPlYCZw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5790
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 19, 2026 at 10:44:36AM +0900, Junho Cha via B4 Relay wrote:
-> From: Junho Cha <junho.cha@xcena.com>
+On Wed, 2 Dec 2026 14:41:04 +0530
+<mhonap@nvidia.com> wrote:
+
+> From: Manish Honap <mhonap@nvidia.com>
 > 
-> cxl_memdev_attach_region() holds cxl_rwsem.region for read while it
-> registers endpoint_unregister_region() with devm_add_action_or_reset().
-> If registering the action fails, devm_add_action_or_reset() runs the
-> action at once, which reaches cxl_decoder_detach() through
-> unregister_region() and detach_target():
+> vfio_find_cap_start() walks through pci_config_map while the bytes hold
+> same capability ID. When two DVSEC's are back-to-back, we cannot
+> correctly tell what is the start of second capability. Due to this
+> the offset into the second capability resolves to the start of first
+> capability.
+
+Yes, but what issue results from that?  AIUI, it breaks virtualization
+of the next cap offset, so we don't provide the capability chain we
+intended to.  Config space outside a capability has direct access, and
+so does the DVSEC capability, so the bug is that we've jumped from the
+virtualized to the physical capability chain.
+ 
+> For above case, walk the extended vconfig capability chain for
+> determining the correct start of the abutting capabilities.
 > 
->   cxl_memdev_attach_region()
->     down_read(&cxl_rwsem.region)
->     devm_add_action_or_reset()          /* fails with -ENOMEM */
->       endpoint_unregister_region()
->         unregister_region()
->           detach_target()
->             cxl_decoder_detach()
->               down_write_killable(&cxl_rwsem.region)
-> 
-> The task then waits for a write lock while holding the same rwsem for
-> read, and never makes progress.  Before it hangs, lockdep also reports
-> a circular dependency: endpoint_unregister_region() takes
-> cxlrd->regions_lock under cxl_rwsem.dpa, while cxl_add_to_region()
-> takes cxlrd->regions_lock before both rwsems.
-> 
+> Standard capabilities keep the walk back through the map.
 
-Hi Junho,
+Why, it has the same problem and we're even ignoring the comment that
+raises this exact question.  Standard config space has fewer options
+where a capability can have multiple instances, but the vendor specific
+capability is at least one that could generate the same issue.
 
-The code changes look functional, but I'll ask for changes to this
-commit log and the variable naming inline below.
+Needs a Fixes: tag, probably pointing back to the original XXX comment
+below 89e1f7d4c66d.
 
-Please rewrite the commit log as a concise kernel-style summary.
-Replace the call trace and the surrounding walkthrough with a short
-paragraph that leads with the bug, like "a devres allocation failure
-during cxl_mem probe can deadlock the probing task because cleanup
-tries to take the region rwsem for write while that task holds it
-for read."
-
-The wait is killable, so "never makes progress" is too absolute.
-A fatal signal can interrupt the detach and leave the decoder
-attached to an unregistered region. Keep the lockdep inversion
-to one sentence.
-
-> Register the action with devm_add_action() instead, still under both
-> rwsems, and if that fails, run it only after the rwsems are dropped.
-> The endpoint device lock stays held throughout, as before.
-> 
-
-Summarize the locking rationale. Something like -
-Keep both rwsems held through action registration so the region
-cannot be detached between validation and registration. If
-registration fails, release both rwsems before unregistering the
-region to avoid the self-deadlock and the lock-order inversion.
-Keep the endpoint device lock held throughout.
-
-> Reproduced with cxl_test (type2_test=1) by failing the devres
-> allocation through failslab, with the stack filter limited to
-> cxl_memdev_attach_region().  Without this patch the probing task hangs
-> in cxl_decoder_detach().  With it, the cxl_mem probe fails with
-> -ENOMEM, the region is unregistered, and lockdep stays quiet.
-
-Keep the fault-injection setup and close with the result: probe
-returned -ENOMEM, the region was unregistered, and lockdep reported
-no inversion.
-
-See renaming asks inline below...
-
-
-> 
-> Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
-> Assisted-by: LLM
-> Signed-off-by: Junho Cha <junho.cha@xcena.com>
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > ---
-> Dave pointed at this reset path while reviewing the Type2 multipf
-> series [1]. This is a standalone fix for the existing code that keeps
-> the region teardown when registering the action fails.
+>  drivers/vfio/pci/vfio_pci_config.c | 21 +++++++++++++++++++++
+>  1 file changed, 21 insertions(+)
 > 
-> [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
-> ---
-> Changes in v2:
-> - Register the action under both rwsems as before and only run the
->   unwind after dropping them.  v1 left a window where the region could
->   be detached before the action was registered (Ben).
-> - Add Reported-by/Link for Sashiko.
-> - Drop Alejandro's Reviewed-by, since the fix changed.
-> - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
-> ---
->  drivers/cxl/core/region.c | 32 ++++++++++++++++++++++++--------
->  1 file changed, 24 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> index 237172b33f55..f9538ac98a1f 100644
-> --- a/drivers/cxl/core/region.c
-> +++ b/drivers/cxl/core/region.c
-> @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
->   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
->   * simple case of single mapped decoder per memdev.
->   */
-> -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
-> +				      struct cxl_region **unwind)
-
-
-Please call this out-parameter region_out. "Unwind" describes the
-error-handling operation. This parameter gives the caller the
-region to unregister.
-
-
->  {
->  	struct cxl_attach_region *attach =
->  		container_of(cxlmd->attach, typeof(*attach), attach);
-> @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  	struct cxl_region *cxlr;
->  	int rc;
->  
-> -	/* hold endpoint lock to setup autoremove of the region */
-> -	guard(device)(&endpoint->dev);
-> -	if (!endpoint->dev.driver)
-> -		return -ENXIO;
->  	guard(rwsem_read)(&cxl_rwsem.region);
->  	guard(rwsem_read)(&cxl_rwsem.dpa);
->  
-> @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  
->  	/* Only teardown regions that pass validation, ignore the rest */
->  	get_device(&cxlr->dev);
-> -	rc = devm_add_action_or_reset(&endpoint->dev,
-> -				      endpoint_unregister_region, cxlr);
-> -	if (rc)
-> +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
-> +	if (rc) {
-> +		*unwind = cxlr;
->  		return rc;
-> +	}
->  
->  	attach->hpa_range = (struct range) {
->  		.start = cxlr->params.res->start,
-> @@ -4495,6 +4493,24 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  	};
->  	return 0;
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_pci_config.c
+> index 9914f3ac69ae..dd0b899fbdfd 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+> @@ -1129,6 +1129,23 @@ int __init vfio_pci_init_perm_bits(void)
+>  	return ret;
 >  }
-> +
-> +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> +{
-> +	struct cxl_port *endpoint = cxlmd->endpoint;
-> +	struct cxl_region *unwind = NULL;
-
-
-Please call this pointer cxlr. The call to endpoint_unregister_region(cxlr)
-already shows what the caller does with it.
-
-
-> +	int rc;
-> +
-> +	/* hold endpoint lock to setup autoremove of the region */
-> +	guard(device)(&endpoint->dev);
-> +	if (!endpoint->dev.driver)
-> +		return -ENXIO;
-> +
-> +	/* Detaching the region takes cxl_rwsem.region, so unwind without it */
-
-I'll also suggest dropping this comment. The helper's scoped guards show where the
-rwsems are released, and the call to endpoint_unregister_region() shows what happens
-afterward. So - the code is self-documenting.  "Unwind without it" just restates that
-ordering and does so less clearly IMO.
-
-> +	rc = __cxl_memdev_attach_region(cxlmd, &unwind);
-> +	if (unwind)
-> +		endpoint_unregister_region(unwind);
-> +	return rc;
-> +}
->  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
 >  
->  /*
-> 
-> ---
-> base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-> change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-> 
-> Best regards,
-> --  
-> Junho Cha <junho.cha@xcena.com>
-> 
-> 
+> +static int vfio_find_ecap_start(struct vfio_pci_core_device *vdev, int pos)
+> +{
+> +	struct pci_dev *pdev = vdev->pdev;
+> +	int loops = (pdev->cfg_size - PCI_CFG_SPACE_SIZE) / PCI_CAP_SIZEOF;
+> +	int epos = PCI_CFG_SPACE_SIZE, start = PCI_CFG_SPACE_SIZE;
+> +
+> +	while (loops-- && epos >= PCI_CFG_SPACE_SIZE) {
+> +		u32 header = le32_to_cpu(*(__le32 *)&vdev->vconfig[epos]);
+> +
+> +		if (epos <= pos && epos > start)
+> +			start = epos;
+> +		epos = PCI_EXT_CAP_NEXT(header);
+> +	}
+> +
+> +	return start;
+> +}
+> +
+>  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  {
+>  	u8 cap;
+> @@ -1139,6 +1156,10 @@ static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  	if (cap == PCI_CAP_ID_BASIC)
+>  		return 0;
+>  
+> +	/* Abutting DVSECs share one map ID */
+
+Any abutting capability shares the same ID in the map.  Don't focus on
+only the capability you're tripping on.
+
+> +	if (pos >= PCI_CFG_SPACE_SIZE)
+> +		return vfio_find_ecap_start(vdev, pos);
+> +
+>  	/* XXX Can we have to abutting capabilities of the same type? */
+>  	while (pos - 1 >= base && vdev->pci_config_map[pos - 1] == cap)
+>  		pos--;
+
+Address this with a standard capability version of the same.  The loop
+can then go away.
+
+It might also be worth adding a WARN_ON_ONCE(cap >= PCI_CAP_ID_INVALID_VIRT)
+prior to either since those dummy IDs live outside capability chains.
+Thanks,
+
+Alex
