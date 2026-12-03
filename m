@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301435;
-	b=OIuVanWvGa5A6x5QRHhcyYxWRDPNV3O1IJVPwCP78v4Fknk3ZHjkRjY4oWL2PfWj0sVb
-	 GfCOSjGyKLwP+DmMl7QhYm5j0HWiW8RVcVnqL0QIDe7Z4uaOiVDh38gh9wKsgujVGMxyW
-	 xL0164otqEdlyf/E9kdrM5wl1RDXl3kNt4ce0D597RDsA8aLo3XRN8VkylNVV2q2CK9vP
-	 7rncozeihdgAQgsWFQh4TE9ZwdNk0jsjSAtNzoH/NbXhsA8YS7ikErVzne8BXEupuVem9
-	 M/wO7tgjAzcoAfGEmgoeFkCGfFTVu/xLpjcInrcPDx5DVQT5WiEAIzY3GY0XaXxJlLQ==
+	t=1796305222;
+	b=5jRXymIn/XXSVeZMyMpXxEO+YG1ip/vbKfv60VpLwW6pvv5FJvl5C94vnPNcv9igr/ly
+	 nOEXeDuJnopzNtsM7vhXQ+G5DLkZbbbRMr3Y8q5aEJ+DtDoQ+8eHHIxl6q98S1pfvbY3u
+	 5sBLeNJ560ed/s6NgNBo6w8F7Mo75dvWuG3ZS5F73b8dciapCTetSeJ3GNJBbhEQOHDrv
+	 5ml+fb5RLewUi4i2OkgfY7oMbMmmgEGNU5d1XD8IAry38epMjRTHq0PxDsOSLDpBW6PPq
+	 dFjgf6wbGh1qecoplc1eTK5WmFap8ULAZASa5tOVjnIHPwBX4hOEChuP3VmnkPevCgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301435;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
-	b=EziHbNyW6UPmyS1+B8B6Pwcr/mgRw0MhV/fKFpYwRSU62FjP+9+4B9WGoqcuXpSLFKOm
-	 8JMkXZ5eSEImDDikIFaZ5p0Izu7feE1kPlE2RRZ3p77rFmLYR/OTwNdVq/r9UTz+QuiR/
-	 z0SYeBIiy1vOtKbYttNvFdRUekedOPJThcF/nmDXFvzi5c01buuySUEu3sYmlCtuvQUDy
-	 rA/hxu/V87jTU8TssbU4B008QI0wy6SIxGwyXYltouyrqkL72NgzgrAZHPFo1lp3t37Tx
-	 BS8uCeIjnx+L17KofDDI6DvPyFkWIHRJTzIV0rJuJhP4N36Szrs3SxWzoxS2+f/ESXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dGh78RKLmi8RbEAHquSgrnPjLYsk+/HAD0xmRtzIorg=;
+	b=RwGFjoTuYqpQLkdh3MNd2IoIE0mMQERhhI8W6X9FdgggxDCBtl3j7/ndW3go4z1XgAtz
+	 CJ4CNg0tpta5LDeHdzNvLzPEnzfT2WUXLKNXUVFau/qtnyj30Ma2oUgfDCnIc7y5CDRFR
+	 bop7bhVNRQs+pDIj8PsPHvf512kDTOxntJ30e3McblebyPZC5s5lDgNF+Nr8/+LFiBA1u
+	 8pwy3+/Tl1ZZUSjdoCYSz4azlcq0XZHKGfOfVkjcDT989EkSvhwQ+o0NLc9LCPgzphnPC
+	 IKwYBTfhPbSWDBbI+SbYarbpQUfhxmRZ8JebqXb+P9DSLkqg7P3YiS1EHeLv7gbAvSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A788606A332;
-	Thu,  3 Dec 2026 12:37:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vtdEt2f/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8E0D606A336;
+	Thu,  3 Dec 2026 13:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B961F00893;
-	Thu,  3 Dec 2026 12:36:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301434;
-	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ji6QtGd+xy1cBoWCaLsc1sI0fe+fHCpqU+lMYzFIl2KRr/CoCqcJOPCfn7Bb3NVIT
-	 v7erjE1oHiSUyGCAojegvwFr9Vh4fBOgwzhKrcv3L2ex4BEOj5c6hL+vu0H/ZS0CRU
-	 7IFwyTS7ibXLV6luRW5Yz2kJT3x8bMoPwFWF2bFOO+ln9rPirHqIJrfQ4ieiSMcQb7
-	 Ch0ViDJ6R5xeedmXPRLvl67Cid1/kbk3ENItiF1BSK0S4dBb/F1Z6lgnvSAcsCb0gI
-	 RxhkvTltuwm0zE5CRRYDuKl9ci0PSuPS4rQ7gR+fA0t0C+r4G1w6mY5MRgVePz+L4o
-	 VuFZP9h2s289Q==
-Message-ID: <dca1acb0-df43-49ba-a0f3-f65b674bb8fd@kernel.org>
-Date: Thu, 3 Dec 2026 13:36:48 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vtdEt2f/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 077CC497;
+	Thu,  3 Dec 2026 05:40:18 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 393133F7D8;
+	Thu,  3 Dec 2026 05:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305220; bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+	h=From:Subject:Date:To:Cc:From;
+	b=vtdEt2f/d5mdCE3Qx9vpXB3IgusrfV0fyim3iYIAStTaRy5GSW5yLScC7ztxVBEzX
+	 WSBXoVFvPU8mQQ57b1NgK6pKnJ4qnxogSrJDyt0CI1wpd2zkxwvvldF+vkEjiUuE6x
+	 FAq3NNouNSUkOM3LhfwdYo6sTKlkbmYbH5G14CkQ=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Subject: [PATCH v8 00/22] ACPI: APEI: share GHES CPER helpers and add DT
+ FFH provider
+Date: Thu, 03 Dec 2026 13:40:05 +0000
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -51,178 +56,126 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM folio
- migration
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
- <179627564549.2841792.13187972375134523049.b4-reply@b4>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <179627564549.2841792.13187972375134523049.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADVxEWsC/5XR22qEMBCA4VdZct1IZszJvep7lCI51kBXl0Rsy
+ +K7Ny4U66WXE8j3h8yDlJBTKOR6eZAcllTSNNZBv1yIG8z4EWjydSbIUDJERufpnlyhZrjNyTK
+ g2ZQ+xqE3+dancQ55NJ/9JoUvaqP3TkWnnLGkivccYvp+1t7e6zykMk/55xlfYDvdOgIQFABqL
+ hrQwAE6Clsw+KY2zWtNNW66kY1Y8O/a+ectSBltuYoGvWoF2KPMd1mAPifzKnOUnZZKWCPhKIt
+ /MnbnZFFlDEww5muA41GWuyxBnZNllTuIqi5AcWPYUVa7rNjJ31BV1rY1WiBIF+Iur+v6C9Dq6
+ OmDAgAA
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4377;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+ b=kltb+vqxbvR/VnILY0j6rbxEdlzCvwMDpCuC8l7LY5nItAhVlv0mDhUqeE5edfmh8XosW30Vc
+ oiavTp+WeatBEBl4INnlPrcohbjs/yY/roEscvxJEJXQgxcHPug4sNf
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-On 12/3/26 06:27, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
->> ksm_get_folio() holds no reference on the folio referenced by
->> stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
->> folio, it was either freed or migrated. When freed, we can drop the
->> stable node; when migrated, we have to look again for the migrated
->> folio.
->>
->> However, a second migration might have migrated the KSM folio back to
->> the very same page in the meantime: stable_node->kpfn would be
->> effectively unchanged and the KSM folio is still alive.
->>
->> Consequently, we might remove the stable node of a KSM folio that is
->> still mapped, resulting in a use-after-free of the stable node, for
->> example, in rmap_walk_ksm().
->>
->> Let's fix it by storing a migration counter in the upper bits of
->> stable_node->kpfn, incremented on each migration of the KSM folio. The
->> existing check whether the value changed will then also detect a KSM
->> folio that migrated back, and a freed KSM folio will still be detected
->> as such.
->>
->> As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
->> stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
->> least 12) for the counter. A wrap-around would require 4096 migrations
->> of the KSM folio while ksmd is between two reads in ksm_get_folio():
->> not relevant in practice, because even two migrations back and forth
->> would be hard to hit.
->>
->> This change doesn't grow the size of a stable node on 64-bit, which is
->> what we care about. We don't care about 32-bit and likely we should make
->> KSM 64-bit-only soon.
->>
->> Note that on 32-bit, the pfn will always reside in the lower 32 bits,
->> and every update changes the upper 32 bits, which hold the counter. So
->> even if we read a value torn by a concurrent update (2x32-bit accesses),
->> the pfn will be valid, and due to the existing barriers, the value
->> cannot look unchanged after a migration.
->>
->> Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
->> and add helpers to access the pfn.
->>
->> This has low urgency, as it should be extremely hard to hit in practice.
->> As this was not reproducible and wasn't reported so far, and the change
->> is not trivial to backport, let's not CC stable.
->>
->> Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> Did finally reproduce the UAF.  It was very convoluted and required
-> root to get there.
-> 
-> I don't love the new counter but i don't have a better suggestion so
-> bleugh.
+This is v8 of the GHES refactor series, rebased onto v7.4-rc5.
 
-Yeah, I don't like it as well, but I didn't find something nicer. I had two
-alternatives:
+The rebase incorporates the relevant fixes already present in v7.4-rc5.
+Separate preparatory patches address the remaining findings reported by
+Sashiko. These functional fixes are kept separate from the mechanical
+GHES CPER helper movements to simplify review.
 
-1) Use a seqcount: increases the size of an rmap_item, which we don't want.
+Changes in v8:
+- Rebase the series onto v7.4-rc5.
+- Retain the relevant fixes that landed upstream after v7.
+- Add separate preparatory patches for the remaining Sashiko findings.
+- Wait for RCU readers before unmapping GHES error status registers.
+- Avoid traversing the GHES device list from the EDAC driver.
+- Track the error status pool allocation size used for queued records.
+- Drain deferred IRQ work before releasing a GHES source.
+- Apply GHESv2 read-acknowledge masks without an additional shift.
+- Revalidate the error status length after copying the complete record.
+- Free an error status cache entry when no cache slot can be selected.
+- Include architecture ACPI declarations directly from efi/cper.
+- Permit multiple users to extend the shared error status pool.
+- Keep task-work allocations valid until error reporting completes.
+- Reset FRU metadata for every CPER section.
+- Validate the remaining length before reading a CPER section.
+- Keep the original GHES CPER helper movement patches mechanical.
 
-2) Use a global seqcount: we then need locks and deal with concurrent migration,
-   turned nasty real quick.
+Link to v7: https://lore.kernel.org/r/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef@arm.com
 
-I also played with the idea of detecting just a single move back and forth by
-using a single bit, but it didn't really improve things compared to the more
-generic version.
+---
+Ahmed Tiba (22):
+      ACPI: APEI: GHES: wait for RCU readers before unmapping
+      EDAC: ghes: avoid traversing the GHES device list
+      ACPI: APEI: GHES: track error status pool allocation size
+      ACPI: APEI: GHES: drain deferred work before freeing a source
+      ACPI: APEI: GHES: apply read-acknowledge masks directly
+      ACPI: APEI: GHES: revalidate the error status length after copying
+      ACPI: APEI: GHES: free an estatus cache entry when no slot is found
+      efi/cper: include architecture ACPI declarations directly
+      ACPI: APEI: GHES: allow the error status pool to be extended
+      ACPI: APEI: GHES: keep task work valid through error reporting
+      ACPI: APEI: GHES: reset FRU metadata for each CPER section
+      efi/cper: validate the remaining length before reading a section
+      ACPI: APEI: GHES: share macros via a private header
+      ACPI: APEI: GHES: move CPER read helpers
+      ACPI: APEI: GHES: move GHESv2 ack and alloc helpers
+      ACPI: APEI: GHES: move estatus cache helpers
+      ACPI: APEI: GHES: move vendor record helpers
+      ACPI: APEI: GHES: move CXL CPER helpers
+      ACPI: APEI: introduce GHES CPER helper configuration
+      ACPI: APEI: share GHES CPER helpers
+      dt-bindings: firmware: add arm,ras-cper
+      RAS: add firmware-first CPER provider
 
-Thanks!
+ Documentation/admin-guide/RAS/main.rst             |   15 +
+ .../devicetree/bindings/firmware/arm,ras-cper.yaml |   52 +
+ MAINTAINERS                                        |    6 +
+ drivers/Makefile                                   |    2 +
+ drivers/acpi/Kconfig                               |    9 +
+ drivers/acpi/acpi_extlog.c                         |    7 +-
+ drivers/acpi/apei/Kconfig                          |    2 +
+ drivers/acpi/apei/Makefile                         |    1 -
+ drivers/acpi/apei/ghes.c                           | 1129 +------------------
+ drivers/acpi/apei/ghes_cper.c                      | 1159 ++++++++++++++++++++
+ drivers/edac/ghes_edac.c                           |   38 +-
+ drivers/firmware/efi/cper-x86.c                    |    1 +
+ drivers/firmware/efi/cper.c                        |    3 +
+ drivers/pci/pcie/aer.c                             |    4 +-
+ drivers/ras/Kconfig                                |   13 +
+ drivers/ras/Makefile                               |    1 +
+ drivers/ras/cper-esource.c                         |  356 ++++++
+ include/acpi/ghes.h                                |   11 +-
+ include/acpi/ghes_cper.h                           |  154 +++
+ include/cxl/event.h                                |    4 +-
+ 20 files changed, 1825 insertions(+), 1142 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260220-topics-ahmtib01-ras_ffh_arm_internal_review-bfddc7fc7cab
 
+Best regards,
 -- 
-Cheers,
+Ahmed Tiba <ahmed.tiba@arm.com>
 
-David
