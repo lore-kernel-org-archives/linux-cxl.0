@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257513;
-	b=zKZeukk5tE9E865yslAvsfVfi7XYPL0AcivYpsWHsUX+kVtuCXoB973AMSQQYRFWwrFZ
-	 2JmDij3TtBts/AP7X2Zq9KdDl+nx34NXB3Ee7hf91n56rNewNtXdn4/rzUp/yR9Pll4s/
-	 gjvgrAyV09BGK8e7tQJZdPpsOhG86NXLkSdR3y9HjOon/oqyoj9zn8Ou1y+eLQj838AzE
-	 fC4E139TPBhSCRGSZeuyjJgQOgoZAxZXpZUweEmiDClviNjANqQeduZGvLxWzGy1qSLtI
-	 YHZRBs0hjmuwykMCoMZzECsKHzToBF4pYZugiBearWP6AtZ9AAI18Y63DgWVDzOTABg==
+	t=1796257681;
+	b=2wfR4rOdy/sK3cNFY/p6Nq8KkPOl54cg4+XeCFS3vEo+FThfyB6YSja08ACcLjFubw+e
+	 g5RMUIJc/WCDE04JaDqXKsfVYGQTx0Kh1Xf0vqkyOPcaMQX79JvtAxHnrFcilXYTgore8
+	 hP6lxYMQIOiENl/UbcbY8xYsafmjijttj+RKVfOeP3gnvDcGFYCgl0A5fXH29EWw+R+rt
+	 p8za7o6j+FCy3n7e4VhuIqhDnFj525q9p12e0fq7R/QSEP1QolJIFC8qey5Ea3BynFqXX
+	 S1b5QcPKvw1MfcYlbgEZBZzNEJq0dyNPQYWDyScwLrFd+f/vj9p4La7Qgw+gDoAlJ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-	b=DxqghQGG1UBzXJeb87udVTlFmY82jKQpmcqYdc5j/RimW3hdLSyRE1PFGAzMRhrULlpZ
-	 5upQh1xEQ2SyWXJTZF2pHg+oYZWm7vBebQHNwIFmM/9yNlNK9Qp4i64Ge+3SeZU8giLxP
-	 6hjVaCF2vNQhnC/LAIudwuTSdHHVAdTe+F6ZE0O6Z+qvExopXwkATO06dBxqY7vu8Pqhu
-	 IPs1rlwwT7AUiKXvTRLx52PyJO+Qc7zw7ebVkuzz030SkvDX5hIK6CDV4E6W3xBtGMEw5
-	 bLBqA8JPuvQwcxh+l7tYYAS6Ybe6NGD7kzaF9TwLqbbkJ+UWim6E7Km8QwzLFAnp/gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257681;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=uxarG5S1yuAFRT3Ftna1/DvMRgA6+8J2AubwQumUCx4=;
+	b=YhW7DNwsHpcDnlbpwVsMeTHEaZ9JP+dXkVJnL84zZAxyesZXlzPADuIf/LbEohI2Fww5
+	 gVkVX7hH7RgGhlXE1JNeQC7RkDt40mDerH8gakndRRkUU6542/WiLaENMNAyrZ0vWEJ7N
+	 xzL9ta1i8CAYqkgphNMWxAUYtOeWxrdHyNZ0igBVhPIbVpt+GtnRuqEXmnNiKrEG+wMH7
+	 QD5tkAY18oc3qiEqcbC9g6VjPpDwfYgZqI81MM+S6f6h2eOnl7+wTN277YCDxL7rqrtsa
+	 DhruaeU/cF7vnMhcMr50ptkYg3pjMKSArmIgw0R9rlndfFQmuxYMIzb74C8iMYNT4Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdcASKXf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF6C606A32D
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 00:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF6C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00AD9606A32C;
+	Thu,  3 Dec 2026 00:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qc33hpPM
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a0619b1fe5so11179414b3a.3
-        for <linux-cxl@vger.kernel.org>; Wed, 02 Dec 2026 16:25:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796257512; x=1796862312; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=Qc33hpPMX/AuMtfePlZg/qFYLi+oncWtZ/re/X1tpssntEVyL9BqrxSJdREvWlwB04
-         RCW4p8UVENtETwBKT14k/IVr5HzJSDDYHv4DOD/IOfMV4/+/d36KNSQbsc+oMXInscR4
-         TWDRmY1L1Vyud7mZ8dZ2V4F5lh4h6RqksnZOtuNmbexgZCUtWfB61ollQlvN01jfEzP7
-         z6hnBEl0bpcrSqPdtlFddhZ52fiRoeqHe2weokbgxMetqxCpt5LjjJVTHSxOHPmtTobN
-         qKiM6IsLHEz5GeNx1EnT5J1tFWZiBw7F83oIvrZlexls1AhJ6dVHZ4JN9881xf1s6q4g
-         9+wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257512; x=1796862312;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
-        b=kV8mDFciTbGlpFP66rflwKHOecqySe2NYTEyUzCoVfsd9YhUebl00QVXmW8X0S6JQ+
-         0w2pos2sb7IACSv+/6p14EvA3wLi+ZSeWFH1kW26s1YKaJO9JaJmNYbCLm2ckb+yZXHL
-         ftRjsGfiUazr1Zo+NfcPfOaUXZi/8Wr2Asm+KElbXED20d6nBMouvVKASl1rHNGetdHR
-         IjLPM9qTVwS4y7i5QHghJFJmjasrP7563yL/tSoCCkVeU5tCWr1KkmCiOmxK/PN1ceEO
-         qYIwE//YNZOy6GjFtstUP69dRoOlXRlMFS/+G8bliUNZWQDbdvF5P3fSDR1uNfFTBH0t
-         CCxA==
-X-Forwarded-Encrypted: i=1; AL+hErGWrboQBP+meNvWAQO+v2RMyiHfY5zn9uu9SvhD4vjj7pagZJ+29MvWFLDwr/Amx3BAwTdsRw5zJzs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96pjh3Wb2vvEX0pWuJrrnfaGDvaQ1CueYvO7hJ9L61T+Bd/ywk
-	MFR2ZpGvFDvg5ubqb7EYNrKSYsI0zAQfuQn/LO8HYia/YjObUWYX/1scCiCdce2scQ7NKibXtKz
-	+fIKnGVPwIWnORqPyVvg6p7UdNw==
-X-Received: from pfoa6.prod.google.com ([2002:aa7:8646:0:b0:8a1:6f:7af2])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:2c94:b0:893:32df:ebdd with SMTP id d2e1a72fcca58-8c8792a48d8mr40145387b3a.4.1796257511490;
- Wed, 02 Dec 2026 16:25:11 -0800 (PST)
-Date: Thu,  3 Dec 2026 00:24:37 +0000
-In-Reply-To: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdcASKXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1631F000C1;
+	Thu,  3 Dec 2026 00:27:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796257680;
+	bh=uxarG5S1yuAFRT3Ftna1/DvMRgA6+8J2AubwQumUCx4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cdcASKXf3jwf/0zSlZwXRn/0Jf+kvVJHjkxDTQaSCPeKA6T6LBWAiACiyOxLmfgnp
+	 k4Du4jYe9YfG5EdHWExgER3q+5SGla1KpLavwjrHSXkDL0oo+AeFKH81aUwIiF3005
+	 Q4bFg4uRg4/ayedjaeL/XaVmHkhi351i5g4ej7bQ1NQGvkbPuUiPXm6zgPH/xsbg9K
+	 WOAXvMzmwV1WkDao0vY/lJvKFFDGuFQ/hYQDWg+2rDbFXkcFBTW/eTCj3ToxecGuqy
+	 LYXDuM3PR5DeLdaatQp5uuJziiTEoU/VQoIrhE1OMEfczM7nqyvmlJa4BCBJO6ULAv
+	 mU7dgCW8wb/WQ==
+Message-ID: <sashiko-outbox-246848@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 11/11] mm/extmem: preserve carved regions across KHO
+ kexec
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Suseendran Bhaskaran" <suseendranb@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Dan Williams" <djbw@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>
+Cc: "Alexander Graf" <graf@amazon.com>, "Alison Schofield" <alison.schofield@intel.com>, "Andy
+ Lutomirski" <luto@kernel.org>, "Borislav Petkov" <bp@alien8.de>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Changyuan Lyu" <changyuanl@google.com>, "Dave
+ Hansen" <dave.hansen@linux.intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "David
+ Rientjes" <rientjes@google.com>, "Frank van der Linden" <fvdl@google.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, "Ingo Molnar" <mingo@redhat.com>, "Ira Weiny" <iweiny@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Michal Hocko" <mhocko@suse.com>, "Oscar
+ Salvador" <osalvador@suse.de>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Will Deacon" <will@kernel.org>, kexec@lists.infradead.org, linux-cxl@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev, x86@kernel.org
+In-Reply-To: <20261202001946.1226273-12-suseendranb@google.com>
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <20261202001946.1226273-12-suseendranb@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 00:27:59 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -78,84 +74,102 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org> <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203002447.1164611-1-suseendranb@google.com>
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams <djbw@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Mike, David,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/extmem: use-after-free in debugfs after kho_restore_free()
+- [Low] mm/extmem: preserved folio leak on header error in
+  extmem_kho_revive()
+--
 
-Thanks for taking a look and sharing your feedback.
+commit 9f04f9db25ca8f17e991389629e8f29959226fb9
+Author: Suseendran Bhaskaran <suseendranb@google.com>
 
-On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
-> I agree that we need a generic way to define memory carve-outs, but I
-> doubt that a command line parameter is the way to go.
+mm/extmem: preserve carved regions across KHO kexec
 
-The primary requirements I am trying to address are:
- 1. An arch-agnostic way to carve out memory across ACPI x86_64,
-    ACPI arm64, and DT arm64 without per-host firmware changes.
- 2. NUMA-aware carving without hardcoding machine-specific physical
-    addresses or firmware holes.
- 3. Preserving the exact carved ranges across KHO kexec.
+This commit preserves boot-carved extmem physical memory regions and their
+alignments across a Kexec HandOver (KHO) kexec using an "extmem" KHO
+subtree descriptor table.
 
-Specifying the carveout via the kernel command line was the most
-straightforward way I could see to satisfy those across both ACPI and
-DT platforms. If you have a different mechanism in mind, I would be
-glad to hear it and explore that direction.
+> diff --git a/mm/extmem_kho.c b/mm/extmem_kho.c
+> new file mode 100644
+> index 0000000000000..53d83fd8b84c5
+> --- /dev/null
+> +++ b/mm/extmem_kho.c
+> @@ -0,0 +1,188 @@
+[ ... ]
+> +int __init extmem_kho_revive(void)
+> +{
+> +	const struct kho_extmem_ser *ser;
+> +	phys_addr_t ser_phys;
+> +	size_t blob_size;
+> +	unsigned int i;
+> +	int err;
+> +
+> +	err =3D kho_retrieve_subtree(EXTMEM_KHO_ENTRY_NAME, &ser_phys,
+> +				   &blob_size);
+> +	if (err =3D=3D -ENOENT)
+> +		return -ENOENT;
+> +	if (err) {
+> +		pr_warn_once("failed to retrieve KHO subtree: %pe\n",
+> +			     ERR_PTR(err));
+> +		return err;
+> +	}
+> +
+> +	if (!ser_phys || !PAGE_ALIGNED(ser_phys) || blob_size < sizeof(*ser) ||
+> +	    blob_size > struct_size(ser, regions, EXTMEM_MAX_REGIONS) ||
+> +	    !extmem_kho_is_ram(ser_phys, PAGE_SIZE)) {
+> +		err =3D -EINVAL;
+> +		goto err_warn;
+> +	}
+> +
+> +	ser =3D phys_to_virt(ser_phys);
+> +	if (ser->version !=3D KHO_EXTMEM_VERSION || !ser->nr_regions ||
+> +	    blob_size !=3D struct_size(ser, regions, ser->nr_regions)) {
+> +		err =3D -EINVAL;
+> +		goto err_warn;
+> +	}
+> +
+> +	extmem_kho_in_ser_phys =3D ser_phys;
 
-> That sounds backwards to me. These ranges should not be mapped from
-> the start.
+[Severity: Low]
+Does this leak the preserved folio at ser_phys if the header validation
+fails (for example, on a KHO_EXTMEM_VERSION mismatch)?  Jumping to
+err_warn before setting extmem_kho_in_ser_phys leaves it zero, so
+extmem_kho_init() never reclaims the folio that kho_mem_retrieve()
+reserves.
 
-Agree that not mapping them in the first place would be much cleaner.
-Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
-run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
-kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+[ ... ]
 
-Please let me know if there is a cleaner way to avoid mapping them from
-the start (for example, parsing NUMA topology before setting up the
-direct map, if that's an option).
+> +static int __init extmem_kho_init(void)
+> +{
+> +	struct kho_extmem_ser *ser;
+> +	unsigned int i;
+> +	size_t size;
+> +	int err;
+> +
+> +	if (extmem_kho_in_ser_phys && is_kho_boot())
+> +		kho_restore_free(phys_to_virt(extmem_kho_in_ser_phys));
 
-On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
-> And I am also not convinced that we want more of special+weird core-mm
-> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
-> kexec").
+[Severity: Medium]
+Does freeing extmem_kho_in_ser_phys here cause a use-after-free when
+/sys/kernel/debug/kho/in/sub_fdts/extmem is read?
 
-The motivation here is live-updating hosts where carved regions back
-running VMs and the exact same physical ranges and contents must survive
-KHO kexec.
+kho_init() runs earlier at fs_initcall and registers a debugfs blob for
+every incoming KHO subnode pointing directly to phys_to_virt(*blob_phys):
 
-Existing KHO preservation mechanisms (reserve_mem= and
-kho_preserve_pages()) operate on System RAM tracked in memblock.memory
-with boot struct page arrays, whereas carved external regions are
-removed from memblock.memory before struct page allocation. Because cold
-boot specifies sizes rather than fixed physical addresses, Patch 11
-saves the resolved region descriptors in a KHO subtree so the next
-kernel revives the exact same ranges.
+kernel/liveupdate/kexec_handover_debugfs.c:kho_in_debugfs_init() {
+    ...
+		blob =3D phys_to_virt(*blob_phys);
+		err =3D __kho_debugfs_blob_add(&dbg->fdt_list, sub_fdt_dir, name,
+					     blob, *blob_size);
+    ...
+}
 
-If there is a cleaner way to preserve those resolved ranges across kexec
-without adding KHO support to core mm, I would be happy to explore it.
+When extmem_kho_init() runs at late_initcall and calls kho_restore_free(),
+the folio is returned to the page allocator while the debugfs entry keeps
+the dangling pointer for the lifetime of the kernel.
 
-Thanks,
-Suseendran
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202001946.1226=
+273-1-suseendranb@google.com?part=3D11
