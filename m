@@ -1,118 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796280957;
-	b=boWxA953IWWqxFRBNkbzVCxo60CTTJzTCHpXEOaRxr25hPsvpOBHir7NXWJRHb543hiS
-	 4/oC3czuSFYAURmPgQKt/ResOBSHZXoFOy7iSQLRev2vuQzdN6aaH2e8t/I7gD1INYzN4
-	 vXVXX5FaYcxewZUgK5qaNFkjo/jPKLIF797A15Sx67gtvi3c7elAV6M9+Ak1LRcY8ZXD/
-	 xrspxcOjf0H1j7kaW36lk+yM9n8baOOu9WZoTuS8ADegxgnwlu3aHZR0Jog9obpaS9WHb
-	 jMgAZCmR+Tf5pUIjeA6ZoCjc3FwnAPX7kLbMjY6zODiMAxLGGYbl9jdlofjRKP5opdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280957;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QyJShkqZapjWRd1p4GwGi6xUAp8lsIooGWX5JwXyHEw=;
-	b=BdeAbR0vpORK6QTVvnfZUi/WdL3ZWyuadwNlLVsekPA2Y+zNf3lMsPAYKsZ+gfXTGPkT
-	 L1ydKXdptLZYeAJeA/SqJTeTxfVfI1f10OV5IGv7ZsHXzTOm/uuIVFmFcKcFK0p36c3IH
-	 6kSkmxap4Z5BF6+ZtGAAWOP80aK7PeiXJbBX35awzb75aQ+1aJBkJ6VQdqQP8OfTvtZ3k
-	 VZLYyoqovZ4tFvr/6BpsQiClIzl8uH+xeYU5nYI4ehIY3MSwFpb9iBsq2j79Gva8npDF9
-	 Lj322CwNa5iKh52dCj9R+SpFh8LVW5F27DSScHzlSdrdTzfiLa+Yy+MlovhMtbfQ/qQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CoqQnI19;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.71
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013071.outbound.protection.outlook.com [40.93.201.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796281213;
+	b=jBaChpdJnYFgjKWzvkRTo5ya7uyMnkoFmBVIdJ/2JQGLWlwqJW+oD/fKjni2NRtrETBL
+	 NZpiHzIcXwfIdktWdOveHd/d+LdaTzaVlATwWDKqSVLVrxptP6Uj1E2axAxKzXZA+vrLG
+	 O9hl1T3VYGGGjtI6xpkR3mdszG+QZ28Up4DsnJWXt9K+z6dtVMWz02veF892jRxFQXO+N
+	 x6dNie/f/hmcAsKopNJdoUaHEpf5jEowMb/kJq6jf/wNo6EsS1SDnLSXmExAwL83o1GqN
+	 9Y7iFJg7OcI4djF1y0i4RlDQPKWCYR2eN5exay4P1q11BKljmm2svATxfmho9w+vsPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281213;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=INDiEvlxe14cRnxvj8FoX6cJ83+Et6+AEVTg2XTBTgY=;
+	b=mK7mv7KK2PtRZSnQNXMC+fl9qxoZhSsxAgEzNQ8SZiZj3dsHlA/DKPvvEdK3yP/xTtmE
+	 6vlFzOeMYjTyArKC96Kmt8QSkW5jb1NJKry0Gu2+ysYwqtVQwJJu7rOGrft5XoqWkSUe4
+	 WUjeUhN5gcPkZQ+63O9unaPacw4NWdltGaElVN9ueHt53JLuEJNuB4IKAWhoOthCIzqVw
+	 ehCO8p5ozZvJQnNpWlmBlIhAh8kiOHT/VaoUVZtyc6BUQRUs5EC7V84+rksZOc03IxO/q
+	 h0QjoMLB9r9A7kuM7iPs1D/MTi/Qi7vlWqfynqDTkgqpT6/5hnONqMFD9BPw0+ipFZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZhnavTp6;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35EB606A322;
-	Thu,  3 Dec 2026 06:55:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35EB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D9A606A680;
+	Thu,  3 Dec 2026 07:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D9A606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CoqQnI19
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HMI0DeberDwy8DltKF3dhjslvqiYf4AWhZA0WyCXWKWH/Nxpf+JzZYlEMDL7fjD7mXHadvczmVYWxaLLGfFFVvsHnO+FLbsIHS1WVnsU66G3lbAXTr2OPvybU61GjJix6iC0fb5pUI+2eLQrHSQB2WI2u1RBvGFSQZjUSv2hCBaykGdqKZ9J8wQ9n02N/kW9K+m3LLuziE+k1pwyxXuT8nOKRVjsKVQDbXPadgKgg2IbfzjFplOcmNKkDJUk6/kF3CWrvtXn30vecVQDGNoa4VwQ1NUkFhk42b5MAEEVqeaOWUFO3CDpQ2TKZrFq4ZzgCa0QtetKYOZlgiV6raq31Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QyJShkqZapjWRd1p4GwGi6xUAp8lsIooGWX5JwXyHEw=;
- b=lEcjENZsiH848D9rIqWLo/i/eIM0HxbrSyrNVZ9lNHsHB4gLrmhin+R0buJTz8qeeEaLymg0cNzpqYyPc5tu/ugSvCsIW6q/L34ez3hNtL+Uw3H+4W8eKXr+pv786MiBA5M5KDA0Y1nvBTaiFhRyiDNzFOSk942h/8BYthArhXKbs4qimMOsIlMeujfLeX+oqa5qhHrY9ClUaCekh2GxwYlxzwsCIJZISqrB72ye0vBAJKmRtK8yudqPu79BJG2IO7aYXD0+n8FjCTpWV1hiawo9OEU/I9+yXYCLHIAUqFAk/e8pmC9w71yOc0nX24dY4zBvrcXUVUaEOrd7ISxxIw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QyJShkqZapjWRd1p4GwGi6xUAp8lsIooGWX5JwXyHEw=;
- b=CoqQnI19KInm6VwmlwSZ+feIdsyNGS6itM69iv6nJZ2UIDn9QAeQ7A9WuPDkrYLXKygxaLpCIBjGr6iN7fPawWlgNdfIN3imYGDv83ANN1fgJoTujKsxPhLkSMBr5vUDabO7Ll6EUBHFIkGI6XfOOHm1W6fl05z7ZLrLhd5nKTAYa+UMt4N0viot/P+sDOx24ML7vn5cYcgNEQeFDLYtiePMDqQmGKnoQ11Mqt2T/JoplRfKtbbaBxQ4nEQuVJAZyofyGLSlET4PvcWZFDolJv4N0HjXQ6j4WDWUTAJcKctb+4GdmS0xK3uWWJTUQSxWIMoNdh7fpkJ0jMCgU3Ux4g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by LV2PR12MB5918.namprd12.prod.outlook.com (2603:10b6:408:174::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 06:55:46 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 06:55:46 +0000
-Date: Thu, 3 Dec 2026 07:55:37 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZhnavTp6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=IN
+	DiEvlxe14cRnxvj8FoX6cJ83+Et6+AEVTg2XTBTgY=; b=ZhnavTp6BuwwJKax5G
+	VJZJF3T//qvXonn0XPchLEL8mQwCYUe3YU0RU8YAHPZmk6KPVSBotwPMBWX20AfV
+	5pzZGymveJUk7p+dSG04omp0tLBlry7QFPFy860EJWcBR2iHjUU+U5ztg0mmtBTK
+	cWFHqYVLWgpdtfwNGw1u2Ue7w=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3f4Y4ExFrB3D0MA--.34859S2;
+	Thu, 03 Dec 2026 14:59:10 +0800 (CST)
+From: Yongxin Yang <yangyongxin@kylinos.cn>
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Alison Schofield <alison.schofield@intel.com>,
-	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>,
-	Vineeth Pillai <vineethrp@google.com>,
-	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>,
-	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Himadri Chhaya-Shailesh <himadrics@protonmail.com>,
-	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Len Brown <lenb@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Robert Richter <rrichter@amd.com>,
+	Ben Cheatham <benjamin.cheatham@amd.com>,
+	linux-cxl@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-Message-ID: <axESaU7dczuVf6Jt@gpd4>
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
- <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
-X-ClientProxiedBy: MI2P293CA0009.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::6) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+Subject: [PATCH v9] cxl/core: Create EINJ debugfs files when EINJ is initialized
+Date: Thu,  3 Dec 2026 14:59:04 +0800
+Message-Id: <20261203065904.1554483-1-yangyongxin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -122,78 +76,316 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|LV2PR12MB5918:EE_
-X-MS-Office365-Filtering-Correlation-Id: 00add371-81c9-4bfc-3b75-08df510a74b1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|10067099003|56012099006|261021123027099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	6zrpxqQ1V+Fj+nuPL9BqsB/LiWCzuo67Yi5U58GSDGUdG3unUA7lZgtEr8itoSwR+Y53vU5NcLXyiiFybNAZ1e28qCzMZgp70p8EzMQYbVaohyb6SqWYhMYSk7U/gHSbfLV25GbLkKkMCgJHW5bAbwnITbfrW9ZJo48aMyHNmh55UmFvgbb26galR0zq6U0wXHqjv6ZdafG9AT8RElPXx6bJHJ5t5R5/2k3GtEBwYD8zNRRg3dWAQ202Wakqegx05dkfue7/n4WwuKvPdkZIRkEkfYZDMdduXQU9bvLyJtWzxVDd8AvzlEi1AbhfFtt5h/jGRDTOP+j8mBnqTFpMp3uEXU61zlTbMEnE/CQ1yc2MXXgh0kFEnRHUQeKBsNnPpZwWlkUoBYQ+/x/BxCNL6/QZ0nHUSNaW8UGUUc3KjAL+VnoEazd2+BFN83PDdK0VOLmkPGITmJ805FLShObnDlUDWVq9VMwO+R9cle9Zs7yw/6hKwes90UKVwcIFlNbgjGR7MpkJDV+PezYYYOAUjxC2zAbxHGGyN3a274no1fAonfClIdfrfIxCJCdn5EBEVVMI50b5jMKf1J7cdOSHjNcBW3Qal234nTG1JxFmY7xZ7VINHvyu3UtNZcgspQKl5fLwLz+RC1Rk1HyGQe9rzbgnbPKaBXSqtY87fQApAEA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?JIVR7dE6c8OXQAnAhIBd4539iivjuS4PVNPgi4aS5v5h6moAxjlkMOVLKDbr?=
- =?us-ascii?Q?VRSMxcFubRz0RFR6J1BzZOSiGLOGmCfBbZnzewpxvfHXGWjBsG673HKRg8c6?=
- =?us-ascii?Q?lDMZ0V9XQH2CaNtJpeGlGAWrP+MD3qtF+GY4z4vnQBXF+DeqgzNnFv1CY7/6?=
- =?us-ascii?Q?KdrHvGpUeOFyOR46BDnJXSLwlGoVEn/LCW0b794lqEUEz9zLfEEqfzuPiRLk?=
- =?us-ascii?Q?ewjArg95ySSty5EjA2rADvzw9PWrgpyN0dNCc+HkFLRr4z3pqhDme46eDydG?=
- =?us-ascii?Q?H9Jj3yjlqyJ0g/O7DP8h0DgVxjvNkANjkPwbxhqnwB1+8ukYsK/dLQEmDYmv?=
- =?us-ascii?Q?MN2XrWeqJI/u5mj/FCM54/3GJIOcmp62wmnv/nfFuggiwQdFUPlSxAtku8Aq?=
- =?us-ascii?Q?WWe85GpKI+93EeE8dWTTo3kKQyk9kP5Zh1TNAPPPyvotN11fAcOoN3MQGjK2?=
- =?us-ascii?Q?gM+k0Cr+nWgZ3iXqg8HvNwB5MUcez9+LUDTqcdYYs/zYEf6Rpt8fmYOmPJ58?=
- =?us-ascii?Q?ivS6xdmJcZ2JedyPxHAbzd844Xc9EQcq/3ehTU7JSEZUzYbF1pRAuV5pfPfl?=
- =?us-ascii?Q?MIlTItgG3LDeI7EYx8SGBCHrbBCfE0CjjwSTOcys0gzMd4a9q/rPqDLAW68E?=
- =?us-ascii?Q?LceXXbjzZWfNOncC9xRQkdvPoPx1UV7JXoi60zGX2OUIbPR1yoVT5YX1Gstm?=
- =?us-ascii?Q?7U1J842Z+zRElBr6nOKYbD+UwjXpB/koGvjmSc+HaHcwmsxFnqf/67Md3yvR?=
- =?us-ascii?Q?sgoi8fRGk8UCGoOqQdvWBMJYCl6vAn8txesdbmfh52Jy8ihIu8x++t1OPgrs?=
- =?us-ascii?Q?2Fxm3NZMAAklo0B0OJve5LtryM9FLbI/KtkKzZurYWQsIy6A+iQorZNoOt1z?=
- =?us-ascii?Q?qoW8zNshWibOpYpRwOIFmJZB8BcLUPdQBYuZqwmmclGQ9348LBvUXiNwvVy2?=
- =?us-ascii?Q?bEA30o2LgjtKoBmo4PAViaDRkQVC4LaggzYBU/jWN2zMgp88bZKliGh+wtjb?=
- =?us-ascii?Q?bUOWvzwNNgvHLRT6ORpapQO/+aX0cNBq6xYifAo5SvAXygNCFzdizQcHAZf2?=
- =?us-ascii?Q?ICRtf8xqLN51aCoqUwe5pY5IuoxeOjAFxRxomopM+FgWKHOkJ5WSelz/5oOr?=
- =?us-ascii?Q?kBKaLdtOxtvOye0c2AmTzdPnSM9x8P9hvC1jLRfGaVI2YqQpYPi6/aCFu4/4?=
- =?us-ascii?Q?O8d8bjsgVfiB6MBmpa3/Aqc9epd1yaQNNHg1M9e3wFgneqrOmAX1oUZGDMM5?=
- =?us-ascii?Q?/qUb66+xrKhmIuTCelHbWVZ5Mid3A0df7N7yvKl+DImxhaQeoKI4cTV2lAGK?=
- =?us-ascii?Q?q9mhUUOhkrdSDsb5dUhJRLdXbWZxB3frvSpN6huVzTx6+48nVVKDWZN1eL9T?=
- =?us-ascii?Q?Am+1unqaU6lm8YPDrgFPfEjVv39yTWcTf7d15O8b1zZSDf0yxO5jNzGhPWZU?=
- =?us-ascii?Q?crgLj/b4IET6KwyS2vxMlDgouzBNpxS5VDQHKCzDu4cYtSRCUjnMKPeJEPJY?=
- =?us-ascii?Q?4SfdMKfWvAFsXVgCsg6x+NJCiCA8PpLWpn8HewEXwX7VX9L6JNmAiZEXJkhB?=
- =?us-ascii?Q?KHbhtz18IMwqkLaLWz6mTdMNCl6av2ecyOfu7Glni2FDMcmZsUGbfFJd/Agt?=
- =?us-ascii?Q?E3wGaDuJLCyxBFionNnMlWFTtOjxflq2/xa4dq6Kaa/d6cloMr2Nls5K7zFa?=
- =?us-ascii?Q?u+VsSqo1b9f59Z64GqNykWS2AwIXyPMgg7nLu2VF3p9NqYkK?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00add371-81c9-4bfc-3b75-08df510a74b1
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 06:55:46.1814
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xugHXs2jc1k4kQn8AlF+L11SeAHSPZp/xUoEzoi1eFOPhAx4iOJON2iqZvuJ1Ioaw8cvP8P3uZsXqQutEFttuQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5918
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f4Y4ExFrB3D0MA--.34859S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3CF4UJFy7trWDAw1rXw1fJFb_yoWDCry3pa
+	1UAr95Aw48Aay2kr13Ar9rXa4rKr4vga4DCr98W34aka1DCws8GF1kJa4j9a4DWFW5J340
+	q3Z8tF1UCw4UAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5_-PUUUUU=
+Sender: yang_yongxin123@163.com
+X-CM-SenderInfo: 51dqwsp1rqw5tlqrjji6rwjhhfrp/xtbC-wDzkWsRE0CMRgAA3+
 
-Hi Alexei,
+einj_types under /sys/kernel/debug/cxl/ and the per-port einj_inject files
+are how ndctl learns that CXL protocol error injection is available, so
+they must exist where it works and stay absent where it does not.
 
-On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
-...
-> Only half of the patches reached bpf list.
-> In this shape is unreviewable.
+With cxl_core built in, cxl_core_init() runs at subsys_initcall and
+einj_init() at device_initcall, so the is_initialized() check there
+always reads false and einj_types is never created.  Register
+cxl_einj_debugfs_setup() with einj_cxl_register_ready_cb(); EINJ invokes
+it from einj_cxl_notify_ready() once it is up, which creates einj_types
+and the dport directories skipped before that point.  The three helpers
+check einj_cxl_is_initialized() and return -ENODEV until then.
 
-I'm hitting this issue quite often recently with kernel.org addresses
-that forward to Gmail. I checked the bounces and Gmail rejected your
-copies of the cover letter, 2/5 and 5/5 after forwarding through
-ast@kernel.org, reporting an SPF failure for kernel.org.
+Test on a host with an EINJ table.  With CONFIG_CXL_BUS=y and
+CONFIG_ACPI_APEI_EINJ=y (CONFIG_ACPI_APEI_EINJ_CXL defaults to y),
+einj_types and the dport directories are missing before the change and
+appear after it, and writing a type from einj_types to a port's
+einj_inject reaches the dport path.  With both set to m, cxl_core depends
+on einj, so einj comes up first and the files appear when cxl_core loads.
+On a host without an EINJ table neither file appears.
 
-But it looks like all five patches and the cover letter reached the BPF
-list:
-https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+Link: https://lore.kernel.org/all/20261104061256.1449275-1-yangyongxin@kylinos.cn/
+Fixes: 8039804cfa73 ("cxl/core: Add CXL EINJ debugfs files")
+Signed-off-by: Yongxin Yang <yangyongxin@kylinos.cn>
+---
 
-Konstantin, is there anything we can do on our side to avoid these
-delivery failures?
+Changes in v9:
+- Add the v7 -> v8 changelog that was missing from the v8 posting.
+  No code changes.
 
-Thanks,
--Andrea
+Changes in v8:
+- Go back to einj_cxl_is_initialized() as the creation condition and drop
+  the IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) test from v7. The files must
+  exist where injection works and stay absent where it does not.
+- Move the creation out of cxl_core_init() (subsys_initcall, always runs
+  before einj_init()) into a new einj_cxl_register_ready_cb() callback run
+  from einj_cxl_notify_ready(). This makes einj_types appear in the
+  built-in case.
+- From the same callback, walk cxl_bus_type to create the dport
+  directories skipped before EINJ came up, skipping any that already
+  exist (debugfs_lookup()).
+- Move the einj_cxl_is_initialized() check into all three helpers and drop
+  the duplicate check in cxl_einj_inject().
+- Add einj_cxl_register_ready_cb() in include/cxl/einj.h and
+  einj_cxl_notify_ready() in apei-internal.h with a !CONFIG stub;
+  cxl_core_exit() cancels the registration.
+- Move the static cxl_debugfs definition above its first user.
+---
+ drivers/acpi/apei/apei-internal.h |  7 ++++
+ drivers/acpi/apei/einj-core.c     |  4 +-
+ drivers/acpi/apei/einj-cxl.c      | 38 +++++++++++++++++
+ drivers/cxl/core/port.c           | 70 ++++++++++++++++++++++++++++---
+ include/cxl/einj.h                |  3 ++
+ 5 files changed, 115 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/acpi/apei/apei-internal.h b/drivers/acpi/apei/apei-internal.h
+index 77c10a7a7a9f..5fb28cb4c7aa 100644
+--- a/drivers/acpi/apei/apei-internal.h
++++ b/drivers/acpi/apei/apei-internal.h
+@@ -137,6 +137,13 @@ int einj_error_inject(u32 type, u32 flags, u64 param1, u64 param2, u64 param3,
+ int einj_cxl_rch_error_inject(u32 type, u32 flags, u64 param1, u64 param2,
+ 			      u64 param3, u64 param4);
+ bool einj_is_cxl_error_type(u64 type);
++
++/* Notified from einj_init() once the CXL side may set up its debugfs */
++#if IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL)
++void einj_cxl_notify_ready(void);
++#else
++static inline void einj_cxl_notify_ready(void) { }
++#endif
+ int einj_validate_error_type(u64 type);
+ 
+ #ifndef ACPI_EINJ_CXL_CACHE_CORRECTABLE
+diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
+index 1f3fa2278584..a3e7185f1e5a 100644
+--- a/drivers/acpi/apei/einj-core.c
++++ b/drivers/acpi/apei/einj-core.c
+@@ -1187,8 +1187,10 @@ static int __init einj_init(void)
+ 
+ 	einj_dev = faux_device_create("acpi-einj", NULL, &einj_device_ops);
+ 
+-	if (einj_dev)
++	if (einj_dev) {
+ 		einj_initialized = true;
++		einj_cxl_notify_ready();
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/acpi/apei/einj-cxl.c b/drivers/acpi/apei/einj-cxl.c
+index e70a416ec925..93003fe4527e 100644
+--- a/drivers/acpi/apei/einj-cxl.c
++++ b/drivers/acpi/apei/einj-cxl.c
+@@ -30,6 +30,9 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v)
+ 	int cxl_err, rc;
+ 	u32 available_error_type = 0;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	rc = einj_get_available_error_type(&available_error_type, ACPI_EINJ_GET_ERROR_TYPE);
+ 	if (rc)
+ 		return rc;
+@@ -72,6 +75,9 @@ int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
+ {
+ 	int rc;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -90,6 +96,9 @@ int einj_cxl_inject_error(struct pci_dev *dport, u64 type)
+ 	u64 param4 = 0;
+ 	int rc;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -111,3 +120,32 @@ bool einj_cxl_is_initialized(void)
+ 	return einj_initialized;
+ }
+ EXPORT_SYMBOL_NS_GPL(einj_cxl_is_initialized, "CXL");
++
++static void (*einj_cxl_ready_cb)(void);
++
++/**
++ * einj_cxl_register_ready_cb - run a callback once EINJ is initialized
++ * @cb: callback to invoke, or NULL to cancel a pending registration
++ *
++ * cxl_core cannot tell at init time whether EINJ will come up.  If EINJ is
++ * already initialized, @cb runs immediately.
++ */
++void einj_cxl_register_ready_cb(void (*cb)(void))
++{
++	if (cb && einj_cxl_is_initialized()) {
++		cb();
++		return;
++	}
++
++	einj_cxl_ready_cb = cb;
++}
++EXPORT_SYMBOL_NS_GPL(einj_cxl_register_ready_cb, "CXL");
++
++void einj_cxl_notify_ready(void)
++{
++	void (*cb)(void) = einj_cxl_ready_cb;
++
++	einj_cxl_ready_cb = NULL;
++	if (cb)
++		cb();
++}
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index 625e4aa427db..4f6137651ca4 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -802,6 +802,8 @@ static int cxl_dport_setup_regs(struct device *host, struct cxl_dport *dport,
+ 
+ DEFINE_SHOW_ATTRIBUTE(einj_cxl_available_error_type);
+ 
++static struct dentry *cxl_debugfs;
++
+ static int cxl_einj_inject(void *data, u64 type)
+ {
+ 	struct cxl_dport *dport = data;
+@@ -822,6 +824,17 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 	if (!einj_cxl_is_initialized())
+ 		return;
+ 
++	/*
++	 * Skip dports that already got a directory when they came up.  The
++	 * lookup returns an ERR_PTR when CONFIG_DEBUG_FS is off, so it must
++	 * not be handed to dput() unchecked.
++	 */
++	dir = debugfs_lookup(dev_name(dport->dport_dev), cxl_debugfs);
++	if (!IS_ERR_OR_NULL(dir)) {
++		dput(dir);
++		return;
++	}
++
+ 	/*
+ 	 * Protocol error injection is only available for CXL 2.0+ root ports
+ 	 * and CXL 1.1 downstream ports
+@@ -836,6 +849,54 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 			    &cxl_einj_inject_fops);
+ }
+ 
++static struct dentry *einj_types_dentry;
++
++/*
++ * einj_types cannot be created from cxl_core_init(): EINJ is not up yet at
++ * that point, so create it once EINJ reports it is initialized.
++ */
++static void cxl_einj_debugfs_add_types(void)
++{
++	if (einj_types_dentry)
++		return;
++
++	if (!einj_cxl_is_initialized())
++		return;
++
++	einj_types_dentry = debugfs_create_file("einj_types", 0400, cxl_debugfs,
++						NULL,
++						&einj_cxl_available_error_type_fops);
++}
++
++static int cxl_einj_debugfs_create_dport_dirs(struct device *dev, void *data)
++{
++	struct cxl_dport *dport;
++	struct cxl_port *port;
++	unsigned long index;
++
++	if (!is_cxl_port(dev))
++		return 0;
++
++	port = to_cxl_port(dev);
++
++	guard(device)(dev);
++	xa_for_each(&port->dports, index, dport)
++		cxl_debugfs_create_dport_dir(dport);
++
++	return 0;
++}
++
++/*
++ * Called from einj_cxl_notify_ready(), or directly from
++ * einj_cxl_register_ready_cb() when EINJ is already up.
++ */
++static void cxl_einj_debugfs_setup(void)
++{
++	cxl_einj_debugfs_add_types();
++	bus_for_each_dev(&cxl_bus_type, NULL, NULL,
++			 cxl_einj_debugfs_create_dport_dirs);
++}
++
+ static int cxl_port_add(struct cxl_port *port,
+ 			resource_size_t component_reg_phys,
+ 			struct cxl_dport *parent_dport)
+@@ -2501,8 +2562,6 @@ const struct bus_type cxl_bus_type = {
+ };
+ EXPORT_SYMBOL_NS_GPL(cxl_bus_type, "CXL");
+ 
+-static struct dentry *cxl_debugfs;
+-
+ struct dentry *cxl_debugfs_create_dir(const char *dir)
+ {
+ 	return debugfs_create_dir(dir, cxl_debugfs);
+@@ -2515,10 +2574,6 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_debugfs = debugfs_create_dir("cxl", NULL);
+ 
+-	if (einj_cxl_is_initialized())
+-		debugfs_create_file("einj_types", 0400, cxl_debugfs, NULL,
+-				    &einj_cxl_available_error_type_fops);
+-
+ 	cxl_mbox_init();
+ 
+ 	rc = cxl_memdev_init();
+@@ -2541,6 +2596,8 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_ras_init();
+ 
++	einj_cxl_register_ready_cb(cxl_einj_debugfs_setup);
++
+ 	return 0;
+ 
+ err_region:
+@@ -2554,6 +2611,7 @@ static __init int cxl_core_init(void)
+ 
+ static void cxl_core_exit(void)
+ {
++	einj_cxl_register_ready_cb(NULL);
+ 	cxl_ras_exit();
+ 	cxl_region_exit();
+ 	bus_unregister(&cxl_bus_type);
+diff --git a/include/cxl/einj.h b/include/cxl/einj.h
+index 624ff6ff41f9..af2af62c8eaa 100644
+--- a/include/cxl/einj.h
++++ b/include/cxl/einj.h
+@@ -21,6 +21,7 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v);
+ int einj_cxl_inject_error(struct pci_dev *dport_dev, u64 type);
+ int einj_cxl_inject_rch_error(u64 rcrb, u64 type);
+ bool einj_cxl_is_initialized(void);
++void einj_cxl_register_ready_cb(void (*cb)(void));
+ #else /* !IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) */
+ static inline int einj_cxl_available_error_type_show(struct seq_file *m,
+ 						     void *v)
+@@ -39,6 +40,8 @@ static inline int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
+ }
+ 
+ static inline bool einj_cxl_is_initialized(void) { return false; }
++
++static inline void einj_cxl_register_ready_cb(void (*cb)(void)) { }
+ #endif /* CONFIG_ACPI_APEI_EINJ_CXL */
+ 
+ #endif /* EINJ_CXL_H */
+
+base-commit: bc35965f6940a9bf834d54187b6088b8eb09206d
+-- 
+2.25.1
+
