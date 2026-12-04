@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388866;
-	b=RYzy2jePPWC+AZiZ6LCwILp5PXq0FsxLN3rxcQEyfzjsiK20rFotn3vBYKVbmjKnxQyY
-	 rPaH3mIXV3GTvY0BtrrVAILt2rVeCjWjRH06L3nDhNTVttwd5xCl844KC9Alilu4c0ivz
-	 JyqjivZum4HELi90QniqmnS9kgecpRxk/ZKX38E6qAg+F1uNcEDrazSOkPU82Z0ohM6Ps
-	 pGchuc8vzuAuOlmv/5c45Xu4++OtuRNxOTj6bbUkwPwE4G8hUN02SGjeTdzt3I3gDOCBP
-	 e06cwJD1DZggk0X13blXAPwO0ihpWR/GVZBqocLAoIr6HmeP8wBc+WdnR1SLmpXgV4g==
+	t=1796388884;
+	b=eLGphxz6APIauFK5SCjs0+W5c6i3gjQnv+zDaGIBgkn45+kPQ7+Is+vBlYqlcs2yhI/S
+	 /g2hQ0rpyom1gTrUqCFePzGaIp5aMTUP+uJWlAI5a7yxdoO4tCzhF5cCWzPLehI/i+UFt
+	 Gs4kr7yZlGbnL9a02/2j8LQN51hQGysL6iu4kKMx+ZxqYs3UzvIz5RI+kUOTXwpvBGxix
+	 KvNu5wym/i0ZrMve+Jxpj0r/6+awAuN03u863lzoxCy898tL+VI3Hi77fb+/48nAqbXCY
+	 jDHP2klBwRoLbuBecE9MGlL2ORYR/HIJgTZot9haEZg4SOppAuAiPYo0Rrt8nMnyECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388884;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MUxWP6srNddUi88RojYz7R6iK56Etq721QTpLcDbnVI=;
-	b=icM/MDRIPTyg+gvzakXBAlMYlTydrqkzsrf7bXyNksOI5xsyXlipgI7Cu0uFNeb0xHt1
-	 j9zG3H2sLRbu+c3qdoDv/8+Lc2EHgGMr1rFlMJrTA6g+1au6R4laL6DrlM751rl5JD6gr
-	 kIDhuyXpzcfDZpHB8gVTIHeDJI83oM6BGK3M6OOx/+w5Jwv06IDRvthohTuT4a0WLQPWu
-	 jQMgf9FImHCquw48UKpbYzefMSxaKu5DxMhTxglqJMObD8z0axyMeOQgdc/RBKahW0HNu
-	 U6aHhFZONBDbWWIFgj0rU6dIAg3Y+1d/4fnIsgzl80D5Jm/bDuvIa7eLs2CyPVvdMtg==
+	bh=eCdUlJ3CS7vL0Nxhr1B7+3I3ZjPUh1fXlRpdFaSVMBA=;
+	b=vDb0Dbv9VZ1lu1wFnD7i+/0q6M7OlM6a+6OXSXrBBeBKtj6IaiCSqtZEG3Wv/f3KbjUv
+	 qlMSQ1BfdeuEd7OYh3QXcA+4W3tlM/qv6hDG50Ia9UuCJ85ILqHn1MWxEcdthwYDE8iUr
+	 iiV8dXDrawodhjgOKuAkq5+6TaX21x5Ic3zyA+y0g0IstBYXAJRmp9daCd08vyqbBx7JQ
+	 RaahS3/CQFNGmnoIyQV8cd4mducjnO7aKhSftd2ErjqCfm9xLbvk0MwlMyr+e4WIdPIdG
+	 LMfRWP23nG4CxBGPIk9KfHu8NPB1pGZMsDiLREqSX0xdr+2f0cejzsjytooWrm4N2Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0RQlbKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RuzgBR6P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7432E606A32D;
-	Fri,  4 Dec 2026 12:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204B0606A32C;
+	Fri,  4 Dec 2026 12:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0RQlbKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB15D1F0092C;
-	Fri,  4 Dec 2026 12:54:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RuzgBR6P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38BA1F0093B;
+	Fri,  4 Dec 2026 12:54:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388866;
-	bh=MUxWP6srNddUi88RojYz7R6iK56Etq721QTpLcDbnVI=;
+	s=k20260515; t=1796388883;
+	bh=eCdUlJ3CS7vL0Nxhr1B7+3I3ZjPUh1fXlRpdFaSVMBA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=k0RQlbKqdI4rIJuXg7ro/bbxnE5hng0i8gatlPQIefa0V5lXv6of5SLVGsfxuvxRG
-	 l/sfFVek9oteEUjogDlchWCgP/EZV4K8wMyrMsidIoy370pIO5a4dvh00v/RBZ+flX
-	 ufVj0Tt9dfPsR5/RMtJvzQx6eUULvSHIyjDiIIPt/SlTeKkyyDx2KxXEW3F7/4O3BN
-	 0NeemNYL8Z6RM6YpA05X/qaljy/pNsw3gMO4y2IaeaO9krnE6vtvhidhLxq8K39KFb
-	 wlfhFd5r1suGgaTSKvmohiz4enEwUg9jm0hkk5WT+wAxVkWALm5WylE+ovuHX4AkV4
-	 aumsloqCsqS8w==
+	b=RuzgBR6PJwoX8RdMfEjmz7uvMsE6mnx0njdQTGGotvxsjX3zkSqcZoXFmPaYA1fw9
+	 dJLFTLBfab2AOuAWbEe52/s3emQqIXB+kzMoDZs3zVBpQdz0yxdj7b5vUTbm8clPqO
+	 uCOiErGICrDtejRT7vPhpabFKOZ268I1Pt5zMJAJgMZ51dppbXIjTWL5I7t4g9e5uc
+	 c/TeRSRH7yqsSiUwkJy+ca0UQFZc4/FXVS109EsEp/Xy8dnjLNDhlVAd8d6Vk8Bn73
+	 CBMgXv1HORoxcRGxIIIuDPzk63z2ylSSo5QOgkBnQgI6UL1D1TKS+y3azIT8XmpYv8
+	 s3GMK4yptTt1Q==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:04 +0100
-Subject: [PATCH v2 13/31] mm/khugepaged: stop MADV_COLLAPSE on a fatal
- signal
+Date: Fri, 04 Dec 2026 13:50:05 +0100
+Subject: [PATCH v2 14/31] mm/huge_memory: split huge zero PMDs on unshare
+ faults
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-13-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-14-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -107,61 +107,70 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  Chris Mason <mason@kernel.org>, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=david@kernel.org;
- h=from:subject:message-id; bh=YymgsucDoxzvPrOGwl2IEtBsZNClnTXE2aKoSzlIW/w=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1/7X/hv+isgzcP3L/YZuvK37HuofCvSqMT+pfjO
- GN5dvW0d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRtU8ZGRZyLrul94YlR0rT
- 6FDEw3OtejevcHw9y/7teaP/3BerbPcz/Hd8dVrr1dIfP79OSX15d5fd2X77sGJrhVSflA2ndl0
- WNuEBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2139; i=david@kernel.org;
+ h=from:subject:message-id; bh=Q944h70YqqPBRGrduZeJbEDTw1RDMOtXuoPHtR+TSvE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3fXhi7iNvamZF38UuhjywPFK/qXeOudRFKj3uu7
+ +q1/eKjjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACby5AwjwyyhpNr9ez92m+//
+ LGEtp9HzxJktYXugfl5wht+37ID2rYwM75WuuOux2PZEiGSkV26sYlp8N7haYvmHo1azz++6nZr
+ LBwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-the rest of the range. Consequently, the exit of the task can be delayed
-for a while for a large range.
+FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
+Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
+that a later write still faults.
 
-Let's fix it by checking for a fatal signal before each PMD, simply
-breaking out of the loop. User space will never see the return value,
-so no need to return -EINTR.
+A read-only long-term pin can trigger an unshare fault on a huge zero
+PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
+replacement THP dirty, makes it writable if the VMA allows writes, and
+drops any UFFD write protection.
 
-This has low urgency, as it only delays the exit of the task. No need to
-CC stable.
+Consequently, a later write no longer faults, which, for example,
+bypasses UFFD write protection.
 
-Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
+caller splits the PMD. The PTE fault path already handles unsharing
+while keeping the mapping read-only and preserving UFFD write protection
+and soft-dirty state.
+
+This has low urgency, as it requires a read-only long-term pin of a huge
+zero PMD. No need to CC stable.
+
+Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
 Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Dev Jain <dev.jain@arm.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ mm/huge_memory.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index de00e0d2a6d5f..1c9fb79abd627 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -4,6 +4,7 @@
- #include <linux/mm.h>
- #include <linux/sched.h>
- #include <linux/sched/mm.h>
-+#include <linux/sched/signal.h>
- #include <linux/mmu_notifier.h>
- #include <linux/rmap.h>
- #include <linux/swap.h>
-@@ -3368,6 +3369,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
- 	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
- 		enum scan_result result = SCAN_FAIL;
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index f40875208b193..2c6dea7ac8354 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2186,6 +2186,10 @@ static vm_fault_t do_huge_zero_wp_pmd(struct vm_fault *vmf)
+ 	struct folio *folio;
+ 	vm_fault_t ret = 0;
  
-+		if (fatal_signal_pending(current))
-+			break;
++	/* map_anon_folio_pmd_pf() does not handle unsharing correctly yet. */
++	if (vmf->flags & FAULT_FLAG_UNSHARE)
++		return VM_FAULT_FALLBACK;
 +
- 		if (mmap_unlocked) {
- 			cond_resched();
- 			mmap_read_lock(mm);
+ 	folio = vma_alloc_anon_folio_pmd(vma, vmf->address);
+ 	if (unlikely(!folio))
+ 		return VM_FAULT_FALLBACK;
+@@ -2228,7 +2232,7 @@ vm_fault_t do_huge_pmd_wp_page(struct vm_fault *vmf)
+ 		if (!(ret & VM_FAULT_FALLBACK))
+ 			return ret;
+ 
+-		/* Fallback to splitting PMD if THP cannot be allocated */
++		/* Fall back to PTE level. */
+ 		goto fallback;
+ 	}
+ 
 
 -- 
 2.56.1
