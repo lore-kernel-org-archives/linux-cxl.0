@@ -1,79 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796349208;
-	b=t5jMtMi9wOsIGBB9LbS8RqvkVh1oDB6iA6VcALT2m+yKGspXRvKC6ZEQUdgzSc3/aKK9
-	 6jzborOofKQxrm8dvoEzO3athuZT33x1EyDLnmWPnpCSCXTH/aW9Ko9UPCkpZQqwtI9gA
-	 7nJ6uRY1A6dyHZS5BHQxncOXz8z7A3iIzhxZ6O2MTy+B8oLee9+gVVkPeAZY0plA5L+GI
-	 +5NahsTWeufj0c9hckzrjg3/F5jdBswjJHq11Ks3zTES2aQXKEtOAsRTspGThlpYlongI
-	 FpEJR5/s2FL9dY4KOHHEDAAzny9BeXFo23ZirHyF8uz6or41d5D1SspdlptDUm6ZLEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349208;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
-	b=XOl2JH1XJB+Nj6ZONm2OmheB0xOzyN3zRgFvDZttPV0mRAh7BrQkxmA/mnvp1Je0ZQ2m
-	 8zvyfuGcZuqaeTY21zdCAC0beqPM108VWBiz6SdJUGrAKO2bBTshslHE/m9q3nueSmtYs
-	 jIhjADSXWBsg9y5Mwg5V+PAtb/xZKj5elK8fjTdKhP4aoxoWph230SHtYi+Rp4/yZpKbo
-	 wiBJnSOSzZpQbx+FWq5QQ1RRCyyOA3ooRoKip1pG+cWz8x3L3TvCa/XdyVtxkgWiUg1fQ
-	 VF1q9xP1xxhTqgpzBL0qLklfQ2/4Lt4YNJ2C3USyWOpbPoif9oQIFysnoZqMRi3/mAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QE/xvHUa";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F888606A32F;
-	Fri,  4 Dec 2026 01:53:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE/xvHUa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796349207;
-	b=LHe1WxGV7CSlqesjQIioxaMFuFDKcQHGh67UAuhMR2J2y1HNSKrojmMqeQMQqHW47NTc
-	 969IuMYty6ocBfNEg3eF4ipdo8rglm/u8w+nAo+BslvVqVLGimbKa3jkVsQndrIbf3fqK
-	 SGU7lBwkYo1fW5TWQBlqP+7IgISra8AyCZ0qUM0QH1ZPoW0h56UtlLtIz6nkCDDH7/sFt
-	 P6ZRekgvngZZp7Jdbf3yC1CAJZeBNX1LDxVS0SV1zrhRsqgxzNzTjfqvXGo5fT4IXwN7P
-	 /ef4EqoV9jBd/FxxZ1znednQygYfAKvrXkruVXPxBw+JBjtojCC+PqMhKRJVgzi1LQA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796349207;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
-	b=FEDli934XAvEGktm6vx+2+kXGi02gtR0NvyVNYAk9WD3YbRLGBVbfNYECntiReeppnjL
-	 NGG6WH1fiYm/NJq4eIqaxFpn671V5azGgK5d8J41K9ZFT2sdpp+PFM25Mwe8i7whPGFby
-	 64XAO2ux5XD8Fto1xTeIpNWZfMw6FMNDNizG2IILO7o9wjIU97DfZ0EW0lrxhxGXBEdC0
-	 GM4tW0OBSn1f+eJKaNHeMmqtOIEZ/roRbOEfY3LVChMihVEUZ+VOxiz2/CwRIV2wxfeeN
-	 kNxuvw13nDoS9xtIYZghSVeXYFZXap5CTq2YcOVueyzbbyk7nvW35QIlv20m8WLpqfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.205
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796349283;
+	b=BfzUv3sktXqYbtQTt7iTXE6lbeRzOnA7Rsgh0hPUd3ri5h/dqa79Op+8u+frr9h6ccLo
+	 OzEYRxVf57VpGxzz2VQQi/oQ3hHsQhbTckOc5kbGhK65+HHv1uJCQyjE0yuAkCHaD9K6S
+	 PuRsTlgx8nyxF1FbxJpJj3avmZUJtNEcfb2v9fAAnAjiPhy63qFe9ZIbov0zujx3lBjjJ
+	 OQJZkP2xWTLfd3tbg31NCg1zaF8XQOTPbcNe7mMWuQOOgcTOK+AwKBhg3xHuFkspWwQ1S
+	 EltreQw2b3RdYcpQnUy4kWZ2gnMntXIRbaXZS0oGww+BQKvnhW8qXn0jyOiGS7KX9/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349283;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9PjY/5RMyrNKZQRguJMDb31EBn1Sa+deXTkstOHUiYE=;
+	b=x5ab21XqJzoKOg87Jm28FjBH8NHKJvG+7e6unekwlM45RHBdr92iCyYNvYhY5iq9fKfa
+	 RoUFb9L8oicZW9vAsghZIXG0jahD20vVmlSBxyotoAOjyTFYTWsFMjv/76mK6/qGSMSPm
+	 c4YEHODAAYRiOVkg7IzVDaPIeOF+iCjdAsfzvnYRXbLYOKmubelYaWlzAevwueRA3rFcQ
+	 IhlYMcOg9vguboXfCzKGXnA5hWojPIYdaOLF3fG7y90ZG99FqjPyip1f/cMWSfu0hz5hB
+	 QsdaXhTqh7UiWVbP1379O++uRe0tTvKUKaOpb2tcS7oi0W6FgkMvJ7iajSuIrRbjKMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vp06BP7n;
+	arc=none smtp.remote-ip=95.215.58.205
+Received: from mta1.migadu.com (out-205.mta1.migadu.com [95.215.58.205])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA06E1F000C2;
-	Fri,  4 Dec 2026 01:53:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349207;
-	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QE/xvHUaFH4pVO6YhNQdvPFygfxSUHW3HS+F1j7aOrlpLqih4+/T8+56ORwR70T+8
-	 7V6Lu3xIScTiKzA3tKMBKPmWeW+oZMqv9J73bd97S5o1VIjmkRC/zv40gLebOtg5ig
-	 7XSfgAoXL3qnDeo92D6mESXD8U/hYpbIMP2mmVh5PHdXnJjptqdQReSjYXmTMPfxa+
-	 STDPHfhtIgMbx/xQJ3L+ATXfpYh4ngYVKacGc1BS++iY9RVo6iKmO9jClZqdlWCFlQ
-	 9YFFWJUTuRkg0H7FAjz4swHICrJU+olS/Xe3C6Q2zOvBu4nQpbdMTQ3PkPm6vXMBVM
-	 KXkOWwosAbSkw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 46D7C421F7;
-	Fri,  4 Dec 2026 01:53:26 +0000 (UTC)
-From: Junho Cha via B4 Relay <devnull+junho.cha.xcena.com@kernel.org>
-Date: Fri, 04 Dec 2026 10:53:26 +0900
-Subject: [PATCH v3] cxl/region: Fix self-deadlock when
- cxl_memdev_attach_region() fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDAD606A32C
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 01:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDAD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vp06BP7n
+X-Envelope-To: linux-cxl@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zduADO8axO4fg97fXISpr57BUvFk8ZtWBfPvXONi9IE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796349279; v=1; x=1796954079;
+ b=Vp06BP7nushDVRcKolx4oeZGu0AO0FeQJG7RGgOJQFVZEcFxjnxWkCmY5zf6itR4OkYxCLmV
+ s+78h9vRsDKweSwW2R70EaStpqSKNVW79kG7e3vf4828jlP3N14EJicNphLnfThI6WM61ggtOp8
+ yL+G4ok1bHGhVyyjYA0QBID0=
+X-Envelope-To: linux-cxl@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id ccc2c8f51ef38293;
+	Fri, 04 Dec 2026 01:54:38 +0000
+X-Mizu-Trace-ID: ccc2c8f51ef38293
+X-Migadu-Flow: FLOW_OUT
+From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+To: david@kernel.org
+Cc: Felix.Kuehling@amd.com,
+	James.Bottomley@HansenPartnership.com,
+	airlied@redhat.com,
+	akpm@linux-foundation.org,
+	alex.sierra@amd.com,
+	alex@shazbot.org,
+	apopple@nvidia.com,
+	ast@kernel.org,
+	axelrasmussen@google.com,
+	balbirs@nvidia.com,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	bigeasy@linutronix.de,
+	byungchul@sk.com,
+	chengming.zhou@linux.dev,
+	cl@gentwo.org,
+	clrkwllms@kernel.org,
+	dave.jiang@intel.com,
+	dave@stgolabs.net,
+	dev.jain@arm.com,
+	djbw@kernel.org,
+	gorcunov@gmail.com,
+	gourry@gourry.net,
+	hagen@jauu.net,
+	hao.li@linux.dev,
+	harry@kernel.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jannh@google.com,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	joshua.hahnjy@gmail.com,
+	kas@kernel.org,
+	kasong@tencent.com,
+	kraxel@redhat.com,
+	lance.yang@linux.dev,
+	liam@infradead.org,
+	linmiaohe@huawei.com,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	ljs@kernel.org,
+	manfred@colorfullife.com,
+	mason@kernel.org,
+	matthew.brost@intel.com,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	muchun.song@linux.dev,
+	nico.pache@linux.dev,
+	osalvador@suse.de,
+	peterx@redhat.com,
+	qi.zheng@linux.dev,
+	rakie.kim@sk.com,
+	riel@surriel.com,
+	rientjes@google.com,
+	roman.gushchin@linux.dev,
+	rostedt@goodmis.org,
+	rppt@kernel.org,
+	ryan.roberts@arm.com,
+	shakeel.butt@linux.dev,
+	shivankg@amd.com,
+	shy828301@gmail.com,
+	sj@kernel.org,
+	song@kernel.org,
+	stevensd@chromium.org,
+	surenb@google.com,
+	usama.arif@linux.dev,
+	vbabka@kernel.org,
+	vivek.kasireddy@intel.com,
+	wangkefeng.wang@huawei.com,
+	weixugc@google.com,
+	willy@infradead.org,
+	xu.xin@linux.dev,
+	ying.huang@linux.alibaba.com,
+	yuanchu@google.com,
+	ziy@nvidia.com,
+	zokeefe@google.com
+Subject: Re: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM folio migration
+Date: Fri,  4 Dec 2026 09:54:09 +0800
+Message-Id: <20261204015409.492628-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -83,158 +144,271 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
-X-B4-Tracking: v=1; b=H4sIABUdEmsC/42Oy24DIQxFfyViXTcBwozaVf+jysIDJpAHVEBGR
- NH8eyFRpHaX5bV9j8+NZUqeMvtc3Vii2WcfQwvybcW0w7An8KZlJjZi4JxLOFyCi2esYH0FXU+
- ApaB2kGjfqmAIzSnqI1i9wa1QdhSDYo32k6g17p++d4+cL9OBdOn4fjFhJpgSBu36qLHXgWrpK
- +dziel6t5x5RzyFxpeFZg4crBwlcqnIGPFVNQV81/HMutAs/nI/XueKxpXCGLLDVpH6x12W5Rf
- I0fb3YwEAAA==
-X-Change-ID: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-To: Dave Jiang <dave.jiang@intel.com>, linux-cxl@vger.kernel.org
-Cc: Davidlohr Bueso <dave@stgolabs.net>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, 
- Li Ming <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>, 
- Alejandro Lucero <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>, 
- linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- Junho Cha <junho.cha@xcena.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796349205; l=4786;
- i=junho.cha@xcena.com; s=20261113; h=from:subject:message-id;
- bh=Lxv1piipw9RLvt5glyX662zW07hcDCpEJsMqdmM/uKw=;
- b=v0O4ZmNDtb2UH08aROdqTbF7S32lVj0Sm+OrIBD/xPmCeH/6xU6dmh04Wj1sMM7Gr08QgK7AK
- i7qbsnruRg/DvgzkSYONiL6oJd0DKUPeaGBaaZJGNKp0qpAdA4tY3Z7
-X-Developer-Key: i=junho.cha@xcena.com; a=ed25519;
- pk=OkFm4PnuJSze1AVqDdvnpHO7nnDQIheH2qYwg2a6Dyc=
-X-Endpoint-Received: by B4 Relay for junho.cha@xcena.com/20261113 with
- auth_id=1507
-X-Original-From: Junho Cha <junho.cha@xcena.com>
-Reply-To: junho.cha@xcena.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Junho Cha <junho.cha@xcena.com>
+> ksm_get_folio() holds no reference on the folio referenced by
+> stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
+> folio, it was either freed or migrated. When freed, we can drop the
+> stable node; when migrated, we have to look again for the migrated
+> folio.
+> 
+> However, a second migration might have migrated the KSM folio back to
+> the very same page in the meantime: stable_node->kpfn would be
+> effectively unchanged and the KSM folio is still alive.
+> 
+> Consequently, we might remove the stable node of a KSM folio that is
+> still mapped, resulting in a use-after-free of the stable node, for
+> example, in rmap_walk_ksm().
+> 
+> Let's fix it by storing a migration counter in the upper bits of
+> stable_node->kpfn, incremented on each migration of the KSM folio. The
+> existing check whether the value changed will then also detect a KSM
+> folio that migrated back, and a freed KSM folio will still be detected
+> as such.
+> 
+> As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
+> stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
+> least 12) for the counter. A wrap-around would require 4096 migrations
+> of the KSM folio while ksmd is between two reads in ksm_get_folio():
+> not relevant in practice, because even two migrations back and forth
+> would be hard to hit.
+> 
+> This change doesn't grow the size of a stable node on 64-bit, which is
+> what we care about. We don't care about 32-bit and likely we should make
+> KSM 64-bit-only soon.
+> 
+> Note that on 32-bit, the pfn will always reside in the lower 32 bits,
+> and every update changes the upper 32 bits, which hold the counter. So
+> even if we read a value torn by a concurrent update (2x32-bit accesses),
+> the pfn will be valid, and due to the existing barriers, the value
+> cannot look unchanged after a migration.
+> 
+> Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
+> and add helpers to access the pfn.
+> 
+> This has low urgency, as it should be extremely hard to hit in practice.
+> As this was not reproducible and wasn't reported so far, and the change
+> is not trivial to backport, let's not CC stable.
 
-A devres allocation failure during cxl_mem probe can deadlock the
-probing task. devm_add_action_or_reset() then runs
-endpoint_unregister_region(), which waits for cxl_rwsem.region for
-write while the task holds it for read. The wait is killable, but a
-fatal signal can interrupt the detach and leave the decoder attached
-to an unregistered region. Lockdep also reports an inversion: the
-cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
-cxl_add_to_region() takes it before both rwsems.
+Yes, It's very unlikely to happen and I have never met it at least.
 
-Register the action with devm_add_action() while holding both rwsems,
-so the region cannot be detached between validation and registration.
-If registration fails, release both rwsems before unregistering the
-region to avoid the self-deadlock and the lock order inversion. Keep
-the endpoint device lock held throughout.
+> 
+> Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/ksm.c | 89 +++++++++++++++++++++++++++++++++++++++++++++++-----------------
+>  1 file changed, 66 insertions(+), 23 deletions(-)
+>
 
-Tested with cxl_test (type2_test=1), failing the devres allocation
-through failslab with the stack filter limited to
-cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
-unregistered, and lockdep reported no inversion.
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
 
-Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
-Signed-off-by: Junho Cha <junho.cha@xcena.com>
----
-Dave pointed at this reset path while reviewing the Type2 multipf
-series [1]. This is a standalone fix for the existing code that keeps
-the region teardown when registering the action fails.
 
-[1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
----
-Changes in v3:
-- Rewrite the commit log as a short summary (Alison).
-- Rename the out-parameter to region_out and the caller's variable to
-  cxlr, and drop the comment before the call (Alison).
-- Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
-
-Changes in v2:
-- Register the action under both rwsems as before and only run the
-  unwind after dropping them. v1 left a window where the region could
-  be detached before the action was registered (Ben).
-- Add Reported-by/Link for Sashiko.
-- Drop Alejandro's Reviewed-by, since the fix changed.
-- Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
----
- drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 237172b33f55..e22a0e3a4590 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
-  * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
-  * simple case of single mapped decoder per memdev.
-  */
--int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-+static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
-+				      struct cxl_region **region_out)
- {
- 	struct cxl_attach_region *attach =
- 		container_of(cxlmd->attach, typeof(*attach), attach);
-@@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
- 	struct cxl_region *cxlr;
- 	int rc;
  
--	/* hold endpoint lock to setup autoremove of the region */
--	guard(device)(&endpoint->dev);
--	if (!endpoint->dev.driver)
--		return -ENXIO;
- 	guard(rwsem_read)(&cxl_rwsem.region);
- 	guard(rwsem_read)(&cxl_rwsem.dpa);
- 
-@@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
- 
- 	/* Only teardown regions that pass validation, ignore the rest */
- 	get_device(&cxlr->dev);
--	rc = devm_add_action_or_reset(&endpoint->dev,
--				      endpoint_unregister_region, cxlr);
--	if (rc)
-+	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
-+	if (rc) {
-+		*region_out = cxlr;
- 		return rc;
-+	}
- 
- 	attach->hpa_range = (struct range) {
- 		.start = cxlr->params.res->start,
-@@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
- 	};
- 	return 0;
- }
-+
-+int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-+{
-+	struct cxl_port *endpoint = cxlmd->endpoint;
-+	struct cxl_region *cxlr = NULL;
-+	int rc;
-+
-+	/* hold endpoint lock to setup autoremove of the region */
-+	guard(device)(&endpoint->dev);
-+	if (!endpoint->dev.driver)
-+		return -ENXIO;
-+
-+	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
-+	if (cxlr)
-+		endpoint_unregister_region(cxlr);
-+	return rc;
-+}
- EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
- 
- /*
-
----
-base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-
-Best regards,
---  
-Junho Cha <junho.cha@xcena.com>
-
-
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index fe7b3b60540db..33c270aae3285 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -152,10 +152,11 @@ struct ksm_scan {
+>   * @hlist_dup: linked into the stable_node->hlist with a stable_node chain
+>   * @list: linked into migrate_nodes, pending placement in the proper node tree
+>   * @hlist: hlist head of rmap_items using this ksm page
+> - * @kpfn: page frame number of this ksm page (perhaps temporarily on wrong nid)
+> + * @kpfn_seq: page frame number of this ksm page (perhaps temporarily on wrong
+> + *	      nid), with a migration counter in the upper bits
+>   * @chain_prune_time: time of the last full garbage collection
+>   * @rmap_hlist_len: number of rmap_item entries in hlist or STABLE_NODE_CHAIN
+> - * @nid: NUMA node id of stable tree in which linked (may not match kpfn)
+> + * @nid: NUMA node id of stable tree in which linked (may not match the pfn)
+>   */
+>  struct ksm_stable_node {
+>  	union {
+> @@ -170,7 +171,7 @@ struct ksm_stable_node {
+>  	};
+>  	struct hlist_head hlist;
+>  	union {
+> -		unsigned long kpfn;
+> +		u64 kpfn_seq;
+>  		unsigned long chain_prune_time;
+>  	};
+>  	/*
+> @@ -844,6 +845,39 @@ static struct page *get_mergeable_page(struct ksm_rmap_item *rmap_item)
+>  	return page;
+>  }
+>  
+> +/*
+> + * The upper bits of stable_node->kpfn_seq count migrations of the ksm page, so
+> + * ksm_get_folio() can detect a ksm page that migrated back to the same pfn.
+> + */
+> +#define KSM_KPFN_SEQ_SHIFT	(64 - PAGE_SHIFT)
+> +#define KSM_KPFN_PFN_MASK	((1ULL << KSM_KPFN_SEQ_SHIFT) - 1)
+> +
+> +static inline unsigned long ksm_kpfn_pfn(u64 kpfn_seq)
+> +{
+> +	return kpfn_seq & KSM_KPFN_PFN_MASK;
+> +}
+> +
+> +static inline unsigned long stable_node_pfn(const struct ksm_stable_node *node)
+> +{
+> +	return ksm_kpfn_pfn(READ_ONCE(node->kpfn_seq));
+> +}
+> +
+> +static inline void stable_node_init_pfn(struct ksm_stable_node *node,
+> +		unsigned long pfn)
+> +{
+> +	node->kpfn_seq = pfn;
+> +}
+> +
+> +static inline void stable_node_migrate_pfn(struct ksm_stable_node *node,
+> +		unsigned long pfn)
+> +{
+> +	u64 kpfn_seq = node->kpfn_seq;
+> +
+> +	kpfn_seq &= ~KSM_KPFN_PFN_MASK;
+> +	kpfn_seq += 1ULL << KSM_KPFN_SEQ_SHIFT;
+> +	WRITE_ONCE(node->kpfn_seq, kpfn_seq | pfn);
+> +}
+> +
+>  /*
+>   * This helper is used for getting right index into array of tree roots.
+>   * When merge_across_nodes knob is set to 1, there are only two rb-trees for
+> @@ -855,6 +889,11 @@ static inline int get_kpfn_nid(unsigned long kpfn)
+>  	return ksm_merge_across_nodes ? 0 : NUMA(pfn_to_nid(kpfn));
+>  }
+>  
+> +static inline bool stable_node_nid_consistent(const struct ksm_stable_node *node)
+> +{
+> +	return get_kpfn_nid(stable_node_pfn(node)) == NUMA(node->nid);
+> +}
+> +
+>  static struct ksm_stable_node *alloc_stable_node_chain(struct ksm_stable_node *dup,
+>  						   struct rb_root *root)
+>  {
+> @@ -906,7 +945,8 @@ static void remove_node_from_stable_tree(struct ksm_stable_node *stable_node)
+>  	hlist_for_each_entry(rmap_item, &stable_node->hlist, hlist) {
+>  		if (rmap_item->hlist.next) {
+>  			ksm_pages_sharing--;
+> -			trace_ksm_remove_rmap_item(stable_node->kpfn, rmap_item, rmap_item->mm);
+> +			trace_ksm_remove_rmap_item(stable_node_pfn(stable_node),
+> +						   rmap_item, rmap_item->mm);
+>  		} else {
+>  			ksm_pages_shared--;
+>  		}
+> @@ -932,7 +972,7 @@ static void remove_node_from_stable_tree(struct ksm_stable_node *stable_node)
+>  	BUILD_BUG_ON(STABLE_NODE_DUP_HEAD <= &migrate_nodes);
+>  	BUILD_BUG_ON(STABLE_NODE_DUP_HEAD >= &migrate_nodes + 1);
+>  
+> -	trace_ksm_remove_ksm_page(stable_node->kpfn);
+> +	trace_ksm_remove_ksm_page(stable_node_pfn(stable_node));
+>  	if (stable_node->head == &migrate_nodes)
+>  		list_del(&stable_node->list);
+>  	else
+> @@ -969,13 +1009,13 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+>  {
+>  	struct folio *folio;
+>  	void *expected_mapping;
+> -	unsigned long kpfn;
+> +	u64 kpfn_seq;
+>  
+>  	expected_mapping = (void *)((unsigned long)stable_node |
+>  					FOLIO_MAPPING_KSM);
+>  again:
+> -	kpfn = READ_ONCE(stable_node->kpfn); /* Address dependency. */
+> -	folio = pfn_folio(kpfn);
+> +	kpfn_seq = READ_ONCE(stable_node->kpfn_seq); /* Address dependency. */
+> +	folio = pfn_folio(ksm_kpfn_pfn(kpfn_seq));
+>  	if (READ_ONCE(folio->mapping) != expected_mapping)
+>  		goto stale;
+>  
+> @@ -1031,10 +1071,12 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+>  	 * We come here from above when folio->mapping or the swapcache flag
+>  	 * suggests that the node is stale; but it might be under migration.
+>  	 * We need smp_rmb(), matching the smp_wmb() in folio_migrate_ksm(),
+> -	 * before checking whether node->kpfn has been changed.
+> +	 * before checking whether node->kpfn_seq has been changed. Due to the
+> +	 * migration counter, a ksm page that migrated back to the same pfn
+> +	 * changes node->kpfn_seq as well.
+>  	 */
+>  	smp_rmb();
+> -	if (READ_ONCE(stable_node->kpfn) != kpfn)
+> +	if (READ_ONCE(stable_node->kpfn_seq) != kpfn_seq)
+>  		goto again;
+>  	remove_node_from_stable_tree(stable_node);
+>  	return NULL;
+> @@ -1984,8 +2026,7 @@ static struct folio *stable_tree_search(struct page *page)
+>  				goto again;
+>  			folio_unlock(tree_folio);
+>  
+> -			if (get_kpfn_nid(stable_node_dup->kpfn) !=
+> -			    NUMA(stable_node_dup->nid)) {
+> +			if (!stable_node_nid_consistent(stable_node_dup)) {
+>  				folio_put(tree_folio);
+>  				goto replace;
+>  			}
+> @@ -2149,7 +2190,7 @@ static struct ksm_stable_node *stable_tree_insert(struct folio *kfolio)
+>  		return NULL;
+>  
+>  	INIT_HLIST_HEAD(&stable_node_dup->hlist);
+> -	stable_node_dup->kpfn = kpfn;
+> +	stable_node_init_pfn(stable_node_dup, kpfn);
+>  	stable_node_dup->rmap_hlist_len = 0;
+>  	DO_NUMA(stable_node_dup->nid = nid);
+>  	if (!need_chain) {
+> @@ -2316,8 +2357,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>  	stable_node = folio_stable_node(folio);
+>  	if (stable_node) {
+>  		if (stable_node->head != &migrate_nodes &&
+> -		    get_kpfn_nid(READ_ONCE(stable_node->kpfn)) !=
+> -		    NUMA(stable_node->nid)) {
+> +		    !stable_node_nid_consistent(stable_node)) {
+>  			stable_node_dup_del(stable_node);
+>  			stable_node->head = &migrate_nodes;
+>  			list_add(&stable_node->list, stable_node->head);
+> @@ -3416,11 +3456,12 @@ void folio_migrate_ksm(struct folio *newfolio, struct folio *folio)
+>  
+>  	stable_node = folio_stable_node(folio);
+>  	if (stable_node) {
+> -		VM_BUG_ON_FOLIO(stable_node->kpfn != folio_pfn(folio), folio);
+> -		WRITE_ONCE(stable_node->kpfn, folio_pfn(newfolio));
+> +		VM_BUG_ON_FOLIO(stable_node_pfn(stable_node) !=
+> +				folio_pfn(folio), folio);
+> +		stable_node_migrate_pfn(stable_node, folio_pfn(newfolio));
+>  		/*
+>  		 * newfolio->mapping was set in advance; now we need smp_wmb()
+> -		 * to make sure that the new stable_node->kpfn is visible
+> +		 * to make sure that the new stable_node->kpfn_seq is visible
+>  		 * to ksm_get_folio() before it can see that folio->mapping
+>  		 * has gone stale (or that the swapcache flag has been cleared).
+>  		 */
+> @@ -3445,11 +3486,12 @@ static bool stable_node_dup_remove_range(struct ksm_stable_node *stable_node,
+>  					 unsigned long start_pfn,
+>  					 unsigned long end_pfn)
+>  {
+> -	if (stable_node->kpfn >= start_pfn &&
+> -	    stable_node->kpfn < end_pfn) {
+> +	const unsigned long pfn = stable_node_pfn(stable_node);
+> +
+> +	if (pfn >= start_pfn && pfn < end_pfn) {
+>  		/*
+>  		 * Don't ksm_get_folio, page has already gone:
+> -		 * which is why we keep kpfn instead of page*
+> +		 * which is why we keep the pfn instead of page*
+>  		 */
+>  		remove_node_from_stable_tree(stable_node);
+>  		return true;
+> @@ -3505,8 +3547,9 @@ static void ksm_check_stable_tree(unsigned long start_pfn,
+>  		}
+>  	}
+>  	list_for_each_entry_safe(stable_node, next, &migrate_nodes, list) {
+> -		if (stable_node->kpfn >= start_pfn &&
+> -		    stable_node->kpfn < end_pfn)
+> +		const unsigned long pfn = stable_node_pfn(stable_node);
+> +
+> +		if (pfn >= start_pfn && pfn < end_pfn)
+>  			remove_node_from_stable_tree(stable_node);
+>  		cond_resched();
+>  	}
+> 
+> -- 
+> 2.56.1
+> 
