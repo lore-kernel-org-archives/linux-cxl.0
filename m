@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345126;
-	b=SKMDThDy8S0FkNburZO3UXt4Y/fN7MHf2binZICJiYb0hyPf6C0KYsWze+j2D/M+QknV
-	 rwmv2Xq30oJRG52FbwCZbMevvFA+cuufmKouecgDSjzhYywAAgMMt+my88HRE2Y0QhEMG
-	 bdEPx8IG60vZQOMJKDC+Lu1sje2Q1AFvPCRftkIjS9NwMIIvnuDiS8k/PzQ86v1DJddDT
-	 8wva0H/buRuYC8HmEXZ1TlAYNRWTrPCu44rLBjfp5g34SLXuNDzlB1vmovPYsC/uGzl/G
-	 rZwUfj40ouZHjXHxiKUfE9WAbGddzZDqQlftwIzVgVF6PtC73DBVRB+yjTYiLU4g8PQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
-	b=dQoxsLG2v611YzJTRMFiRBwvTz/f+S6sFLLbjp3qtAj0/lfWW0rxPli/I0XDrnF7YzuL
-	 tU07NOtcD0wpjvDlhirTp+jMwcprl7xc4heehsYq/Bq7eOw4d6YkCmGLLEXspjyQMjce6
-	 w9RNRqlQgcfd8qZKqMaFayRJnhhO0SB4IKuXuCOf4uwGiRN1gmCIXdqEDuUDIO9ztTr2k
-	 TbMiTkoavdfCXwE5vCKl3gRugninWJXPqFcn3ASrdiUvH75VTUiwuD0EA62135Lcp3Zec
-	 XTRtyYyTE28Zdtbc9CYYkcZ/42n7AdTdUlL+zS/8Ot53jP9KdwXEmqMPK31uV9XuoDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y22zOXze;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796349208;
+	b=t5jMtMi9wOsIGBB9LbS8RqvkVh1oDB6iA6VcALT2m+yKGspXRvKC6ZEQUdgzSc3/aKK9
+	 6jzborOofKQxrm8dvoEzO3athuZT33x1EyDLnmWPnpCSCXTH/aW9Ko9UPCkpZQqwtI9gA
+	 7nJ6uRY1A6dyHZS5BHQxncOXz8z7A3iIzhxZ6O2MTy+B8oLee9+gVVkPeAZY0plA5L+GI
+	 +5NahsTWeufj0c9hckzrjg3/F5jdBswjJHq11Ks3zTES2aQXKEtOAsRTspGThlpYlongI
+	 FpEJR5/s2FL9dY4KOHHEDAAzny9BeXFo23ZirHyF8uz6or41d5D1SspdlptDUm6ZLEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349208;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
+	b=XOl2JH1XJB+Nj6ZONm2OmheB0xOzyN3zRgFvDZttPV0mRAh7BrQkxmA/mnvp1Je0ZQ2m
+	 8zvyfuGcZuqaeTY21zdCAC0beqPM108VWBiz6SdJUGrAKO2bBTshslHE/m9q3nueSmtYs
+	 jIhjADSXWBsg9y5Mwg5V+PAtb/xZKj5elK8fjTdKhP4aoxoWph230SHtYi+Rp4/yZpKbo
+	 wiBJnSOSzZpQbx+FWq5QQ1RRCyyOA3ooRoKip1pG+cWz8x3L3TvCa/XdyVtxkgWiUg1fQ
+	 VF1q9xP1xxhTqgpzBL0qLklfQ2/4Lt4YNJ2C3USyWOpbPoif9oQIFysnoZqMRi3/mAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QE/xvHUa";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F888606A32F;
+	Fri,  4 Dec 2026 01:53:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE/xvHUa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796349207;
+	b=LHe1WxGV7CSlqesjQIioxaMFuFDKcQHGh67UAuhMR2J2y1HNSKrojmMqeQMQqHW47NTc
+	 969IuMYty6ocBfNEg3eF4ipdo8rglm/u8w+nAo+BslvVqVLGimbKa3jkVsQndrIbf3fqK
+	 SGU7lBwkYo1fW5TWQBlqP+7IgISra8AyCZ0qUM0QH1ZPoW0h56UtlLtIz6nkCDDH7/sFt
+	 P6ZRekgvngZZp7Jdbf3yC1CAJZeBNX1LDxVS0SV1zrhRsqgxzNzTjfqvXGo5fT4IXwN7P
+	 /ef4EqoV9jBd/FxxZ1znednQygYfAKvrXkruVXPxBw+JBjtojCC+PqMhKRJVgzi1LQA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796349207;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
+	b=FEDli934XAvEGktm6vx+2+kXGi02gtR0NvyVNYAk9WD3YbRLGBVbfNYECntiReeppnjL
+	 NGG6WH1fiYm/NJq4eIqaxFpn671V5azGgK5d8J41K9ZFT2sdpp+PFM25Mwe8i7whPGFby
+	 64XAO2ux5XD8Fto1xTeIpNWZfMw6FMNDNizG2IILO7o9wjIU97DfZ0EW0lrxhxGXBEdC0
+	 GM4tW0OBSn1f+eJKaNHeMmqtOIEZ/roRbOEfY3LVChMihVEUZ+VOxiz2/CwRIV2wxfeeN
+	 kNxuvw13nDoS9xtIYZghSVeXYFZXap5CTq2YcOVueyzbbyk7nvW35QIlv20m8WLpqfg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA26B606A32D
-	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 00:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA26B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y22zOXze
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0458cc9easo4447015ad.3
-        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 16:45:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796345125; x=1796949925; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
-        b=y22zOXzeRxeYl7/HPlBPGAy97ZpPfxLX8R95zTpYzpTRZ1IVWE4MpicqYBMKuesjI6
-         WPh3xIBl906VdEn1p4TGKQA8X4dyYRCm6iXiKJiyZH5EespAfgka5oIKLPxVxj4g3E/y
-         Yz9N/SixU0a6ZBVi5POxSmx7xQ1GV5auFrasF/UFlDovJ+qeCn/Qon7jPxmCiLnB2f8s
-         IWhwVBe6vjvdSD+xunK/p0EeaceQ2DBQbpWBq5dtGfnO7lkuQ1OeDPY/j72GB4o5bsOH
-         66wRR4IzV/QUlSBPAXznM4mzMt5l4R9ZGntOFn4HyCmfkZRbcGsTk7TyECxO5IO3v9q+
-         QlJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345125; x=1796949925;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
-        b=NNteyvwk9hp9BuwCye7CDpSEILsjRSzLc1NZT2JWplM+K17hIlxy2Uj43GCfT4ce9/
-         JsmRMDAWYxGUGeXUeZQ2ujJfXeQJmaPjKhxM6/A8xZUMrbCMGlN5rCxh5IUjyyyIryUS
-         tJ5Nih1R7OK+RNCqmnsLPyB1QcXXUjvfnmknK28nBVnN0aH3FvisKEiZYrUSeVGD2VmY
-         MJXrklkum8PoL7OZ/FO0TStwlRmXFDCwspGhexbJl4o4frBFO7R13lInElclN85JPOI4
-         SeUyu3MuWvRsYzxPQdpx8O2mMuS+FYzkEF9WO+C1N+Sl1E7gd6I75tIMd3o3LvLHukRZ
-         9vug==
-X-Forwarded-Encrypted: i=1; AL+hErEHWv2+mYetR48u8whA+kvkvkdX8ZiF9zrzRZHhL7+n7ezDXoCBkJzUfwOGqLjj89FaoKSL6Fy/oqo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ffb22CWMJaLnC9rLB6nfkC6qgBVJ4EYkLlztw0zAYohGdu6sX
-	H9w6TJc4/vJhqee2HJlpdz6joegYhVi+2aAP/NU9ah8h9GB57lx4ePWR
-X-Gm-Gg: AZFdTZcZvbyXxNW9Tub47Cjp7NUq7zdCOKHmQHPF/kwT4XcN7o9LMRe4gJgOx0f1LB/
-	haVeU/kP5hL3mhowTv1K7TiNeomIjFdG57NIVYzlO7i3+fR/rrTjvQJ+GMBm+VRTmRZw2Yr9LWY
-	5+kg6F1aANOUNcX5MuXDUP1d+qEMnEfI6Fq9SCJ8k/741OdUbkamgmMcQkSyRDjq2bEbLWaU9fh
-	dP5yr+57KyV7aQ9J5Rd9servtAVdmsJdsVfwHuSSYyCyzPZ94YNXDtOKVHfAYg0AOuklGMJ0YDv
-	9wRJ6ItUINutcVY9qFN96+FZgteshTrR7bnkB3I/3oJy3+Hhxm3IT1Tc0MPIoZKjWvKhMm2Ardr
-	TDtG9gr11js/wFVF+EiyJjWfeYW34Qio1unBeqkjxQcC4/K3hU/sOCfzsV/b0+pFi2KwOgeYSX0
-	v7IH+lJjtv+PlbRZKuKstV09NVdAUv8Ky4Gsop0qNYAL+NVctjFRjRNlZeXJKuwWE1zqfUPHq6A
-	i7spHqhTgsZ8HKhVe01vMyYl1uDEOKvPJHcdG5E7p3og/hw4PYiTaVdW2Lf8qTdxtLajt3SyB3C
-	okVXE5e6Gnu4TteqtE6zt2wYzA==
-X-Received: by 2002:a17:902:f710:b0:2e2:dfe4:adab with SMTP id d9443c01a7336-2f1ba148d38mr2570565ad.10.1796345124920;
-        Thu, 03 Dec 2026 16:45:24 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2051485ad.48.2026.12.03.16.45.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:45:24 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 4 Dec 2026 09:47:18 +0900
-To: sashiko-reviews@lists.linux.dev
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v1 04/14] cxl/mem: Introduce DC event handlers
-Message-ID: <axINln4PQ8jBh-aG@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-5-anisa.su@samsung.com>
- <sashiko-outbox-198289@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id EA06E1F000C2;
+	Fri,  4 Dec 2026 01:53:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796349207;
+	bh=8W1cG8W20uYR8jdsNsy0iwwNa/qSr+RYWxfU4uUA9ho=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QE/xvHUaFH4pVO6YhNQdvPFygfxSUHW3HS+F1j7aOrlpLqih4+/T8+56ORwR70T+8
+	 7V6Lu3xIScTiKzA3tKMBKPmWeW+oZMqv9J73bd97S5o1VIjmkRC/zv40gLebOtg5ig
+	 7XSfgAoXL3qnDeo92D6mESXD8U/hYpbIMP2mmVh5PHdXnJjptqdQReSjYXmTMPfxa+
+	 STDPHfhtIgMbx/xQJ3L+ATXfpYh4ngYVKacGc1BS++iY9RVo6iKmO9jClZqdlWCFlQ
+	 9YFFWJUTuRkg0H7FAjz4swHICrJU+olS/Xe3C6Q2zOvBu4nQpbdMTQ3PkPm6vXMBVM
+	 KXkOWwosAbSkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 46D7C421F7;
+	Fri,  4 Dec 2026 01:53:26 +0000 (UTC)
+From: Junho Cha via B4 Relay <devnull+junho.cha.xcena.com@kernel.org>
+Date: Fri, 04 Dec 2026 10:53:26 +0900
+Subject: [PATCH v3] cxl/region: Fix self-deadlock when
+ cxl_memdev_attach_region() fails
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,213 +83,158 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198289@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
+X-B4-Tracking: v=1; b=H4sIABUdEmsC/42Oy24DIQxFfyViXTcBwozaVf+jysIDJpAHVEBGR
+ NH8eyFRpHaX5bV9j8+NZUqeMvtc3Vii2WcfQwvybcW0w7An8KZlJjZi4JxLOFyCi2esYH0FXU+
+ ApaB2kGjfqmAIzSnqI1i9wa1QdhSDYo32k6g17p++d4+cL9OBdOn4fjFhJpgSBu36qLHXgWrpK
+ +dziel6t5x5RzyFxpeFZg4crBwlcqnIGPFVNQV81/HMutAs/nI/XueKxpXCGLLDVpH6x12W5Rf
+ I0fb3YwEAAA==
+X-Change-ID: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
+To: Dave Jiang <dave.jiang@intel.com>, linux-cxl@vger.kernel.org
+Cc: Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, 
+ Li Ming <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>, 
+ Alejandro Lucero <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>, 
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ Junho Cha <junho.cha@xcena.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796349205; l=4786;
+ i=junho.cha@xcena.com; s=20261113; h=from:subject:message-id;
+ bh=Lxv1piipw9RLvt5glyX662zW07hcDCpEJsMqdmM/uKw=;
+ b=v0O4ZmNDtb2UH08aROdqTbF7S32lVj0Sm+OrIBD/xPmCeH/6xU6dmh04Wj1sMM7Gr08QgK7AK
+ i7qbsnruRg/DvgzkSYONiL6oJd0DKUPeaGBaaZJGNKp0qpAdA4tY3Z7
+X-Developer-Key: i=junho.cha@xcena.com; a=ed25519;
+ pk=OkFm4PnuJSze1AVqDdvnpHO7nnDQIheH2qYwg2a6Dyc=
+X-Endpoint-Received: by B4 Relay for junho.cha@xcena.com/20261113 with
+ auth_id=1507
+X-Original-From: Junho Cha <junho.cha@xcena.com>
+Reply-To: junho.cha@xcena.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 11:18:43PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
-> - [Medium] cxl/mem: incomplete chain abort on staging failure in handle_dcd_chain_event()
-Fixed, see below.
+From: Junho Cha <junho.cha@xcena.com>
 
-> - [Medium] cxl/mem: missing chain abort in cxl_handle_dcd_event_records()
-False Positive, see below
+A devres allocation failure during cxl_mem probe can deadlock the
+probing task. devm_add_action_or_reset() then runs
+endpoint_unregister_region(), which waits for cxl_rwsem.region for
+write while the task holds it for read. The wait is killable, but a
+fatal signal can interrupt the detach and leave the decoder attached
+to an unregistered region. Lockdep also reports an inversion: the
+cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
+cxl_add_to_region() takes it before both rwsems.
 
-> --
-> 
-> commit 5ef1f10166c3a30ee58534de97a6b9ec5412cf04
-> Author: Ira Weiny <iweiny@kernel.org>
-> 
-> cxl/mem: Introduce DC event handlers
-> 
-> This commit adds the event handling skeleton for Dynamic Capacity (DC) Add
-> and Release event chains in the CXL mailbox driver. Chained records with the
-> CXL_DCD_EVENT_MORE flag set are staged in mds->dc_chain until the closing
-> record arrives, at which point Add chains are refused with an empty response
-> and Release chains are acknowledged.
-> 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index 13a68f5cef692..3acf5ace48dbc 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> [ ... ]
-> > +/*
-> > + * Drop the open chain.  An add chain is refused with an empty response so
-> > + * the device can reclaim the offered capacity; a release chain is simply
-> > + * dropped, the capacity stays with the host and the device may retry.
-> > + */
-> > +static void cxl_dc_chain_abort(struct cxl_memdev_state *mds)
-> > +{
-> > +	struct cxl_dc_event_chain *chain = &mds->dc_chain;
-> > +	struct device *dev = mds->cxlds.dev;
-> > +
-> > +	if (chain->event_type == DCD_ADD_CAPACITY &&
-> > +	    cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
-> > +				 &chain->pending_extents, 0))
-> > +		dev_dbg(dev, "Failed to refuse add chain\n");
-> > +
-> > +	clear_pending_extents(mds);
-> > +}
-> > +
-> > +static int stage_pending_extent(struct list_head *pending,
-> > +				struct cxl_extent *to_add)
-> > +{
-> > +	struct cxl_extent_list_node *node = kzalloc(sizeof(*node), GFP_KERNEL);
-> > +	struct cxl_extent *extent;
-> > +
-> > +	if (!node)
-> > +		return -ENOMEM;
-> > +	extent = kmemdup(to_add, sizeof(*extent), GFP_KERNEL);
-> > +	if (!extent) {
-> > +		kfree(node);
-> > +		return -ENOMEM;
-> > +	}
-> > +
-> > +	node->extent = extent;
-> > +	list_add_tail(&node->list, pending);
-> > +	return 0;
-> > +}
-> > +
-> > +static int handle_dcd_chain_event(struct cxl_memdev_state *mds,
-> > +				  struct cxl_event_dcd *event)
-> > +{
-> > +	struct cxl_dc_event_chain *chain = &mds->dc_chain;
-> > +	struct device *dev = mds->cxlds.dev;
-> > +	int rc;
-> > +
-> > +	/* Chained records share one event type (CXL r4.0 Table 8-229) */
-> > +	if (list_empty(&chain->pending_extents)) {
-> > +		chain->event_type = event->event_type;
-> > +	} else if (chain->event_type != event->event_type) {
-> > +		dev_warn_ratelimited(dev, "DC %s record inside an open %s chain; dropping the chain\n",
-> > +				     cxl_dcd_evt_type_str(event->event_type),
-> > +				     cxl_dcd_evt_type_str(chain->event_type));
-> > +		cxl_dc_chain_abort(mds);
-> > +		chain->event_type = event->event_type;
-> > +	}
-> > +
-> > +	rc = stage_pending_extent(&chain->pending_extents, &event->extent);
-> > +	if (rc) {
-> > +		cxl_dc_chain_abort(mds);
-> > +		return rc;
-> > +	}
-> 
-> [Severity: Medium]
-> If stage_pending_extent() fails with -ENOMEM on a non-terminal record in a
-> chain (where event->flags has CXL_DCD_EVENT_MORE set), what prevents the
-> remaining records of that aborted chain from being processed as a new chain?
-> 
-Fixed in v2. If stage_pending_extent() fails with -ENOMEM, mark the
-entire chain with a flag to discard.
+Register the action with devm_add_action() while holding both rwsems,
+so the region cannot be detached between validation and registration.
+If registration fails, release both rwsems before unregistering the
+region to avoid the self-deadlock and the lock order inversion. Keep
+the endpoint device lock held throughout.
 
-Add bool discard to struct cxl_dc_event_chain:
-+ * @discard: a record failed to stage; refuse the chain when it closes
-...
-struct cxl_dc_event_chain {
-	struct list_head pending_extents;
-	u8 event_type;
-+	bool discard;
-};
+Tested with cxl_test (type2_test=1), failing the devres allocation
+through failslab with the stack filter limited to
+cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
+unregistered, and lockdep reported no inversion.
 
-Set chain->discard to true if staging fails in handle_dcd_chain_event():
-	if (chain->discard ||
-	    stage_pending_extent(&chain->pending_extents, &event->extent))
-		chain->discard = true;
+Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
+Signed-off-by: Junho Cha <junho.cha@xcena.com>
+---
+Dave pointed at this reset path while reviewing the Type2 multipf
+series [1]. This is a standalone fix for the existing code that keeps
+the region teardown when registering the action fails.
 
-> cxl_dc_chain_abort() sends CXL_MBOX_OP_ADD_DC_RESPONSE (for DCD_ADD_CAPACITY)
-> and empties chain->pending_extents via clear_pending_extents(). However,
-> cxl_mem_get_records_log() continues iterating through payload->records[i] and
-> passing subsequent records of the same chain into
-> cxl_handle_dcd_event_records() -> handle_dcd_chain_event().
-> 
-> Because handle_dcd_chain_event() checks list_empty(&chain->pending_extents) to
-> determine whether a chain is open, the next record in the aborted chain sees an
-> empty list and starts staging the remainder of the chain as a fresh operation.
-> When the closing record (More=0) arrives, a DCD_RELEASE_CAPACITY chain will
-> send CXL_MBOX_OP_RELEASE_DC for only the trailing subset of extents instead of
-> dropping the chain, and a DCD_ADD_CAPACITY chain will send a duplicate
-> CXL_MBOX_OP_ADD_DC_RESPONSE.
-> 
-> Should struct cxl_dc_event_chain track an aborted state until the closing
-> record with CXL_DCD_EVENT_MORE cleared is consumed?
-> 
-> > +
-> > +	if (event->flags & CXL_DCD_EVENT_MORE) {
-> > +		dev_dbg(dev, "more bit set; delay processing of extent\n");
-> > +		return 0;
-> > +	}
-> > +
-> > +	/* Nothing is tracked yet: refuse every add, acknowledge every release */
-> > +	if (event->event_type == DCD_ADD_CAPACITY)
-> > +		rc = cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
-> > +					  &chain->pending_extents, 0);
-> > +	else
-> > +		rc = cxl_send_dc_response(mds, CXL_MBOX_OP_RELEASE_DC,
-> > +					  &chain->pending_extents,
-> > +					  list_count_nodes(&chain->pending_extents));
-> > +	clear_pending_extents(mds);
-> > +	return rc;
-> > +}
-> > +
-> > +static void cxl_handle_dcd_event_records(struct cxl_memdev_state *mds,
-> > +					 struct cxl_event_record_raw *raw_rec)
-> > +{
-> > +	struct cxl_event_dcd *event = &raw_rec->event.dcd;
-> > +	struct cxl_extent *extent = &event->extent;
-> > +	struct device *dev = mds->cxlds.dev;
-> > +	uuid_t *id = &raw_rec->id;
-> > +	int rc;
-> > +
-> > +	if (!uuid_equal(id, &CXL_EVENT_DC_EVENT_UUID))
-> > +		return;
-> > +
-> > +	dev_dbg(dev, "DCD event %s : DPA:%#llx LEN:%#llx\n",
-> > +		cxl_dcd_evt_type_str(event->event_type),
-> > +		le64_to_cpu(extent->start_dpa), le64_to_cpu(extent->length));
-> > +
-> > +	switch (event->event_type) {
-> > +	case DCD_ADD_CAPACITY:
-> > +	case DCD_RELEASE_CAPACITY:
-> > +		rc = handle_dcd_chain_event(mds, event);
-> > +		break;
-> > +	case DCD_FORCED_CAPACITY_RELEASE:
-> > +		dev_err_ratelimited(dev, "Forced release event ignored.\n");
-> > +		rc = 0;
-> > +		break;
-> > +	case DCD_REGION_CONFIGURATION_UPDATED:
-> > +		dev_dbg(dev, "Region configuration updated event ignored.\n");
-> > +		rc = 0;
-> > +		break;
-> > +	default:
-> > +		rc = -EINVAL;
-> > +		break;
-> > +	}
-> 
-> [Severity: Medium]
-> What happens if a DCD_FORCED_CAPACITY_RELEASE,
-> DCD_REGION_CONFIGURATION_UPDATED, unknown event_type, or non-DC UUID record
-> arrives in the DCD log while mds->dc_chain.pending_extents is non-empty?
-> 
-The spec does not permit this. Per r4.0 Table 8-229, records grouped
-together by "More=1" shall be continuous... "with no unrelated records
-between them, and shall contain the same DC event type"
+[1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
+---
+Changes in v3:
+- Rewrite the commit log as a short summary (Alison).
+- Rename the out-parameter to region_out and the caller's variable to
+  cxlr, and drop the comment before the call (Alison).
+- Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
 
-No need to fix unless a real device with this issue emerges.
+Changes in v2:
+- Register the action under both rwsems as before and only run the
+  unwind after dropping them. v1 left a window where the region could
+  be detached before the action was registered (Ben).
+- Add Reported-by/Link for Sashiko.
+- Drop Alejandro's Reviewed-by, since the fix changed.
+- Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
+---
+ drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-> Currently, the check for an open chain is only performed inside
-> handle_dcd_chain_event(), which is only called for DCD_ADD_CAPACITY and
-> DCD_RELEASE_CAPACITY. If another event record arrives in the middle of an open
-> chain, cxl_handle_dcd_event_records() does not call cxl_dc_chain_abort(mds).
-> 
-> As a result, an interrupted Add chain is not refused when broken by the
-> intervening record, and if the next chain shares the same event_type as the
-> interrupted one, handle_dcd_chain_event() sees chain->event_type ==
-> event->event_type and merges the stale extents from the broken chain into the
-> new chain.
-> 
-> Should cxl_handle_dcd_event_records() abort any open chain when receiving
-> these non-chain records?
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=4
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 237172b33f55..e22a0e3a4590 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
+  * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
+  * simple case of single mapped decoder per memdev.
+  */
+-int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
++static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
++				      struct cxl_region **region_out)
+ {
+ 	struct cxl_attach_region *attach =
+ 		container_of(cxlmd->attach, typeof(*attach), attach);
+@@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+ 	struct cxl_region *cxlr;
+ 	int rc;
+ 
+-	/* hold endpoint lock to setup autoremove of the region */
+-	guard(device)(&endpoint->dev);
+-	if (!endpoint->dev.driver)
+-		return -ENXIO;
+ 	guard(rwsem_read)(&cxl_rwsem.region);
+ 	guard(rwsem_read)(&cxl_rwsem.dpa);
+ 
+@@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+ 
+ 	/* Only teardown regions that pass validation, ignore the rest */
+ 	get_device(&cxlr->dev);
+-	rc = devm_add_action_or_reset(&endpoint->dev,
+-				      endpoint_unregister_region, cxlr);
+-	if (rc)
++	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
++	if (rc) {
++		*region_out = cxlr;
+ 		return rc;
++	}
+ 
+ 	attach->hpa_range = (struct range) {
+ 		.start = cxlr->params.res->start,
+@@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+ 	};
+ 	return 0;
+ }
++
++int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
++{
++	struct cxl_port *endpoint = cxlmd->endpoint;
++	struct cxl_region *cxlr = NULL;
++	int rc;
++
++	/* hold endpoint lock to setup autoremove of the region */
++	guard(device)(&endpoint->dev);
++	if (!endpoint->dev.driver)
++		return -ENXIO;
++
++	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
++	if (cxlr)
++		endpoint_unregister_region(cxlr);
++	return rc;
++}
+ EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
+ 
+ /*
+
+---
+base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
+change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
+
+Best regards,
+--  
+Junho Cha <junho.cha@xcena.com>
+
+
