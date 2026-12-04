@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388829;
-	b=AzEthzdBlOBQq6lQ1wRmfKu/Ou7cSLDAo5WuzUWdSMCgQqPoXBAwN7Nbugaxp3UoUmgY
-	 D+brWL6wm8enxylMm2ITD/6ZKt8hSqLvTb60iiM5orSoqfcvjEeDX347ZxjZe9PUg9non
-	 HM+y2xuOWW6swBEWWGeti16rX8QwQuG2MAuMBTXrFY8jIBuD//c3GA6r4gmFMl7Mp+EIM
-	 8I4uEgqNA15KPExhkuKY51grD0bONVVDff8UylvZ8cB4Tv3d5LCrPwmryNGQqNmi9EvM+
-	 /FG5Q4kHwBCLxmqLUcChz/maixdh2KP/nqBfSRQ5rGWjND+BTh0FNPS+uolh5lS88nQ==
+	t=1796388847;
+	b=enFI59pposAWbLef+xb+swtzyf3h0Vx6U5PsPQN3LOC/8CEstjwRCuVWVyOQl3qcp9OJ
+	 7v8oMZJfDKIyCJ0V68FovsNQ5DhE5+i2D9gVzctMkf85eUnMGffZc0pt49uEvD9cWACwC
+	 tyaPnftsEjG6Y6X71+yETi1bI3VQOrGa+KBthS89YA67MqQZsiQoDOfeWrtd2XfsNI7n+
+	 LzpRkhe6QptWynnJaR6BF+VaR84hPd3im9P2AfZ10phM/Ihr6+wZW0tB5a0VF7QlEWbHa
+	 mLlVdizZ21fk7iBj+Jz0sqB7x4t0OAtPlba2ju/s7OZzrHzisN8q1RCmPUKbO9qHeyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388847;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=njV7T8HBFyiA43Q+21GXydbu2dny9gs8tAc4ITjEC/0=;
-	b=Dg+YZeo/Ji+KQdFl27UiFm0dYYFiKjAagSnNWPKIaMKM6T65P5isJeuFDhFe+U2Im757
-	 m7rlJAEuCwq3KhJjrw+LXsjFU8MBWriUgE40g3XJEdPD3meCuO+gA8vL1IyC/6q3Z/gbg
-	 J+girDgygiyj9/23xdU4aJBr6Z/HWS4oUJopBkxeIUZYF3BzLycA9c2CduzvmQbCERS9D
-	 fSxbpU922AGH+sZo44WMtKb/9uSweenta0yOXQf2XisEY2aWO2CJiwh5eszXMsEB3ix7w
-	 n5gvulGHFH8f6+AM8xtGahMArAxuQniX9vcF8dSER/Ts80IfR13Zqn0fYKMFi9JFy8Q==
+	bh=QpC4v/qRSxnd0Yv2+Oxj7ksvfGWgNEINzL8lChcscQo=;
+	b=oTulYZbwoj1y8bpcPeF1ArWN58V1YncXpuP14Djx4WMQhPfKEt5F2+D+ozY5JHQVF3p+
+	 zJf5KEYDi/ZAdPWHIuuw9lp5Oid5N3cWlfggeWslC2L4XZMAFeN2u376tAkKwRdk8Bf2S
+	 ix+V1FdWD9BcVYFDhuy6f/5fAacN+F+bF7s+dId9MTq8LnLVl7qEx/Ae6Ddb8cLrp2BUc
+	 EGWq37V0y33eXQ0Wbyoymg0wHoUGSu/h/3P9tiXxkW+Ipf4os8ou+whk4VFK+jso6Ssqr
+	 WnFa7XfSj9tkvZ2Wq/gHocvZWfrju3O9qYZJcFZCZKTrprBdudUHUlpl+OFHKZ1xqZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oos0QTgF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWiNHT4j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2A1606A32C;
-	Fri,  4 Dec 2026 12:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DAB606A32C;
+	Fri,  4 Dec 2026 12:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oos0QTgF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73FE1F00A08;
-	Fri,  4 Dec 2026 12:53:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWiNHT4j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70F4C1F0093B;
+	Fri,  4 Dec 2026 12:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388828;
-	bh=njV7T8HBFyiA43Q+21GXydbu2dny9gs8tAc4ITjEC/0=;
+	s=k20260515; t=1796388846;
+	bh=QpC4v/qRSxnd0Yv2+Oxj7ksvfGWgNEINzL8lChcscQo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oos0QTgF69XAhwyjJa/wlR9kjgMJ8iO40f5mtx9ObgZ641GlCC4wfTAqZJ3UU61iq
-	 MrIBJ/QNcyLpC5Tali++B/tWfiZsuePyi3Fd5tG9Mf6xrurSJdV1IoJaUQWQLBevFf
-	 q50pucsr+kjLgh8+h7fn9ODenGP3dN0pBJNRhGSS7As6t7kY+ZEObvuzjoH/Fo7PoC
-	 tMX/CT2MVVeymxHydiGejnzQtDiRV+/B5h9LKzK/qVpIDd2KJHAlyAoUN6VWMHBLHj
-	 cbHpUgagFku+uWLcLIcCff769oWsE1adm1qTLi5ff0isjL+yZaofIKks7Z6ZAoEhNp
-	 zwj1b3olZvemA==
+	b=oWiNHT4jtaUr4Y2EB1fXLJFonEnMyWasUgrEZIVxAHXJLQ2BIQcXXPl9TiGgPAMfv
+	 K2R/i5hEd4F5A4uMhcJmw5/HcCNe58diMC80o8BIvYvgYOJpItSORvPVXGLbxDZNsK
+	 o1fhWKJHmbRkPK+xQz4YcPvo9QBMoi1VbxgKgCzoIZ8Ixc6EmghcyfQ1GkwvTylzOs
+	 0nJdzopNEVR3LMacTQ1BCFz1nSWWG5vVW0rGwdgTCwMzYqzn0aWsdQUBDRBRlP8ZPE
+	 QMkHdsk/V4BHdlXX50lp7GZ6YmQV415/imauFd/foq/DjZHFDqBfenFf5OcEx8bbn7
+	 PUSwqUsvuaV3w==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:02 +0100
-Subject: [PATCH v2 11/31] mm/khugepaged: store new folio before adding it
- to LRU
+Date: Fri, 04 Dec 2026 13:50:03 +0100
+Subject: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
+ locked
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-11-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -104,87 +104,110 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2809; i=david@kernel.org;
- h=from:subject:message-id; bh=skp0GcgSGxJle9G8EBapdzX+hrgqDmQmyk2aEt9Zgps=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv0/Pu/AuZV/9kjd1ptz/LblT4X6oNwl3p4HNoTI3
- pzHvK1qcUcpC4MYB4OsmCJLUPB9g5cv19VWu/Exw8xhZQIZwsDFKQATeZPM8N/lxyXBuQLW4lvV
- t6+6FhlQltr385yP7NlfpZ9vrKjao/WYkeFyevK9pKcpzbFlZgl53tPMnY/Zps6Tu5rxaLqNhuE
- WVT4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3928; i=david@kernel.org;
+ h=from:subject:message-id; bh=R+hgOF3rDUKgQzFrxAUNukyqMq8iD0QFAoTWFz17VV4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3/v6yJL9yY69mOy2tXvEo7ebSjoe+lZHho8Ca/B
+ 9OTbu050VHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEnGIY/scx3NJ33PC1ZK+U
+ 1qc7Ky+L/1R7+On9h3DfyS8ir1cYxl1mZDjpsMbj3eVtc17KTf1qGbbRbHJdx/QK4SuM11jSQh7
+ YCzADAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
 From: Chris Mason <mason@kernel.org>
 
-collapse_file() adds the new folio to the LRU before adding it to the
-page cache. If SHM_LOCKed, the folio will be added to the unevictable
-LRU. A concurrent SHM_UNLOCK walks the page cache to make all folios
-evictable again, and can miss the new folio:
+A collapse that races with chattr +j on an ext4 file can store a PMD
+folio in a mapping whose maximum folio order no longer allows it, as
+the maximum folio order can change once the page cache is empty.
 
-    collapse_file()                  SHM_UNLOCK
-    ===============                  ==========
-    folio_add_lru(new_folio)
-      /* unevictable */
-                                     shmem_unlock_mapping()
-                                       /* misses new_folio */
-    xas_store(&xas, new_folio)
+ext4_change_inode_journal_flag() empties the page cache and then lowers
+the maximum folio order under the invalidate_lock. But collapsing only
+checks early, in file_thp_enabled() under the mmap_lock, and
+collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+triggers:
 
-Consequently, if SHM_UNLOCK races with a collapse in a SHM_LOCKed SysV
-shared memory segment, the new folio can get stranded on the unevictable
-LRU.
+    madvise_collapse()                ext4_change_inode_journal_flag()
+    ==================                ================================
+    mmap_read_lock()
+    file_thp_enabled()
+    mmap_read_unlock()
+                                      filemap_invalidate_lock()
+                                      truncate_pagecache()
+                                      ext4_set_inode_mapping_order()
+                                      filemap_invalidate_unlock()
+    collapse_file()
+      page_cache_sync_readahead()
+      xas_store(new_folio)
 
-Let's improve it by adding the new folio to the LRU only after adding it
-to the page cache.
+Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+out of journal credits, resulting in SIGBUS and an ext4 file system error.
 
-There is a more fundamental race that must be sorted out to fix this
-completely: check_move_unevictable_folios() skips folios that are not on
-the LRU without taking the lruvec lock, while lru_add() checks evictability
-before marking the folio as being on the LRU. That affects all folios that
-are added to the LRU, and requires a more generic fix.
+Let's fix it by checking again once we have the page cache folios locked,
+stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+the race now fails with -EINVAL, like one that starts after the chattr.
 
-This has low urgency, as it only strands a folio on the unevictable LRU.
-No need to CC stable.
+While at it, drop the shmem related TODO+comment and just check shmem
+as well, as proposed by [1]. This change was made possible by
+commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
+supported""), which went into 7.2 along with the commit we are fixing.
 
-Fixes: a2e17cc2efc7 ("mm/khugepaged: maintain page cache uptodate flag")
+This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+
+Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
+Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description and comment ]
+[ david: rework code; adjust comment and description ]
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ mm/khugepaged.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 2e8e5b94ce8fc..a2d13d989a558 100644
+index a2d13d989a558..de00e0d2a6d5f 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -2648,7 +2648,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+@@ -2301,13 +2301,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	bool readahead_done = false;
+ 	bool any_non_shmem_dirty = false;
  
- 	if (is_shmem)
- 		folio_mark_dirty(new_folio);
--	folio_add_lru(new_folio);
+-	/*
+-	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
+-	 *
+-	 * TODO: once shmem always calls mapping_set_large_folios() on its
+-	 * mapping, the shmem check can be removed.
+-	 */
+-	VM_WARN_ON_ONCE(!is_shmem && !mapping_pmd_folio_support(mapping));
+ 	VM_WARN_ON_ONCE(start & (HPAGE_PMD_NR - 1));
  
- 	/* Join all the small entries into a single multi-index entry. */
- 	xas_set_order(&xas, start, HPAGE_PMD_ORDER);
-@@ -2656,6 +2655,13 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	WARN_ON_ONCE(xas_error(&xas));
- 	xas_unlock_irq(&xas);
+ 	result = alloc_charge_folio(&new_folio, mm, cc, HPAGE_PMD_ORDER);
+@@ -2543,9 +2536,17 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 	 */
+ 	try_to_unmap_flush();
  
-+	/*
-+	 * If SHM_LOCKed, the folio will be added to the unevictable LRU. Do
-+	 * that after adding it to the page cache, so a concurrent SHM_UNLOCK
-+	 * reliably finds it to make it evictable again.
-+	 */
-+	folio_add_lru(new_folio);
-+
- 	/*
- 	 * Remove pte page tables, so we can re-fault the page as huge.  A
- 	 * caller that wants the PMD mapped now is told to go and do that.
+-	if (result == SCAN_SUCCEED && nr_none &&
+-	    !shmem_charge(mapping->host, nr_none))
+-		result = SCAN_FAIL;
++	if (result == SCAN_SUCCEED) {
++		/*
++		 * A filesystem can lower the maximum folio order only once the
++		 * page cache is empty. Recheck now that all old folios are
++		 * locked and still in the page cache.
++		 */
++		if (!mapping_pmd_folio_support(mapping))
++			result = SCAN_FAIL;
++		else if (nr_none && !shmem_charge(mapping->host, nr_none))
++			result = SCAN_FAIL;
++	}
+ 	if (result != SCAN_SUCCEED) {
+ 		nr_none = 0;
+ 		goto rollback;
 
 -- 
 2.56.1
