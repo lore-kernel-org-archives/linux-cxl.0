@@ -1,129 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796351909;
-	b=RcBR5OGcfe20kZlTNNAgifbg2mQMKAp2AjZ3Ck2tSLKhJNmlut/U5mzEO09okxq4Sadp
-	 pLXF3e/HFXRolrNlrpoh6PzksHv/ccK9OI7Rvy1Bc2k3NHo1SsZXDDmTLH0dAkbTHMpnP
-	 6h7A4toPpn93sapXJO7wTZg8AFsWavGTgWTL1mLZ51xVI6ZEvR0AhMLP8Zjwde88aqfq5
-	 mj+y86t3ojNNcyK42JCgGG204prIO8bRElSG6v5X5L6ekhecFRknFqNZXoscFjQmSJetH
-	 82GCcwxcaP4cQITt+upF92vsBxODFFQvJ+JBHypgb41FvLGQp5IFkk3EMTP1jbQkt/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351909;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=yfdC7OJ58x4NmBMk0ExCkpZUYMfm82gAwFkmj1JpTmI=;
-	b=FeeQziWgzNe8dZRlJZRzQF+MS8btKLLflUkV6oNs3xpUe2s8raDx/GOsJVXqnWquwX/N
-	 fatJN73v9PXFQ2UcScuf6p7iOhIo0QYpybpRi1PMXkeWMotM7IbWYbJGqcs+pcz80OESd
-	 PdVhktfuGPGf/5qM6bD3Wuoz7ZabsYfyCQB1nGb/oaqrUXPFkG88iVVHeLUQFnpnZFjKg
-	 z0UcVesh0ccvCS3LkiDwI1PGwFUflgKIDrxmjfANGOr3vt2h8asn5P38iJ1QA0UJl13gr
-	 eCJvukdrYxAsxv9NFQvnLx9XxlXblNWmf4dDxafuHuoCVKOJjpJIMdveI7wrHpwNS1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PqgjfuHB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796353775;
+	b=BfSx2r2grOEky6LOJIiQJsgQ6ed3fQCxke1OJ8N4eiqR0wv1CC0u1t6BeqdAUACuMEcy
+	 QvAMo1WzcNaA3ahGVPKHu1BLXF1jCPsUnVaCjrDD2Wf2/ymOCON3hpa+b7exhkVZFR/Gr
+	 yYRDpemMoOW9lN+SJmvQ1zIoxc74yngLCuMTOLW70y6qvTo8ugabBHSi4V+xlxFaLikTW
+	 nDjgswv/74PNY2zyRzPrO7YffYSwi2qyKTUQOXqujMr6BmPICnUWzLQzPDn4SASMia+Vb
+	 lHyDm1iy2nMVs6xKifJEwYUNRfWD2zUeL/Sq462QxQ3D3kZKDSUTVoSwWBqSC7boMew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353775;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=chXcGVg7OIbCkbwkzBWiSfXxYiHYwL3si7u42P6SITM=;
+	b=R0XgeTqpkhSE42N5iT0MT7pR9XOpQikLRavGoMBmMjmK7TtOneT+PFwgb3LXmpwZRDO9
+	 zKq+BhKSm+PZPL3dXx4af2BxxAXoUxOeANxIsZ5TrmIQOZS6/MXdwQlyj1M4JaZg/+ro3
+	 lB7xr5V68+lOlYxlYu7bGLtaQ5cGkr0BDz1KlElbmbF/TMsuGnreU6AZLDCbiBRvfyEgS
+	 dThOHTyML8SSo/9D5C99mJqEpbbql8I1JCgnl+ltCv4oP+YpaeX9lG8GnE2D3hKMd/IFM
+	 xOX5P9si9Sa6FTR+Yb1c3J86JMdeenppgFZJ5keprym8DYhmXdCUJYrrICBU8xS8rcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y2eRSNYA;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CCC606A32C
-	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 02:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CCC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00D5606A32C
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 03:09:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00D5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PqgjfuHB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796351909; x=1827887909;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=yfdC7OJ58x4NmBMk0ExCkpZUYMfm82gAwFkmj1JpTmI=;
-  b=PqgjfuHBh4UXvpwxdkuzpPl1251mXzWMXNoseOXxM4G9kcXN2vZyZqSr
-   hOHRWveqoBWB5lKx/rV57JfyUQNls90qcKi0tlJPtWC1NKxrRgpd0/qYr
-   wIhsMqicGZ5EAw8gz4SfA1EPwrJYTZaCJZR42v49X3GelnGCB7Za7bjhs
-   hRaEjDP/tCcpZ5Nr9pcsnp5uKwn31DA7bD+i2w0XCQbctX5dM7oBx89Dg
-   ZuN6io2RNKONC9c3RAhJ8HuQQYd5C2JLyN5mOarHKl3SC9GrMyTJep+47
-   vX+1lS8QtOR7E7Z+qa0G0C/KGcq8ZnJ7zUaCIkVAyRjgrujwez4dbGpXK
-   Q==;
-X-CSE-ConnectionGUID: XfFQs91XSGybGlJUnl5F2g==
-X-CSE-MsgGUID: xHF+wG7CS9We6LTZU1njBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5227839"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5227839"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 18:38:29 -0800
-X-CSE-ConnectionGUID: 59BYWudJRJOQtKsTOGanIQ==
-X-CSE-MsgGUID: OjJv5JPlQKi5Ey5cboN4pg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5459910"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 18:38:28 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 18:38:28 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 18:38:28 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.50)
- by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 18:38:27 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dzC8Jj1NnXY5nlnVRldpGEQGRYWUNNPnqAnpbEFlrcWKLzaS9kHp3L1TduDHwJb46+4phajSjhBPKwbzuKCA1eFxthCwF2gkBu/OcRR0H9e2ybYMjIs/yZVAZ1sFeWsuy8YL4/hNtGFHzPgcd9wSjq3GeU1zctQPHOyI5low7WjXfCVxHPA9/8SEM6I6W+6zfSrG9zKlnVK69Czp0TcxtdVdce87OJ6BDufgJ9ly+zE9osvyVM+tA5SvOeXuP/+bopnNO+44BYvWoupeIY0w1jC8qbaULltn2/GUqO/Klm4SL6fRFwSK7z6WmoYrvZ+UBQ2rFoUt+pzewSMAEZCGQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yfdC7OJ58x4NmBMk0ExCkpZUYMfm82gAwFkmj1JpTmI=;
- b=tKYmgpw9/+wlPzLJjiyIkrjTdgblGmNZsdsO/dfKLGxYGtfuO4Xp/Ye0kBIC7QkGv3tr/wi13Q3mn4wj/PvVQdtPlsTZFv0hEzZYAU2a19AJ5HNg0E+3PSJXSckMNohNn6h04HpnZyWO25ip+eQAS4/dGxr21jMz6u7myHkDt0dcCOgMXupcgNh7DrEjZhoz8QlnIqVhOg4UUqydv1mxbGfwfBVTiKW8Mldtb8cmErVKSafj9pApZXv1V9q44kuT+UxIrhQ9uUm3fTF/uRb1rWMH2PpjmpJ6xKcYYE035tgjASxsZfNW9XyOPsTsEjHR73aHXw862Y1ED4njlhtgeQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SA1PR11MB6736.namprd11.prod.outlook.com (2603:10b6:806:25f::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 02:38:09 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 02:38:08 +0000
-Date: Thu, 3 Dec 2026 18:38:04 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Zijie Zhao <zzjas98@gmail.com>
-CC: Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang
-	<dave.jiang@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
-	<iweiny@kernel.org>, <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>
-Subject: Re: [ndctl PATCH] test/security.sh: Test that malformed security
- commands are rejected
-Message-ID: <axInjCVaC_lkd2A1@aschofie-mobl2.lan>
-References: <20261203225225.2972551-1-zijie4@illinois.edu>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203225225.2972551-1-zijie4@illinois.edu>
-X-ClientProxiedBy: PH7PR03CA0027.namprd03.prod.outlook.com
- (2603:10b6:510:339::14) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y2eRSNYA
+X-Envelope-To: linux-cxl@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WFIaRxyY4MPyj6z/HclbT6a4lBAvwrMO9Hm2EtG8TgI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796353772; v=1; x=1796958572;
+ b=Y2eRSNYAiXHU/tNesSR4aQGnYvwoqbF42ZIauRPQzXhWuAbKvY+51gCxsIpVZQuzXWL71Q+w
+ x5oo0JibojyqgQl843dt447YOccH551tKtv6rnRUqj+SNr5AGl99K3xFenpbZaXo35R+hwOKOgT
+ bI3vH6Nz0OFYwDqYbjDZJxvY=
+X-Envelope-To: linux-cxl@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 6b20903da0a6cc25;
+	Fri, 04 Dec 2026 03:09:31 +0000
+X-Mizu-Trace-ID: 6b20903da0a6cc25
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: david@kernel.org
+Cc: Felix.Kuehling@amd.com,
+	James.Bottomley@HansenPartnership.com,
+	airlied@redhat.com,
+	akpm@linux-foundation.org,
+	alex.sierra@amd.com,
+	alex@shazbot.org,
+	apopple@nvidia.com,
+	ast@kernel.org,
+	axelrasmussen@google.com,
+	balbirs@nvidia.com,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	bigeasy@linutronix.de,
+	byungchul@sk.com,
+	chengming.zhou@linux.dev,
+	cl@gentwo.org,
+	clrkwllms@kernel.org,
+	dave.jiang@intel.com,
+	dave@stgolabs.net,
+	dev.jain@arm.com,
+	djbw@kernel.org,
+	gorcunov@gmail.com,
+	gourry@gourry.net,
+	hagen@jauu.net,
+	hao.li@linux.dev,
+	harry@kernel.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jannh@google.com,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	joshua.hahnjy@gmail.com,
+	kas@kernel.org,
+	kasong@tencent.com,
+	kraxel@redhat.com,
+	lance.yang@linux.dev,
+	liam@infradead.org,
+	linmiaohe@huawei.com,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	ljs@kernel.org,
+	manfred@colorfullife.com,
+	mason@kernel.org,
+	matthew.brost@intel.com,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	muchun.song@linux.dev,
+	nico.pache@linux.dev,
+	osalvador@suse.de,
+	peterx@redhat.com,
+	qi.zheng@linux.dev,
+	rakie.kim@sk.com,
+	riel@surriel.com,
+	rientjes@google.com,
+	roman.gushchin@linux.dev,
+	rostedt@goodmis.org,
+	rppt@kernel.org,
+	ryan.roberts@arm.com,
+	shakeel.butt@linux.dev,
+	shivankg@amd.com,
+	shy828301@gmail.com,
+	sj@kernel.org,
+	song@kernel.org,
+	stable@vger.kernel.org,
+	stevensd@chromium.org,
+	surenb@google.com,
+	usama.arif@linux.dev,
+	vbabka@kernel.org,
+	vivek.kasireddy@intel.com,
+	wangkefeng.wang@huawei.com,
+	weixugc@google.com,
+	willy@infradead.org,
+	xu.xin@linux.dev,
+	ying.huang@linux.alibaba.com,
+	yuanchu@google.com,
+	ziy@nvidia.com,
+	zokeefe@google.com
+Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in cmp_and_merge_page()
+Date: Fri,  4 Dec 2026 11:08:54 +0800
+Message-Id: <20261204030854.515947-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -133,192 +145,53 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SA1PR11MB6736:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1b6da5df-7703-4e30-973a-08df51afa1b0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|261022075727099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261028144727099003|261021123027099003|261102123227099003|261022113327099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|10067099003|261009223027099003|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: hZksjLTtF0hr0eZfmtfbZNaWi2LGsUrX7w4cKp9MopLU/C+uRCgs4o2TkYoluE7cDNx5hHdGw/vPBuVcqDSXtrhfq3lfzniYEgfkD1JGL9wlvRcU204CTiKDINw+Q3IL52LzuafJMLKi/abbiZ2satz1pqvO6ddYBNkRbz5SATRaKrN//vJHEuPBiGWm0a2tdb7sPl+go7OqQgEcP9K7K5f67GLuE+NjabsMCCuykvRp7dpgG3nDIfh7IXsw4Q/+R6YAsEWf0NUqgZf6Ql/Ohnx18GtSYVuoNogVo/dIWXvZEhbD+cAsk4Mi5iTbE8Ej5e1EoNGDjbfrzjYyZQaxkDJMIyp6XjABY6Djh9/cPynGyKCyxNCF8TohfyCnO5D4lpEzX9A59pGSyj3/3yhsX+dtI+ge9r+0sN8YdE0zCpRuu8OUrkkeP9JuAE5JC3Wx0gBLrp/780p23Q6X5aU+CTfL+s9qntQbr9sbRkNu7kaVp3dc7P/HakHvturjQQiH/rlECEtshl2IdPRAYGqiUPm+Dg0Y8B/g7Ts6C254m32TSCp5GL83mcJtDmfKuB9CB290DBfVSY4rojKVOlvpdjo//eSqbsh69ZJ93S7c/UztHpx+8003+mfdzqBD7Va9
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(261022075727099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261028144727099003)(261021123027099003)(261102123227099003)(261022113327099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(10067099003)(261009223027099003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?p7QovmNdj2VkiKtWIZQsWvF3EPA4dBUfj9zCJVxSmbrsCkKvQOlnzg539VT9?=
- =?us-ascii?Q?Uz6OzRCVxsd4Ux4u50ScxibdV0BDny/wCxbW6bhJkRo9UsNSxiPDH2udMpi7?=
- =?us-ascii?Q?JabTyqHO2xJf44xFHOjQuyYEpMjbstg+l8o8+vyk4MOunV8f9xI+tSDf1u4D?=
- =?us-ascii?Q?FywjwOucwuziwZhJUpGhOAkDDo8X7jX4qq8dIcjGg2C8ZZbvkChXKMmU7N7p?=
- =?us-ascii?Q?zahcvPxyXNSoirny+Ukg+mRGGP3sNxUluIQ6ktG27XYhxgtswxeFtX8WB9d7?=
- =?us-ascii?Q?3j9P/qsRJevrSl9rwTYn2aSaHOwO1mxZuV18WQdt5UEBnaoKVWpYHm5Ze0Vm?=
- =?us-ascii?Q?ItASZF03RTnG8VL3WBe1bX2orlyzhUF9Mymuo3a+EdvT6BM9bB5BGJpmCS2H?=
- =?us-ascii?Q?BrOJ14ponECBDb/IEREvPPQvui3gqFMy/tED0E5CMO4BnqbZQm4vRwYZO2MT?=
- =?us-ascii?Q?30kbGG/bPEKcsheoGybO3b3//5hU1oclbHF/A7v/Wpmj67DEms8Qbh+6sSn8?=
- =?us-ascii?Q?WtlfmfcZjyH9YZVM9KpAt65Ur7f+o26hZXCfLO/WZmEotP5Z/1tVeA4BBAdj?=
- =?us-ascii?Q?XWPmq7JmWIbhFQQxG5orwjS8A9PjeB1jO28/eDP6q85DfNLnGZ2m4YY8+HaI?=
- =?us-ascii?Q?mvDTrLDCYnEZ/g91+BYkhWeyj7Tb6XmhlLy7DtUoqspR5NDSr5NzJATM0N2F?=
- =?us-ascii?Q?l7SJnBMpBwcCJQ/FUIbKkosKiq8sHJzHBm3Wl3i4qJ0vLTlXIpQRt/roixnT?=
- =?us-ascii?Q?bKGcc+2v2zZdCjIwm4ZFwMPRj1hrmVHav7joY8IUkipdZX3DVidcChin2IXO?=
- =?us-ascii?Q?WD4+1aHNUNg/EyfFXnSEDsjL/c1UB6+kIUOL9Tm9jiF4JujqxO7O+KCgQSIV?=
- =?us-ascii?Q?w/PNw9HaRBn9t8ujnyjndheGnCOlUOTtLFlduSsp+nPiYY7LBJob4KoqZyYF?=
- =?us-ascii?Q?1VrWgZ+fSASMhSfIKQWRo/4GRnNPXTRG2krHrlCpF8uwDdHiy0+4n83TjUst?=
- =?us-ascii?Q?6w0/Gm/PDLHlNGEMXZ20/1WBllyVPAqVXRh8H6Tmt0e5+yvk2c4xhqs6vKts?=
- =?us-ascii?Q?iifm05Oe0rXt+0pMECTOjspeovZpMT5+OXflVjFcrXaVuVcdFAQnFgoVoN93?=
- =?us-ascii?Q?hNibozKsg0nnxOwys4KqAXILxToGrUySHq9wCCBGjv+1FSd59JgpN9k9SbFZ?=
- =?us-ascii?Q?ad6PUC3+dIfx0pOZT3pElZj9fsMFQbmjBdnut2Et7Hz0a4bxT7wlXCJ/3hWo?=
- =?us-ascii?Q?vfGCilLC6+i2qXGYeC3GBWnnqT6ppI2+UgzlBnIkTmQYKq5A66EXeQKItz7t?=
- =?us-ascii?Q?/Mw8z5roXRtQRdM6vgZUTYXb3Da8OU07rTYeX0eN8BMChZcZIeJXyheYWidE?=
- =?us-ascii?Q?772sLi+zRtrQ97e5a3Fxhr3T5PUi5EV7PDQRIg+KrazJMI3FhEGWWTJ9RRRY?=
- =?us-ascii?Q?lRxjTcSUkbQ7RDf98in1mjW51gnr7HPrMIIk8BBfP3yOsHo0+8i8gqWb5GXk?=
- =?us-ascii?Q?9AFiMVlgZfuFBL3VahZpOYUiI1VxkSz4/qwwbOOWOUtl9edqrVHqPUZlQKGm?=
- =?us-ascii?Q?SK3eI50FDPENlpxVLPykOwjjLB8o6dsQqVz4VeGWKb2bHKFtrWuL9Btg5PS9?=
- =?us-ascii?Q?Bqxr1FK1OZcWjT4CdgwRqgygJEEGOobTjgqH69QXK1+Gxthp/Km0p4lbgwZR?=
- =?us-ascii?Q?ve0SY3UBy9MGXuavFqFaCIJMdhKamVAIMJnWCGdFEY8K8XJfy3xQz9IEiXTq?=
- =?us-ascii?Q?7LxU6X6uQ5Hjgo38VatZb+17H13DXGw=3D?=
-X-Exchange-RoutingPolicyChecked: nUJUB3F/PUpVQ38R49trXWSLooL9r87Ra3RzPyeUHqzdTDP2nccRn/RChfAWowgfcXO8laK2M7+9WEj1/v5KgzVt1fWZvjdBwMw+2rLqEEvaFjM9gkNLQNy7qGQ/1H6YiUbxCSYr107mD4AGeqixMs01bDMaG21ZMhXIhjBlN+KHkjtsIa5cB6pBXxlQ6ObQHUcsGRy6Rj4H2WadcqvT+FIM4dCQq6f8KTmyvZHDEEaBQjSqPl7AlNYehGie+1wsWyz1SYmx3D7O54Yhx+9axxaAYoGabqWVkbTpqgN0aZS46NcMiqZyqUlJ6EuL0xPqj3CItgNJ4u4+fVUNCn4q8Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b6da5df-7703-4e30-973a-08df51afa1b0
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:38:08.6373
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: p1DB6UlW+jh2m1hoY/O+CISmMOQvW5gsafReKoOvTpXsFZ67kJumD4MBDpRp9796auRbGOP0/qkiNrOhUmEXKBplJHjIC0mKewFhPGwNeSU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB6736
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 04:52:25PM -0600, Zijie Zhao wrote:
-> From: Zijie Zhao <zzjas98@gmail.com>
+> From: Chris Mason <mason@kernel.org>
 > 
-> ndctl always writes complete commands to the nmemX/security attribute,
-> so the security tests never exercise the kernel's own checking of that
-> input. Add a test that writes commands with a missing key id, with a
-> key id longer than 10 characters, and with extra fields directly to the
-> attribute, and checks that each write fails with EINVAL and leaves the
-> DIMM's security state unchanged.
+> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+> up splitting a large folio in try_to_merge_one_page().
 > 
-> Run it before the freeze test, which must stay the last nvdimm security
-> test, and renumber the tests after it.
+> However, cmp_and_merge_page() does not look up the page's folio again
+> after possibly splitting it, but compares the stale folio against
+> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
 > 
-> Without the kernel fix [1], nfit-security.sh and cxl-security.sh fail
-> in the new test: "update 12345678901" fails with ENOKEY instead of
-> EINVAL. With it, both pass.
+> Consequently, we can end up locking a folio we hold no reference on and
+> never unlocking it, but unlocking another folio that someone else might
+> have locked instead.
 > 
-> [1] https://lore.kernel.org/all/20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com/
+> Let's fix it by looking up the folio after calling
+> try_to_merge_two_pages().
 > 
-
-Thanks!
-Reviewed, tested, and applied to the pending branch of ndctl for v86:
-https://github.com/pmem/ndctl/commit/12ce4d9
-
-A couple of minor mods upon applying:
-[ as: gate test case on kernel 7.5+ only, sync echo and test naming ]
-
-You'll also see I rebased this upon another patch that removed the
-test case numbering scheme so that your changes applied more cleanly.
-
-
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> This has medium urgency, as ksmd can leave a folio locked.
+> 
+> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
-> The test was written with the help of an AI coding assistant
-> (Claude Opus 5.5). I have reviewed it.
+>  mm/ksm.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
->  test/security.sh | 58 +++++++++++++++++++++++++++++++++++++++++++-----
->  1 file changed, 52 insertions(+), 6 deletions(-)
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index 444bb7bb62cfe..90cc83275764d 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>  
+>  		kfolio = try_to_merge_two_pages(rmap_item, page,
+>  						tree_rmap_item, tree_page);
+> +		/* We might have split the folio. */
+> +		folio = page_folio(page);
+>  		tree_folio = page_folio(tree_page);
+>  		/*
+>  		 * If both pages we tried to merge belong to the same (large)
 > 
-> diff --git a/test/security.sh b/test/security.sh
-> index d3a840c..cc172eb 100755
-> --- a/test/security.sh
-> +++ b/test/security.sh
-> @@ -158,9 +158,53 @@ test_4_security_unlock()
->  	remove_passphrase
->  }
->  
-> +# Write a malformed command to the security attribute and expect EINVAL.
-> +# ndctl only sends complete commands, so this exercises the kernel's own
-> +# argument checking.
-> +write_malformed()
-> +{
-> +	local attr="/sys/bus/nd/devices/$dev/security"
-> +	local out
-> +
-> +	if out="$(printf '%s\n' "$1" 2>&1 >"$attr")"; then
-> +		echo "'$1' was accepted, expected EINVAL"
-> +		err "$LINENO"
-> +	fi
-> +	if [[ "$out" != *"Invalid argument"* ]]; then
-> +		echo "'$1' failed with '$out', expected EINVAL"
-> +		err "$LINENO"
-> +	fi
-> +	sstate="$(get_security_state)"
-> +	if [ "$sstate" != "unlocked" ]; then
-> +		echo "Incorrect security state after '$1': $sstate expected: unlocked"
-> +		err "$LINENO"
-> +	fi
-> +}
-> +
-> +test_5_security_reject_malformed()
-> +{
-> +	local key
-> +
-> +	setup_passphrase
-> +	key="$(keyctl search @u encrypted nvdimm:"$id")"
-> +
-> +	# missing key ids
-> +	write_malformed "disable"
-> +	write_malformed "erase"
-> +	write_malformed "overwrite"
-> +	write_malformed "update $key"
-> +	# a single id longer than the old 10 character token limit
-> +	write_malformed "update 12345678901"
-> +	# extra fields
-> +	write_malformed "disable $key 0"
-> +	write_malformed "update $key $key 0"
-> +
-> +	remove_passphrase
-> +}
-> +
->  # This should always be the last nvdimm security test.
->  # with security frozen, nfit_test must be removed and is no longer usable
-> -test_5_security_freeze()
-> +test_6_security_freeze()
->  {
->  	setup_passphrase
->  	freeze_security
-> @@ -178,7 +222,7 @@ test_5_security_freeze()
->  	fi
->  }
->  
-> -test_6_load_keys()
-> +test_7_load_keys()
->  {
->  	if keyctl search @u encrypted nvdimm:"$id"; then
->  		keyctl unlink "$(keyctl search @u encrypted nvdimm:"$id")"
-> @@ -242,17 +286,19 @@ echo "Test 3, security setup and erase"
->  test_3_security_setup_and_erase
->  echo "Test 4, unlock dimm"
->  test_4_security_unlock
-> +echo "Test 5, reject malformed security commands"
-> +test_5_security_reject_malformed
->  
->  # Freeze should always be the last nvdimm security test because it locks
->  # security state and require nfit_test module unload. However, this does
->  # not impact any key management testing via libkeyctl.
-> -echo "Test 5, freeze security"
-> -test_5_security_freeze
-> +echo "Test 6, freeze security"
-> +test_6_security_freeze
->  
->  # Load-keys is independent of actual nvdimm security and is part of key
->  # mangement testing.
-> -echo "Test 6, test load-keys"
-> -test_6_load_keys
-> +echo "Test 7, test load-keys"
-> +test_7_load_keys
->  
->  test_cleanup
->  post_cleanup
-> 
-> base-commit: 15e932c4e1318a9608ad9b799ad83a32a8b5970d
 > -- 
-> 2.55.0
+> 2.56.1
 > 
-> 
+
+Simple enough, and make sense.
+
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
