@@ -1,132 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407001;
-	b=oetve216sUiLqJzI9DGNjEMUwY0h+u5PbtGVXvHoJoZI9xKb4S4te2N73Xre7VZELnkt
-	 JAcVZrt00IPc8tzFrMcddowQaxCj96bBpYcl9wWIgBJl7rfsYzf1Wu0Owc6ePZmJF2Oi/
-	 WWkJ/RmwSJNsLa4LyUu2lqepGygFdDwlUUl9T3RbS+jgGTXA1jtfFGmF1YVHjem8d1Mn4
-	 3gjQlCMMtqCKLZYE5AqKzUipJSwRXs1DfySSGv0gYtUxbTJcqQh1i9eflpztUfksoGPBj
-	 /HipCusIBOfEtt/ozikPKtLeYve0HAQ82xyFfrk5dEZcgbD1aPQxOUQt3oH7neLT0NA==
+	t=1796415584;
+	b=ezIHDFsx1NjxZgAF734sl1S4GGQkGY+KJ53wtrlJM3AzvCRUHkD37QtJ8r2HyVTzNZuD
+	 2dsFHeRqx0DvnKMvRYCD4rfOuR51ZjmvSTlDJpGH6ArL7tPGccDtLrrIdkxc/zDWwqNFZ
+	 5oiCgQh/Ta0hqH/M0+lwUXLzr8N4/5g3ti+gFVxd7U2ka0YnudEgAl2ly9VBWX2vjunbs
+	 vPeQblHOWSOqfnP0ufr5alLpZ2QC7130iixm2gC5RbvfpOcgOOkAjthknHTEVd8Od5I4n
+	 Nn964gcFp7Z+CnYIxkEKANIZcyJ+rZKF0hnnDTfagq4mA/db9zY2R0fOfoUu7+ot8Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407001;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=;
-	b=fvZQm78TWHKx3gVrVGeR79WMFoEetwnjYwQMz1aHEkvxn/AN1tXqbA0mU5iXDkIeMyDV
-	 FuhPe2ZX1MOo0Uoo2C0SN0IhFPZiVkKtR84ivUmy1Um/qcx1SKYqYdk8mKpumcm+x+SAb
-	 g55wyXkv+qOEpxhxMakC6ba5ZhNaBLBfK2MiSRH8kMTkhif+DdxRkPVNSvOqHGAJe99AD
-	 yEDc60EZU0cgwlefFX1oLwgiPPiPoOZpL6Lcd6d3jjCjms3sX1Hvx96wqV8MSV6mtyPmH
-	 ybkZ4vU+bOqn0wSSmqEtprMFFfkgSQfE3Ca+5KNp8V4a32fKOkKWz0M7mf7TU5RUhjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+	b=4SzIUnMPyFxyGOdQssKY0bIzaSRgZOOJHtN6ak9Q1z9AU/PMF+Xjlqopj1sKjMW1W/Xk
+	 FeKM1zBeaskckxeRE0DCNGnhdDVh7ecRtPCAMISdaxdEZnPHxi6CML120SbeqgDyqR//k
+	 wTmBZwZEixOhfPQOIwDHC1hQyWAQ2kRQoojSTfW5CDo0/5GDtpKZ1kvsCfd7VZUNZ6n3O
+	 lYNh5k8qTuGRl5oWUS3VgZn+ANpLx4ImnhMIONXEZHz0+idch2J692o9EKgVpWMthzmD5
+	 PWaddVkPNf/ahx4m0aMQfrdChJYM0jTcNS0cLPjBAiFxGypE6SURQMemrVvKVxMEsCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UJlFNX7x;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EA8606A32C;
-	Fri,  4 Dec 2026 17:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EA8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE8C606A332
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 20:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE8C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=; b=joqAEy
-	bTfIceTkbE+SNtrNJzazA1acHk4yRCbWk5ZBQroJZe7vckr7lYgsddJ+pJ+ZJzFsktjczhiElIz4m
-	oErzhBQ+O7mtZ37IBMgbBg0APIFrxrK0rn46967BPH4cr8ZFBEPS6ifZaUOqFxVMXAhv4SaK4JRjT
-	d9uodX58ZsHexxXgUwDm/bSWLPrQOsNluWJrUUuH1ZVQTVKxsQullEHf7cjIEmTtEUi0WGM+sO1GQ
-	0CyAuEST6glpKw5CEFM14bc0ooFtVA1em1dtTMXN1m11riqM1R14u6Y8lI8Kghzlk4ohZBkAXMlIz
-	blu47nKrdEP5SlYJg6zhDaSi8mHg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZXTr-00000002Vf8-0qvT;
-	Fri, 04 Dec 2026 17:53:59 +0000
-Message-ID: <b9d38af9de8c0e72c44024bde9934e6af9b81a40.camel@surriel.com>
-Subject: Re: [PATCH v2 22/31] mm: taint device sections before setting
- subsections valid
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
-Date: Fri, 04 Dec 2026 12:53:59 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UJlFNX7x
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8a72cead747so3400357b3.0
+        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 12:19:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796415583; x=1797020383; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+        b=UJlFNX7xFnj9mnQQz4wXZm0P0osH5nK/vGr6e+C2uFA5nH7tTKr9iZs69XG9e8fZQa
+         Os5WAF9hOgDq6gdoewuObIBZvWe7MKMZjjxLgzIbCMuJfNaTdynED7bajr3I9IaelYWk
+         1GUvN8PwdjRkBg/QZm0sKXPDvpLy8a1086GYk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796415583; x=1797020383;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+        b=KdTeKSX/6FkFqCT00wtRijyLxyq7sCn+WPFKgGWTvpRsK6D59O+OOC0hb0cURK1/23
+         BmKwbxAeXFz5oJd5+peHPOwx6OCYYIB148jtdyz7BzCpgJNDU8sliMnG5fYOb10k5vvN
+         94cLTpq3O0WGn+GBWUnD6HWI/xRIWlkGdoe5Pi2fQjF237S366A2sqRpDqfDJd+xqNsd
+         XkI12kcg6Un11+fAF/YN8jhntTCGVxZfi+3/hgH79antyg2Sg7N6Ahzo6TaFJmDvaOXI
+         D1xaxpogxtqPD/yEE+gObrUi7PXBpjYj2qx/383pNe8orWNaqjKjim4fCpg1DOggzzYM
+         1uWg==
+X-Forwarded-Encrypted: i=1; AL+hErEl/z61tzzBBl/3kK9Ffif2CaifDYOjspsNcewQcCckAFE9F1T/xoZ+tuQ6EcItbw7o2SIWoj6pBuM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaB3PrbnYsSsDH2zw+Gg6RBiXD/pMORw2mfui1uMevxBVWoha3
+	QfKQmKtjigabtFffdv2jAb6jiIccbrudPZMmHrTvjUvUwHv+E5qN4k0zlEWLqjmnHio=
+X-Gm-Gg: AZFdTZekCNm7uw4xaqIV/4PU6LERWzOI0zOJJq+RLLT5x1eEYSfjapaTnGOWw83/Jms
+	quz3CkLuhdjE+DsiEDbxJjFf8r6qPaKUjGzx7o/y7dF+KGBcYqOHl/Oc4sPOLrtANZ4PrSLrkTw
+	K6sIBx2hrch/09sLu+TbTTxLkDR7NRrJEMp2qSJ7nNAVNQm0RGefyJPfo8m1zChG6pZTh1/B+o9
+	N7YGXv/fdt0DxtynGIe6/MHG8KjmRJWxWGaiOzoUsM4EPYFDDcAP65dcPy2XoUPlxqORRchgAcb
+	0XLdnqHdZmyQLmfS5YvuksK4ILa09o5oxnXqVMhTnNfNCyiMWcMMK773/cWPTuk9da72ZB6G4ro
+	g9Z+V5Sq4ldMhtoH/PUNq3r8GAKeYnZyCNgRfA/epl++nRMTaHGLDovUf7GNvk9R+shHdfrNBJb
+	fhk+7ItJpPyGAkcGU2GvnDxyXvb4UbRx7rBRFL7fabbS7iiM5Z1b/T77xhtk3494rxfAdXM1UF7
+	wtbmf4VV7u00si0yHD++NfR91TqCj3rfWD6mGeAxI0ti87M69EUeiqpl1cIxCo3GPa0snz58nth
+	sIhozS67TDpcj4J2+nDyu651Eq2kfa9ayzdNL0Af4xHZGOCFhEorlckw+mNvJ1j/iqkq/tKRwGi
+	SsK/qzUl5z7avrr5s2hpHby7xLAJTx69XGAgQxO3G0NOtESbP7OS0WSR21vZcdCb7RC52s65GDL
+	L68EHyKsPPw4qJLLpMLJo1fzQwCxNkal7/tNb5er/sM3pTIlodNRpWo3FyemeJfk0hEWQfRb36h
+	ujii7V9XyMSncIOBC7fUYU=
+X-Received: by 2002:a05:690c:698c:b0:8b4:c1ef:7a62 with SMTP id 00721157ae682-8b660d910eamr14381187b3.49.1796415583109;
+        Fri, 04 Dec 2026 12:19:43 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e12321sm13869297b3.44.2026.12.04.12.19.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:19:42 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:19:40 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Dan Williams <djbw@kernel.org>,
+	David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Changyuan Lyu <changyuanl@google.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>,
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>,
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+	x86@kernel.org
+Subject: Re: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and
+	honor memblock flags
+In-Reply-To: <20261202001946.1226273-2-suseendranb@google.com>
+References: <20261202001946.1226273-1-suseendranb@google.com>
+	<20261202001946.1226273-2-suseendranb@google.com>
+Message-ID: <axMgXKkaFfD7OKoG@chrisdown.name>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -136,32 +119,56 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> Adding ZONE_DEVICE memory to an online section can make the new
-> subsections valid before the section is tainted.
->=20
-> Consequently, a concurrent pfn_to_online_page() can return an
-> uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
->=20
-> Let's fix it by tainting the section in fill_subsection_map() before
-> setting the validity bits. Pair the write barrier with
-> test_bit_acquire()
-> in pfn_to_online_page() by introducing a new
-> pfn_section_valid_acquire().
->=20
-> This has low urgency, as it requires racing with hotplug of
-> ZONE_DEVICE
-> memory, which is privileged.
->=20
-> Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about
-> ZONE_DEVICE section collisions")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->=20
+Hi Suseendran,
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+Suseendran Bhaskaran writes:
+>It also passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
+>choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
+>mm_core_init_early() while kho_noprsrv_only is active and before
+>kho_memory_init() reserves preserved pages in memblock.reserved, so
+>ignoring choose_memblock_flags() can place multi-range CMA areas directly
+>over KHO preserved memory.
 
---=20
-All Rights Reversed.
+This looks great, and I tested and the behaviour is much better,
+thanks. As an aside, I'm about to post an RFC series which allocates
+the hugetlb_cma area the same way as boot-time HugeTLB pages, so that
+KHO doesn't count it when sizing bootmem. A side effect is that if
+the next kernel can't fit the area in a single range outside bootmem,
+it goes to the multi-range fallback instead of taking a range inside
+bootmem. So that series makes this walk easier to hit after a KHO kexec,
+and it can't go in without this fixed.
+
+>Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+>Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+
+The 4 GiB part of this has since been fixed by Mike's "mm/cma: fix
+handling of free ranges that cross 4G for multi-range areas" [0], which
+is in mm-new now, so this patch no longer applies there. That also did
+the #ifdef CONFIG_PHYS_ADDR_T_64BIT change, so what's left is the
+memblock flags and the wraparound check below. With the 4 GiB part gone,
+c009da4258f9 is no longer what's being fixed. The flags part goes back
+to d59f43b57480, since the multi-range walk already used MEMBLOCK_NONE
+before free memory in memblock could hold preserved pages.
+
+>+		orig_start = max_t(phys_addr_t, start, SZ_4G);
+>+		start = ALIGN(orig_start, align);
+>+		if (start < orig_start || start >= end)
+
+I don't think the wraparound can happen. For ALIGN() to wrap, a free
+range would have to start within align of the top of phys_addr_t, and
+memblock memory is nowhere near there. __memblock_find_range_bottom_up()
+does the same round_up() without such a check, so I'd just drop it.
+
+Perhaps you could send the flags fix by itself as a separate patch as
+you offered in the cover letter? That would selfishly make my life a
+lot easier, since then I can base my series on that.
+
+Thanks!
+
+Chris
+
+[0]: https://lore.kernel.org/r/20261202113910.1412130-1-rppt@kernel.org
