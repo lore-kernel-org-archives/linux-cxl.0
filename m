@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389696;
-	b=nzKnRLBGBAQ46T2YNmngD+tCHL7m2FyOINlZPMxg8hnhjigE0smDLGCkJPRySUaAtmPa
-	 2ShL6mLSUzAD6bHrrLarnhjuvCK5eAArau9cmNQa+GW0LC6fHpvK/R6ljMeR0eGqUBE7R
-	 5fEuqhdmM1/QrTzn1aqbj3HIyNgm/Rttd/JzPGNJES+kAUMy0Qpw7MqGewwPG97+ZdI4w
-	 Kc/Zm0RNN9O8uuJaS00pA5dCzzWupYfzCsQufjJ1HPBLwN/DxgPyfNlELwjImBQ5TdNPv
-	 BXCJ7+E82a2+JKcrY8lhJDKqzGReHm+ZnYwzi8di6nU/Cya+jG5k47O5LGwYDz51Alw==
+	t=1796392683;
+	b=fovebMFZIXl/BTNxEKCHDvoyUjbTEp//4k0o7LCfnLNjh9jhnPsuy0Senc6tB2dZjJms
+	 XVIHgA3Jg5vUi1gdn6xFZ5sEQ0WsLo7xlvZ6Nd1vuv7whuoxmYZZosn8VOgMM0BEcPBaG
+	 wt2xO22FkAqg1cToT1Bnru8peBJX9Q+PR+eDUYgdQJd7i92hvd9LKqj0tZw/wttHZPxHp
+	 PZbUR831uEwLc10DinSX6ls4ka8fEJGRqEj1ycXR5eQFNYAIaJ8FNvyPw6SiwizlSHlmN
+	 JfCPBBriWPDGvoP1YJiEH0B6+OIoVN59l1BWtWrktMLBfs6RVe6V3/K1ofJY7fVY20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qW7a3dMS/2K0x9lns0j/NAruTS0aZfFt8JnFF3n3sGc=;
-	b=ooc6rcVED9bPFvB6237qh0J9LqLj5uGx893nYe3/b30ordt8w61tWFuOud1ZV3sp0pYH
-	 VOQS6KC2auqh1uVYV0welf5l9wWGhmxiyNbqLgitp9Hs4brIRdn2yljTAXYYXJB8kQrtk
-	 wUKCoILcM57gXcSvx1epc+Mxql7Z+grniejnWKKl4gfCUud9mkaZS6T7COwH5FCK0E6Ys
-	 GuJYhgrh043YvkbRlk97oll/pJ/IN4lQQIiwqHx4Cax0w/SYmzOjem8oQJhkp6dqEBeBp
-	 y4zP2q62lKH6zRutKPB1ad/4+LNiHlxsseSeE0edfUxyV77PPMLxtgVHCpIBi+ymrIQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
+	b=gItqPE53roCNw+kwQ4eq8HF8OlNsWWsH14RWEqJqFBZZZ0uX25mVrd2W94f2Itc90AFp
+	 IEKGT4g2T2KBe/CADrmw6FOSxoTatG2Dv0pNmbX+y6IEYRCkeSBHUDCOkharqVKK33Sar
+	 TC7NLVna89e1TtrjRUimcmtwbOf+PtLl5M3AysLiI5RORlVZTe5z+RKrdt2VohQakECBp
+	 yTzF6+LZYpqA2FmcHeNeTKHx5hsIFqAfRIf6L2KqDXKOpZ0AmfQJHktmWQI13eZvXn8mB
+	 NSx2d/SR2RDaR2VvTcFUVUVMYb+sCkv3H6CV2vwh6V7zgNPpnKAXFuvgaE9tvt+ZX0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XV5lnwWD;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZlccMe0;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60608606A322
-	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 13:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60608606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CFF606A682
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 13:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15CFF606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XV5lnwWD
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce12248de51so410018a12.0
-        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 05:08:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZlccMe0
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso501295b3a.3
+        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 05:58:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796389695; x=1796994495; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qW7a3dMS/2K0x9lns0j/NAruTS0aZfFt8JnFF3n3sGc=;
-        b=XV5lnwWD23gHnEWPdgxbXlOknGImWhUf2ymCugA0tWpEXk7o6viLwVDIZ0e7aiXo42
-         Ot80FLm4ktWiWi1yj0fvms0n8NCjwNZb3hsJT7TM4xh+NS9jilzl5gTQLX2QP4NGcuyl
-         Kk5/VrMB8BUWkucxflmSKrP5ByTRUD6ayixOqRtW/dN43g9vb7vN1fUQ4fy5cKxO07rc
-         cWCKmoS/ZcYjY/B+YcfN9EJJXwjW13oDDZjE5NjC/++Ka0/y2GZLhUma9JlRElctuEMh
-         7sEi7G+D+R0pjXLZIGb/6HTQ+6RjGbuf0HCj9RFFWHEtruifO7RrHmoMLt/UeY/BAuyK
-         Yy4w==
+        d=gmail.com; s=20260707; t=1796392681; x=1796997481; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
+        b=fZlccMe0l2C51FrqtafuFV/k9ZzpkBQNkzHMQ1YTzI/0AyrXgpQsjbq5u9ldx3/xpl
+         y4M7H9krZGl9Dwxdc+6EZHr4iajnTUzeplS4jVaXbehACxxpytpXFvvLSOa0/eFOEBL+
+         27zXL22rQrvCG9URBWiafzQ7c05uB/aNvGqQBaLwqJDhb0+1+E7B8e2C0RXtPSUXfO65
+         U0in+j2vuUW20Au9nIKHKkdc+p0je2h7xMQtfw8a0kyZNf7spkgiORcqBwlr5D186oCo
+         r+kgnSE7VUJCNrbdJo5Y4c431b/i9h4Oo7Tj6uhz9wo+gCv8EgV4E5xF0xL2pY5sATgA
+         VXTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796389695; x=1796994495;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qW7a3dMS/2K0x9lns0j/NAruTS0aZfFt8JnFF3n3sGc=;
-        b=qAPGYv/IkkzSSI3mWGhZTcnpBauw6BYFX3oZGxJjaCZmes2Lo2XDR04qigFE4nOQ2g
-         gGJjkR4+UrGhe0ba43eeVSapXCyOCNTNlRLRaMKVDHCX16fBa3w8Q4VPC818GUcjDzk8
-         xg5kt3gh8MK3jQ6Lk90ajtqH27DlFb0MwDGR//QuvQbs/oa77vMzjIu5Fst74102glxV
-         nZXOz9Z52lDypVJSMwnXZIWizXuJcykSUgZS4SLjj7X2PK31OxwDepN+i6xbOyTm4Hnj
-         NtLSgbiyv8EPYST1cva/CEx88zQynvYBcgIgqlqAag4W40PyBelr8+3iRkeMLrG99WA4
-         pq3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEWZcAsuoivr3MA4NlG84QuP9bAOivM5cR64qdZAh7xT+mSXfzQ2SEGWd0JwdH5FUXruTjNXlUWNLI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gstvdp6nWdkhC1JEWLv+fMJyLQVAX/VtxwUQytiKMpVpVdDHs
-	hOt16aYSyTLIzsbhBP2sNF5Wtv6tmHFI7jzQEa5C51gUjyG6dxqmwOQ2
-X-Gm-Gg: AZFdTZcvfi1giiI39MENJstlE7QKdIubS6CkFgl6TLxanRbkR7xGyOLBQK9hFVxx+ML
-	ukrBQ6kCTgIGev2J9kuvSNfBGF5zomMwSkBjbskzykhOiYTuHlNWBJvlNGjTDlV92ysvP38kvpg
-	wu9FfAfIb/173Ggs59pljBir0/Y5yWIzUbhjf1UFGTvPrX7oXVeX2VFqSmiWc6pendIAblDb5vI
-	Ic0O1JU7X9jyVJYIsvfBHzkGtsVIQjCjIaoeNzSsKpiel+gpafWeJfj9rW1CmcrpuLOF3s4UyE1
-	FRSFxkXut/9RlGV9C/3CNIrzfy+foMQiwYm8wGwIF2ZQAWgwmWIgDlN/xxUXymGoQnHc7+ptDXV
-	6xoiduG15eYPO29uUWiMtDuU74XBj8izh0eu9XuNVFm/IQ/Rj/xYkhkVuIPnnBaLG3akvrMSTkz
-	Va2WcFiR+x5RLrdw3TAFJvVwNQuzNRr7OEThwVeDzEc5EEa6vHt4ZchhoZf7I0qZ8y9+6w+xnfQ
-	a8fO7Djfp8bL1FrCh2IJcNLhxus1PCR0WA1Ixrl3LgfhejlGvteV3kuMN1GrCyqLAtvMDNJPa86
-	aoRoF7gC61hxC9DALVo5lalOOhc3GixbNCRxfGkK2fg=
-X-Received: by 2002:a05:6a20:ef09:b0:3eb:99a9:d3a8 with SMTP id adf61e73a8af0-41562321d40mr1708522637.64.1796389695512;
-        Fri, 04 Dec 2026 05:08:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796392681; x=1796997481;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
+        b=DHMj5kSrSZx2/BJm7NchPQ5A3RaJaianZ6Pw1GQj9yWOnnfuh1AUUW/C6ACDiLNku5
+         F1oQBvNF7u7DYITTZWWM+1XW9uYRMe31TbQ871dV9XxJNU9rOTEeP7NCZrj4hf44CNom
+         W0U9mpFZv/D6fgFLmh4++Jiy7dQE7eJ67Nnx+z6U4J4k7UaEYZRuQagHVSfSwNsBU81p
+         hIXjSRyg4O2wLqs0sSnNkeg/I/no5FAjlxAbOXYgQqdMEdwQ0ZwXkzO4W5+MJNquxdyz
+         1re2LdtowbiHNMkhqv64KKZXoRKmVZXnEHpURbHVE1Llba2UZDixU+aEm+XeAVt7czg+
+         SgEA==
+X-Gm-Message-State: APuU4Z+6qh05Hoy+69fWSlwT20GRVfifIEkLgr0ue+UnQKcMl+lv3Svj
+	P96xr0yjAFddvU8wVaScMb6CgPVHWhoL3gdmKyORhjcTaOFTidabkwvwFP/JKmDW
+X-Gm-Gg: AZFdTZdkv1VHr00G072uhBw+LdF+Nz7wqL1oOm174jy8D+DlkPN1po/BrvBm/SM/i+c
+	4go9BciYzNqA7gUZ32kvj8GrijYpP7etFBjWCdzZH8Lx2XSQXoyVOITWxagCK6i1Eok8yl+gyyh
+	1VzTf436WFAEW2/zjOCBjFha1eZyvROhjxcL8rRspxoTT13cVV34Wvwu3zMvvZk3E32cKyvsm+e
+	SwOz4LY7s1BSGEfXs5G1wiIZP+PsqidXW/hWYAdVMr+YlLdpqPhSeb7S0XSKvZb5JugiKYymAIE
+	0asJDMQNd2PA/NfoSOxqiEy4gqwsYqqeLZxMrV02G9Ks70upF180wCy9fa5/s3XU2GG/+Sy3ij0
+	SaakpjcNBsRnDl5wnCTYdGmjHTcVe0HV2pDb0AlB8/GAoJ2UpQ8PS5xYQj6kLxPPB/ivMESMW2i
+	XRRx0JuRIH28zNFcOsPLnpvkSCfF7/rqE3DozyLiBn+SAUm4o9azsfleDZOvJxyyClOBgCfph8d
+	6OOLF0KIHQ5er0VFHlyN2yQuwWLEBOs7vONc5RY8yfAe4aURLYWokxWC+JCwczgyqsPduCELq9l
+	jRKOFjIPxp3Hn6yUaO7Y9i28rrncrUhNv+aFsSjjD+Nr
+X-Received: by 2002:a05:6a00:ab86:b0:8dc:85d4:56b with SMTP id d2e1a72fcca58-8de2deefbc5mr2230527b3a.38.1796392681240;
+        Fri, 04 Dec 2026 05:58:01 -0800 (PST)
 Received: from localhost.localdomain ([121.134.184.225])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12358f3b2sm1354674a12.12.2026.12.04.05.08.13
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1388210asm1532296b3a.53.2026.12.04.05.57.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:08:15 -0800 (PST)
+        Fri, 04 Dec 2026 05:58:00 -0800 (PST)
 From: Unsung Lee <unsung0317@gmail.com>
-To: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Dave Jiang <dave.jiang@intel.com>,
+To: linux-cxl@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Davidlohr Bueso <dave@stgolabs.net>,
 	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Ira Weiny <iweiny@kernel.org>,
 	Li Ming <ming.li@zohomail.com>,
 	Richard Cheng <icheng@nvidia.com>,
 	Ben Cheatham <benjamin.cheatham@amd.com>,
-	linux-cxl@vger.kernel.org,
 	Unsung Lee <unsung0317@gmail.com>
-Subject: Re: [PATCH v2 00/10] cxl: Userspace background commands
-Date: Fri,  4 Dec 2026 22:08:05 +0900
-Message-Id: <20261204130805.544615-1-unsung0317@gmail.com>
+Subject: [PATCH v2 0/2] cxl: Fail region creation for a root decoder without a CXL window
+Date: Fri,  4 Dec 2026 22:57:52 +0900
+Message-Id: <20261204135754.639574-1-unsung0317@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202154404.4016305-1-dave@stgolabs.net>
-References: <20261202154404.4016305-1-dave@stgolabs.net>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -105,33 +104,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 07:43:54AM -0800, Davidlohr Bueso wrote:
-> cxl: Userspace background commands
+When add_cxl_resources() trims or removes a CXL window, the window's
+root decoder stays registered without a resource, and creating a region
+under it oopses. Patch 1 rejects region creation for such a decoder and
+logs the decoder when it is left unpaired. Patch 2 corrects the
+add_cxl_resources() kernel-doc.
 
-Tested the series as posted on its base-commit 693c2e04e3f1, in QEMU
-11.2-rc2 with the six QEMU patches from cxl-bg-tests (b86dbdd), with
-KASAN, UBSAN, lockdep and DEBUG_OBJECTS enabled.
+On the kernel-doc question: the trimmed tail is not usable, and has not
+been since pair_cxl_resource() was added in 0f157c7fa1a0, because a
+root decoder is only paired with a window that covers its whole HPA
+range. Making the tail usable would need a different pairing and HPA
+allocation, which is beyond this fix, so patch 2 changes the comment to
+match the code.
 
-- cxl-bg-tests t1-t5: all pass (169/10/70/87/19 checks), no splats.
-- The same tests on the base kernel fail only where the series adds a
-  feature or fixes a bug. Nothing that passes on the base fails with
-  the series.
+Changes since v1:
+- Shortened the commit message; setup details moved below --- (Alison)
+- dev_dbg() for a root decoder left without a window (Alison)
+- New patch 2 for the kernel-doc (Alison)
+- Rebased on cxl/next 5ee57f66c2
 
-Not covered: real hardware, as I have none.
+Test details are below the --- line in patch 1.
 
-On unmodified QEMU 11.2-rc2, from patch 8 on, firmware upload fails
-with read-write-error and sanitize returns EBUSY. QEMU reports the
-Background Operation bit set from boot, which your QEMU patch 0001
-fixes. That patch went to qemu-devel in June 2025 and Jonathan is
-carrying it in his tree, but it is not in QEMU master yet. Up to
-patch 7 it works there. I do not think the kernel is wrong here, but
-anyone testing with stock QEMU will hit it until 0001 lands upstream.
+An AI coding assistant was used to analyze the bug, draft changelogs,
+and automate the QEMU testing. I reviewed the text and the results.
 
-Unrelated to this series, Activate FW is never polled for on the
-synchronous path; fix posted at:
-https://lore.kernel.org/linux-cxl/20261204125028.540278-1-unsung0317@gmail.com/
+v1: https://lore.kernel.org/linux-cxl/20261121105714.1542859-1-unsung0317@gmail.com/
 
-The testing was automated with an AI coding assistant; I reviewed the
-results.
+Unsung Lee (2):
+  cxl/region: Fail region creation for a root decoder without a CXL
+    window
+  cxl/acpi: Correct the add_cxl_resources() kernel-doc on a trimmed
+    window
 
-Tested-by: Unsung Lee <unsung0317@gmail.com>
+ drivers/cxl/acpi.c        | 18 ++++++++++++++----
+ drivers/cxl/core/region.c |  2 +-
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+
+base-commit: 5ee57f66c2cc4565b35967ef64a02de2df1fe0ab
+-- 
+2.34.1
+
