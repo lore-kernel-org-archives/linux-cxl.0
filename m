@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340807;
-	b=Zgf6M7Md4cpAQ2IvbEy+l5yFRt4cnZ3NrvbJwS0nPrFJu3t3bZ3tW9d17Uu3mNlhVaVr
-	 KYfksnvmzLMAy7qv63DjfheNydxxAR0NfrJiQJhFXDC1i4/rXq2yKgLKWxYmJfQy8TlD3
-	 Y69ythmdapwBrMRjhXkaXYYgKEzHaoGwiP1L7EpzIlYAWDnMyOq4uDc9x1hdO07WZTqFU
-	 SvhqBbhalUbMzl6nMKEGgYstJbVCgSaZaz+1KLDseapnSXiPWPKXESV0LTYr9opGYFR0D
-	 gXi1NJts+N/I8wjIBOFbTYFishyYsf/w+T0gGSg9srpDi5fsTr2rfuyXnqQo3TCYGxQ==
+	t=1796345126;
+	b=SKMDThDy8S0FkNburZO3UXt4Y/fN7MHf2binZICJiYb0hyPf6C0KYsWze+j2D/M+QknV
+	 rwmv2Xq30oJRG52FbwCZbMevvFA+cuufmKouecgDSjzhYywAAgMMt+my88HRE2Y0QhEMG
+	 bdEPx8IG60vZQOMJKDC+Lu1sje2Q1AFvPCRftkIjS9NwMIIvnuDiS8k/PzQ86v1DJddDT
+	 8wva0H/buRuYC8HmEXZ1TlAYNRWTrPCu44rLBjfp5g34SLXuNDzlB1vmovPYsC/uGzl/G
+	 rZwUfj40ouZHjXHxiKUfE9WAbGddzZDqQlftwIzVgVF6PtC73DBVRB+yjTYiLU4g8PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340807;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Broad-Supply:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=B65zxluK4VWux8xUnEA3PD7LEdgV4qgbpsznjZes8oo=;
-	b=LeRtZK6zQRuwOOR8BWrI5jtBCkESmlw/0Oy8EJTqhDIDjj6pGFAMNlqDckUWlgxS2GlY
-	 BkgTKWT3Gtni6JaFuSEScv9PV9IHYGZv7M4q8TofYBlOlx/G++e5eQxwMmxIfysSAxLKu
-	 aMqDZJkfbzOzCJ9erZrQjrqzp6vqWzTb5aYo1JCvtyW6eP0AuP5NnNntYWQ5OR593WOjU
-	 C0M/s/wK/bKbDrSFpIs98z3X8r+2v2fdFOrQSOXhcOhOx2EFP0gXkpRPygi/iSjIAOcER
-	 p4y3QqykIIkxzsFTxYeCEzgmPmDrrGTmmeabfx3nsBzDtpw0tCV9nh4xiHYnbi/RlRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
+	b=dQoxsLG2v611YzJTRMFiRBwvTz/f+S6sFLLbjp3qtAj0/lfWW0rxPli/I0XDrnF7YzuL
+	 tU07NOtcD0wpjvDlhirTp+jMwcprl7xc4heehsYq/Bq7eOw4d6YkCmGLLEXspjyQMjce6
+	 w9RNRqlQgcfd8qZKqMaFayRJnhhO0SB4IKuXuCOf4uwGiRN1gmCIXdqEDuUDIO9ztTr2k
+	 TbMiTkoavdfCXwE5vCKl3gRugninWJXPqFcn3ASrdiUvH75VTUiwuD0EA62135Lcp3Zec
+	 XTRtyYyTE28Zdtbc9CYYkcZ/42n7AdTdUlL+zS/8Ot53jP9KdwXEmqMPK31uV9XuoDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stgolabs.net;
-	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=Xz7URAur;
-	arc=none smtp.remote-ip=23.83.222.36
-Received: from cichlid.ash.relay.mailchannels.net (cichlid.ash.relay.mailchannels.net [23.83.222.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y22zOXze;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35279606A332
-	for <linux-cxl@vger.kernel.org>; Thu,  3 Dec 2026 23:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35279606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA26B606A32D
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 00:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA26B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=Xz7URAur
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 16FC6629B7;
-	Thu, 03 Dec 2026 23:33:20 +0000 (UTC)
-Received: from pdx1-sub0-mail-a245.dreamhost.com (100-96-3-135.trex-nlb.outbound.svc.cluster.local [100.96.3.135])
-	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id E983062AB3;
-	Thu, 03 Dec 2026 23:33:19 +0000 (UTC)
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
-X-MailChannels-Auth-Id: dreamhost
-X-Broad-Supply: 3f4022fc1522eed7_1796340800053_307764784
-X-MC-Loop-Signature: 1796340800053:3677412598
-X-MC-Ingress-Time: 1796340800052
-Received: from pdx1-sub0-mail-a245.dreamhost.com (pop.dreamhost.com
- [64.90.62.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.3.135 (trex/8.0.2);
-	Thu, 03 Dec 2026 23:33:20 +0000
-Received: from offworld.tailf5af7a.ts.net (unknown [76.167.199.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a245.dreamhost.com (Postfix) with ESMTPSA id 4jgWCM2qNjz1056;
-	Thu,  3 Dec 2026 15:33:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1796340799;
-	bh=B65zxluK4VWux8xUnEA3PD7LEdgV4qgbpsznjZes8oo=;
-	h=From:To:Cc:Subject:Date:Content-Transfer-Encoding;
-	b=Xz7URAurg6fe/2Ur2QEUGSJUw53mTJdwPrl/f6qmq+Ph9Bmhoq54aEedcdQA2TIK+
-	 fhMdOJqXFbZB9lGT7Cur0WmeGiTcoPVo/GTcXuHAjX+RcIisAoZhoV+KDGOqvZOwMs
-	 spYtxu8+ABXMGLLdkogZFPROx9a8KB5EcdlTeolwmkjP5wp9dgmPtlfi/RhZkGvyA5
-	 W10kB2RAT2oD8p9ZKuHvDrHdE7MMhP6o4UcmQZYsj2gpOMYwXFcP/NxSpngSuyMUA+
-	 zI0U19axeL3f4JOPWXs8eJa+4lo2DK2WGEntx9gnOqHMXeGaJTccBkQwjkX7jvkE8g
-	 1yTPK/OBWon/A==
-From: Davidlohr Bueso <dave@stgolabs.net>
-To: mst@redhat.com,
-	jic23@kernel.org
-Cc: junjie.cao@linux.dev,
-	anisa.su@samsung.com,
-	qemu-devel@nongnu.org,
-	linux-cxl@vger.kernel.org,
-	dave@stgolabs.net
-Subject: [PATCH -qemu 1/2] hw/cxl: Add Populate Log and Get Log Capabilities
-Date: Thu,  3 Dec 2026 15:32:53 -0800
-Message-Id: <20261203233254.301767-2-dave@stgolabs.net>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261203233254.301767-1-dave@stgolabs.net>
-References: <20261203233254.301767-1-dave@stgolabs.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y22zOXze
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0458cc9easo4447015ad.3
+        for <linux-cxl@vger.kernel.org>; Thu, 03 Dec 2026 16:45:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796345125; x=1796949925; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
+        b=y22zOXzeRxeYl7/HPlBPGAy97ZpPfxLX8R95zTpYzpTRZ1IVWE4MpicqYBMKuesjI6
+         WPh3xIBl906VdEn1p4TGKQA8X4dyYRCm6iXiKJiyZH5EespAfgka5oIKLPxVxj4g3E/y
+         Yz9N/SixU0a6ZBVi5POxSmx7xQ1GV5auFrasF/UFlDovJ+qeCn/Qon7jPxmCiLnB2f8s
+         IWhwVBe6vjvdSD+xunK/p0EeaceQ2DBQbpWBq5dtGfnO7lkuQ1OeDPY/j72GB4o5bsOH
+         66wRR4IzV/QUlSBPAXznM4mzMt5l4R9ZGntOFn4HyCmfkZRbcGsTk7TyECxO5IO3v9q+
+         QlJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796345125; x=1796949925;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vxePQlhuO/XBwz/Sg6zyCj4JUVJUZSEHwy89HxcysVo=;
+        b=NNteyvwk9hp9BuwCye7CDpSEILsjRSzLc1NZT2JWplM+K17hIlxy2Uj43GCfT4ce9/
+         JsmRMDAWYxGUGeXUeZQ2ujJfXeQJmaPjKhxM6/A8xZUMrbCMGlN5rCxh5IUjyyyIryUS
+         tJ5Nih1R7OK+RNCqmnsLPyB1QcXXUjvfnmknK28nBVnN0aH3FvisKEiZYrUSeVGD2VmY
+         MJXrklkum8PoL7OZ/FO0TStwlRmXFDCwspGhexbJl4o4frBFO7R13lInElclN85JPOI4
+         SeUyu3MuWvRsYzxPQdpx8O2mMuS+FYzkEF9WO+C1N+Sl1E7gd6I75tIMd3o3LvLHukRZ
+         9vug==
+X-Forwarded-Encrypted: i=1; AL+hErEHWv2+mYetR48u8whA+kvkvkdX8ZiF9zrzRZHhL7+n7ezDXoCBkJzUfwOGqLjj89FaoKSL6Fy/oqo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ffb22CWMJaLnC9rLB6nfkC6qgBVJ4EYkLlztw0zAYohGdu6sX
+	H9w6TJc4/vJhqee2HJlpdz6joegYhVi+2aAP/NU9ah8h9GB57lx4ePWR
+X-Gm-Gg: AZFdTZcZvbyXxNW9Tub47Cjp7NUq7zdCOKHmQHPF/kwT4XcN7o9LMRe4gJgOx0f1LB/
+	haVeU/kP5hL3mhowTv1K7TiNeomIjFdG57NIVYzlO7i3+fR/rrTjvQJ+GMBm+VRTmRZw2Yr9LWY
+	5+kg6F1aANOUNcX5MuXDUP1d+qEMnEfI6Fq9SCJ8k/741OdUbkamgmMcQkSyRDjq2bEbLWaU9fh
+	dP5yr+57KyV7aQ9J5Rd9servtAVdmsJdsVfwHuSSYyCyzPZ94YNXDtOKVHfAYg0AOuklGMJ0YDv
+	9wRJ6ItUINutcVY9qFN96+FZgteshTrR7bnkB3I/3oJy3+Hhxm3IT1Tc0MPIoZKjWvKhMm2Ardr
+	TDtG9gr11js/wFVF+EiyJjWfeYW34Qio1unBeqkjxQcC4/K3hU/sOCfzsV/b0+pFi2KwOgeYSX0
+	v7IH+lJjtv+PlbRZKuKstV09NVdAUv8Ky4Gsop0qNYAL+NVctjFRjRNlZeXJKuwWE1zqfUPHq6A
+	i7spHqhTgsZ8HKhVe01vMyYl1uDEOKvPJHcdG5E7p3og/hw4PYiTaVdW2Lf8qTdxtLajt3SyB3C
+	okVXE5e6Gnu4TteqtE6zt2wYzA==
+X-Received: by 2002:a17:902:f710:b0:2e2:dfe4:adab with SMTP id d9443c01a7336-2f1ba148d38mr2570565ad.10.1796345124920;
+        Thu, 03 Dec 2026 16:45:24 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2051485ad.48.2026.12.03.16.45.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 16:45:24 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Fri, 4 Dec 2026 09:47:18 +0900
+To: sashiko-reviews@lists.linux.dev
+Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev
+Subject: Re: [PATCH v1 04/14] cxl/mem: Introduce DC event handlers
+Message-ID: <axINln4PQ8jBh-aG@cxlqual>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-5-anisa.su@samsung.com>
+ <sashiko-outbox-198289@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,324 +100,213 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-198289@kernel.org>
 
-Add the Component State Dump Log, along with the two commands needed to
-make use of it: Get Log Capabilities (0402h) and Populate Log (0404h).
-The log has no Auto Populate trigger, cannot be cleared and does not
-persist. The data is a fixed byte pattern, there being no state worth
-dumping.
+On Wed, Nov 04, 2026 at 11:18:43PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
+> - [Medium] cxl/mem: incomplete chain abort on staging failure in handle_dcd_chain_event()
+Fixed, see below.
 
-Populate Log runs in the background for four seconds and may be
-aborted, which leaves the log empty. While it runs a Get Log at
-offset 0 returns Retry Required, and a fetch sequence that was under
-way is told the log changed with Interrupted. Populate Log returns
-Invalid Input for the CEL, and Invalid Log for anything else.
+> - [Medium] cxl/mem: missing chain abort in cxl_handle_dcd_event_records()
+False Positive, see below
 
-Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
----
- hw/cxl/cxl-mailbox-utils.c  | 194 ++++++++++++++++++++++++++++++++++--
- include/hw/cxl/cxl_device.h |  23 +++++
- 2 files changed, 211 insertions(+), 6 deletions(-)
+> --
+> 
+> commit 5ef1f10166c3a30ee58534de97a6b9ec5412cf04
+> Author: Ira Weiny <iweiny@kernel.org>
+> 
+> cxl/mem: Introduce DC event handlers
+> 
+> This commit adds the event handling skeleton for Dynamic Capacity (DC) Add
+> and Release event chains in the CXL mailbox driver. Chained records with the
+> CXL_DCD_EVENT_MORE flag set are staged in mds->dc_chain until the closing
+> record arrives, at which point Add chains are refused with an empty response
+> and Release chains are acknowledged.
+> 
+> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
+> > index 13a68f5cef692..3acf5ace48dbc 100644
+> > --- a/drivers/cxl/core/mbox.c
+> > +++ b/drivers/cxl/core/mbox.c
+> [ ... ]
+> > +/*
+> > + * Drop the open chain.  An add chain is refused with an empty response so
+> > + * the device can reclaim the offered capacity; a release chain is simply
+> > + * dropped, the capacity stays with the host and the device may retry.
+> > + */
+> > +static void cxl_dc_chain_abort(struct cxl_memdev_state *mds)
+> > +{
+> > +	struct cxl_dc_event_chain *chain = &mds->dc_chain;
+> > +	struct device *dev = mds->cxlds.dev;
+> > +
+> > +	if (chain->event_type == DCD_ADD_CAPACITY &&
+> > +	    cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
+> > +				 &chain->pending_extents, 0))
+> > +		dev_dbg(dev, "Failed to refuse add chain\n");
+> > +
+> > +	clear_pending_extents(mds);
+> > +}
+> > +
+> > +static int stage_pending_extent(struct list_head *pending,
+> > +				struct cxl_extent *to_add)
+> > +{
+> > +	struct cxl_extent_list_node *node = kzalloc(sizeof(*node), GFP_KERNEL);
+> > +	struct cxl_extent *extent;
+> > +
+> > +	if (!node)
+> > +		return -ENOMEM;
+> > +	extent = kmemdup(to_add, sizeof(*extent), GFP_KERNEL);
+> > +	if (!extent) {
+> > +		kfree(node);
+> > +		return -ENOMEM;
+> > +	}
+> > +
+> > +	node->extent = extent;
+> > +	list_add_tail(&node->list, pending);
+> > +	return 0;
+> > +}
+> > +
+> > +static int handle_dcd_chain_event(struct cxl_memdev_state *mds,
+> > +				  struct cxl_event_dcd *event)
+> > +{
+> > +	struct cxl_dc_event_chain *chain = &mds->dc_chain;
+> > +	struct device *dev = mds->cxlds.dev;
+> > +	int rc;
+> > +
+> > +	/* Chained records share one event type (CXL r4.0 Table 8-229) */
+> > +	if (list_empty(&chain->pending_extents)) {
+> > +		chain->event_type = event->event_type;
+> > +	} else if (chain->event_type != event->event_type) {
+> > +		dev_warn_ratelimited(dev, "DC %s record inside an open %s chain; dropping the chain\n",
+> > +				     cxl_dcd_evt_type_str(event->event_type),
+> > +				     cxl_dcd_evt_type_str(chain->event_type));
+> > +		cxl_dc_chain_abort(mds);
+> > +		chain->event_type = event->event_type;
+> > +	}
+> > +
+> > +	rc = stage_pending_extent(&chain->pending_extents, &event->extent);
+> > +	if (rc) {
+> > +		cxl_dc_chain_abort(mds);
+> > +		return rc;
+> > +	}
+> 
+> [Severity: Medium]
+> If stage_pending_extent() fails with -ENOMEM on a non-terminal record in a
+> chain (where event->flags has CXL_DCD_EVENT_MORE set), what prevents the
+> remaining records of that aborted chain from being processed as a new chain?
+> 
+Fixed in v2. If stage_pending_extent() fails with -ENOMEM, mark the
+entire chain with a flag to discard.
 
-diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
-index f2dfdb9ca4eb..5ef099ab020f 100644
---- a/hw/cxl/cxl-mailbox-utils.c
-+++ b/hw/cxl/cxl-mailbox-utils.c
-@@ -84,6 +84,8 @@ enum {
-     LOGS        = 0x04,
-         #define GET_SUPPORTED 0x0
-         #define GET_LOG       0x1
-+        #define GET_LOG_CAPABILITIES 0x2
-+        #define POPULATE_LOG  0x4
-     FEATURES    = 0x05,
-         #define GET_SUPPORTED 0x0
-         #define GET_FEATURE   0x1
-@@ -1150,6 +1152,53 @@ static const QemuUUID cel_uuid = {
-                  0x96, 0xb1, 0x62, 0x3b, 0x3f, 0x17)
- };
- 
-+/* CXL r4.0 Section 8.2.10.5.2.3: Component State Dump Log */
-+static const QemuUUID csdl_uuid = {
-+    .data = UUID(0xb3fab4cf, 0x01b6, 0x4332, 0x94, 0x3e,
-+                 0x5e, 0x99, 0x62, 0xf2, 0x35, 0x67)
-+};
-+
-+/* Long enough to be seen running, and to be aborted at any point */
-+#define CXL_CSDL_POPULATE_MS 4000UL
-+
-+/* CXL r4.0 Section 8.2.10.5.3: Table 8-269: Parameter Flags */
-+#define CXL_LOG_CAP_CLEAR BIT(0)
-+#define CXL_LOG_CAP_POPULATE BIT(1)
-+#define CXL_LOG_CAP_AUTO_POPULATE BIT(2)
-+#define CXL_LOG_CAP_PERSISTENT_COLD_RESET BIT(3)
-+
-+/*
-+ * The Component State Dump Log shall support at least one population method,
-+ * and the only one here is Populate Log.
-+ */
-+static bool cxl_cci_has_csdl(CXLCCI *cci)
-+{
-+    return cci->cxl_cmd_set[LOGS][POPULATE_LOG].handler != NULL;
-+}
-+
-+static bool cxl_csdl_populating(CXLCCI *cci)
-+{
-+    return cci->bg.runtime > 0 &&
-+           cci->bg.opcode == ((LOGS << 8) | POPULATE_LOG);
-+}
-+
-+/* Returns false if the log is not supported by the CCI */
-+static bool cxl_log_capabilities(CXLCCI *cci, const QemuUUID *uuid,
-+                                 uint32_t *flags)
-+{
-+    if (qemu_uuid_is_equal(uuid, &cel_uuid)) {
-+        *flags = 0;
-+        return true;
-+    }
-+
-+    if (cxl_cci_has_csdl(cci) && qemu_uuid_is_equal(uuid, &csdl_uuid)) {
-+        *flags = CXL_LOG_CAP_POPULATE;
-+        return true;
-+    }
-+
-+    return false;
-+}
-+
- /* CXL r3.1 Section 8.2.9.5.1: Get Supported Logs (Opcode 0400h) */
- static CXLRetCode cmd_logs_get_supported(const struct cxl_cmd *cmd,
-                                          uint8_t *payload_in,
-@@ -1164,15 +1213,64 @@ static CXLRetCode cmd_logs_get_supported(const struct cxl_cmd *cmd,
-         struct {
-             QemuUUID uuid;
-             uint32_t size;
--        } log_entries[1];
-+        } QEMU_PACKED log_entries[];
-     } QEMU_PACKED *supported_logs = (void *)payload_out;
--    QEMU_BUILD_BUG_ON(sizeof(*supported_logs) != 0x1c);
-+    int n = 0;
-+
-+    QEMU_BUILD_BUG_ON(sizeof(*supported_logs) != 0x8);
-+    QEMU_BUILD_BUG_ON(sizeof(supported_logs->log_entries[0]) != 0x14);
-+
-+    supported_logs->log_entries[n].uuid = cel_uuid;
-+    supported_logs->log_entries[n].size = 4 * cci->cel_size;
-+    n++;
-+
-+    if (cxl_cci_has_csdl(cci)) {
-+        supported_logs->log_entries[n].uuid = csdl_uuid;
-+        supported_logs->log_entries[n].size = sizeof(cci->csdl.log);
-+        n++;
-+    }
-+
-+    supported_logs->entries = n;
-+
-+    *len_out = sizeof(*supported_logs) +
-+               n * sizeof(supported_logs->log_entries[0]);
-+    return CXL_MBOX_SUCCESS;
-+}
-+
-+/*
-+ * CXL r4.0 Section 8.2.10.5.2.3: Component State Dump Log
-+ *
-+ * The log only changes through Populate Log, which leaves it empty until
-+ * the background operation completes. A fetch sequence therefore always
-+ * reads the log as it was at offset 0, or is told that it changed.
-+ */
-+static CXLRetCode cxl_get_csdl(CXLCCI *cci, uint32_t offset, uint32_t length,
-+                               uint8_t *payload_out, size_t *len_out)
-+{
-+    QEMU_BUILD_BUG_ON(offsetof(CXLCompStateDumpLog, data) != 0x40);
-+
-+    if ((uint64_t)offset + length > sizeof(cci->csdl.log)) {
-+        return CXL_MBOX_INVALID_INPUT;
-+    }
-+
-+    if (offset == 0) {
-+        if (cxl_csdl_populating(cci)) {
-+            return CXL_MBOX_RETRY_REQUIRED;
-+        }
-+        cci->csdl.fetching = true;
-+        cci->csdl.changed = false;
-+    } else {
-+        if (!cci->csdl.fetching) {
-+            return CXL_MBOX_INVALID_INPUT;
-+        }
-+        if (cci->csdl.changed) {
-+            return CXL_MBOX_INTERRUPTED;
-+        }
-+    }
- 
--    supported_logs->entries = 1;
--    supported_logs->log_entries[0].uuid = cel_uuid;
--    supported_logs->log_entries[0].size = 4 * cci->cel_size;
-+    *len_out = length;
-+    memcpy(payload_out, (uint8_t *)&cci->csdl.log + offset, length);
- 
--    *len_out = sizeof(*supported_logs);
-     return CXL_MBOX_SUCCESS;
- }
- 
-@@ -1196,6 +1294,12 @@ static CXLRetCode cmd_logs_get_log(const struct cxl_cmd *cmd,
-         return CXL_MBOX_INVALID_INPUT;
-     }
- 
-+    if (cxl_cci_has_csdl(cci) &&
-+        qemu_uuid_is_equal(&get_log->uuid, &csdl_uuid)) {
-+        return cxl_get_csdl(cci, get_log->offset, get_log->length,
-+                            payload_out, len_out);
-+    }
-+
-     if (!qemu_uuid_is_equal(&get_log->uuid, &cel_uuid)) {
-         return CXL_MBOX_INVALID_LOG;
-     }
-@@ -1223,6 +1327,74 @@ static CXLRetCode cmd_logs_get_log(const struct cxl_cmd *cmd,
-     return CXL_MBOX_SUCCESS;
- }
- 
-+/* CXL r4.0 Section 8.2.10.5.3: Get Log Capabilities (Opcode 0402h) */
-+static CXLRetCode cmd_logs_get_log_capabilities(const struct cxl_cmd *cmd,
-+                                                uint8_t *payload_in,
-+                                                size_t len_in,
-+                                                uint8_t *payload_out,
-+                                                size_t *len_out,
-+                                                CXLCCI *cci)
-+{
-+    QemuUUID *uuid = (void *)payload_in;
-+    uint32_t flags;
-+
-+    if (!cxl_log_capabilities(cci, uuid, &flags)) {
-+        return CXL_MBOX_INVALID_LOG;
-+    }
-+
-+    stl_le_p(payload_out, flags);
-+    *len_out = sizeof(flags);
-+
-+    return CXL_MBOX_SUCCESS;
-+}
-+
-+/* The log was cleared when the command was accepted */
-+static void __do_populate_log(CXLCCI *cci)
-+{
-+    CXLDeviceState *cxl_dstate = &CXL_TYPE3(cci->d)->cxl_dstate;
-+    CXLCompStateDumpLog *log = &cci->csdl.log;
-+    int i;
-+
-+    stl_le_p(&log->data_len, sizeof(log->data));
-+    stq_le_p(&log->timestamp, cxl_device_get_timestamp(cxl_dstate));
-+    /* The data is vendor specific and its format is not indicated */
-+    for (i = 0; i < sizeof(log->data); i++) {
-+        log->data[i] = i;
-+    }
-+}
-+
-+/* CXL r4.0 Section 8.2.10.5.5: Populate Log (Opcode 0404h) */
-+static CXLRetCode cmd_logs_populate_log(const struct cxl_cmd *cmd,
-+                                        uint8_t *payload_in,
-+                                        size_t len_in,
-+                                        uint8_t *payload_out,
-+                                        size_t *len_out,
-+                                        CXLCCI *cci)
-+{
-+    QemuUUID *uuid = (void *)payload_in;
-+    uint32_t flags;
-+
-+    if (!cxl_log_capabilities(cci, uuid, &flags)) {
-+        return CXL_MBOX_INVALID_LOG;
-+    }
-+
-+    if (!(flags & CXL_LOG_CAP_POPULATE)) {
-+        return CXL_MBOX_INVALID_INPUT;
-+    }
-+
-+    /*
-+     * Only the Component State Dump Log gets here: any existing data is
-+     * cleared before populating the new log contents.
-+     */
-+    memset(&cci->csdl.log, 0, sizeof(cci->csdl.log));
-+    cci->csdl.changed = true;
-+
-+    cci->bg.runtime = CXL_CSDL_POPULATE_MS;
-+    *len_out = 0;
-+
-+    return CXL_MBOX_BG_STARTED;
-+}
-+
- /* CXL r3.1 section 8.2.9.6: Features */
- /*
-  * Get Supported Features output payload
-@@ -4469,6 +4641,12 @@ static const struct cxl_cmd cxl_cmd_set[256][256] = {
-     [LOGS][GET_SUPPORTED] = { "LOGS_GET_SUPPORTED", cmd_logs_get_supported,
-                               0, 0 },
-     [LOGS][GET_LOG] = { "LOGS_GET_LOG", cmd_logs_get_log, 0x18, 0 },
-+    [LOGS][GET_LOG_CAPABILITIES] = { "LOGS_GET_LOG_CAPABILITIES",
-+                                     cmd_logs_get_log_capabilities, 0x10, 0 },
-+    [LOGS][POPULATE_LOG] = { "LOGS_POPULATE_LOG", cmd_logs_populate_log, 0x10,
-+                             (CXL_MBOX_IMMEDIATE_LOG_CHANGE |
-+                              CXL_MBOX_BACKGROUND_OPERATION |
-+                              CXL_MBOX_BACKGROUND_OPERATION_ABORT)},
-     [FEATURES][GET_SUPPORTED] = { "FEATURES_GET_SUPPORTED",
-                                   cmd_features_get_supported, 0x8, 0 },
-     [FEATURES][GET_FEATURE] = { "FEATURES_GET_FEATURE",
-@@ -4699,6 +4877,9 @@ static void bg_timercb(void *opaque)
-         case 0x0201: /* fw transfer */
-             __do_firmware_xfer(cci);
-             break;
-+        case 0x0404: /* populate log */
-+            __do_populate_log(cci);
-+            break;
-         case 0x4400: /* sanitize */
-         {
-             CXLType3Dev *ct3d = CXL_TYPE3(cci->d);
-@@ -4795,6 +4976,7 @@ void cxl_init_cci(CXLCCI *cci, size_t payload_max)
-                                  bg_timercb, cci);
-     qemu_mutex_init(&cci->bg.lock);
- 
-+    memset(&cci->csdl, 0, sizeof(cci->csdl));
-     memset(&cci->fw, 0, sizeof(cci->fw));
-     cci->fw.active_slot = 1;
-     cci->fw.slot[cci->fw.active_slot - 1] = true;
-diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
-index 608d05165a2b..2b8cebb87861 100644
---- a/include/hw/cxl/cxl_device.h
-+++ b/include/hw/cxl/cxl_device.h
-@@ -172,6 +172,20 @@ typedef struct CXLEventLog {
-     QSIMPLEQ_HEAD(, CXLEvent) events;
- } CXLEventLog;
- 
-+/* CXL r4.0 Table 8-256: Component State Dump Log Format */
-+#define CXL_CSDL_DATA_SIZE 0x100
-+typedef struct CXLCompStateDumpLog {
-+    uint32_t data_len;
-+    uint8_t auto_populate_trigger_count;
-+    uint8_t event_log;
-+    uint16_t event_record_handle;
-+    uint64_t timestamp;
-+    QemuUUID format_uuid;
-+    uint32_t flags;
-+    uint8_t rsvd[0x1c];
-+    uint8_t data[CXL_CSDL_DATA_SIZE];
-+} QEMU_PACKED CXLCompStateDumpLog;
-+
- typedef struct CXLCCI {
-     struct cxl_cmd cxl_cmd_set[256][256];
-     struct cel_log {
-@@ -207,6 +221,15 @@ typedef struct CXLCCI {
-         time_t last_partxfer;
-     } fw;
- 
-+    /* Component State Dump Log */
-+    struct {
-+        CXLCompStateDumpLog log;
-+        /* a Get Log at offset 0 succeeded, a fetch sequence can go on */
-+        bool fetching;
-+        /* the log changed since then */
-+        bool changed;
-+    } csdl;
-+
-     size_t payload_max;
-     /* Pointer to device hosting the CCI */
-     DeviceState *d;
--- 
-2.39.5
+Add bool discard to struct cxl_dc_event_chain:
++ * @discard: a record failed to stage; refuse the chain when it closes
+...
+struct cxl_dc_event_chain {
+	struct list_head pending_extents;
+	u8 event_type;
++	bool discard;
+};
 
+Set chain->discard to true if staging fails in handle_dcd_chain_event():
+	if (chain->discard ||
+	    stage_pending_extent(&chain->pending_extents, &event->extent))
+		chain->discard = true;
+
+> cxl_dc_chain_abort() sends CXL_MBOX_OP_ADD_DC_RESPONSE (for DCD_ADD_CAPACITY)
+> and empties chain->pending_extents via clear_pending_extents(). However,
+> cxl_mem_get_records_log() continues iterating through payload->records[i] and
+> passing subsequent records of the same chain into
+> cxl_handle_dcd_event_records() -> handle_dcd_chain_event().
+> 
+> Because handle_dcd_chain_event() checks list_empty(&chain->pending_extents) to
+> determine whether a chain is open, the next record in the aborted chain sees an
+> empty list and starts staging the remainder of the chain as a fresh operation.
+> When the closing record (More=0) arrives, a DCD_RELEASE_CAPACITY chain will
+> send CXL_MBOX_OP_RELEASE_DC for only the trailing subset of extents instead of
+> dropping the chain, and a DCD_ADD_CAPACITY chain will send a duplicate
+> CXL_MBOX_OP_ADD_DC_RESPONSE.
+> 
+> Should struct cxl_dc_event_chain track an aborted state until the closing
+> record with CXL_DCD_EVENT_MORE cleared is consumed?
+> 
+> > +
+> > +	if (event->flags & CXL_DCD_EVENT_MORE) {
+> > +		dev_dbg(dev, "more bit set; delay processing of extent\n");
+> > +		return 0;
+> > +	}
+> > +
+> > +	/* Nothing is tracked yet: refuse every add, acknowledge every release */
+> > +	if (event->event_type == DCD_ADD_CAPACITY)
+> > +		rc = cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
+> > +					  &chain->pending_extents, 0);
+> > +	else
+> > +		rc = cxl_send_dc_response(mds, CXL_MBOX_OP_RELEASE_DC,
+> > +					  &chain->pending_extents,
+> > +					  list_count_nodes(&chain->pending_extents));
+> > +	clear_pending_extents(mds);
+> > +	return rc;
+> > +}
+> > +
+> > +static void cxl_handle_dcd_event_records(struct cxl_memdev_state *mds,
+> > +					 struct cxl_event_record_raw *raw_rec)
+> > +{
+> > +	struct cxl_event_dcd *event = &raw_rec->event.dcd;
+> > +	struct cxl_extent *extent = &event->extent;
+> > +	struct device *dev = mds->cxlds.dev;
+> > +	uuid_t *id = &raw_rec->id;
+> > +	int rc;
+> > +
+> > +	if (!uuid_equal(id, &CXL_EVENT_DC_EVENT_UUID))
+> > +		return;
+> > +
+> > +	dev_dbg(dev, "DCD event %s : DPA:%#llx LEN:%#llx\n",
+> > +		cxl_dcd_evt_type_str(event->event_type),
+> > +		le64_to_cpu(extent->start_dpa), le64_to_cpu(extent->length));
+> > +
+> > +	switch (event->event_type) {
+> > +	case DCD_ADD_CAPACITY:
+> > +	case DCD_RELEASE_CAPACITY:
+> > +		rc = handle_dcd_chain_event(mds, event);
+> > +		break;
+> > +	case DCD_FORCED_CAPACITY_RELEASE:
+> > +		dev_err_ratelimited(dev, "Forced release event ignored.\n");
+> > +		rc = 0;
+> > +		break;
+> > +	case DCD_REGION_CONFIGURATION_UPDATED:
+> > +		dev_dbg(dev, "Region configuration updated event ignored.\n");
+> > +		rc = 0;
+> > +		break;
+> > +	default:
+> > +		rc = -EINVAL;
+> > +		break;
+> > +	}
+> 
+> [Severity: Medium]
+> What happens if a DCD_FORCED_CAPACITY_RELEASE,
+> DCD_REGION_CONFIGURATION_UPDATED, unknown event_type, or non-DC UUID record
+> arrives in the DCD log while mds->dc_chain.pending_extents is non-empty?
+> 
+The spec does not permit this. Per r4.0 Table 8-229, records grouped
+together by "More=1" shall be continuous... "with no unrelated records
+between them, and shall contain the same DC event type"
+
+No need to fix unless a real device with this issue emerges.
+
+> Currently, the check for an open chain is only performed inside
+> handle_dcd_chain_event(), which is only called for DCD_ADD_CAPACITY and
+> DCD_RELEASE_CAPACITY. If another event record arrives in the middle of an open
+> chain, cxl_handle_dcd_event_records() does not call cxl_dc_chain_abort(mds).
+> 
+> As a result, an interrupted Add chain is not refused when broken by the
+> intervening record, and if the next chain shares the same event_type as the
+> interrupted one, handle_dcd_chain_event() sees chain->event_type ==
+> event->event_type and merges the stale extents from the broken chain into the
+> new chain.
+> 
+> Should cxl_handle_dcd_event_records() abort any open chain when receiving
+> these non-chain records?
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=4
