@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388736;
-	b=W8itYIwxvqR5qqfOgsZh5El35+zJT0h56DWyC8YA4McmuNpIz4HlMRqOZlPcN+T7Y1JX
-	 UJIn3Fc0oua2nMJa/o5wJ+3PSBugDt5/7ke9MG2/UIW++Glw/3WPbPV3c0RGKFDnqL9t/
-	 7znAh4WE52KINHyJWYKDUpAJ0gKDNvOzOj+bs+1HtzywAz9xLPBp5BkuGrrF4Zrxsp7x/
-	 qOX97J8LIo85wupnbMT597acGW02GMpNLckt4aSd/OQhJMOKuZmNvRGLdiLofEPaXavgU
-	 It+Lh5vRfq+dowzNN/kE3tJ4AwfbEwfdG1rDNSE2vowxM9s+dFb+Te++Ep7Ih3maSfw==
+	t=1796388755;
+	b=cVy+BtHbpOx48auPXV70ETfE8iuJbAY0CTEelKnUdj0MIOaYPTMG8w2qn2aXzObrJRkU
+	 Cjia6HXrs45PrTR423Y9hGbdHqxKJMaFzV1ztI6m59bGouadmbOsoN3abK/Zb3BKqp8wg
+	 6BJH9n0ko/GR4dwY+ocW4kkZACgRcT+2xwbIk5LVlqMsYwB6EN4MUrbAIEC28DFN8E7D9
+	 2VM1Dm90y5VcNC4J7lhH/U5fLOXdcYQ9XTQ2vRJN59kdaQZFBnE4Vnx12Qs2DU+bDRq1T
+	 iTwe9O387BSyeOQnNw+SypB0pVMepTnuIORemtxHtHfhtmUuTsa9/hRDZt07iuID7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388755;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tlNSNCCbgom+VUF3icEaPcMn7xuoANhCGHcVu65sXZ0=;
-	b=LRwDeIEwhTtLee6adnfgIGUTMBaRdJebU3DkgayUx+xIqeVBAdmJWnI/twZGpDvsabWg
-	 FpArnzTu833KnnabI7UCZVQz/Fu2pRNnvcr/SvrZNqwvFkS9u0npSd9oHNL9DwmOfazVe
-	 BsW8xvvCGiqhL+IVahFYW82CiN+oTlBRt848GO5I9rN45+bftXmyg/dNTeFJm3mv5Ahuz
-	 7UCGtb17VZrrbTyKpJ8GjFXZ4nlzz6DXj8hvI1vuf0zrecRGJVfcVIjMFWMXh0Mifezmy
-	 u2AiauxcGW8iQBJtdSmzBeLw52sjbrPuYxq+QWSUfQSLbYjmgXTtZHJYO/hkqaLATew==
+	bh=y3xNPQO15Sj0yyr0idzcLi+49a85zp/Rvtslvk6tKNo=;
+	b=GXJfLpMPfaIev1euenxL8qowMgQwEygiuUmSIjML6p6u7gT7pu7BI8aOxCv/LoaxwNKA
+	 ecqKPpa7yoMtnbeeFxI4i5NaVU6Mh0TZYjjT0gXI2ccpDt/iQUiLvPhnmVOdoPhtWqMrz
+	 WRby1fBx3BHugbvaHgNYWvxjgD//h5tdtVys2E4OhG7qQyZWYJNMAEevjKxn1DUv6i/nK
+	 Cgyq1nF1wlWHTfxnfTYw022bqa3fZ8V/8i1g0lLBdTsEMPFHgSgD4OubNYet+vpzioB/Q
+	 RzBWt2tToMRUYJ7gyCIOO+g3sGWz1bri9ebKqfisb6t7BzrHJtB1UH7iL2iCL87UdaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWhXuIE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L24cgNYf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E78606A32C;
-	Fri,  4 Dec 2026 12:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25478606A32C;
+	Fri,  4 Dec 2026 12:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWhXuIE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8926B1F000C2;
-	Fri,  4 Dec 2026 12:51:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L24cgNYf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98651F0092C;
+	Fri,  4 Dec 2026 12:52:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388736;
-	bh=tlNSNCCbgom+VUF3icEaPcMn7xuoANhCGHcVu65sXZ0=;
+	s=k20260515; t=1796388754;
+	bh=y3xNPQO15Sj0yyr0idzcLi+49a85zp/Rvtslvk6tKNo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aWhXuIE1rv3BFbGR2T4onIkVFvb4Xa+PkCxmB+hhprTmePvSlYDiQKxPDR9cwj/R3
-	 x66qkZAZ42iszFrQAI24urIsVHBwOVZ7VTyhOsZxQH2xmlkIi3ZZbe0U7QqJGas6sO
-	 WqlM9VlFM2h2S05TEUE9G4w/9zUF6DjCeeGXsEjA2u1Bys16KklCw8B1tduFKXYYn3
-	 vK8Kavawmq2PwWrNJyDkeNJFa2+JKyHkjtBLZ+NaAINUUNSekTkDGbGVb5G+FbWsyh
-	 viMpnXH3QZSs7WvlO/Kv7FAqPsfWnWLp9Oy5i1t+zEJSVvMTEqsdPmMFMJvWCWVsmu
-	 ya3O5WaWy/O8w==
+	b=L24cgNYfDgNnIiB+pgkONrYyXpfssMc8SvVRQ1VqEG3df0OnZYpkBRr3wWkiCGvs5
+	 Ywq+pAft4BJ/2kb8VgDxMJkRFiHpENq42702B+lVIziOu1ptFeCI2zCBtOl8Sk3zGX
+	 ekgahGjVzBZzxCTK+x6i0xc0X2G64y/0X51dei9xcZtVJoSgxOrWwInQggh0xx0hKf
+	 jRexzxeTv6B1I2FUt338R7foanGhs3s6T/WAEjH/FEMyToEo5rDY9ut4QI6CYgHvNf
+	 AomaesyNBXjd5HSYOcCbZRYWdoSsN0mmMz3II9HZG/DDUuPh6NM88jb3qvrHt/0BYd
+	 jXPhCVQvAcP3w==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:57 +0100
-Subject: [PATCH v2 06/31] mm/shmem: seal the size of SysV and shared anon
- files
+Date: Fri, 04 Dec 2026 13:49:58 +0100
+Subject: [PATCH v2 07/31] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-7-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -104,139 +104,105 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>, Christian Brauner <brauner@kernel.org>
+ Chris Mason <mason@kernel.org>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4746; i=david@kernel.org;
- h=from:subject:message-id; bh=sxi9K2SZuuV4s8axUyyiSY/3w44i0dbrNK8RI2QZemI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3L2vzk1aqzc+se3uD8IBYtIpQgW/ya8Uf/tBsLW
- 6KC7C8c7ShlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiTv8Y/kdMjltYvZX3UvSb
- J5liEzc2nr+wu84g7/3hXN7VbcJtq+YyMhzsbNz45r7Haa3YzX0vBCdsyNnsvz7hy2Z77sy3zzo
- OlnIAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3245; i=david@kernel.org;
+ h=from:subject:message-id; bh=1C0KxuWCfvmTR8XR3823kedHrgxYMzuZ3ZmDHE1TEfU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3rk9R3iTkvds9eQHXqvn2mPTdf39339Jrmi2vGC
+ v8Xlz6P7ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAi6sEM/yMVhSrfrHdcdbvy
+ Zcqla00cLtLG2Tfi68/5z1po4rKw9xjD/4IJC5a4Wv4IzauNUuIRf6r2IXhu8mp2oQ++fW/q9xy
+ /yggA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-A process can resize the underlying shmem file of a SysV shm segment or of
-a shared anonymous mapping through /proc/<pid>/map_files.
+MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+through find_pmd_or_thp_or_none() before verifying that the VMA is still
+as expected.
 
-We account these files by their size when creating them and unaccount
-them by their size when destroying them, so resizing them can underflow
-vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-that are charged to neither.
+Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+(hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+a pointer to a PMD table.
 
-Consequently, an underflowed vm_committed_as lets the whole system commit
-memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-underflow triggers a WARN_ON_ONCE().
+Consequently, we can end up interpreting the memory mapped by a PUD leaf
+as a PMD table.
 
-Since commit 77142517990f ("shmem: update memory reservation on truncate")
-we adjust the commit charge on truncation, but not when writing or
-fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
+Let's fix it by performing the thp_vma_allowable_order() check before
+the page table walk.
 
-Let's fix it by sealing these files against growing and shrinking when
-creating them instead, similar to what is being done for SysV segments on
-hugetlbfs [1].
+Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+by rejecting any pgd/p4d/pud leaves.
 
-Truncating such files and writing or fallocating to them beyond EOF will
-now fail with EPERM, and F_GET_SEALS will now report these two seals.
-As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-shouldn't matter, as obtaining an fd for them requires
-CAP_CHECKPOINT_RESTORE.
+This has high urgency, as unprivileged users can trigger it, although
+getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+in most setups.
 
-It's highly unlikely that any user would rely on this: e.g., CRIU only
-maps and reads these files through /proc/<pid>/map_files, and only
-resizes memfds. A search didn't reveal any other relevant cases.
-
-This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-
-[1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-
-Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Acked-by: Christian Brauner <brauner@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/shmem_fs.h | 11 +++++++++++
- ipc/shm.c                |  2 ++
- mm/shmem.c               |  6 +++++-
- 3 files changed, 18 insertions(+), 1 deletion(-)
+ mm/khugepaged.c | 10 +++++-----
+ mm/rmap.c       |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-index f89b4b1511332..9dc9956852dac 100644
---- a/include/linux/shmem_fs.h
-+++ b/include/linux/shmem_fs.h
-@@ -3,6 +3,7 @@
- #define __SHMEM_FS_H
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index d7fd5e4717832..6658c1da02903 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1895,11 +1895,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
+ 		return SCAN_VMA_CHECK;
  
- #include <linux/file.h>
-+#include <linux/fcntl.h>
- #include <linux/swap.h>
- #include <linux/mempolicy.h>
- #include <linux/pagemap.h>
-@@ -119,6 +120,11 @@ extern int shmem_lock(struct file *file, int lock, struct ucounts *ucounts);
- #ifdef CONFIG_SHMEM
- bool shmem_file(struct file *file);
- bool shmem_mapping(const struct address_space *mapping);
-+
-+static inline void shmem_seal_file_size(struct file *file)
-+{
-+	SHMEM_I(file_inode(file))->seals |= F_SEAL_GROW | F_SEAL_SHRINK;
-+}
- #else
- static inline bool shmem_file(struct file *file)
- {
-@@ -129,7 +135,12 @@ static inline bool shmem_mapping(const struct address_space *mapping)
- {
- 	return false;
- }
-+
-+static inline void shmem_seal_file_size(struct file *file)
-+{
-+}
- #endif /* CONFIG_SHMEM */
-+
- void shmem_unlock_mapping(struct address_space *mapping);
- struct page *shmem_read_mapping_page_gfp(struct address_space *mapping,
- 					pgoff_t index, gfp_t gfp_mask);
-diff --git a/ipc/shm.c b/ipc/shm.c
-index 83ac223352ba5..d868d1daa45d9 100644
---- a/ipc/shm.c
-+++ b/ipc/shm.c
-@@ -762,6 +762,8 @@ static int newseg(struct ipc_namespace *ns, struct ipc_params *params)
- 		if  (has_no_reserve && sysctl_overcommit_memory != OVERCOMMIT_NEVER)
- 			vma_flags_set(&acctflag, VMA_NORESERVE_BIT);
- 		file = shmem_kernel_file_setup(name, size, acctflag);
-+		if (!IS_ERR(file))
-+			shmem_seal_file_size(file);
- 	}
- 	error = PTR_ERR(file);
- 	if (IS_ERR(file))
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 798581db29853..5536371e344ac 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -6290,6 +6290,7 @@ static struct file *__shmem_zero_setup(unsigned long start, unsigned long end,
- 		vma_flags_t flags)
- {
- 	loff_t size = end - start;
-+	struct file *file;
- 
+-	/* Fast check before locking page if already PMD-mapped */
+-	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+-	if (result == SCAN_PMD_MAPPED)
+-		return result;
+-
  	/*
- 	 * Cloning a new file under mmap_lock leads to a lock ordering conflict
-@@ -6297,7 +6298,10 @@ static struct file *__shmem_zero_setup(unsigned long start, unsigned long end,
- 	 * accessible to the user through its mapping, use S_PRIVATE flag to
- 	 * bypass file security, in the same way as shmem_kernel_file_setup().
- 	 */
--	return shmem_kernel_file_setup("dev/zero", size, flags);
-+	file = shmem_kernel_file_setup("dev/zero", size, flags);
-+	if (!IS_ERR(file))
-+		shmem_seal_file_size(file);
-+	return file;
- }
+ 	 * If we are here, we've succeeded in replacing all the native pages
+ 	 * in the page cache with a single hugepage. If a mm were to fault-in
+@@ -1910,6 +1905,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
+ 		return SCAN_VMA_CHECK;
  
- /**
++	/* Quick check if already PMD-mapped before locking the folio. */
++	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
++	if (result == SCAN_PMD_MAPPED)
++		return result;
++
+ 	/*
+ 	 * Keep pmd pgtable while the uffd bit is in use; see comment in
+ 	 * retract_page_tables().
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 06dcc83e72d10..1a96b072e37b9 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -888,15 +888,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
+ 	pmd_t *pmd = NULL;
+ 
+ 	pgd = pgd_offset(mm, address);
+-	if (!pgd_present(*pgd))
++	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
+ 		goto out;
+ 
+ 	p4d = p4d_offset(pgd, address);
+-	if (!p4d_present(*p4d))
++	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
+ 		goto out;
+ 
+ 	pud = pud_offset(p4d, address);
+-	if (!pud_present(*pud))
++	if (!pud_present(*pud) || pud_leaf(*pud))
+ 		goto out;
+ 
+ 	pmd = pmd_offset(pud, address);
 
 -- 
 2.56.1
