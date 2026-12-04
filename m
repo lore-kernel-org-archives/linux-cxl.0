@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388847;
-	b=enFI59pposAWbLef+xb+swtzyf3h0Vx6U5PsPQN3LOC/8CEstjwRCuVWVyOQl3qcp9OJ
-	 7v8oMZJfDKIyCJ0V68FovsNQ5DhE5+i2D9gVzctMkf85eUnMGffZc0pt49uEvD9cWACwC
-	 tyaPnftsEjG6Y6X71+yETi1bI3VQOrGa+KBthS89YA67MqQZsiQoDOfeWrtd2XfsNI7n+
-	 LzpRkhe6QptWynnJaR6BF+VaR84hPd3im9P2AfZ10phM/Ihr6+wZW0tB5a0VF7QlEWbHa
-	 mLlVdizZ21fk7iBj+Jz0sqB7x4t0OAtPlba2ju/s7OZzrHzisN8q1RCmPUKbO9qHeyw==
+	t=1796388866;
+	b=RYzy2jePPWC+AZiZ6LCwILp5PXq0FsxLN3rxcQEyfzjsiK20rFotn3vBYKVbmjKnxQyY
+	 rPaH3mIXV3GTvY0BtrrVAILt2rVeCjWjRH06L3nDhNTVttwd5xCl844KC9Alilu4c0ivz
+	 JyqjivZum4HELi90QniqmnS9kgecpRxk/ZKX38E6qAg+F1uNcEDrazSOkPU82Z0ohM6Ps
+	 pGchuc8vzuAuOlmv/5c45Xu4++OtuRNxOTj6bbUkwPwE4G8hUN02SGjeTdzt3I3gDOCBP
+	 e06cwJD1DZggk0X13blXAPwO0ihpWR/GVZBqocLAoIr6HmeP8wBc+WdnR1SLmpXgV4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388866;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QpC4v/qRSxnd0Yv2+Oxj7ksvfGWgNEINzL8lChcscQo=;
-	b=oTulYZbwoj1y8bpcPeF1ArWN58V1YncXpuP14Djx4WMQhPfKEt5F2+D+ozY5JHQVF3p+
-	 zJf5KEYDi/ZAdPWHIuuw9lp5Oid5N3cWlfggeWslC2L4XZMAFeN2u376tAkKwRdk8Bf2S
-	 ix+V1FdWD9BcVYFDhuy6f/5fAacN+F+bF7s+dId9MTq8LnLVl7qEx/Ae6Ddb8cLrp2BUc
-	 EGWq37V0y33eXQ0Wbyoymg0wHoUGSu/h/3P9tiXxkW+Ipf4os8ou+whk4VFK+jso6Ssqr
-	 WnFa7XfSj9tkvZ2Wq/gHocvZWfrju3O9qYZJcFZCZKTrprBdudUHUlpl+OFHKZ1xqZQ==
+	bh=MUxWP6srNddUi88RojYz7R6iK56Etq721QTpLcDbnVI=;
+	b=icM/MDRIPTyg+gvzakXBAlMYlTydrqkzsrf7bXyNksOI5xsyXlipgI7Cu0uFNeb0xHt1
+	 j9zG3H2sLRbu+c3qdoDv/8+Lc2EHgGMr1rFlMJrTA6g+1au6R4laL6DrlM751rl5JD6gr
+	 kIDhuyXpzcfDZpHB8gVTIHeDJI83oM6BGK3M6OOx/+w5Jwv06IDRvthohTuT4a0WLQPWu
+	 jQMgf9FImHCquw48UKpbYzefMSxaKu5DxMhTxglqJMObD8z0axyMeOQgdc/RBKahW0HNu
+	 U6aHhFZONBDbWWIFgj0rU6dIAg3Y+1d/4fnIsgzl80D5Jm/bDuvIa7eLs2CyPVvdMtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWiNHT4j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0RQlbKq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DAB606A32C;
-	Fri,  4 Dec 2026 12:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7432E606A32D;
+	Fri,  4 Dec 2026 12:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWiNHT4j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70F4C1F0093B;
-	Fri,  4 Dec 2026 12:53:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0RQlbKq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB15D1F0092C;
+	Fri,  4 Dec 2026 12:54:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388846;
-	bh=QpC4v/qRSxnd0Yv2+Oxj7ksvfGWgNEINzL8lChcscQo=;
+	s=k20260515; t=1796388866;
+	bh=MUxWP6srNddUi88RojYz7R6iK56Etq721QTpLcDbnVI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oWiNHT4jtaUr4Y2EB1fXLJFonEnMyWasUgrEZIVxAHXJLQ2BIQcXXPl9TiGgPAMfv
-	 K2R/i5hEd4F5A4uMhcJmw5/HcCNe58diMC80o8BIvYvgYOJpItSORvPVXGLbxDZNsK
-	 o1fhWKJHmbRkPK+xQz4YcPvo9QBMoi1VbxgKgCzoIZ8Ixc6EmghcyfQ1GkwvTylzOs
-	 0nJdzopNEVR3LMacTQ1BCFz1nSWWG5vVW0rGwdgTCwMzYqzn0aWsdQUBDRBRlP8ZPE
-	 QMkHdsk/V4BHdlXX50lp7GZ6YmQV415/imauFd/foq/DjZHFDqBfenFf5OcEx8bbn7
-	 PUSwqUsvuaV3w==
+	b=k0RQlbKqdI4rIJuXg7ro/bbxnE5hng0i8gatlPQIefa0V5lXv6of5SLVGsfxuvxRG
+	 l/sfFVek9oteEUjogDlchWCgP/EZV4K8wMyrMsidIoy370pIO5a4dvh00v/RBZ+flX
+	 ufVj0Tt9dfPsR5/RMtJvzQx6eUULvSHIyjDiIIPt/SlTeKkyyDx2KxXEW3F7/4O3BN
+	 0NeemNYL8Z6RM6YpA05X/qaljy/pNsw3gMO4y2IaeaO9krnE6vtvhidhLxq8K39KFb
+	 wlfhFd5r1suGgaTSKvmohiz4enEwUg9jm0hkk5WT+wAxVkWALm5WylE+ovuHX4AkV4
+	 aumsloqCsqS8w==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:03 +0100
-Subject: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
- locked
+Date: Fri, 04 Dec 2026 13:50:04 +0100
+Subject: [PATCH v2 13/31] mm/khugepaged: stop MADV_COLLAPSE on a fatal
+ signal
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-13-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -104,110 +104,64 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>, 
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3928; i=david@kernel.org;
- h=from:subject:message-id; bh=R+hgOF3rDUKgQzFrxAUNukyqMq8iD0QFAoTWFz17VV4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3/v6yJL9yY69mOy2tXvEo7ebSjoe+lZHho8Ca/B
- 9OTbu050VHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEnGIY/scx3NJ33PC1ZK+U
- 1qc7Ky+L/1R7+On9h3DfyS8ir1cYxl1mZDjpsMbj3eVtc17KTf1qGbbRbHJdx/QK4SuM11jSQh7
- YCzADAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=david@kernel.org;
+ h=from:subject:message-id; bh=YymgsucDoxzvPrOGwl2IEtBsZNClnTXE2aKoSzlIW/w=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1/7X/hv+isgzcP3L/YZuvK37HuofCvSqMT+pfjO
+ GN5dvW0d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRtU8ZGRZyLrul94YlR0rT
+ 6FDEw3OtejevcHw9y/7teaP/3BerbPcz/Hd8dVrr1dIfP79OSX15d5fd2X77sGJrhVSflA2ndl0
+ WNuEBAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
+the rest of the range. Consequently, the exit of the task can be delayed
+for a while for a large range.
 
-A collapse that races with chattr +j on an ext4 file can store a PMD
-folio in a mapping whose maximum folio order no longer allows it, as
-the maximum folio order can change once the page cache is empty.
+Let's fix it by checking for a fatal signal before each PMD, simply
+breaking out of the loop. User space will never see the return value,
+so no need to return -EINTR.
 
-ext4_change_inode_journal_flag() empties the page cache and then lowers
-the maximum folio order under the invalidate_lock. But collapsing only
-checks early, in file_thp_enabled() under the mmap_lock, and
-collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-triggers:
+This has low urgency, as it only delays the exit of the task. No need to
+CC stable.
 
-    madvise_collapse()                ext4_change_inode_journal_flag()
-    ==================                ================================
-    mmap_read_lock()
-    file_thp_enabled()
-    mmap_read_unlock()
-                                      filemap_invalidate_lock()
-                                      truncate_pagecache()
-                                      ext4_set_inode_mapping_order()
-                                      filemap_invalidate_unlock()
-    collapse_file()
-      page_cache_sync_readahead()
-      xas_store(new_folio)
-
-Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-out of journal credits, resulting in SIGBUS and an ext4 file system error.
-
-Let's fix it by checking again once we have the page cache folios locked,
-stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-the race now fails with -EINVAL, like one that starts after the chattr.
-
-While at it, drop the shmem related TODO+comment and just check shmem
-as well, as proposed by [1]. This change was made possible by
-commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
-supported""), which went into 7.2 along with the commit we are fixing.
-
-This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-
-Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
-Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: rework code; adjust comment and description ]
+Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Zi Yan <ziy@nvidia.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ mm/khugepaged.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index a2d13d989a558..de00e0d2a6d5f 100644
+index de00e0d2a6d5f..1c9fb79abd627 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -2301,13 +2301,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	bool readahead_done = false;
- 	bool any_non_shmem_dirty = false;
+@@ -4,6 +4,7 @@
+ #include <linux/mm.h>
+ #include <linux/sched.h>
+ #include <linux/sched/mm.h>
++#include <linux/sched/signal.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/rmap.h>
+ #include <linux/swap.h>
+@@ -3368,6 +3369,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
+ 	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
+ 		enum scan_result result = SCAN_FAIL;
  
--	/*
--	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
--	 *
--	 * TODO: once shmem always calls mapping_set_large_folios() on its
--	 * mapping, the shmem check can be removed.
--	 */
--	VM_WARN_ON_ONCE(!is_shmem && !mapping_pmd_folio_support(mapping));
- 	VM_WARN_ON_ONCE(start & (HPAGE_PMD_NR - 1));
- 
- 	result = alloc_charge_folio(&new_folio, mm, cc, HPAGE_PMD_ORDER);
-@@ -2543,9 +2536,17 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	 */
- 	try_to_unmap_flush();
- 
--	if (result == SCAN_SUCCEED && nr_none &&
--	    !shmem_charge(mapping->host, nr_none))
--		result = SCAN_FAIL;
-+	if (result == SCAN_SUCCEED) {
-+		/*
-+		 * A filesystem can lower the maximum folio order only once the
-+		 * page cache is empty. Recheck now that all old folios are
-+		 * locked and still in the page cache.
-+		 */
-+		if (!mapping_pmd_folio_support(mapping))
-+			result = SCAN_FAIL;
-+		else if (nr_none && !shmem_charge(mapping->host, nr_none))
-+			result = SCAN_FAIL;
-+	}
- 	if (result != SCAN_SUCCEED) {
- 		nr_none = 0;
- 		goto rollback;
++		if (fatal_signal_pending(current))
++			break;
++
+ 		if (mmap_unlocked) {
+ 			cond_resched();
+ 			mmap_read_lock(mm);
 
 -- 
 2.56.1
