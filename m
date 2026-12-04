@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392683;
-	b=fovebMFZIXl/BTNxEKCHDvoyUjbTEp//4k0o7LCfnLNjh9jhnPsuy0Senc6tB2dZjJms
-	 XVIHgA3Jg5vUi1gdn6xFZ5sEQ0WsLo7xlvZ6Nd1vuv7whuoxmYZZosn8VOgMM0BEcPBaG
-	 wt2xO22FkAqg1cToT1Bnru8peBJX9Q+PR+eDUYgdQJd7i92hvd9LKqj0tZw/wttHZPxHp
-	 PZbUR831uEwLc10DinSX6ls4ka8fEJGRqEj1ycXR5eQFNYAIaJ8FNvyPw6SiwizlSHlmN
-	 JfCPBBriWPDGvoP1YJiEH0B6+OIoVN59l1BWtWrktMLBfs6RVe6V3/K1ofJY7fVY20w==
+	t=1796392688;
+	b=m9k/YRMoahAvBys2e+6+MR0J7AfbaxXfdKNWASypJCg15reBLCQIaRanEkQuPfUpiZY0
+	 gN1ssKOW5ZywCknDnIfyquD4WnSnHzREEwU9gHjz93DJCZeA9ogCuR6FlKYsAl4mvq3Nn
+	 EW6QT8KOUXZL1b3plXHYDrrqwb150BUkFGvW3+LoKVlDFvn3hDzePWz3PPl6MPT6cp667
+	 Bq0UBpeecpCJ5BnrdF0xvXiahtRjNKYdXbwaWGroh9CP0GMlwemuJG3TI17YcMp4lChAY
+	 WIdmPv2+usx73r/8x6k7KcRG6zIPnk7+VC+OjIX5Bo6Ju937uFjNhnHB2v6lYL6rKnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
-	b=gItqPE53roCNw+kwQ4eq8HF8OlNsWWsH14RWEqJqFBZZZ0uX25mVrd2W94f2Itc90AFp
-	 IEKGT4g2T2KBe/CADrmw6FOSxoTatG2Dv0pNmbX+y6IEYRCkeSBHUDCOkharqVKK33Sar
-	 TC7NLVna89e1TtrjRUimcmtwbOf+PtLl5M3AysLiI5RORlVZTe5z+RKrdt2VohQakECBp
-	 yTzF6+LZYpqA2FmcHeNeTKHx5hsIFqAfRIf6L2KqDXKOpZ0AmfQJHktmWQI13eZvXn8mB
-	 NSx2d/SR2RDaR2VvTcFUVUVMYb+sCkv3H6CV2vwh6V7zgNPpnKAXFuvgaE9tvt+ZX0w==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yWfht2BDKOtYgQ14lX0WqOPfrFp/0KK7jO7wZxavZPg=;
+	b=aydaxNyt5lPcfSF8E29TsjgcbKbMKZH0fz12EYaYT9bcWI8vpwth3s0RLdUWO5M8lTC9
+	 QCwQ/CtI9OJp1eA/+45v/lT1gDfzBrbyOlMnUiN3DKruOhLa9bPSo99HF3OCvJeaym26F
+	 SPW3X1gtk0nA1OPZhy3gOLEZi/EdUVm/8zqTsIoLDmfuB3J8+YoJxynxV5ClDD9QjccDE
+	 051PgBnN/zDfcCle4G7IITuzNPK1Ze3Fi18AgO84cuXePRDxPV4K65U6mlWolLZisABSy
+	 Tjlc2noBYW3mTFvrkASAdcOPN+njRVDX2F42cAaR0wQpHTFVBe8osR5prkbkizSSYlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZlccMe0;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jaaVH/s7";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CFF606A682
-	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 13:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15CFF606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41F5606A686
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 13:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C41F5606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZlccMe0
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso501295b3a.3
-        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 05:58:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaaVH/s7
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so665736b3a.0
+        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 05:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796392681; x=1796997481; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
-        b=fZlccMe0l2C51FrqtafuFV/k9ZzpkBQNkzHMQ1YTzI/0AyrXgpQsjbq5u9ldx3/xpl
-         y4M7H9krZGl9Dwxdc+6EZHr4iajnTUzeplS4jVaXbehACxxpytpXFvvLSOa0/eFOEBL+
-         27zXL22rQrvCG9URBWiafzQ7c05uB/aNvGqQBaLwqJDhb0+1+E7B8e2C0RXtPSUXfO65
-         U0in+j2vuUW20Au9nIKHKkdc+p0je2h7xMQtfw8a0kyZNf7spkgiORcqBwlr5D186oCo
-         r+kgnSE7VUJCNrbdJo5Y4c431b/i9h4Oo7Tj6uhz9wo+gCv8EgV4E5xF0xL2pY5sATgA
-         VXTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392681; x=1796997481;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796392685; x=1796997485; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O0B4FqWa6vE42BcoRuqUDZjCKP+W7CZbq96kBh64pRg=;
-        b=DHMj5kSrSZx2/BJm7NchPQ5A3RaJaianZ6Pw1GQj9yWOnnfuh1AUUW/C6ACDiLNku5
-         F1oQBvNF7u7DYITTZWWM+1XW9uYRMe31TbQ871dV9XxJNU9rOTEeP7NCZrj4hf44CNom
-         W0U9mpFZv/D6fgFLmh4++Jiy7dQE7eJ67Nnx+z6U4J4k7UaEYZRuQagHVSfSwNsBU81p
-         hIXjSRyg4O2wLqs0sSnNkeg/I/no5FAjlxAbOXYgQqdMEdwQ0ZwXkzO4W5+MJNquxdyz
-         1re2LdtowbiHNMkhqv64KKZXoRKmVZXnEHpURbHVE1Llba2UZDixU+aEm+XeAVt7czg+
-         SgEA==
-X-Gm-Message-State: APuU4Z+6qh05Hoy+69fWSlwT20GRVfifIEkLgr0ue+UnQKcMl+lv3Svj
-	P96xr0yjAFddvU8wVaScMb6CgPVHWhoL3gdmKyORhjcTaOFTidabkwvwFP/JKmDW
-X-Gm-Gg: AZFdTZdkv1VHr00G072uhBw+LdF+Nz7wqL1oOm174jy8D+DlkPN1po/BrvBm/SM/i+c
-	4go9BciYzNqA7gUZ32kvj8GrijYpP7etFBjWCdzZH8Lx2XSQXoyVOITWxagCK6i1Eok8yl+gyyh
-	1VzTf436WFAEW2/zjOCBjFha1eZyvROhjxcL8rRspxoTT13cVV34Wvwu3zMvvZk3E32cKyvsm+e
-	SwOz4LY7s1BSGEfXs5G1wiIZP+PsqidXW/hWYAdVMr+YlLdpqPhSeb7S0XSKvZb5JugiKYymAIE
-	0asJDMQNd2PA/NfoSOxqiEy4gqwsYqqeLZxMrV02G9Ks70upF180wCy9fa5/s3XU2GG/+Sy3ij0
-	SaakpjcNBsRnDl5wnCTYdGmjHTcVe0HV2pDb0AlB8/GAoJ2UpQ8PS5xYQj6kLxPPB/ivMESMW2i
-	XRRx0JuRIH28zNFcOsPLnpvkSCfF7/rqE3DozyLiBn+SAUm4o9azsfleDZOvJxyyClOBgCfph8d
-	6OOLF0KIHQ5er0VFHlyN2yQuwWLEBOs7vONc5RY8yfAe4aURLYWokxWC+JCwczgyqsPduCELq9l
-	jRKOFjIPxp3Hn6yUaO7Y9i28rrncrUhNv+aFsSjjD+Nr
-X-Received: by 2002:a05:6a00:ab86:b0:8dc:85d4:56b with SMTP id d2e1a72fcca58-8de2deefbc5mr2230527b3a.38.1796392681240;
-        Fri, 04 Dec 2026 05:58:01 -0800 (PST)
+        bh=yWfht2BDKOtYgQ14lX0WqOPfrFp/0KK7jO7wZxavZPg=;
+        b=jaaVH/s7RaKXodCto27Io1/GmZzjxNDDZWZn60wCqZFz9QefKPo+ERcwQMpticPmbN
+         AMn4BbP1CScK8F/2MP5TQTBv8Zn7aJ67k8bEEDwHCJddxqorotUO59YNHtpF3O4L73Wn
+         1ih7OvShxxq+hCChfpvAIWu753c1PAXVD5+gs5ibf0JVojvNWF8M+tA6iD5P7f09nZcN
+         IZMHF2jp1h8rIKFRnRFjaPDsyes2oFncLG4K8tJ9EJRI6RFNdqL18h9XKrbgs7cmtklw
+         0wCq4IS8MF02LZM9B8mPrjXN9RRjfbDWvlom4JNT6EKut+Ga+wpooliYuTiukqs8/P7W
+         br8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392685; x=1796997485;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yWfht2BDKOtYgQ14lX0WqOPfrFp/0KK7jO7wZxavZPg=;
+        b=c5UKIh/bd+J6hEniMowwrN0RvgAR8Imk8sDWUAfcDOBtvEAWRcN+vzyHnKT5ikPUeV
+         oSFWWrFWD6JsNZ+Yry6gxKFj13tlXTJ4sEdwopl4aT9asvWozuPX5yqouhD3xIZPpikh
+         T+9LiKSAC3oUlyuLMwIYZa2cDVMQgAs8YCBE1XiMUBCS8s70eAeVz/Fk7vPPvCfFYMvY
+         hO+aaCvIHgHPFFSvjGay1pghPSNhAPV6p0a0cO6PfVOABR4dH4CVThOKZVEIuDQ9lljS
+         /KRkRC4ANstd+8yfaGACK4TwoYLWBBG0gujEQP1EC1aLoEBnuLc9GU8IDtBxCSSZn660
+         jBsw==
+X-Gm-Message-State: AB4q+uEK6knFjb3IKeEGE/PBO7TVUxL+uOjcQ73z9IdRaPn1mui2R2bu
+	XwFAm87zPXdxCqsG5foXDpTEudYurtsbmhh57lEzIx7M+5x1CxuZnYdANdBb38Fk
+X-Gm-Gg: AZFdTZdK49n41BRy8zfaIxWn+6KdArgyfLTD3aR4kqWhevV4WV/JK0Xa+l+zAsihBRQ
+	yhjov+w/sfCJD6Z1pWwU3ZsxzQGwjDY+/G/ypmo5NIcQq1EJErVEEY6b3pRk2RaNZGEP36Q2aHW
+	OTzfcycf+fdojp2mJ3h+Bg7ymSkwg60RegU24KjFyBYfh5SzmfM2qkmruO/9vCq9Q+WJc3qlKd+
+	2PuWuWl4LjI0ZQiydUiET7m5uXptS4VUIVQAH3EG6WbMzKaxhiN61r6Ux8Ol3xz9IGuKS7rnlrQ
+	mZIPFq0E7PYQfmgES0e+zv96IliWId6TOvrhDA3GnthDgaV09umf+AmJyQl7mbKmt8qPuzrv9c8
+	xGoTW0fbWQNZa28ebwxB5mLH2rFYSjP2FZkxdzD/92yOq/jsnlE10Kz+lCl+J/LoDY0Xjri/vR5
+	UOp/6gZIqkM02OXqsw6/5X9MrSaPSOK6IzjXko4n76iH7ysdsYkAkL/J/0YiCQjSOums4QQ1PBn
+	KsE7OPxN0gSekGN4Um5YjsMjyQo9PEMWchq7jwOUuQdgOktuWMxoNz9Ww6LWhHPFV8faAkrs/De
+	EsS0C7yfwN4I+ORVjuSlRgZTt5BMsSsHkLGKRCGX2fcP
+X-Received: by 2002:a17:90b:6c8:b0:3b0:a757:4f85 with SMTP id 98e67ed59e1d1-3b5e053b59emr1676735a91.2.1796392685017;
+        Fri, 04 Dec 2026 05:58:05 -0800 (PST)
 Received: from localhost.localdomain ([121.134.184.225])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1388210asm1532296b3a.53.2026.12.04.05.57.58
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1388210asm1532296b3a.53.2026.12.04.05.58.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:58:00 -0800 (PST)
+        Fri, 04 Dec 2026 05:58:04 -0800 (PST)
 From: Unsung Lee <unsung0317@gmail.com>
 To: linux-cxl@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -89,10 +91,12 @@ Cc: linux-kernel@vger.kernel.org,
 	Richard Cheng <icheng@nvidia.com>,
 	Ben Cheatham <benjamin.cheatham@amd.com>,
 	Unsung Lee <unsung0317@gmail.com>
-Subject: [PATCH v2 0/2] cxl: Fail region creation for a root decoder without a CXL window
-Date: Fri,  4 Dec 2026 22:57:52 +0900
-Message-Id: <20261204135754.639574-1-unsung0317@gmail.com>
+Subject: [PATCH v2 1/2] cxl/region: Fail region creation for a root decoder without a CXL window
+Date: Fri,  4 Dec 2026 22:57:53 +0900
+Message-Id: <20261204135754.639574-2-unsung0317@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204135754.639574-1-unsung0317@gmail.com>
+References: <20261204135754.639574-1-unsung0317@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -104,44 +108,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When add_cxl_resources() trims or removes a CXL window, the window's
-root decoder stays registered without a resource, and creating a region
-under it oopses. Patch 1 rejects region creation for such a decoder and
-logs the decoder when it is left unpaired. Patch 2 corrects the
-add_cxl_resources() kernel-doc.
+A resource overlap can leave a root decoder registered without a usable
+CXL window. Setting a region's size under that decoder then dereferences
+NULL with resource_lock held, which can stall other resource tree users.
 
-On the kernel-doc question: the trimmed tail is not usable, and has not
-been since pair_cxl_resource() was added in 0f157c7fa1a0, because a
-root decoder is only paired with a window that covers its whole HPA
-range. Making the tail usable would need a different pairing and HPA
-allocation, which is beyond this fix, so patch 2 changes the comment to
-match the code.
+Both the sysfs and the auto-assembly paths create regions through
+__create_region(). Reject region creation there with -ENXIO, before
+either path can use the missing resource, and log the unpaired root
+decoder with its HPA range in pair_cxl_resource().
 
-Changes since v1:
-- Shortened the commit message; setup details moved below --- (Alison)
-- dev_dbg() for a root decoder left without a window (Alison)
-- New patch 2 for the kernel-doc (Alison)
-- Rebased on cxl/next 5ee57f66c2
+The oops was reproduced with cxl_test in a QEMU guest whose 64-bit PCI
+MMIO window overlaps the cxl_test mock windows. The same state can
+arise when a firmware System RAM range starts inside one CXL window and
+extends into the next; that case and the auto-assembly path are from
+code inspection.
 
-Test details are below the --- line in patch 1.
+Fixes: 23a22cd1c98b ("cxl/region: Allocate HPA capacity to regions")
+Signed-off-by: Unsung Lee <unsung0317@gmail.com>
+---
 
-An AI coding assistant was used to analyze the bug, draft changelogs,
-and automate the QEMU testing. I reviewed the text and the results.
+Notes:
+    Test details
+    
+    cxl/next 5ee57f66c2, QEMU 11.2.0-rc2 (q35, KVM, SeaBIOS 1.17.0, 4 vCPU,
+    4G), Ubuntu 24.04 guest, one pxb-cxl host bridge with a cxl-type3
+    volatile device and an 8G fixed memory window, plus
+    "modprobe cxl_test interleave_arithmetic=1". The 64-bit PCI window
+    and the cxl_test mock windows overlap, so Window 0 is expanded over
+    PCI Bus 0000:00 and contains Windows 1-4:
+    
+      7000000000-700000ffff : PCI Bus 0000:0c
+      7000010000-787fffffff : CXL Window 0
+        7000010000-703fffffff : PCI Bus 0000:00
+        7040000000-704fffffff : PCI Bus 0000:0c
+        7050000000-787fffffff : PCI Bus 0000:00
+    
+    Before: decoder2.1-2.4 are left without a window. Writing the size of a
+    pmem region under decoder2.1 oopses and the guest stops responding:
+    
+      BUG: kernel NULL pointer dereference, address: 0000000000000000
+      RIP: 0010:get_free_mem_region+0xfa/0x360
+       alloc_free_mem_region+0x1e/0x30
+       size_store+0x1d5/0x300 [cxl_core]
+    
+    After: create_pmem_region (decoder2.1-2.3) and create_ram_region
+    (decoder2.4) fail with ENXIO, no splat, and with cxl_acpi.dyndbg=+p:
+    
+      cxl decoder2.1: no CXL window covers HPA range 0x7090000000-0x710fffffff
+      cxl decoder2.2: no CXL window covers HPA range 0x7110000000-0x71cfffffff
+      cxl decoder2.3: no CXL window covers HPA range 0x71d0000000-0x724fffffff
+      cxl decoder2.4: no CXL window covers HPA range 0x7250000000-0x728fffffff
+    
+    decoder2.0 still has its window and behaves as before.
+    
+    ndctl v85 cxl suite in the same VM, with cxl-poison.sh run last:
+    
+      without the patch: cxl-poison.sh oopses the same way
+      with the patch:    cxl-poison.sh fails at line 262, no oops
+    
+    The other 16 tests give the same results with and without the patch:
+    12 pass, cxl-security.sh is skipped, and cxl-xor-region.sh (line 30),
+    cxl-destroy-region.sh (exit 5) and cxl-region-replay.sh (line 47)
+    fail. No BUG/WARNING with the patch.
 
-v1: https://lore.kernel.org/linux-cxl/20261121105714.1542859-1-unsung0317@gmail.com/
+ drivers/cxl/acpi.c        | 7 +++++++
+ drivers/cxl/core/region.c | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Unsung Lee (2):
-  cxl/region: Fail region creation for a root decoder without a CXL
-    window
-  cxl/acpi: Correct the add_cxl_resources() kernel-doc on a trimmed
-    window
-
- drivers/cxl/acpi.c        | 18 ++++++++++++++----
- drivers/cxl/core/region.c |  2 +-
- 2 files changed, 15 insertions(+), 5 deletions(-)
-
-
-base-commit: 5ee57f66c2cc4565b35967ef64a02de2df1fe0ab
+diff --git a/drivers/cxl/acpi.c b/drivers/cxl/acpi.c
+index 666452c04c..13609e2e98 100644
+--- a/drivers/cxl/acpi.c
++++ b/drivers/cxl/acpi.c
+@@ -898,6 +898,13 @@ static int pair_cxl_resource(struct device *dev, void *data)
+ 		}
+ 	}
+ 
++	if (!p) {
++		struct cxl_decoder *cxld = &to_cxl_root_decoder(dev)->cxlsd.cxld;
++
++		dev_dbg(dev, "no CXL window covers HPA range %#llx-%#llx\n",
++			cxld->hpa_range.start, cxld->hpa_range.end);
++	}
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 7573cd115e..4a1386ffa4 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -3106,7 +3106,7 @@ static struct cxl_region *__create_region(struct cxl_root_decoder *cxlrd,
+ {
+ 	int rc;
+ 
+-	if (cxlrd->dead)
++	if (cxlrd->dead || !cxlrd->res)
+ 		return ERR_PTR(-ENXIO);
+ 
+ 	switch (mode) {
 -- 
 2.34.1
 
