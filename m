@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389012;
-	b=SyUZ2IKt8GiQmsrYuZEBOSyEtFjeISdYV+iOxJ78HUNryUiGkTAIstvL/ofg9G6isFv5
-	 nVoW1KOrqB/zTGiz7qlG1mw24S2avgHVA5b/JbtWdd8gP+jqBc6dZn+Hx0+aNYMxWNL/H
-	 PavYAkMe8jrOwQIhMZmIwjS7+i8T6iWo3EtEIElmPMOLKNR69VSGplhcQyyxIei+WQl4n
-	 cbRWl4aRIpDIvxNB++F/p/O6r6jo1WnQOoCuuLHqQws9qU52n5ykwA3GitJBR1KQBHwgm
-	 FFEa2WcRNhYXmiwk0uXwMJ4EdcQoAnPVOXJKriDXhZLrveTUYk0t7GMCv34W4Hb7xGQ==
+	t=1796389030;
+	b=33B768Xiljp4w6VpoXaCUWP+mmxj0rblNq1dl/6zLA2aQ0tyTka+LKhCixox7XNABRPR
+	 fkmAtnti32PqfqBFrMDR6AActkfjBGsjx844cKy2xuVghxWwF1q+AbFZgzxQS787YPCnt
+	 1z1bz7TfTpQzTpwNC+jDQimppG1tR9PiGPqrqnCNe7NJHmN+jBgUeNCyxdumxVoOhEbNv
+	 CrfPf6O+W3B1Edc4ShROSX4E1UtAZoft/BOcxUHZcpih2Dn1ruzRAnuafhBsABh07Z1Nk
+	 N+l6c+8QsSOwffkvNpt5waoq/nFkED+H1YsFFtUcXELuihn8XuO5d1IDJfSXIilzKxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389030;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
-	b=PXZdhacNH0Z1341GhXi9Altt57Zw8OnPeoHfHAMLK/GQ991bUjV9uzh0YUiN+SVIb7mA
-	 LQ7HzRZVYZpp/uH9+un6qMLsRUc39ndjXrfCYlAN9FnbcqE5PB7DilxTtPgW3PSmhY2zQ
-	 DLPEA/GuXXSgyeC1CsmCSQenQsYn/stPyAHluCa72Hq50RdAlbb9kCJJTJpqMbkVfr+Xh
-	 w76OFw4JMlml0CsmWWCXIV+1O3NiMgkvNnV3NXtzFtn3mgnyZwj/00PrwzuJBx1Yi7NVf
-	 dkcUQCXE9HSB9g5Q4P341SsSRAN9FpZPstKbiGz0luS1mLxvteu7LIsRzTQSZG0puLw==
+	bh=plrzyaNpd7VDWFjwNZ95M4BziCNJT9rP9TZJSx3y7Gg=;
+	b=qkEXLeJpufZRNUnwTyArZyYLipNOerkw534sCaSKe6xsBH0/h2KjGjxLhmCWWDTV2OSt
+	 +gOLlOtXpFIsgLsnrGneGw86KPOpWL82L7mNb5rMYxctdOUGPXhOd6FAMg7RcbAead1Cw
+	 DmoDJ7jXICKsPVx+tHQJuP8qMBNhYjgdigOePNiMdHEeYaKnRdBcO6tw9rrUYDC1po1xS
+	 Uhf9lewHi96naJP9DSFQ6k2c9qLRvHunvo1uZ46x61lE3tCD1In0CA0HT2x8N5ZrkIf9d
+	 DR6T3X0rodGwThh0pTLY5bqn8gMj5G06SXqOnpKvy69n0JC0rLfvbbRs1OYqX6xlcAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnlEGH4D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A23606A32F;
-	Fri,  4 Dec 2026 12:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3706606A32C;
+	Fri,  4 Dec 2026 12:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU5EGU+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F7561F00936;
-	Fri,  4 Dec 2026 12:56:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnlEGH4D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D5B1F00A0C;
+	Fri,  4 Dec 2026 12:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389011;
-	bh=baq2rQ/G0eT0pOIhKQAAFbt34FQJoAWWD98TIUl+TIE=;
+	s=k20260515; t=1796389029;
+	bh=plrzyaNpd7VDWFjwNZ95M4BziCNJT9rP9TZJSx3y7Gg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hU5EGU+9DRNIN6+EnFblxUEj6PNJAJz7TOaiwjYZa3q8ZCcD+nE8rf0f5FctdbxPM
-	 KA3344J3hWqaGK2OfIwS/RUOAs3CfhQ97Tvth6URvNaEXCPgJFPLjxcw/d/OMR04ap
-	 aOPFd8iCvlWZD+Qt+y8E+HKOwbpZV8JLsavVKtR9+uIClOzxLf7nml8AT1FHiXBmfh
-	 z9cQn7nxHyo+vbWl61aUQ6jWte6y2IxXKKLgN6FELuLO80NJFpP+blHbZkTLQ4lAqB
-	 Apbbm6ARmZ61JUIuk9g9TajyJl8UI6RCnjgC4CW6uWqdXW8k8xq0HUjpPsSdkMVMZI
-	 jyVivdiddboVA==
+	b=JnlEGH4DQyeYYlAzT2w+DpxlPpT9aR2R0yXkue278ot4ql23rm/6xXn64QXWgYsAW
+	 J2g747ZvXRDoxluh3h/gX/AN0sFjwmemT9oaEaW/4uOeSTejcekHg1HeTt98/fvD1y
+	 He26G4VOzT2qIYvetEQSgXaikqVl1o7J5+BuSFdy9tj5vscofuMdaR7RCv0tA48sYO
+	 O3LgDoacqMZDjS0Xqd4ZfecXNKnK3wGkYS6CyH3IqmU09XF3Af1iKLUO4OdmmejbtB
+	 R2arnt2S29NZK/Z6Zlt6YECf1ByLc3Wsq8YLFDG2sb2z9Oq5W79XQ7dI8AhGaWfVeC
+	 T93KxbgXuRYfQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:12 +0100
-Subject: [PATCH v2 21/31] mm/migrate_device: mark folios leaving device
- memory dirty
+Date: Fri, 04 Dec 2026 13:50:13 +0100
+Subject: [PATCH v2 22/31] mm: taint device sections before setting
+ subsections valid
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-21-9aad65727632@kernel.org>
+Message-Id: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -106,90 +106,185 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3147; i=david@kernel.org;
- h=from:subject:message-id; bh=kG6gze6D1OmauBT8uzPHQFnEt85BOsgsZD4wASrYa4c=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjPMCLKMTFcLO/Ah0bAps332s5o/3WmHVpgUmked2
- 8hx3duuo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgInsz2dkWD0h+teuhptK3t9W
- 2h+yTjh0iiHuf72+ms7Ls/tWOu1NtWP4nzp/ysQtc6/OOCJ4yOz81fk1Ua/m69mc/pl7yqNI+Oc
- OJkYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5995; i=david@kernel.org;
+ h=from:subject:message-id; bh=GjCfl5kU3nOmEMC/i2VWb84HxnTPAhE3Wa1J3LpVxmU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtjPE8yq9W53zZ/3CdbfX5KV2CJ6c/e+SDFtnTOOES
+ /lGml4FHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkDicjw4d7jJe+zDh0a9K1
+ MHYZO+dTPatuTTU47CotcD/1Kuv+tzMZ/gqw/VnhXVlk2SKa0xp1RfX9gy7G7m+z3Wakv1zuJ1O
+ 6hBsA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Device-private page table entries are weird: they are non-present page
-table entries, and the device can write to the memory without the CPU
-noticing or the CPU page tables reflecting it.
+Adding ZONE_DEVICE memory to an online section can make the new
+subsections valid before the section is tainted.
 
-So there is no dirty bit on the PTE we could sync to the folio. And
-usually, nobody cares about the dirty bit for these folios, as these
-folios are not on the LRU. Device-coherent memory has the same problem:
-it is mapped through present PTEs, but the device writes through its own
-page tables and does not set the PTE dirty bit.
+Consequently, a concurrent pfn_to_online_page() can return an
+uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
 
-There is one problem, though: when we migrate such a clean folio back
-to system RAM, the new folio will be clean, and will be mapped through
-clean PTEs.
+Let's fix it by tainting the section in fill_subsection_map() before
+setting the validity bits. Pair the write barrier with test_bit_acquire()
+in pfn_to_online_page() by introducing a new pfn_section_valid_acquire().
 
-Consequently, reclaim can discard the data if the folio is lazyfree:
+This has low urgency, as it requires racing with hotplug of ZONE_DEVICE
+memory, which is privileged.
 
- (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
-     and clean.
- (2) We migrate the folio to device memory. The new (device) folio is
-     lazyfree and clean.
- (3) The device writes to the folio.
- (4) We migrate the folio back to system RAM. The new folio is still
-     lazyfree, and clean just like the PTE that now maps it.
- (5) Reclaim discards the folio, and the data the device wrote is lost.
-
-Similarly, after fork(), a child that shares such a clean folio can call
-MADV_FREE, which does not check a clean folio for other mappings.
-
-So let's fix it by simply marking folios dirty when migrating them out
-of device memory.
-
-This has low urgency, as it requires MADV_FREE on memory that is
-migrated to device memory and written by the device.
-
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
+Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about ZONE_DEVICE section collisions")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ include/linux/mmzone.h |  9 +++++++++
+ mm/memory_hotplug.c    | 34 +++++++---------------------------
+ mm/sparse-vmemmap.c    | 39 +++++++++++++++++++++++++++++----------
+ 3 files changed, 45 insertions(+), 37 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 578a4419bb083..964549222ed7c 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1289,10 +1289,18 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 			mapping = folio_mapping(folio);
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 6442e662aa4f4..8cbe7e28040a5 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -2235,6 +2235,15 @@ static inline int pfn_section_valid(struct mem_section *ms, unsigned long pfn)
+ 	return usage ? test_bit(idx, usage->subsection_map) : 0;
+ }
  
- 			r = folio_migrate_mapping(mapping, newfolio, folio, extra_cnt);
--			if (r)
-+			if (r) {
- 				src_pfns[i+j] &= ~MIGRATE_PFN_MIGRATE;
--			else
--				folio_migrate_flags(newfolio, folio);
-+				continue;
-+			}
-+			folio_migrate_flags(newfolio, folio);
-+			/*
-+			 * A device can write to device memory without setting
-+			 * any dirty bit, so just consider folios that leave
-+			 * device memory dirty.
-+			 */
-+			if (folio_is_zone_device(folio))
-+				folio_mark_dirty(newfolio);
- 		}
- next:
- 		i += nr;
++static inline int pfn_section_valid_acquire(struct mem_section *ms,
++		unsigned long pfn)
++{
++	const int idx = subsection_map_index(pfn);
++	struct mem_section_usage *usage = READ_ONCE(ms->usage);
++
++	return usage ? test_bit_acquire(idx, usage->subsection_map) : 0;
++}
++
+ static inline bool pfn_section_first_valid(struct mem_section *ms, unsigned long *pfn)
+ {
+ 	struct mem_section_usage *usage = READ_ONCE(ms->usage);
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index a156de90236c1..2db2df0e70fe0 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -353,7 +353,13 @@ struct page *pfn_to_online_page(unsigned long pfn)
+ 	if (!online_section(ms))
+ 		return NULL;
+ 
+-	if (!pfn_section_valid(ms, pfn))
++	/*
++	 * ZONE_DEVICE subsections in an online section can only become valid
++	 * after the corresponding pgmap was registered and the sections were
++	 * tainted. Look at the subsection first. The acquire pairs with
++	 * smp_wmb() in section_taint_zone_device().
++	 */
++	if (!pfn_section_valid_acquire(ms, pfn))
+ 		return NULL;
+ 
+ 	if (!online_device_section(ms))
+@@ -713,19 +719,6 @@ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned lon
+ 
+ }
+ 
+-#ifdef CONFIG_ZONE_DEVICE
+-static void section_taint_zone_device(unsigned long pfn)
+-{
+-	struct mem_section *ms = __pfn_to_section(pfn);
+-
+-	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
+-}
+-#else
+-static inline void section_taint_zone_device(unsigned long pfn)
+-{
+-}
+-#endif
+-
+ /*
+  * Associate the pfn range with the given zone, initializing the memmaps
+  * and resizing the pgdat/zone data to span the added pages. After this
+@@ -748,19 +741,6 @@ void move_pfn_range_to_zone(struct zone *zone, unsigned long start_pfn,
+ 	resize_zone_range(zone, start_pfn, nr_pages);
+ 	resize_pgdat_range(pgdat, start_pfn, nr_pages);
+ 
+-	/*
+-	 * Subsection population requires care in pfn_to_online_page().
+-	 * Set the taint to enable the slow path detection of
+-	 * ZONE_DEVICE pages in an otherwise  ZONE_{NORMAL,MOVABLE}
+-	 * section.
+-	 */
+-	if (zone_is_zone_device(zone)) {
+-		if (!IS_ALIGNED(start_pfn, PAGES_PER_SECTION))
+-			section_taint_zone_device(start_pfn);
+-		if (!IS_ALIGNED(start_pfn + nr_pages, PAGES_PER_SECTION))
+-			section_taint_zone_device(start_pfn + nr_pages);
+-	}
+-
+ 	/*
+ 	 * TODO now we have a visible range of pages which are not associated
+ 	 * with their zone properly. Not nice but set_pfnblock_migratetype()
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 5d7e982f94d0a..643d9d1bfa39f 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -629,26 +629,45 @@ static bool is_subsection_map_empty(struct mem_section *ms)
+ 			    SUBSECTIONS_PER_SECTION);
+ }
+ 
+-static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages)
++#ifdef CONFIG_ZONE_DEVICE
++static void section_taint_zone_device(struct mem_section *ms,
++		struct dev_pagemap *pgmap, unsigned long nr_pages)
++{
++	if (!pgmap || nr_pages == PAGES_PER_SECTION)
++		return;
++
++	ms->section_mem_map |= SECTION_TAINT_ZONE_DEVICE;
++	/* Pairs with pfn_section_valid_acquire() in pfn_to_online_page(). */
++	smp_wmb();
++}
++#else
++static void section_taint_zone_device(struct mem_section *ms,
++		struct dev_pagemap *pgmap, unsigned long nr_pages)
++{
++}
++#endif
++
++static int fill_subsection_map(unsigned long pfn, unsigned long nr_pages,
++		struct dev_pagemap *pgmap)
+ {
+ 	struct mem_section *ms = __pfn_to_section(pfn);
+ 	DECLARE_BITMAP(map, SUBSECTIONS_PER_SECTION) = { 0 };
+ 	unsigned long *subsection_map;
+-	int rc = 0;
+ 
+ 	subsection_mask_set(map, pfn, nr_pages);
+ 
+ 	subsection_map = &ms->usage->subsection_map[0];
+ 
+ 	if (bitmap_empty(map, SUBSECTIONS_PER_SECTION))
+-		rc = -EINVAL;
+-	else if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
+-		rc = -EEXIST;
+-	else
+-		bitmap_or(subsection_map, map, subsection_map,
+-				SUBSECTIONS_PER_SECTION);
++		return -EINVAL;
++	if (bitmap_intersects(map, subsection_map, SUBSECTIONS_PER_SECTION))
++		return -EEXIST;
++
++	/* Taint the sections before marking the subsection map valid. */
++	section_taint_zone_device(ms, pgmap, nr_pages);
++	bitmap_or(subsection_map, map, subsection_map, SUBSECTIONS_PER_SECTION);
+ 
+-	return rc;
++	return 0;
+ }
+ 
+ /*
+@@ -733,7 +752,7 @@ static struct page * __meminit section_activate(int nid, unsigned long pfn,
+ 		ms->usage = usage;
+ 	}
+ 
+-	rc = fill_subsection_map(pfn, nr_pages);
++	rc = fill_subsection_map(pfn, nr_pages, pgmap);
+ 	if (rc) {
+ 		if (usage)
+ 			ms->usage = NULL;
 
 -- 
 2.56.1
