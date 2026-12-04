@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388939;
-	b=F/PdRwVP3DOfTldaVoSGFQeIvJMs1y/aI5DxKB8Mi5//huZPJ1HUQ1jSd49Dz+aJTA5+
-	 WrtT1qjrXnMO9xwNILQ0HRY7n6HXSDhhHTlbRaecWMv3HiPmLN+CAwUJHxtZNpreOe7Ss
-	 V2xaXGRW+nsPj9E6wVxP5yZ+NQQLj4LVQRyLqYH6w5o6GcxmKTTzPKe9ds7gWjZ5k8Rn1
-	 t9j6Ur/+2lK1ajHThVKmxLppdMklgu5Re9U3Rw2CG1wuMjzgh2+S56zpW+S/G4FDloJMM
-	 x6pZww0gunVepMH1VMSvg6aJwxJFFaY8IsgdB53ZNJhby6pZgviMHtEE+lr8DlkAeJA==
+	t=1796388643;
+	b=lYu0dTbDTYXueWHhYZgdzqJlsfZj5/CjlWM3DpIkTqmj9JP5OwFg4tWAjivouGqsnCfB
+	 fNS19hCd/vcO+eE1gLCjtTKGVjL9xYOSf7Mh1Ay6uGcv4BbRgbNhNXFJd+NssuBTEL8B+
+	 OVhQxDeGtCkxbp080BYyv4pDWjuzf+kvJof+8AitCe8LcmDo1+l4z+7hiGlaQRY4as75A
+	 YnwLmWmBhC4yQlq60zP/3Am4x0WwpgpYt1iqJJFlgv4j4XBadxaqK+MMucDNTiTfCqVqJ
+	 EH8/zohvb0S2fqucRN+Q/zr9nNzNV4qpBi1XlOAE4ZiL129MoArURrqSetHQncOqjfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388939;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
-	b=AwUf+P3w+f/hzJRw6r8bNf51zmP7GD8ghihE/zrIbP9PcVuth6QjDg6WCYRHg5UqMfqi
-	 u3bAIuj8r3F8tPchewU+Q8AoHHGNdBbu+HgZsd24u40FG/5GI9I1a8FAu/zY5EOSrRBAY
-	 6gZ/OOSqn/m2rSe7xZJuNk/4rdpBXl8mEO3bQ0YchbCzMzsqyNtFiTXaoHjE++L7AdE4T
-	 unN5/oq8eaZKedYq2ZIbEoWKs6l75sMTXwQ1fuYTeW20javHPVmvszvbIn00lyVM5kIFp
-	 wkBv92ipW1m8Fd9ARrya96PKmPxoiko/s7ZMtuTES9J9McHHV7QynCG4gqwGFDhdn+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=no31cAaufScIAvSpvqv7eljjyXeqXfPcSBiixLAI6tY=;
+	b=1XWFB2ZuEV9oSRY8edeCxP4S6xmCN8GiW6m+284hk1yFwfPfMeaexWQ8ySHsF8Zw7NcY
+	 /l9go+/mCTJTnTCtnm2BPxyWcBtLM02EOnSh4YWYXp3iQ5Viv6BZ3fLqsrmisMy+VWSmP
+	 cBouV3WklmTzz4YQ0NSZdc29ICbcHWFnUtW7wvzqgB/sQUjKAUpX/qgvLOasAXAsaO3B2
+	 Qto2H1XJ8JXX2DG+AfHfE+//M/gTAczv1WeJJ0SM6A6UgMRzuLGKNcjL6ZXCN4MNlQ/q1
+	 HaLyE1/6Z7lWmDZNWFDW9XIHESZJSYowzdvTigYH2wLwrruCiB3ZNX+/LIcrhF38Pmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LQihxQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+WmdC2c;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CFC606A32C;
-	Fri,  4 Dec 2026 12:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B28606A322
+	for <linux-cxl@vger.kernel.org>; Fri,  4 Dec 2026 12:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B28606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LQihxQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076C41F0093B;
-	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388939;
-	bh=P+bAbYEeT+n/hvACqUiD5YtA/+mwLlYezPkND4Gor/E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=T7LQihxQLb1EgRHHWtdH7VvpNAv98PkJtAigw3CiCxNIDsLBY1luUDZ4lq8qUH76v
-	 AMNaBwP+lLAp/dPudImapj4lQpBGwhtZrMIwnLy52LpV7NufPyNopuLipeTtYRkpIn
-	 4mRvMYPWnJGbCb/ViAfh0IVskB5cwUHYgFtZLcHiGyuLqxCpgPryjagNhEWvsHAK1r
-	 endBTD6YYaYO0cP7Vx5ohorUEv04JzxUPu0Dz8RjU1Lo1vo2LSUoTVD6+JjCu1kCVu
-	 1X+cs27HW6LF+K0e2E1yq1kMeDsT1Fen8DTiX+leYQh7dJ4vcty9vv4mU6LtBlr91o
-	 IfURPyG5OXkcA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:50:08 +0100
-Subject: [PATCH v2 17/31] mm/memory: drop the swap device ref before
- do_wp_page()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+WmdC2c
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so481886b3a.0
+        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 04:50:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796388642; x=1796993442; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=no31cAaufScIAvSpvqv7eljjyXeqXfPcSBiixLAI6tY=;
+        b=s+WmdC2cYQjg/Q4HVBMLZqaMjKSqfXJ4MxTX8q0j0jxVYHyC/GnRlLoIt5j+Dt45lO
+         iRsgegTPe6Kl3h5mFxkKhTeuRYykGbnjEikkZUifa7KhrLbu7WSC5Ekmkpuw9JLIgA5Z
+         ct6ks66H7et4Y7abys5N/btqebW6IiQtHbR6VQdgP/kIbTYzr4bfXsJVzHU1KpjU10im
+         /kbCj8IpJOahKXDWTUxjCzOgqMO5gNJgY1meoUNW+wKAH0SSCFgGMvEKny2UKKCvNUPD
+         14GBZULHQP6AUKPlFzYVBdUkNPkPiSzoBA/El/vB4gID4KJAZP5Jcw0N299/pRuY7DMe
+         epWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388642; x=1796993442;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=no31cAaufScIAvSpvqv7eljjyXeqXfPcSBiixLAI6tY=;
+        b=hPpH7ck1wM1cFd6oN9SI8x3fd7p5zwko6rtoRdWdhM0R+UUO37vUUVzFHYoUV1vUbh
+         TE34FoPj0Q/fEFqFmy/BoZCV94XBNvq5E7dNFBRj3c778uHq+ujj/U3XBf9/CYK1OJ/Q
+         ay9VAxIuBByc5WQ511Zi7/UX25zAmfw9gUtg4jJCS/2X/mPeaEfQigfiPJ9/Mj7cmex1
+         rbElDwklakCbPkFsG1A2mgd5RXH4eUhm5VTg6H/9d4S4f+zfuItZmHDCBvBTr7m5imIQ
+         9uQU1qmzVhY0oGZ6+9QSeSyLARkC+IbeRCj5UTrmGBfHhZI7MdCBt/UQFnoCBh42iT8+
+         tQdw==
+X-Forwarded-Encrypted: i=1; AL+hErGH3AcLO4b+ZnmPb8/tRFngnPUk8IaQxmEHpQijUGJa5ywsmoKEZtEiv54MrT5pVMlYJ2CWkvVY2Bg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vLzOdLmVAia8pdKvcgfxzMNE5sUp/+BDG76VW9zwBO7sVSPQv
+	grGwJjdwTfJdoRKdym+ScD1vGshKWj4JbxI9kubTQ41oJ13U/ECIBGGs
+X-Gm-Gg: AZFdTZdNusljdw85402oAn+fc7sPqpClIdAbA4zFIqwzPB6Rz2a3teYrQ/bN1j5T69x
+	/UFyxxRO54klMUjrDWakW3T04LL5esZY34q6RBYoKpyV4eXRB2aoVaELO4dREVgGbhS37X51y1K
+	F34fAZI4zqo7E8cq3JPDg/fWA4shaspaszsUjHjJdVHsLyZpK9P6k4bGk8qSjrsU0IwXTezLAbR
+	SSLCGQkxZCMsm935cObIld0YqyuPPVTjNM7NaWBU8ziDBUN98q2yR9Tzgexnb3TKu2OAYU1eFww
+	MN/k5+xHaIvEJrfhApyz/62engfXttDYJujqUpNE9yi0vYsXzg99EYy8gQTHyMdtaRp4tg+z3+B
+	RbyPMY7cM4EnfkXtBz9YY1nJh3ve3fKpY+DCWDeatqx1oDyk96PnrIXiEKJJd/1lPLR0dmYXEsY
+	1HykAAO6Ytblf0aY9OdjOmd1LEX7hc991siwnCSReyh0WMhZu2H9UYMN71mrBxTVMtEq5521F5c
+	vNB4MsWtHS6H3RRq5Q2VjpDGvB4kO5jRqv8YYjo4mRIgPsW3HnrysBE44Uw+U/qVtaNhcbBh1zv
+	EQHEUJHzl7CNvanMQCgWbQ35DpCRBAxNoleojq6QDMCNHeUfrTCLO7d1amYcL0HO
+X-Received: by 2002:a05:6a00:12df:b0:898:9b2:605b with SMTP id d2e1a72fcca58-8de2eabad72mr2124166b3a.56.1796388641939;
+        Fri, 04 Dec 2026 04:50:41 -0800 (PST)
+Received: from localhost.localdomain ([121.134.184.225])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de138818e7sm1459730b3a.54.2026.12.04.04.50.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:50:41 -0800 (PST)
+From: Unsung Lee <unsung0317@gmail.com>
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>
+Cc: Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	linux-cxl@vger.kernel.org
+Subject: [PATCH 2/2] cxl/memdev: Report a firmware upload timeout as such
+Date: Fri,  4 Dec 2026 21:50:28 +0900
+Message-Id: <20261204125028.540278-3-unsung0317@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204125028.540278-1-unsung0317@gmail.com>
+References: <20261204125028.540278-1-unsung0317@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -53,131 +104,41 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-17-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2226; i=david@kernel.org;
- h=from:subject:message-id; bh=GdBaHNg1LTPxG/SU5Q5YGEOqQQEfUM7fc6IWXcQvnf8=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv1vCp2yhi0iYgtHjNqWiidRp7Y5ubOuMuvaL7F6c
- eKET+w5HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzk8jOG//GLysNcRe/fehg1
- 1YWB6390p7b2X+XWGfMcF3OemPv22hdGhqWrU05dyOvk/hcz8/a3MFc+vsgn9kvKf9kviLYyudE
- UxQoA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+When Transfer FW or Activate FW times out, the device may still
+complete it, yet the upload reports read-write-error or hw-error.
+Report timeout instead.
 
-swapoff kills si->users and waits for the last put_swap_device() with
-wait_for_completion(). do_swap_page() currently holds its reference to the
-swap device until it returns to the caller. If it ends up calling into
-do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
-until the user space handler has processed the event and woken up the
-thread:
-
-    do_swap_page()                 swapoff
-    ==============                 =======
-    get_swap_device()
-    set_ptes()
-    folio_unlock()
-    do_wp_page()
-      handle_userfault()
-        schedule()
-                                   try_to_unuse() returns 0
-                                   percpu_ref_kill(&p->users)
-                                   wait_for_completion(&p->comp)
-    put_swap_device()
-
-Consequently, swapoff hangs until the user space handler resolves the
-fault.
-
-Let's fix it by dropping the swap device reference before calling
-do_wp_page().
-
-This has medium urgency, as an unprivileged process can make swapoff hang
-for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
-
-Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: minor code cleanups, adjust comment and description ]
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Unsung Lee <unsung0317@gmail.com>
 ---
- mm/memory.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/cxl/core/memdev.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 60e07ab3306bc..ec98704eb2202 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5396,10 +5396,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 	 * drop the marker for a non-exclusive page.
- 	 */
- 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
-+		/* do_wp_page() may wait for uffd, clean up first. */
-+		put_swap_device(si);
- 		ret |= do_wp_page(vmf);
- 		if (ret & VM_FAULT_ERROR)
- 			ret &= VM_FAULT_ERROR;
--		goto out;
-+		return ret;
+diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+index 85edcced308d..c2b5452ae8dd 100644
+--- a/drivers/cxl/core/memdev.c
++++ b/drivers/cxl/core/memdev.c
+@@ -1123,7 +1123,8 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
+ 
+ 	rc = cxl_internal_send_cmd(cxl_mbox, &mbox_cmd);
+ 	if (rc < 0) {
+-		rc = FW_UPLOAD_ERR_RW_ERROR;
++		rc = rc == -ETIMEDOUT ? FW_UPLOAD_ERR_TIMEOUT :
++					FW_UPLOAD_ERR_RW_ERROR;
+ 		goto out_free;
  	}
  
- 	/* No need to invalidate - it was non-present before */
-
+@@ -1137,7 +1138,8 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
+ 		if (rc < 0) {
+ 			dev_err(&cxlmd->dev, "Error activating firmware: %d\n",
+ 				rc);
+-			rc = FW_UPLOAD_ERR_HW_ERROR;
++			rc = rc == -ETIMEDOUT ? FW_UPLOAD_ERR_TIMEOUT :
++						FW_UPLOAD_ERR_HW_ERROR;
+ 			goto out_free;
+ 		}
+ 	}
 -- 
-2.56.1
+2.34.1
 
