@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492121;
-	b=ITlBxK1E8WYGtvgcJGFxDOsEXPIile2uVfaVOt3H0/J9fRNsVAxcsI1v7OQX+ijmnt7p
-	 sb6512a/3cL4W2EtGtqu0Btdh3I0laa2F+iclzak4rU9PY8nYBwySQWnAl9/YXQ/w0l6u
-	 cmwlzEYiFkG05N2aLYB+5/ctJXMQF4CyhVHOFHvVLiuREbestR6AOnTwD4SP8BtjDUYw2
-	 Uf6BZonrG36mtLmK7cmc+QgLcTozV6iCtqaTN+uI/CpdKuh3MXO//IM5YRAzB+JunNUEm
-	 0jKILFXsO3IzaC5Sgv8Wjz0vWsZck0uhJg+XUwd6FGTlP+UWFISEIxtTKF8yPP51HpA==
+	t=1796492328;
+	b=xYvFM2wyZZsAFiowQ9EQRXdgGUpCPu5ykeHzBtLKeUZI7GDCRijelyF0spYXKPp83lKp
+	 LiDycpZqciwrdWm9uruEmTFBwHPpkEyICL3gh0hgcggcnPXt6qMwediR2SjDBnc712UxJ
+	 hmApxTTzWsHbIH23DRwSuXsFnyzxRL8E+646sS4lBTwsh7gBy2+uwrH4NhtzBwdVyVG38
+	 pZMKCGlEcFxbP1Um5OLafdgmI/LmUCQwGaclk+4wcpPFpJbjxD9vdK8j7UYWy17mJnlZE
+	 8EIByCMTtd9wo/rGXp6buP5pdkXBCSdNhNq297RPfhtzx4aoM6woT0H4IWWqStfVSBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492328;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=j/a2stQcTnE62goKUcnd+DelTq0H/xGkwKnh5L3I8HE=;
-	b=wPSP8Acf0Ce8HKdGzDtIb6QfTiRhUbFsANSmerudKodRUEMRMQqIKxRQpMQcgZ4rVIk4
-	 eezRDacXmvVyztZpPWuRpvBEyGqNSAy5afKXaqXykZbdHR51MIq4/5hGP8pendroNN2p6
-	 MIEXZV/Y2toOmQzKwdKMS1adp3xkI+wjfSYuRbrJyvRiHgOyQ4/dSagotAxbOQIZx2B2l
-	 cq/t889UGWAJvrHpQR6yKd/iKfXkT3jszsXwZh+Z/Tf0XRcFzUWELK8+PiF6vZ6CQ2c4t
-	 M5eaTNsdJPNZa81DAQvSPg3xdtltsU+KidLYhdFjCyyEhhOGUTEHwVimwOETqg9o/pw==
+	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
+	b=nVan05CBe/oo6LpFzPCAL1FbSpa7NLcE3pRFL8od/85VrzpuOFxaIYZvk1Hpbv04vs4r
+	 qudgEbABd8j2eKA5kHRqKwa4bWKXTpJ3f21N0vRafr+cl+CpPR0GcgJ5Oz7cS0C7PEfFf
+	 yTbYfLtWF45hDFLv4BxAAJVZg0ODRya7MksQM9hWJ2dHoHToIDvdSKjYrV5X8WBLpFuxV
+	 WNPlJOlt9KB41KYh2cI/At0jIYKSFv48+FwUsAtF5xKnrqYVTdJcCqj3dRp0HPhb97oGb
+	 zL7oeb5BKukRu3Ty01y4eo0hrvNe7a6duzmkPEtjlGSN0mSDcuTHNstI4VKgwCE6ReQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dX4Q2/AK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556B5606A31F;
-	Sat,  5 Dec 2026 17:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088FC606A31F;
+	Sat,  5 Dec 2026 17:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dX4Q2/AK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9E11F0092B;
-	Sat,  5 Dec 2026 17:34:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2940D1F0092B;
+	Sat,  5 Dec 2026 17:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492121;
-	bh=j/a2stQcTnE62goKUcnd+DelTq0H/xGkwKnh5L3I8HE=;
+	s=k20260515; t=1796492327;
+	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dX4Q2/AK2ejo+ubwdBhzNt9abhtnzSYTHpVL+FkhMAoJ16i4slcT98PAAH62WVhZ2
-	 v24H5EqxUWiyaycW8D5oIiw4+hJqXH43D2vQJIGmWnJsG7aHRhAWYK2lqCQB9Lcc79
-	 OQRhYd3zvoDuPIrHTV/+85w+t4bCkH0USmRPU/yJXH18corQzWnCeRRJCgcP0kcrn5
-	 2likfWdBsd5GsPJzVxTRGsfAm7JipwfEymYggD8QgkwL5avqQyHgaaDXUd+AAUbvgQ
-	 GpiMB9nmJ5hfsE4dw572uqXjIssApcfxiRAMQF2OEYEKho8iKdsRCAdQkKa9UTA+ty
-	 Msz7L84WUFgrQ==
+	b=PAfsxm1eoIV5z76JJsCaFPYtVUlNaT1o2FIETyU62+DxjDIKbKC7hkDENMuzUNrA2
+	 73GhLg4OasjgtpurxhQcdTPZr9PV4wfILATqvXzHjshy/NdVrgUApR1qeSNEhwlmnQ
+	 hDLrBUAum1U7Ap2yuDufniSg1ld4Xq5r21aJMgWuwgeRJxJSuXDRwSh+TfOq1qjvaG
+	 hvNxwb8iFFLlA6/mn/bBOCx66XCjNU4gtqj6ceuaJHXLjzeO/BqI878FSK+XqajXCl
+	 OdXWsggImx6J+QQcECiqqaDm3Qk0Rws+T77nCIeY44Kk+Qs7AOfFv8+hqZZJp/NaZZ
+	 5bcMa8Tg19jIQ==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -93,8 +93,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649209501.13412.7014629915488128305.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:34:55 +0100
+Message-Id: <179649230587.16119.13751699961433975112.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:38:25 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -121,7 +121,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: mempolicy-7.5.misc
+branch: ksm-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -136,10 +136,14 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[23/31] mm/mempolicy: check access under exec_update_lock
-        https://git.kernel.org/mm/core/c/718b1030
-[24/31] mm/mempolicy: reject an empty set of allowed nodes
-        https://git.kernel.org/mm/core/c/5928dd3c
+[25/31] mm/ksm: look up the folio again in cmp_and_merge_page()
+        https://git.kernel.org/mm/core/c/cb916b8e
+[26/31] mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
+        https://git.kernel.org/mm/core/c/89cc2f6d
+[27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
+        https://git.kernel.org/mm/core/c/27e6f22b
+[28/31] mm/ksm: use a migration counter to detect KSM folio migration
+        https://git.kernel.org/mm/core/c/95d2a964
 
 -- 
 Cheers,
