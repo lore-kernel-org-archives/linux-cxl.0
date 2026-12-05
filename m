@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440216;
-	b=nrVWpdlbKcjIhPKnXA7SDfvhj9wkYcBrO+Z9iukxETuiPdfqo7MISLqqgRITMs6IFKL6
-	 9hVg0iqyXOAAbktCog37HKhqloaN/6NnKFp2ADnR8Gy5Fw4nB6GLnLESGJvIWdz5bk+2e
-	 sEkd2IfnEWG2GzPG/MaPJpYWzKjGjoGcvxaqZx+S662EF/x/FL+AQLWt0kwYdzOpSeA57
-	 XmD2wq8piuunZLCKybn/1x6nJ1jOEEiQ2FWnKsLYPklHRP8iWkd6bqi7viugK18jekczg
-	 dNFOGwV8rDWeft704jb+EDbx+aZtnyXytjValqoHAmKplsz/K732LguJbE1vC1vJYlw==
+	t=1796440571;
+	b=HSd3mbJHUSmnPUlLYGFvozLhVsdfzPgp/pYxrO9RIHDBNrul0sbcwoJuziikkiFz903h
+	 VqmlvXpOMDePkdNlw2Y/uqaYj3xnl1ge5CzDEAP5jgIseoOOAufDN1IYYLYjjG6Wz7YKO
+	 UUIuv4k7b0QgRm+w7f3EiIlchtKcpJOwOBP0tO7ZTU9bvNpFlCaji10ESl75tANrEguVU
+	 X8kXomxzQLWXIQR6Er+R979dwPKRckAURdupEgBOCjb05CytsG+ggF4jqTUAqcklHDJDy
+	 RTrYwyn1kOlpUjD9v/UUgfsHWkxDmdOy0+WkiYF6u+LVP3REwxs+UxmJ09QIkQ+jScg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440571;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=;
-	b=11SnICXV4qrKzPh5zeVl2sBpVbVd8Nrmdi41P+4yOoN6/79CsvhJgA5JQ8bygQtGPbqv
-	 7J2aAtV6+v9Ub+SRVbTOo2CejXWHpSjgzA+TzJcAHMKcmPnYHqfTFdVBV6OO0X9/ArOP1
-	 NHR1fQDtBsGQlnIVmGxoZ+CE1XCfkYQMngCn/FeP3pS8zrQEckjo74M+6mkVOh7//7kLl
-	 Ee63GSCrZw/ol62KGKmJ9DtqcrB1zI6ifMI8PxDJeWl7hRLSiJhRdo9e4xwOEYHVRVDXa
-	 ojSQkdg5IebUMn0dTxajwn2bSeKGObEFIDOZb8RqLYS0TmUsPBiR6wprkFVE8uQLSRg==
+	bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=;
+	b=EgrY6KxpYpseOcQ8bovNTBp3A5tF2XcKYnd2+EVFfpaAWeRE7MMb7RMiYJoIfAT9TlAf
+	 iwPp8Qppa8hnZDwAASOhz/Q+BoGCMq+MQw3iXkBf1J8svMr8XyacUGWq/QKQh/m6OV/nK
+	 UHGJoWf2Ne/lwiBVnc/qQV+AZOoMHiMO+JBQ25OMg2V5u++OhEub1RsP77X/GkR+DzKGG
+	 cXFa/l9ul2s8zcelCQ95poUEIA6e92dFhKwOBnXtVYLAbKRPAWhJmyLYhg4JcJKhUckaN
+	 Dt+36L9nvRoNpL+ogLGw3fCKAzS+mAWNAPt6pW1d/7fu7inPsWldglvkDy1WKEtEA1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NekGkqjx;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA2B606A322;
-	Sat,  5 Dec 2026 03:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA2B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E5E606A322;
+	Sat,  5 Dec 2026 03:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E5E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=NekGkqjx
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=MWn2WtCA8HeCBMZb/EwMgjlkaWGV9n+WzJXGxDsxPjk=; b=NekGkq
-	jxiT5M7PPptoqljtYw2B0VdClfEOZNI6TYq2v4FBYtPKEyqgFZ4YErw7ZR5P9NVTw6Da+lHJMjBMB
-	+x3N0xqJ4uBvEic/OxscwmJYmepXdqlbt/10FNR8u+BdvXWliCd+dzJTsFnUeaQ2jZyZwVxAoJdZ/
-	hU3t4GGP47gY1p2AQMFQQUXozgw5+c4+aSiLY6+MBRyv0n7VSTxzpFVdmT/ZupBbooS/JKqHzot/j
-	cHXGP0+IyYLyRsT6EXD//m07iGQ7dhRyUiqRVXncw9dYBjsvMbViW/kApMC0JXEyUdJ9mG+a/wQxm
-	0nLEbAI0zi87vfCwZKHT3fiaUnxA==;
+	:Resent-Message-ID; bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=; b=c1362p
+	bg8Wr3wQvUg0aLwvYk2ZcbhlIMTF6Zgo4tQVuMBl1vaBRkcBLUX/YkwC17Ygqr02AJkfmxvzgE2aH
+	/JadwGHVZfbkXVL4PuQJFm1uOkiJ38E+ZmGd+NgnqaQMnPM5n1XJ1ijTLBRq0gYQQgpbaoMa1/SrV
+	iuWRCcOi1n3XeEVeoEPbi4WaX/5rqCcYuBbxSEYzeUusZe8AOF0qHwcIy2BvB/YkAX01A5dzkfOGh
+	S4fqbI9cM0TMSfUBb5C5yQUAr2L91awtEf4qb/6oU+YQRC/wf6Q+0glvmmkL3Ti+Q3Ailu83fLJjs
+	jBSR7FqBugk1eX4P4yJr/sccz5kQ==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZg8Q-00000002f5q-3Qdg;
-	Sat, 05 Dec 2026 03:08:26 +0000
-Message-ID: <e924ffe08095e7c6d49ef69569b207deff15c8d1.camel@surriel.com>
-Subject: Re: [PATCH v2 24/31] mm/mempolicy: reject an empty set of allowed
- nodes
+	id 1xZgEC-00000002f8e-2oPw;
+	Sat, 05 Dec 2026 03:14:24 +0000
+Message-ID: <d17cc18fdda59e8e2e661a16269c58051a7be61e.camel@surriel.com>
+Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
 From: Rik van Riel <riel@surriel.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
  <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
@@ -96,10 +96,10 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
 	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
 	 <mason@kernel.org>, stable@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:08:26 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
+Date: Fri, 04 Dec 2026 22:14:24 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-24-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -140,74 +140,35 @@ MIME-Version: 1.0
 On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
 > From: Chris Mason <mason@kernel.org>
 >=20
-> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a
-> division
-> by zero when racing with memory offlining. I managed to reproduce
-> this
-> in a small VM with excessive set_mempolicy() calls while offlining
-> memory:
+> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+> up splitting a large folio in try_to_merge_one_page().
 >=20
-> =C2=A0 Oops: divide error: 0000 [#1] SMP
-> =C2=A0 RIP: 0010:bitmap_fold+0x43/0x60
-> =C2=A0 Call Trace:
-> =C2=A0=C2=A0 ? mpol_relative_nodemask+0x26/0x40
-> =C2=A0=C2=A0 ? mpol_set_nodemask+0x43/0x90
-> =C2=A0=C2=A0 ? do_set_mempolicy+0x5e/0xe0
-> =C2=A0=C2=A0 ? __x64_sys_set_mempolicy+0x6c/0x80
+> However, cmp_and_merge_page() does not look up the page's folio again
+> after possibly splitting it, but compares the stale folio against
+> tree_folio since commit a35d8872dae7 ("mm: remove
+> PageTransCompound()").
 >=20
-> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY,
+> Consequently, we can end up locking a folio we hold no reference on
 > and
-> mpol_relative_nodemask() folds the user's nodemask modulo the weight
-> of
-> the result.
+> never unlocking it, but unlocking another folio that someone else
+> might
+> have locked instead.
 >=20
-> If memory offlining just cleared the task's only allowed node in
-> N_MEMORY,
-> but cpuset did not update mems_allowed yet, the intersection is empty
-> and
-> nodes_fold() divides by zero.
+> Let's fix it by looking up the folio after calling
+> try_to_merge_two_pages().
 >=20
-> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-> well.
+> This has medium urgency, as ksmd can leave a folio locked.
 >=20
-> Let's fix it by failing with -EINVAL early if there is no allowed
-> node
-> with memory, just like ->create() would later fail for an empty
-> nodemask.
->=20
-> The same division by zero was originally reported by syzkaller for
-> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-> identified this path in mpol_set_nodemask() [3], but only the rebind
-> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm
-> mempolicy
-> to effective_mems, not mems_allowed").
->=20
-> This has low urgency, as it is extremely unlikely to hit in practice.
->=20
-> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd
-> when all memory is offlined")
+> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
 > Cc: stable@vger.kernel.org
-> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> Closes:
-> https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.o=
-rg/
-> =C2=A0[3]
-> Link:
-> https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQ=
-BbGNmw@mail.gmail.com/
-> =C2=A0[1]
-> Link:
-> https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/
-> =C2=A0[2]
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: update description and comment; add reproduction details ]
-> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-> Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+> [ david: simplify comment and description ]
 > Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->=20
 
 Reviewed-by: Rik van Riel <riel@surriel.com>
-
 --=20
 All Rights Reversed.
