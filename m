@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492064;
-	b=mBFMnuDjN5OcWU8nIdg4DVBomkD8PCsG690DmC+oaMOfk+y2PnKKGmzs+I+LosVed8Qg
-	 y3Ve1HMa1hliS6XOlwEWFdFq/lPIECRt93CZ/Tb5wBRdxlMahz3sYLH3h7fM6j2a471KC
-	 aGJloLDMb+cvl96QKZn/Dal2jeptKLg4S81+reRZazByPiwAtvPlU00ssmsMvJpR+6yVh
-	 iRJ9/xgmPvvJoynHYpSS3IX4SWqOLJS6tbQdNLF+yFez3Bu+QOdtVz0YaLN4Jr6JUD2Ks
-	 gPuCDNQRitsxW4Nn9K3IIgaIB8KVz1lDE9zz76sfVHYaSbWrdniiNb0hv8LZkoygLnQ==
+	t=1796492121;
+	b=ITlBxK1E8WYGtvgcJGFxDOsEXPIile2uVfaVOt3H0/J9fRNsVAxcsI1v7OQX+ijmnt7p
+	 sb6512a/3cL4W2EtGtqu0Btdh3I0laa2F+iclzak4rU9PY8nYBwySQWnAl9/YXQ/w0l6u
+	 cmwlzEYiFkG05N2aLYB+5/ctJXMQF4CyhVHOFHvVLiuREbestR6AOnTwD4SP8BtjDUYw2
+	 Uf6BZonrG36mtLmK7cmc+QgLcTozV6iCtqaTN+uI/CpdKuh3MXO//IM5YRAzB+JunNUEm
+	 0jKILFXsO3IzaC5Sgv8Wjz0vWsZck0uhJg+XUwd6FGTlP+UWFISEIxtTKF8yPP51HpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492121;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=MTIKlfDOC3KzBvC+Ex8PsTh0ybE7ntdTNqHtelVdVFM=;
-	b=ribO99WyJAX6xbMdUFQuRqvK7AKqbBh10Cc0FxEWo2U00jTceUogA/GmPNE0/so2JyDk
-	 ieDzVAyKaVjFtMSutnJx9/EOHzpIqskOQNzNUkJZ7cNvKmRZjCkRhPX4xahjkqgIGlQSz
-	 l51R6+3wdInbkFT0S9tvsmIxnIvpX7y9J8Ofqrb0OB+gql9Uiibv1Q473bNpF6OasD+fV
-	 wHfXZGA6bbxFO2mckrh4oPhBMSaNnkRe5aULTPQCLnq0BsWtelveotuqEqj1/MnEjlZea
-	 OMRluHNo2TuBA6J1ZeDilAM26I7eNL8wWGkysHl+tIHANVcDrXe5lmX+OCgUf0mJIPw==
+	bh=j/a2stQcTnE62goKUcnd+DelTq0H/xGkwKnh5L3I8HE=;
+	b=wPSP8Acf0Ce8HKdGzDtIb6QfTiRhUbFsANSmerudKodRUEMRMQqIKxRQpMQcgZ4rVIk4
+	 eezRDacXmvVyztZpPWuRpvBEyGqNSAy5afKXaqXykZbdHR51MIq4/5hGP8pendroNN2p6
+	 MIEXZV/Y2toOmQzKwdKMS1adp3xkI+wjfSYuRbrJyvRiHgOyQ4/dSagotAxbOQIZx2B2l
+	 cq/t889UGWAJvrHpQR6yKd/iKfXkT3jszsXwZh+Z/Tf0XRcFzUWELK8+PiF6vZ6CQ2c4t
+	 M5eaTNsdJPNZa81DAQvSPg3xdtltsU+KidLYhdFjCyyEhhOGUTEHwVimwOETqg9o/pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlxOxzz0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dX4Q2/AK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15C1606A31F;
-	Sat,  5 Dec 2026 17:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556B5606A31F;
+	Sat,  5 Dec 2026 17:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlxOxzz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0871F00936;
-	Sat,  5 Dec 2026 17:34:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dX4Q2/AK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9E11F0092B;
+	Sat,  5 Dec 2026 17:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492064;
-	bh=MTIKlfDOC3KzBvC+Ex8PsTh0ybE7ntdTNqHtelVdVFM=;
+	s=k20260515; t=1796492121;
+	bh=j/a2stQcTnE62goKUcnd+DelTq0H/xGkwKnh5L3I8HE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XlxOxzz0XzI7f1qz1/T1p4S6l2SCLnWSt/RDpRZx6t3a5y5K3IwIfan90IfEjed5G
-	 4EAMkXoNj/T//YIxb3/vZptBzq3CprRvA7XeUls4kK6MCLUCB9cPIm3oRygvTJD+lX
-	 vhPu0rvf6p/NEYjvygOAk+TyavuDUISG8aHfaEzKtjWurjlgDVs5p44uOLlaPTK6pW
-	 YvwjNnRiqU/Da7N8Et7HbGm0M4DuL08oKwucDU5VDtdp8Cun4wxbgAgRUQ26gVndni
-	 gtBmRTztlEGUNpwm47GAtciek6k3yw4bhvcUO67lHq35NLYEcEr9BR0ecLFHpQ+yji
-	 8Hx9M9bFiaGSA==
+	b=dX4Q2/AK2ejo+ubwdBhzNt9abhtnzSYTHpVL+FkhMAoJ16i4slcT98PAAH62WVhZ2
+	 v24H5EqxUWiyaycW8D5oIiw4+hJqXH43D2vQJIGmWnJsG7aHRhAWYK2lqCQB9Lcc79
+	 OQRhYd3zvoDuPIrHTV/+85w+t4bCkH0USmRPU/yJXH18corQzWnCeRRJCgcP0kcrn5
+	 2likfWdBsd5GsPJzVxTRGsfAm7JipwfEymYggD8QgkwL5avqQyHgaaDXUd+AAUbvgQ
+	 GpiMB9nmJ5hfsE4dw572uqXjIssApcfxiRAMQF2OEYEKho8iKdsRCAdQkKa9UTA+ty
+	 Msz7L84WUFgrQ==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -93,8 +93,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649204189.12735.17402367660049032364.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:34:01 +0100
+Message-Id: <179649209501.13412.7014629915488128305.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:34:55 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -121,7 +121,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: memhp-7.5.misc
+branch: mempolicy-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -136,8 +136,10 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[22/31] mm: taint device sections before setting subsections valid
-        https://git.kernel.org/mm/core/c/eb2e40ff
+[23/31] mm/mempolicy: check access under exec_update_lock
+        https://git.kernel.org/mm/core/c/718b1030
+[24/31] mm/mempolicy: reject an empty set of allowed nodes
+        https://git.kernel.org/mm/core/c/5928dd3c
 
 -- 
 Cheers,
