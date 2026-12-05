@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491681;
-	b=xFpSnydgmXH4ENKophLCFzYxIOL8SocW17Kx13Cqj2QokAoWfZDeNrzSKT5NOMnq/SYi
-	 1ulyLEUnh5eGYkALYewxSb0C2KGmjy2dXTktBhtG+KOfuXLHGv7scL2S2p7mJeLkTVLe8
-	 fM3znqmaBlWw94464GyumMrffsmabzhQjHDuW5mD4fO0Z3f1d5w32RFfBrjd7f5FwtVDM
-	 P4ooxGLBkUyrNXDnAUebaEytyph+3UfYoXuAWjRA+ddWcvO6lSPBCTvRf+8CK0ft9pi8i
-	 f3+7bfR6g+i4JaIawAPe+MIYab2Vb619ieE30v3alOmK5rj4vrxlVGat3tlygHr+3hg==
+	t=1796491765;
+	b=JEOBgEtDLO20RfxxhFC5NhnhFcx2hkTkA0BW1NlbrT7VRiZlfA/cohY15QbvBL4KPo7w
+	 f9Ja1yKwH5R8x1okga0QT6dLsjI7tSLLQxD9/S7luwxnF/MZ9B8BGx2a7B0njpMgfh40o
+	 2I0qqP5AwXjsII9Q8hVZ53T5DTn0nGnOLezmDa9tKwpCPWF+L0wx0mYMj8x2F/JMAsxB/
+	 o0xrwYKYWe7H4epYQUm5wM8n8UfsjfxxCBX1Vdk//jShSdr+Skl4Ve32zrz0suF6A45ZQ
+	 5TX+lGE2PlrA3fruFFa3W8aWOrvs0AZPeXZCmfNINKMddNAwtqap76zmndewHV8z9yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491765;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
-	b=s7yZt5pYgA3SHtdZz66f3gJsHMxY8kcsRFQf3UDTVWxjcM/1dL/On+feQvDKFrHR+Bls
-	 SgztMY9RhMbn1hNtc4WIwslL/4b/vEkQZtNMAthSrvVnSZINuSX7b5yJco5pzN5MCBXq5
-	 KHOX4k5i/BQDchFu+oDA3gn1N9zc67yG4Mto3z/rnCe97M274kcPesuN6vGzanufyGIH+
-	 8qI7Qg0CFr1qSFmusfLSvT8voanvGdNnz1QY06XFdQajGHZ+da+vlOHFVQcKc6Dim0wIW
-	 ML/Wyx9ZMJVt98d12ib4Xs5u19sTMhYftpKru7pROePr8Z9m8O6bS9Woyldl2d73tcA==
+	bh=bJ/aswy2mS/SZDluA0crDGgcJ6KdraXkCKumXitYdfI=;
+	b=0nGoACE42NVylN9IT3svJqdMOrGqK8FXsYSECK8SjZczdeWVgYIDm+yi9GNG0oXuZ4u8
+	 pQJF+Dyw77W5uFOEdDdnuHMwQU9CALaAFucKz/JawMaw5Lh3n75+VzrUtO7yvB17b0ew3
+	 jGq6no+S1Gdwx+wnomgQUEdMXjaxwAFAKV5BEg2QnQudPxtw7ivHAcSjhc4//Mb4jdNxd
+	 PoncXaGqSNILLxuLGSfQhZ9t4xj13NR9CeRk/IXizcmWEQ+zJTXACjyRJcM26UB7HXCDq
+	 6QT0EY79eUktdf3IuIyG2nCpkWQHXWXOYuQOJervHQWv7bgyveEisY/bjjxiqAKnH8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdOE3hcp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD257606A31F;
-	Sat,  5 Dec 2026 17:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DCE606A31F;
+	Sat,  5 Dec 2026 17:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocVKsihH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE651F0092B;
-	Sat,  5 Dec 2026 17:27:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdOE3hcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500281F00A10;
+	Sat,  5 Dec 2026 17:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491681;
-	bh=Uyj8EacGDHZUlL4t99RmrV1Fy/9SDh9CXKwXWlbGRAk=;
+	s=k20260515; t=1796491764;
+	bh=bJ/aswy2mS/SZDluA0crDGgcJ6KdraXkCKumXitYdfI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ocVKsihHKc7hUtUolFLM4u9MaaeKoorqgUPf2TthWexVqPyHJCfPiybaUb0GnBKjL
-	 PHadF6QJCbhdpkN981/NLTX70lVrF5Yn6YSHDApvcGGBZpDJtu7W8ecYSRfCK6y817
-	 2T2BZB2tqDq5UA8Qn4Wi6u40im55KQSG9fIFFMq56WVVbnH1K0GzV6GoSGCt9jnRGV
-	 hQh0OTIv2+vYbcX+U9jjceJQ8oUE+hIrlXfAkgwIsbzFdw1nWzlu12MEUazme4VAwb
-	 we1JN0VIrvOQfjhy/hut4mAMniFRqyzeCFJHykoaMhLFDGpitUKain4E2PkuU2K+rn
-	 WBHZSDVedoUBA==
+	b=kdOE3hcpVGPMzanjKYxvK9hIips6x7OaR0sqYYqE4BBxVb7oAHuwzi6MGEnxPrZKw
+	 v1r6RT1dxpc1M3exrzDFYQPB7KWM5JfcMwWT4qeed0R7QVIorvJ5IN9F1pT9xG4q++
+	 buiwbh4GaDEmRgb/6ptIVf1xnuGFRTPowpCJO3V8ONvoxVXpxVkkoxyW3XwZqbKU0y
+	 Td9da0xkhY7xi3HCUirT4jPcAG7jky/lvvsnIL+xGqtRxCQpiN6GKJLfhzfTMgJx4z
+	 TsoBUqu2KjzPfwveOnBI/D52UHMFuq9MEh6HXMUaDidWv55FufoNwJJ5TGqIA7ScZg
+	 gZ2fjSN2RePiw==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -93,8 +93,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649165994.7065.11530957760194134706.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:27:39 +0100
+Message-Id: <179649174202.9187.11362610617548800231.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:29:02 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -121,7 +121,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: shmem-7.5.misc
+branch: thp-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -136,18 +136,24 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[01/31] mm/shmem: count only the swapped pages in the requested range
-        https://git.kernel.org/mm/core/c/28046f43
-[02/31] mm/shmem: don't skip parts of a split swap entry when punching holes
-        https://git.kernel.org/mm/core/c/cd1c5034
-[03/31] mm/shmem: reject userfaultfd fills during hole punch
-        https://git.kernel.org/mm/core/c/72b51473
-[04/31] mm/shmem: fix commit limit bypass with very large shmem sizes
-        https://git.kernel.org/mm/core/c/820780de
-[05/31] mm/shmem: don't pin inodes with eviction held off in the huge shrinker
-        https://git.kernel.org/mm/core/c/21090d29
-[06/31] mm/shmem: seal the size of SysV and shared anon files
-        https://git.kernel.org/mm/core/c/ec05e6db
+[07/31] mm/khugepaged: check the VMA before walking page tables when collapsing
+        https://git.kernel.org/mm/core/c/76cad9bd
+[08/31] mm/khugepaged: flush file after unlocking folios in collapse_file()
+        https://git.kernel.org/mm/core/c/ab22f6ff
+[09/31] mm/khugepaged: check for uffd outside the i_pages lock
+        https://git.kernel.org/mm/core/c/64dff956
+[10/31] mm/khugepaged: don't wait for userfaultfd
+        https://git.kernel.org/mm/core/c/5ee16c12
+[11/31] mm/khugepaged: store new folio before adding it to LRU
+        https://git.kernel.org/mm/core/c/5240bded
+[12/31] mm/khugepaged: check PMD support with the folios locked
+        https://git.kernel.org/mm/core/c/8b282f8c
+[13/31] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+        https://git.kernel.org/mm/core/c/d1c3f727
+[14/31] mm/huge_memory: split huge zero PMDs on unshare faults
+        https://git.kernel.org/mm/core/c/a790f45c
+[15/31] mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
+        https://git.kernel.org/mm/core/c/3e4a8939
 
 -- 
 Cheers,
