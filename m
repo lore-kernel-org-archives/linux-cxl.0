@@ -1,130 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796432572;
-	b=kfaudg2nReFwJ2YzdSl5/fUxDInt/F3x+l8/YZkC1R4cM6QlFjxAcW/GApJct19RBkWD
-	 AX++mcrsv9we8QbgTzT7JQJAPmMIE/XlpC58Ilq4PQGcGeH9CbcWRrrgCXIqHeKpI9dG/
-	 DBcx13rSq2/lWiNVo+xkscqYZR1TUW5ZbbwoeCIXBpJsiCr+OVINd2ZWe7FJKEy7/nATo
-	 XP5CLCcN8FD03yY6ZR0BdRetGdId9S/6eIg9iBi8hKagMW18FXCI5kpX8QPZoQkVPUvLd
-	 H0fW7rfbhTlgQ0+Lfhtv1BxjOCEr+FQ07hUJDBqTCHKwaQ7fmQLm2C6+IPVcksJ0pGA==
+	t=1796433853;
+	b=NT/geD7K3hCqczL8Oy8Ef16+MJ1+i1QaH46qgNf9PT7faHGqNph/UbhBPemZpF2gm+9A
+	 QHGaTyC1kMJel9aoIlQ6XQgnbOONofipSqNd+ni8GLAlf1ZZHPo8NKG2Pb9VO+GcvzfLL
+	 53CgpsGV21ChHlCCD0XAHfppnpWLoADbBC86v2yrLBkUG52qD3Rq3S+Qx83KNewN2KrRO
+	 pAAC8q1V3i3LgVU44bGuZ44EdEgL+u0Cn5q4VhJk6YkruPxWj2wmwXUUubquFwGn1cujR
+	 HGQD2/dYPAtzAlnYxIhEUlSV/ieg60wJJ37dbYgEbRywWHPpMmXgfK5YyaWqAs/D52g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432572;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=OdM2uIq3cGuu+SfJ193UkW9illUHNlz/O8ZcJQKdm0A=;
-	b=kpRRxFCsCRKBTARQ43xoFnUhQGr36uIUb+uXqm/1QexzqMYprX24pi4Si9LcVJgLHg47
-	 mpjnHGm8n+hzAsoez3OzdQH3uv2O4AX+gKB/5eyI4nY1ncTuEAMlqSsogz5SitW3597Ko
-	 jKMWZscx2xroh2pQ+1TVHc3FjfstcsZDEPacsKrdWYEvPDHIFVssYj9Yv/l0DQbLZdDAf
-	 EqAMeDCscBCzwAUG3ILC1StesucBSQrGvqEVw4y0BBXs4qIh8VX7su0LNt0uuJkXPnI+P
-	 5mUEYojlzyED0BEzKOZdJ2AAQLmjnx2URSKImEREsnPd3QM4Hv5sYRcI/TO5bQ/N6aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=arVf8m3wRmFDuqilLwrgmqdP9IrRHWv8xAgzPrRr4hQ=;
+	b=Ds58rSO2IWemcRDkHWOPZ7AuXsbnZoYRkbja/S9KmOo0Q8nAM06FQDvvbPPue0+S3J3a
+	 TqANolhwhtHR4VWTKphneCXHxoNL3XoJkEOPk8PXx66ZqtHy8fXuBPYP5IZBWCO3sC4hR
+	 da8ix9OmXsCa3JzmxXL2SZumwnyeR4wJHZAoUomuYKLrlvK2J0V1ddq/3uPsPgBRO7ap+
+	 fBD/UDDNOvk+WnWFXHb+KKTXGhIOXbcTewTbJkUxVwt8TCL1HaSovyKCJfqh3pe1uCJxI
+	 xQ7vf58PIfUmvu4p84k5nKNvbocnhv3ZzzkbQPnTwUZGY42I4x5S4PUU3/bQz3ebfAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d18rAg8O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DAWlGu+F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 582DD606A322
-	for <linux-cxl@vger.kernel.org>; Sat,  5 Dec 2026 01:02:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 582DD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E363B606A32C
+	for <linux-cxl@vger.kernel.org>; Sat,  5 Dec 2026 01:24:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E363B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d18rAg8O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DAWlGu+F
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdba1bbde0bso657537a12.2
+        for <linux-cxl@vger.kernel.org>; Fri, 04 Dec 2026 17:24:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796433852; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AN42Wus+pq4Z2sLAmp6QG2tREBLlRrdWHuSUCLhT/MnWO9I6JkJq5o6P1BEremOuBz
+         rAF1dD3TTTg5GRCFTdOFBvWnm5TgWWhCLW/u5EdgCL8xvEWUocCzdZOly24hzJSXvJPI
+         069cF6IvEEHT0yFrsGm1wclrkgT6ADGICyhYUYzEoahVcMXkM+m/p59Oas8/T5docb4i
+         Q4M0/wyMVT+huJ62REms7QL9LjwEDgArb5n6UkMuff61ObzIVlSeefv4NAqVcspBIF1G
+         5WrYjVxsuWqRy3N0XgI273t/beV44BSkp8e2leV+urrO9ObB4cnffUb3j6Nd8r13x0Vq
+         Yy7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=arVf8m3wRmFDuqilLwrgmqdP9IrRHWv8xAgzPrRr4hQ=;
+        fh=ZMuQQ3HUcHgvC9cLJZT+qwvGiNvAOPa+WaIrME5l8t0=;
+        b=pJmli1UqhzAsA3K9MA9GvGK2bZqxBAqj8MT8flmO9Z1t929ivkk8wAt5z6YVTpfZbT
+         eM709ndOvhkeg0/7UIkuNw7RA0xMk7sWBK6RIaZ+uLo5xTrySGeOINXTaVHJAHPc223L
+         ZrEeU0LdF/SAEKnElvbCSB3G9J5yFGo8htoQHXYRfNg5tmdECLaeaTrit40fQ9ipiTBY
+         LGnU+T3BU4UwlE+HecwHFUyGGUhTT/67dWAlspb8L/49s0o0U2i0ZQZU4RzGAFAwWybQ
+         IgoRT1mEud2EBWcRCgCXjAOgDLlu4Ptx1losud4AUvgN+F+NLBomTLb+mHBpCdQZnyzp
+         Dnyg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796432572; x=1827968572;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=OdM2uIq3cGuu+SfJ193UkW9illUHNlz/O8ZcJQKdm0A=;
-  b=d18rAg8OCSWzagT/cLhNsd3Lcwxbgv8VWv/xxS9JRbCGlctQ5HxpMbvT
-   HTUt7GQBg1f/ajepN13fvtq92oELFFYuikqMZYt5zdFUp0tItRK2hI3fk
-   lGGSMzAvzFA8t1VX9owFB8h8KjOngtSkGrEeB6/zwi2doe5IkTDHs2dyp
-   3cpCd3FYcaTHLQhtU38fkPI4qYvu+ip2Yju8obU0Z+jCmvULLGI/BehaH
-   lR7kg94uNnvJ02+DsI9mMgsrmTOOLjZY8IN3ngFeRnxDZRKWEs/3gVcmc
-   sPsr2XlzQGL8PwVItPRB1OeCrsisrg+C8OogMCDwy3jY8Xr2/yvrLWg7O
-   w==;
-X-CSE-ConnectionGUID: sXIuACzmQcizwJlipD59HA==
-X-CSE-MsgGUID: bCzEcJIcStud0aD3nJI8Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5440648"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5440648"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 17:02:51 -0800
-X-CSE-ConnectionGUID: 8Mh+IOB0RGCeM32khk4nHg==
-X-CSE-MsgGUID: WZPneXvGRe62S2FDwBZJEg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14251921"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 17:02:50 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 17:02:50 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 17:02:50 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.54) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 17:02:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mdgwtAD7934sW9ce+pCtkMu7EqUSPtJhkCS/tUFNSEJf+hd+M8QcgnRQqoaSPie4izm+PGkJSBNpKWKQD0mIlDZxzjf/UAR3OQz0ehG6n7cRJYeAmC6q9ZlKyZ3Q9dcbYry5tdeZWi9IVH/LfVlNKYY1ruKQgpeo0dAKwcjSm+9jI3j2IoMcWw0xn0Nf5/92h0BBIDxlL/1MvNueEdCDLr03NBiLPOxglEunXmbv3fmBDHlOE/W20V9hOLw6gO1TW83QeXDNjBK2yHCCx7S/AX2cy3x2QQ5/4kY6ZaJxRHg1kBbQB+4UGPNuXOvQmCvJaEIqMVUah8aW9lfjYLgHMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OdM2uIq3cGuu+SfJ193UkW9illUHNlz/O8ZcJQKdm0A=;
- b=BL1C5eYDXde4dlS+eJzRTp90h+K8E098Ks9iQSMxV9zuCoGCZ6tUksyrYraShUheNGhrv34yhh7CEWTmjsKKGvLrtk31zKOKp2S8iMesFT8hwTgpVutsfWNGvvQJG9HKORy9w5hgq09A3/ffMG6D3+AXA+sU5Tv3mFFJjpeBgTIKx3+I7uGEbGnEqgtfQgLVRA7sDSQSOqVnDt1Bgu5hIinLPPD7692tH2V4Cpd9OhCxiIDVQaJTJ9JkReREdhELVSp6ISJLRa8BYYVraxCBGwIKt8qmK8ywsJXQUiJdSqKHyUKuQXhptynVz7dOCweOOLe/JXsF9lGBNyA5Dpd36g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SA0PR11MB4768.namprd11.prod.outlook.com (2603:10b6:806:71::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 01:02:47 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 01:02:47 +0000
-Date: Fri, 4 Dec 2026 17:02:38 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Davidlohr Bueso <dave@stgolabs.net>
-CC: <dave.jiang@intel.com>, <jic23@kernel.org>, <ming.li@zohomail.com>,
-	<icheng@nvidia.com>, <benjamin.cheatham@amd.com>, <unsung0317@gmail.com>,
-	<linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 03/10] cxl/mbox: Track background commands from CEL
-Message-ID: <axNirsa5HHppNbm_@aschofie-mobl2.lan>
-References: <20261202154404.4016305-1-dave@stgolabs.net>
- <20261202154404.4016305-4-dave@stgolabs.net>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202154404.4016305-4-dave@stgolabs.net>
-X-ClientProxiedBy: MW4PR03CA0125.namprd03.prod.outlook.com
- (2603:10b6:303:8c::10) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+        d=gmail.com; s=20260707; t=1796433852; x=1797038652; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=arVf8m3wRmFDuqilLwrgmqdP9IrRHWv8xAgzPrRr4hQ=;
+        b=DAWlGu+Fw68iHtAZETxg6oAYYmvBxryS7aP4U+8bxNqUvJQTtHPYuVsEuKewOhmnPx
+         o9QmdhlYyYjX7rEDaw7MrYxRvs6ghcg8pm7YMDc1+AUyo02/0E6xo82pM6byT18KXxa7
+         lQjfTxvkQAVQQzMYEpf8T2gSULfEVQKVuzEmkmWoc0aSd7Wk0YGpP/VX/ppyvULJ+96u
+         cnXgRQhBxwy+8pO7NVK1+MnyWjuV1a41klmFGJ+QytFul4wouNW85cWTwXothzdaYPEG
+         SIuuXVTFrjY7nVRZzmzBwTzuXielOeDG68z4sejkDpN/RNx43PovGNASZbLXuuvIG0TW
+         EQQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796433852; x=1797038652;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=arVf8m3wRmFDuqilLwrgmqdP9IrRHWv8xAgzPrRr4hQ=;
+        b=je4N0STULZxfICK0O00GUAA5sBGtqtEbh96ubNA52rj8512VTX5bzEn5ACYAfy6H+x
+         7ERypUkZGV2NZdVgF/f/2zf0hDCDDoOFF+Lb2KgQYdGV5UKg4eu5PF0FCaWWUahYm5P8
+         pnIKmILpryvGcwtxrhXgFgVTD4Ih0bpYrLf+VCaHZVd1ul+5rIQ6OThVvDibe8JbR7Eh
+         PLAHbLG4QzPpsJxnOvxcs/+x0m/uV90JY8cOF2ydGO18dO9YFOpDCQujOpAGsxJmxvdq
+         YR3U2GUcQo8+6r5qg2h5mq7tVh3GGSU9Dq/pMf5xTNL1jJ88GGMP6y9gsD3I8JHpYRt2
+         2qmg==
+X-Forwarded-Encrypted: i=1; AL+hErEcdhYx+otUNX90HNQtGP1eXZFDGPcJ33IiAilg88lm/YFtOOThAqxCJHsNPU25XqBjYBFkXf8gn5w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cRzSyM9gZno9feeLZ8CVpbnj74ZLDT6N+r9v8xfAKdxx5AcOs
+	AmAOjv2XFiAPR/uvyLRGJxYWH+QIES1awlWqoKd0siZ0HiUSxfBN3spUv+mZklvQsk7H4WqJ5tH
+	MdWirg8c4g/0nVKKbl2oEU5/lPwRHG0A=
+X-Gm-Gg: AZFdTZedmLU2uLMHWbEDeMGd8N+XikOuwaQvC0pFnAcUBeX14qqGQ4yF4tmSzMOKq1I
+	yemfWDka/WsDe2T5hVUG/tirY0wmHXbBknHw9t7LvMF6f8HP28KrCE2zVVrsWsNmb3+IHpoJXbK
+	k4KeijZRf95Xxc65a2feuyNFwnT51NfrcNQs4kWdzJIOfg2JneUkYQ/gB49NanF67F0+IbpV9XU
+	+08S/tc2YhutZMl9392HEe6TH/RdEM0OaAIny0PLDeYpzuDTg1Kxqd02finaI516cTJvakQw7aV
+	k2PDJeFq6+nHwVH4z0vZ/DPs9xei5Qne4iQmIBzbehndihGBBt1jQPYuaYchuHkFKKgY3bHZ6Vn
+	pf+JJDyKSavs9Y9Fqu62h/Far2U81b5nZk4yf2lY=
+X-Received: by 2002:a05:6a21:483:b0:3f9:e322:ff2d with SMTP id
+ adf61e73a8af0-41560b2520emr4074778637.21.1796433852093; Fri, 04 Dec 2026
+ 17:24:12 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -134,231 +103,30 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SA0PR11MB4768:EE_
-X-MS-Office365-Filtering-Correlation-Id: 08dfcb9e-c94b-48b2-e7c9-08df526b7a1c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|5023799004|4143699003|6133799003|261009223327099003|261009220027099003|261009223027099003|261009221227099003|261009221727099003|3023799007|22082099003|18002099003|10067099003|56012099006|261022075727099003|261028144727099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: 5KUGxcHUyGe6uAV7yo7JRtQjLOAxTmWKUKh+4lRIFtxAhfgqygYChvee0tgGPpSFguvR2o0CcIorc0vJIrHdmrWry4rEYtBTI46yV35MOlcUwymDkNY3NpZ0gFRDiBH4k39u4LaGML613XzIz2f13DPLkYIEWd8DkrbdoCHm+m7kmzwnKnWHk03ZQR3VKQp/J/FtJJ/wo5KZc5pfGziA4hCprKqS827T0jcK5dHnbpTc3ee5fdXwQGI5ymi15uK91VfNMpfsUjH+cUqGSHWLMDBj+9khQYZ6eRPvibHBlvc2J8jZV88m/H1iMnTukYfKhWK4aq5E9nkHGoszDGXBIf3uVE8QefHOefTKqsHTknfmOnL9b1C6SUNBZNTUx1D22W2jlIiab2eEh1q+Lf6QdFJkHDfzhNIq2k34KiPxkN1qDjqVrJFcSoHwZHykCp97R66Fbdey5Xu2OczpxBsuyG2o/39l7z/yWhzIMwSTXU9IgdRe+Qle7yS4XuvUQC3i24oc/h04TSP/EVGGs4eY5O2lnFRHc7m2xjHRY1P/hkrd5+VdAyLGbt3Hq2lZ2u8GG2ejBPBl3EWFNoY6HrT+P/CRboanc6qOXNg8sYAcivhfrGurZYsBVKGzEaS3Ihg3Ov4eT8j0UjNBjo1tIUBXv/n3G6EP+++LYo1h/605gQQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221227099003)(261009221727099003)(3023799007)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UmZHRnVCRFdCdkVDdFB5Sys4aDlrQ3FDZ1RSZVdIblBjTXRQY1Y0TnJNMTdo?=
- =?utf-8?B?VlRXSW9KbmVZenpNRE0xYitqLzVGQjR3QjlRRnEwdkluUFVQWnpCeWVZUFV2?=
- =?utf-8?B?NGRESzRvSVZjYzluTmlVd2MxUjZWaG9CL0JpTk0zYUQ5Y1ZabXNCenlVUHR5?=
- =?utf-8?B?MFZ2NHR3Tm1odmlPWXlNaGxaaXFTTkdHTnNDNW43Mms1SURxaTR4VEo4MkxW?=
- =?utf-8?B?Q2J4V2hEV2twQnU3MUcrRUxNYTE4RStLNVRlcFAyZE1rNEtjUEZVbllMdVhW?=
- =?utf-8?B?RmFoZkx1c0F1S1V5cGNUQXl1c1A2eEs4c0NLQmovNVdVVUJDaitZQldWWWtH?=
- =?utf-8?B?aDEyVjllWVRPNWNiU0ZwMkFZbzFCd0FkQlBGNlBRdXdRVEJZTWZtUm42czdu?=
- =?utf-8?B?LzFZQkFndUoyaTlJSjNCeGRJbWE3U0NxUmZJcHEvdVdSNWVoWm0yQzRLUmk4?=
- =?utf-8?B?RXRORWIxZ0VaOEVtQzhkQVpnYXRuVy9KYWI1NFN0YWZ2d1FPRDBBZ2RhOFdm?=
- =?utf-8?B?MGVsL2xWYUhzcGdLMytyYmJmWVh3U0txa2R4K29UU2Mydm9Seml2N1RHeUQ5?=
- =?utf-8?B?c1RrTXkwaUlweWxGbU0ycTFhZG5Dc0F3OHBOSlZoYitON2dYUG1GdUFEdlU4?=
- =?utf-8?B?M0JCK3hIMk9qQkt6UEtYSEVjZzdsQkpmZDB1bXFVS1RTbytma0gxYkZscmlD?=
- =?utf-8?B?T3M1VTVQUk9WNUNOS0ZUOXhTR2x4U3JwanZSVjdiSDkxaENLOHlLR01adjgv?=
- =?utf-8?B?ZnFxK0pXbk1lY2FhNS9RWjVkaGp2S3R5dTBwTzJsdkkweXRDczVZM3pTYXln?=
- =?utf-8?B?bWVwRzdyemxzajBXNTJEZXVndFc3WEZ6Yk1WRFJCZ0hCQ3Z0eVZDa0ZZdjBF?=
- =?utf-8?B?eWZDaXJ1azJLVitvSHpCYXVZSHFUZ251M0dkUElYcjZjK0FDQUVtYkE2SG9F?=
- =?utf-8?B?anhiVkNDcHpGd21mU0gvaVl3SzJMTzdkODJJUXgyTktBTnVzZmZETHZUOEJ2?=
- =?utf-8?B?OTBSdmo3Z2NRTDNUTWFud3p1NmlUSUJFTGNYbWlydHN4ZHRBV0tacjFxOCtG?=
- =?utf-8?B?N0dIbFloWXNiYXZGbDluQ0hzTnVpckZqSlNFakx3T2w3VDZKclJEMVR5dVB0?=
- =?utf-8?B?ODZWUm1IRXJYSkxiREk1c2lXb1grVE56ektNM0NhQVp4OEhYS0hsZ3pmREFh?=
- =?utf-8?B?Zitsc0Y1Z2VUR3VnL3BvMHUrTjlRMVlLcFdSZExrNU9IR3dYWmJ2aTJ3Sllx?=
- =?utf-8?B?MkZZNUU5NzR5N1JCeXRFQndvaWlnMG5xS0hkODcwTnFKN1p1L3YrWDByWWh1?=
- =?utf-8?B?bStKOS9rN0lFUnBpNE44Um9uUGgyaHFKS3MxN2htak96ZXB5ZzVhdS9XVk91?=
- =?utf-8?B?c3liSStoclVWMHRmQ0hjRTZjSVJielJ0VlFxWmFmVnByUUpjeEJsUjJ1aGRo?=
- =?utf-8?B?cmRGcFU1RFdsVDllcEJ0OXBuQ2RNR2hBSEdsY3pXU2hKMGZjelBKcGlpdXpM?=
- =?utf-8?B?K2xPdEFJWWV3MXF6dXhCaG96b3E5TVRkTkg0T2NmMUtoYTM3L3FjMThhK2Zi?=
- =?utf-8?B?OWx5dHpGZ0VmM1lqa1p3SW5lcVp2ZStreE01RzM4WFJsTllzVFRwVUdtdU1U?=
- =?utf-8?B?eWxkZVFrbnVqcEpwOUF6SUJFalM4dTZWWDN6SFg3MERReVpuUGhjaWZpYTQy?=
- =?utf-8?B?Z1R2VXA1YXJpU2dna2E5ZVRlU3ovOFRKd3UvVGlaSjFVL1JFRW42aTgyd3Zt?=
- =?utf-8?B?bGtmeEpPM2Y5TGJabUlRbDI4ZENOYnNmdjNjODZLbXpDSHRvRWYxSStYYzN1?=
- =?utf-8?B?NENPcy8xc1JoU1JuUzVJVzI5UkV3amdjOThpNkRmdktzL1grRUJwQVRVSXRE?=
- =?utf-8?B?V2thNXFXWjFuOWNWK240QngzdkJSVmhhZ3dJM1RqTDRJZ1o1Zk44eFhHSSs5?=
- =?utf-8?B?eU1IRVk3TUwwOGprOFIxSGowVlQxc0dBc0tubUE3cjAyS2ViWGJ6SDNGOFNT?=
- =?utf-8?B?cGJ0V1pkZk1TclhIdHZWQURJVGdpRHRkY1dBSGZNYmRaSjdwUlZITkVadW1C?=
- =?utf-8?B?N1k0c2QweXpWWlEyQjhPZ25DWEd6VWtUQ0VpTTFzaEhvVVBQRE1EeEYvWHgw?=
- =?utf-8?B?azlLZ25BQ1ZMRllUdlprNld5anRET1p1aVdodjg2VlpGRFdpV1J6NDN3TjVh?=
- =?utf-8?B?V0dodnJueUxCc0I0eVdCejBlL2Rpa010WlZQRzRjYjlLV3hxRzBSRjN3dThK?=
- =?utf-8?B?ejNxVXAreDVBVGJ3WW5GRlhTdi9MdVRVbG93WHpla3ZZYUhjR243bEREbDVl?=
- =?utf-8?B?R3lIejhxdFZsSWJkL1VjZVBibjg4SXFmWUhFZDBuNE1SeDBDbVkwSGxjckps?=
- =?utf-8?Q?czvcM+hNOGoLwEoc=3D?=
-X-Exchange-RoutingPolicyChecked: JYt9PBMxF1voKoSIxe38ZyibH35Y884gFZZ0x0Mlzpg52dLQBl3wJz9W9XvkxuTDchAbfgW42Cw4I3tT0Gae/i1iQfHP/nvqSI5Cu3lVqViE7+4BeE6WByiLGGY+F90i4JJc3bWWsnhB5cFh3giLcbOu/Usb221gYREYw45bx7LDGhPDT2cyCL5CrybeVPWc5fdmq0M2jQj9Yvl9FMrHI8Ezq2Q8mHRIfhT8iUKpLSk4AHZ1Pa+X3OxbER06eDYDmQ2pQA4RA6bcNrwm547eX8b7kQfDLaCndf1E19cQHyQlhkeamPpPdzPvpE43IJG4aX8OnxUMrqz3svrqaRhbQw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 08dfcb9e-c94b-48b2-e7c9-08df526b7a1c
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 01:02:47.6513
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HxKAQ2fWv4VEFXqc9pnQH1CEBJVkkneGLVPi7WAKKYaHZseWunyQrBUMfN0h+GJaKoa2OL6Ulws4iKAIhDFDhpINTb9D+G4WpmeaydLwhUw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR11MB4768
-X-OriginatorOrg: intel.com
+References: <20261202154404.4016305-1-dave@stgolabs.net> <20261202154404.4016305-4-dave@stgolabs.net>
+ <axNirsa5HHppNbm_@aschofie-mobl2.lan>
+In-Reply-To: <axNirsa5HHppNbm_@aschofie-mobl2.lan>
+From: us l <unsung0317@gmail.com>
+Date: Sat, 5 Dec 2026 10:24:01 +0900
+X-Gm-Features: Aa3M54rBESBpe22dafrgQEz65pZKeRd-Rp6cAs2reAx7dvJA4EEbM7V2JSsUFpo
+Message-ID: <CAKKLb647MQXSEtHdV-gHR1XP+HsNq=vc_zfayFQgqU-_e2_7hQ@mail.gmail.com>
+Subject: Re: [PATCH v2 03/10] cxl/mbox: Track background commands from CEL
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>, dave.jiang@intel.com, jic23@kernel.org, 
+	ming.li@zohomail.com, icheng@nvidia.com, benjamin.cheatham@amd.com, 
+	linux-cxl@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 02, 2026 at 07:43:57AM -0800, Davidlohr Bueso wrote:
-> Remember whether or not a command is background-capable, per the CEL.
-> This will later be used to consult the bitmap to evaluate incoming
-> mbox commands.
-> 
-> Further, "enable" any background commands that didn't fall in the
-> uapi, poison or security categories, such as fw related. This prevents
-> situations where the command is incorrectly listed as unsupported by
-> the driver.
+Hi Alison,
 
-“enable” above could be confusing. I read it as adding commands like
-Transfer FW to cxl_mbox->enabled_cmds. This records the background
-capability advertised in the CEL and changes the debug message from
-"unsupported by driver" to "enabled."
+Alison Schofield wrote:
+> Can we reuse CXL_CMD_BACKGROUND from include/uapi/cxl/features.h?
 
+Reusing CXL_CMD_BACKGROUND sounds good. I just wanted to mention one
+thing in that header in case it gets reused as is:
+CXL_CMD_BGCMD_ABORT_SUPPORTED is BIT(7), while r3.2 Table 8-87 (r4.0
+Table 8-254) has Request Abort Background Operation Supported at bit 8,
+as patch 8 has it.
 
-> 
-> Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
-> ---
->  drivers/cxl/core/mbox.c | 31 +++++++++++++++++++++++++++++++
->  drivers/cxl/cxlmem.h    | 27 +++++++++++++++++++++++++++
->  2 files changed, 58 insertions(+)
-> 
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> index 39485b6bcb97..41d25880173c 100644
-> --- a/drivers/cxl/core/mbox.c
-> +++ b/drivers/cxl/core/mbox.c
-> @@ -235,6 +235,31 @@ static void cxl_set_poison_cmd_enabled(struct cxl_poison_state *poison,
->  	}
->  }
->  
-> +static bool cxl_set_bgcmd_enabled(struct cxl_background_state *bg, u16 opcode)
-> +{
-> +	switch (opcode) {
-> +	case CXL_MBOX_OP_TRANSFER_FW:
-> +		set_bit(CXL_BG_ENABLED_TRANSFER_FW, bg->enabled_cmds);
-> +		break;
-> +	case CXL_MBOX_OP_ACTIVATE_FW:
-> +		set_bit(CXL_BG_ENABLED_ACTIVATE_FW, bg->enabled_cmds);
-> +		break;
-> +	case CXL_MBOX_OP_DO_MAINTENANCE:
-> +		set_bit(CXL_BG_ENABLED_DO_MAINTENANCE, bg->enabled_cmds);
-> +		break;
-> +	case CXL_MBOX_OP_SCAN_MEDIA:
-> +		set_bit(CXL_BG_ENABLED_SCAN_MEDIA, bg->enabled_cmds);
-> +		break;
-> +	case CXL_MBOX_OP_SANITIZE:
-> +		set_bit(CXL_BG_ENABLED_SANITIZE, bg->enabled_cmds);
-> +		break;
-> +	default:
-> +		return false;
-> +	}
-
-Maybe don't limit this to a fixed list of opcodes?
-The CEL already tells which opcodes can run in the bg. If a vendor
-opcode is advertised a bg-capable ann submitted thru RAW, it won't
-be covered by the checks added in patches 5 & 8.
-
-How about recording the capability for each opcode the CEL marks?
-That avoids maintaining the same list here and in
-cxl_is_background_cmd().
-
-> +
-> +	return true;
-> +}
-> +
->  static struct cxl_mem_command *cxl_mem_find_command(u16 opcode)
->  {
->  	struct cxl_mem_command *c;
-> @@ -794,6 +819,7 @@ static void cxl_walk_cel(struct cxl_memdev_state *mds, size_t size, u8 *cel)
->  
->  	for (i = 0; i < cel_entries; i++) {
->  		u16 opcode = le16_to_cpu(cel_entry[i].opcode);
-> +		u16 effect = le16_to_cpu(cel_entry[i].effect);
->  		struct cxl_mem_command *cmd = cxl_mem_find_command(opcode);
->  		int enabled = 0;
->  
-> @@ -820,6 +846,11 @@ static void cxl_walk_cel(struct cxl_memdev_state *mds, size_t size, u8 *cel)
->  			enabled++;
->  		}
->  
-> +		/* may already have been detected as enabled above */
-> +		if (effect & CXL_CEL_BACKGROUND_OPERATION)
-> +			if (cxl_set_bgcmd_enabled(&mds->bg, opcode))
-> +				enabled++;
-> +
-
-If this helpers stays, these 2 tests could be one condition.
-
-
->  		dev_dbg(dev, "Opcode 0x%04x %s\n", opcode,
->  			enabled ? "enabled" : "unsupported by driver");
->  	}
-> diff --git a/drivers/cxl/cxlmem.h b/drivers/cxl/cxlmem.h
-> index 35268d1c387c..8b0df394d231 100644
-> --- a/drivers/cxl/cxlmem.h
-> +++ b/drivers/cxl/cxlmem.h
-> @@ -293,6 +293,16 @@ enum security_cmd_enabled_bits {
->  	CXL_SEC_ENABLED_MAX
->  };
->  
-> +/* Background-capable commands the device advertises in the CEL */
-> +enum background_cmd_enabled_bits {
-> +	CXL_BG_ENABLED_TRANSFER_FW,
-> +	CXL_BG_ENABLED_ACTIVATE_FW,
-> +	CXL_BG_ENABLED_DO_MAINTENANCE,
-> +	CXL_BG_ENABLED_SCAN_MEDIA,
-> +	CXL_BG_ENABLED_SANITIZE,
-> +	CXL_BG_ENABLED_MAX
-> +};
-> +
->  /**
->   * struct cxl_poison_state - Driver poison state info
->   *
-> @@ -410,6 +420,15 @@ struct cxl_security_state {
->  	struct kernfs_node *sanitize_node;
->  };
->  
-> +/**
-> + * struct cxl_background_state - Driver background operation state info
-> + *
-> + * @enabled_cmds: All background commands enabled in the CEL
-> + */
-> +struct cxl_background_state {
-> +	DECLARE_BITMAP(enabled_cmds, CXL_BG_ENABLED_MAX);
-> +};
-> +
->  #define CXL_MAX_DC_PARTITIONS 8
->  
->  static inline resource_size_t cxl_part_size(struct cxl_dev_state *cxlds,
-> @@ -448,6 +467,7 @@ static inline struct cxl_dev_state *mbox_to_cxlds(struct cxl_mailbox *cxl_mbox)
->   * @poison: poison driver state info
->   * @security: security driver state info
->   * @fw: firmware upload / activation state
-> + * @bg: background operation state
->   *
->   * See CXL 3.0 8.2.9.8.2 Capacity Configuration and Label Storage for
->   * details on capacity parameters.
-> @@ -468,6 +488,7 @@ struct cxl_memdev_state {
->  	struct cxl_poison_state poison;
->  	struct cxl_security_state security;
->  	struct cxl_fw_state fw;
-> +	struct cxl_background_state bg;
->  };
->  
->  static inline struct cxl_memdev_state *
-> @@ -547,6 +568,12 @@ struct cxl_mbox_get_supported_logs {
->  	} __packed entry[];
->  }  __packed;
->  
-> +/*
-> + * Command Effects Log (CEL)
-> + * CXL 4.0 Section 8.2.10.5.2.1; Table 8-254
-> + */
-> +#define CXL_CEL_BACKGROUND_OPERATION BIT(6)
-> +
-
-Can we reuse CXL_CMD_BACKGROUND from include/uapi/cxl/features.h?
-
->  struct cxl_cel_entry {
->  	__le16 opcode;
->  	__le16 effect;
-> -- 
-> 2.39.5
-> 
-> 
+Thanks,
+Unsung
