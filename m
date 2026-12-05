@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489332;
-	b=aQnFiGVBkJ3O/gv693DKF0syfBvkU96XsmnVU/o73eJppujK7kZ03c5JeQ118qFCHdRu
-	 2CnXxBIkJnf0Was/YXodcy1ITaEVoV/OmPCcD2HrAhNUqqw2M2SlFWSihlRAahzEHPd7f
-	 mJTixaVk7/yKhk5Ic72G+lh3zOgIPaRsxRrVy0MJZfZnqKoH9+3LCV3wjW0sV9uk853E2
-	 2am5HK6h+Ds09eQ8BgeCBun5jVeI2DqEz51GomY8/yrH8hSjuYTMoFl2q1JuT4vJVYmbf
-	 4MCqW3XuHEqtpcZIyKLi64e0rVIpwAlkwGShu4eptzv9x+Ei8li8af1TF1B0l47Co+w==
+	t=1796491521;
+	b=r9jqpknsuoj0WZXe1cV7kREg/kydGqsW4PB0wAiDZUyO7pIw6Qkr4HpvbfVNJXT1qVRD
+	 bW9ZJFY1M1jTaMIqVHXrYaclUEhBErEF9WHJq9ZQKXDDU1k7c3x5HALYBoy6tJ4zYVf7O
+	 lg+Jl3QdFhCHVgVtMgqWRca9u6O/2Vpp4+1GPb3Crq3vuZ+PRieRg/7MK7julEjv9BZ0/
+	 MBbBFR1AFeRmUlKdKPFHcSkhGNxI4JXA/+/z5oCWdM5NUU515iMFdy7n+oaauIKoFGF2q
+	 Q5DScybdUl44Ahk16YXB+yFThOYEvnJfOUpwvF7PcE+7QRLDgxM5OiYfNNr0kodnNcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491521;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=H1Aa44pAlYV4vC/o2D4qczfakz5oWdw2PZm0pkKte2Y=;
-	b=U7Gjy1/ykWt/YYDTGPcBOmKzDVW9vOOv0EJKll2aWRSDYSxXHmdZZbtGPnhf4FcArTBf
-	 a5em6pcRtyT1B1KC7Xsin3Z9GUmI91Y4pfxW1UG0KfGLAs+H2W82DWBIJJa2/NEipVUiQ
-	 scnaamzf4O8tBO5LWTY6ABJCrNtHdfGQaDrU6RCBVVN+UavZ1VwsY/eW92bpfX+46qt1k
-	 n5Udf0iVYwNcTa6nyIhyLm4vwwFRvgzy715OrWd/t8IsbLlpb8PTKB3IKE7H7S1y0zeEN
-	 sjVheyNI2Rn+JtiBqSa3BvO7tPh7F39dfZB5e1cW21UntauQifOnvyMjFgUVjj3NedA==
+	bh=tfe/thwl1lSqvfgixbYh4BNWL5dK+NOXCyTCDSrRmCY=;
+	b=yuSI1ifIbmpNjBxT7X8NksCzb0hy6OgCBEAlPDCHjkOZvI0E4aYY/MKKwwrT84/lZ3TC
+	 VtJzNWTvgi8qsSkR6/EO72XNEmWicwBRL/gbGZyw6fD/bEDAkb/hzp8W90QzeLcWbdB+s
+	 tNzXIwuqPZTrm9mWBHOSEXCGblHN7injpOzjXsQvLVFrXgBSP0rvTGcBjqf5+85InP1yJ
+	 ueA8SbsFii+n/7lUBLhBImUAkJt4eM1uLy+WXRGcOhdcq86kjVXSzRmFRbsQLPL15DI/n
+	 TKflQmzuY1UtQ07vB/bquglUaIHJV9EtXfK9d0bVcDJvzKwgTknjgtV2J4/n+CO+IHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfzxTUqM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdBKuTcR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51439606A31F;
-	Sat,  5 Dec 2026 16:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F80606A333;
+	Sat,  5 Dec 2026 17:25:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfzxTUqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A8E1F0092B;
-	Sat,  5 Dec 2026 16:48:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdBKuTcR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E6F71F0092B;
+	Sat,  5 Dec 2026 17:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796489331;
-	bh=H1Aa44pAlYV4vC/o2D4qczfakz5oWdw2PZm0pkKte2Y=;
+	s=k20260515; t=1796491521;
+	bh=tfe/thwl1lSqvfgixbYh4BNWL5dK+NOXCyTCDSrRmCY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hfzxTUqMxN4I4yDruZ0gVh81HPlGeBtrdtlrmpRIDmdvfc3PkDc/6myq3/3hh96/l
-	 0cIw9agsVkVNWGCG5l8cjqNdW5TLTOSkHINXeA9umfAgFWNUBUowtfK/PtsIE7bWOP
-	 UtMud1Z4vIE4rnTFplnffuxXR/fiT72IYpC6qm4Snbgo9LFSh0YpBRe/o5lbMHHOiD
-	 ERBXFFZnta2CADDPoRsNvBD2eL+fw6iAiqsEYAC6v0dO6vBZWAOc7zBV120fktPU7t
-	 CwHQSJKeymtzOqZPGMNX476iwXFppXX1QrRMFOWm8gl9U3Jxd+qGMKfdGsOKxLGUfL
-	 ehRU31z5U3c0w==
-Message-ID: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
-Date: Sat, 5 Dec 2026 17:48:25 +0100
+	b=AdBKuTcRze+kgoFFl3Qbk6LmUhv3ov1VwXikw/+DxkXIVsgPQbgPqDpxYHrBlAOMJ
+	 imMtGPif/jgNIUiMIFah1fP7FbztG91Stw/9f6C8szp8pRD3cYSHfKF+xSo9KVRlRH
+	 /pR5VdCMjHlrqaGV+jQjQdfLan/61Mebx28gVW9d6JM3rHHQHkhs2e+dwvtLFRpUmF
+	 VJGYejhrhLjE8j7K42uSHwZuRy3kwhWZtVXtoBN0hCzrKJ4GBzEj9fYRrkWPMAZNQP
+	 O7CJXNjnwhdyXPQIl2OcLHc4cyry/gEDPdJOf8yE6XcUwNGqBi37oIltcCyraB1GRQ
+	 GFUPO7uHYqgJw==
+Message-ID: <713addb2-d53c-4528-bcdb-b1f46e78d6a1@kernel.org>
+Date: Sat, 5 Dec 2026 18:24:49 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a
- KSM folio
+Subject: Re: [PATCH v2 28/31] mm/ksm: use a migration counter to detect KSM
+ folio migration
 To: sashiko-reviews@lists.linux.dev, Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
@@ -100,8 +100,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
- <sashiko-outbox-251540@kernel.org>
+ <20261204-fixes_core_3-v2-28-9aad65727632@kernel.org>
+ <sashiko-outbox-251541@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,120 +148,118 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-251540@kernel.org>
+In-Reply-To: <sashiko-outbox-251541@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/5/26 13:59, sashiko-bot@kernel.org wrote:
+On 12/5/26 14:00, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/ksm: cmp_and_merge_page() splits shared large folios after
->   -EBUSY
+> - [Medium] mm/ksm: torn 64-bit kpfn_seq in ksm_get_folio() breaks 32-bit
+>   SMP safety
 > --
 > 
-> commit 999d85f121ae9110b9d07446c1254f5c0a633c39
+> commit 121b2ee344a6ed62766dc4e36462c4e689247791
 > Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/ksm: don't convert a shared anon folio into a KSM folio
+> mm/ksm: use a migration counter to detect KSM folio migration
 > 
-> This commit refuses to convert an anonymous folio into a KSM folio when it
-> may be shared with another mm or still has unfreeable swap entries, returning
-> -EBUSY before locking or splitting. When merging two non-KSM pages in
-> cmp_and_merge_page(), it retries in the reverse direction if the first
-> attempt returns ERR_PTR(-EBUSY).
+> This commit converts stable_node->kpfn into a u64 kpfn_seq field that
+> packs a migration counter into the upper bits so ksm_get_folio() can
+> detect a KSM folio that migrated away and back to the same PFN.
 > 
 >> diff --git a/mm/ksm.c b/mm/ksm.c
->> index 509bd78156583..fe7b3b60540db 100644
+>> index fe7b3b60540db..33c270aae3285 100644
 >> --- a/mm/ksm.c
 >> +++ b/mm/ksm.c
 > 
 > [ ... ]
 > 
->> @@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->>  		struct folio *tree_folio;
->>  		bool split;
+>> @@ -969,13 +1009,13 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+>>  {
+>>  	struct folio *folio;
+>>  	void *expected_mapping;
+>> -	unsigned long kpfn;
+>> +	u64 kpfn_seq;
 >>  
->> +		/*
->> +		 * Try merging in both directions: if one folio is shared but
->> +		 * the other isn't, one direction will work. Merging will fail
->> +		 * if both folios are shared.
->> +		 */
->>  		kfolio = try_to_merge_two_pages(rmap_item, page,
->>  						tree_rmap_item, tree_page);
->> +		if (kfolio == ERR_PTR(-EBUSY))
->> +			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
->> +							rmap_item, page);
->> +		if (IS_ERR(kfolio))
->> +			kfolio = NULL;
->> +
->>  		/* We might have split the folio. */
->>  		folio = page_folio(page);
->>  		tree_folio = page_folio(tree_page);
->> @@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->>  		 * split_huge_page should succeed.
->>  		 */
->>  		split = folio == tree_folio;
->> -		folio_put(tree_folio);
->>  		if (kfolio) {
->>  			/*
->>  			 * The pages were successfully merged: insert new
->> @@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->>  				break_cow(tree_rmap_item);
->>  				break_cow(rmap_item);
->>  			}
->> -		} else if (split) {
->> +		}
->> +		folio_put(tree_folio);
->> +		if (!kfolio && split) {
->>  			/*
->>  			 * We are here if we tried to merge two pages and
->>  			 * failed because they both belonged to the same
+>>  	expected_mapping = (void *)((unsigned long)stable_node |
+>>  					FOLIO_MAPPING_KSM);
+>>  again:
+>> -	kpfn = READ_ONCE(stable_node->kpfn); /* Address dependency. */
+>> -	folio = pfn_folio(kpfn);
+>> +	kpfn_seq = READ_ONCE(stable_node->kpfn_seq); /* Address dependency. */
+>> +	folio = pfn_folio(ksm_kpfn_pfn(kpfn_seq));
+>>  	if (READ_ONCE(folio->mapping) != expected_mapping)
+>>  		goto stale;
+>>  
+>> @@ -1031,10 +1071,12 @@ static struct folio *ksm_get_folio(struct ksm_stable_node *stable_node,
+>>  	 * We come here from above when folio->mapping or the swapcache flag
+>>  	 * suggests that the node is stale; but it might be under migration.
+>>  	 * We need smp_rmb(), matching the smp_wmb() in folio_migrate_ksm(),
+>> -	 * before checking whether node->kpfn has been changed.
+>> +	 * before checking whether node->kpfn_seq has been changed. Due to the
+>> +	 * migration counter, a ksm page that migrated back to the same pfn
+>> +	 * changes node->kpfn_seq as well.
+>>  	 */
+>>  	smp_rmb();
+>> -	if (READ_ONCE(stable_node->kpfn) != kpfn)
+>> +	if (READ_ONCE(stable_node->kpfn_seq) != kpfn_seq)
+>>  		goto again;
+>>  	remove_node_from_stable_tree(stable_node);
+>>  	return NULL;
 > 
 > [Severity: Medium]
-> Does flattening ERR_PTR(-EBUSY) to NULL cause cmp_and_merge_page() to split a
-> shared large folio anyway?
+> Can torn 64-bit accesses to stable_node->kpfn_seq on 32-bit SMP still
+> cause ksm_get_folio() to free a live stable_node?
 > 
-> When page and tree_page are two identical subpages of the same fork-shared
-> large folio, try_to_merge_one_page() returns -EBUSY early to avoid locking or
-> splitting it.  Overwriting ERR_PTR(-EBUSY) with NULL leaves split set to true
-> (folio == tree_folio), so if (!kfolio && split) still calls split_huge_page().
+> CONFIG_KSM only depends on MMU, so it can be enabled on 32-bit SMP
+> kernels where 64-bit READ_ONCE() and WRITE_ONCE() split into two 32-bit
+> accesses (lo for the PFN, hi for the migration counter).  With a
+> low-word-first access order, two migrations back to the same PFN can
+> produce the same torn value on both reads:
 > 
-> That breaks up the shared THP across all processes mapping it for no
-> deduplication gain, since the resulting order-0 folios remain shared and
-> still return -EBUSY on later scans.
+> CPU0 (ksm_get_folio)              CPU1 (folio_migrate_ksm)
+>                                   /* kpfn_seq = (hi=0, lo=A) */
+> READ_ONCE(kpfn_seq): lo = A
+>                                   migrate A -> B:
+>                                     WRITE_ONCE: lo = B, hi = 1
+>                                     smp_wmb()
+>                                     folio_set_stable_node(A, NULL)
+> READ_ONCE(kpfn_seq): hi = 1
+>   /* torn kpfn_seq = (1, A) */
+> folio->mapping != expected
+> goto stale; smp_rmb()
+>                                   migrate B -> A:
+>                                     folio(A)->mapping = expected
+>                                     WRITE_ONCE: lo = A  /* (1, A) */
+> READ_ONCE(kpfn_seq) -> (1, A)
+>   /* matches torn kpfn_seq */
+> remove_node_from_stable_tree()
+>   free_stable_node()
+>                                     WRITE_ONCE: hi = 2  <-- write-after-free
 > 
-> Retrying try_to_merge_two_pages() in the reverse direction is also redundant
-> when page and tree_page belong to the same folio.
+> This leaves the live mapped folio at A pointing to the freed stable_node,
+> causing a write-after-free when CPU1 finishes the store and a
+> use-after-free in callers such as rmap_walk_ksm().
 > 
-> Setting split = !IS_ERR(kfolio) && folio == tree_folio before clearing the
-> error pointer, and skipping the reverse retry when
-> page_folio(page) == page_folio(tree_page), would avoid both.
+> On weakly-ordered 32-bit SMP, ksm_kpfn_pfn() also discards the upper
+> 32-bit word when computing the folio address, so the address dependency
+> orders only lo before READ_ONCE(folio->mapping); a delayed load of hi
+> can observe hi = 2 from the second migration and match the stale re-read.
+> 
+> Using atomic64_t (atomic64_read() / atomic64_set()) for kpfn_seq, or
+> restricting CONFIG_KSM to depend on 64BIT, would avoid torn 64-bit
+> accesses on 32-bit with no overhead on 64-bit.
 
-We could throw in a
+Oh man, I really really really don't care about 32bit ksm behaving correctly on
+some corner case that never really triggers.
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index 33c270aae3285..330b06175d509 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -2478,7 +2478,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-                        }
-                }
-                folio_put(tree_folio);
--               if (!kfolio && split) {
-+               if (!kfolio && split && !folio_maybe_mapped_shared(folio)) {
-                        /*
-                         * We are here if we tried to merge two pages and
-                         * failed because they both belonged to the same
+I'll simply soften the relevant paragraph to:
 
-
-But it raises the question how to handle folios that are "maybe shared" but have some
-unshared pages that we could merge after a split.
-
-We could also drop the early folio_maybe_mapped_shared() before the split this patch adds.
-
-But ... I don't think we care about COW-shared folios all that much.
-
-So I'll just fold the above check in when applying.
+Note that on 32-bit, the pfn will always reside in the lower 32 bits, so even if
+we read a value torn by a concurrent update (2x32-bit accesses), the pfn will be
+valid. In theory, a torn value could still look unchanged after two migrations,
+but that is even harder to hit, and we don't care about 32-bit.
 
 -- 
 Cheers,
