@@ -1,132 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443380;
-	b=vfu6ADYV25/K1cogyi0pvniV0gSD1V8m02RQJplExOOE3VPDnvRCrB7JPhn0QS/S2pJ/
-	 OcOmsgu0+n9/lPgxNrOzdxkqyjW0QZBqY7dVD5AAUsMjsQOwhZQUtt3bQEMOUnj8bDoi/
-	 w0unUhMmQ/aaGBWxxPIShjn3uvX7BXhmER8lj1EFQELwDyrwXR5mWWife/epOfs22hsPS
-	 oiwZisVX5Kj5jXQanepql9LUeNrK9ZbOjSYgeF0yPEymcM+PlKVyUd6LyDENnRA1fsiXr
-	 T0B18dMpyhcQcNnw4P7j6ZN+hW/0p4HpDK69h/XAM8IaN9vhvWhA8udvJkiFOO5iWAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443380;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=;
-	b=VJw7D6loPa78L9YDJ99Re+60YlobFbRto15Ws1hb9QzvtvPZau3ggfpJyDX+CDGHyrhK
-	 TWThTPFWXY920x/dOCHt2ZHWAJYFc+oqPFi0dIBop4m9RyUXbhx7Z0SD+D93xxAF34OAd
-	 /a3lH8FvCGlBhuVf+wN5+a4rT0GCjV1tLH2n4jVjd7Oe4cwXK7GZoBOhSbchCIufA0UH/
-	 4ENlG2x5NshQ+RH70dDSlLkfWL3V1ZStcfp0bbARieODMKvr2Dg+8iVBLQ8HT+5NyT/mD
-	 p5+XoOntBNgJdj4NQOEuoTymK5uKAT07LYZrSmOFhvVePROdumLfo7sfXyXo+uYEgsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=JBsIGQYB;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796444109;
+	b=GJGB/Ks+63Ysoj5fuELMjsuC5eiQFVJx5V9h6Z6UfyDS6fH9hAFWMEHx+PCQoonppblq
+	 z6EzYaeR1/ouG9YKg53SSCDgg9HA2Tt2d5HgWzl2u72oq9vEN1WIZeFbB9i8rN1QeqbVh
+	 OP/OalL7wOy3lZTct1ZoyyuH25+JZtRyG1JCNbehF/RxGfu1lF+RAnKjwmxoXo7keD397
+	 AxEoqqzPyPkDTu/D44tnHHV8Tk95GZXBl5pvtqzX0UwBhdfGi8mEn8RJ7IxdEck5KjKIA
+	 djTR7neKVkSdXFdQyzD2bMhD0s67vJVZarz+QrAW8bDJLtdEl9x0JIHeocM3OmReNIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444109;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O3agby/RoX81cengW8DDVG02XwieA8vdaj0Z5CLEO/g=;
+	b=dhYWIu97wLDYjq7rNNGX9hSUMSprJWvLNhkvzzpbRYgvM0f6ggG4twW3A2R0cdjsBqyy
+	 KlY8zS1F6PHLbW/8EX5rnBXqdNcWdLSsB8RYZc8bcFz/sXOY1LWct3OlAzFdva8Ow8Jig
+	 3/P4h4o+3aGpbEuJbI7ubTH8PezdXskWFZnFglsN+nQNgKj9L5iTwpq7mJuxcvoXGyzml
+	 re8ckxf20fbRZuO6qJ+2CwNDYide8rX5A8o3siNag0VJIgBclx5jvCfq4bGcBo/1yGCT0
+	 ridWT6P7la4a6wd/r27CYN10hSIKR+QWhFC8UEG06DyebaIhHSXIn2DVBM6kmfHNWOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Hs4g4QT0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.26
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010026.outbound.protection.outlook.com [52.101.61.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FFC606A6A3;
-	Sat,  5 Dec 2026 04:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FFC606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FFD606A337;
+	Sat,  5 Dec 2026 04:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FFD606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=JBsIGQYB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=; b=JBsIGQ
-	YBdQWeKysy5SDL09At2FE+Ei3nlPGjkqYYj4ZHmp1dMYeQh2qATOyzXUzqCr0ubjSPUHjHhL67A9d
-	kIz1rtTtOByk1Sa/niyY84B9S1rRI3X2OZQSzMAwB4GWMtebogYKj1Cw9dJW1xsYjhuWKayiMg4nF
-	ZKzpMHRhq+MJp3zuRsGJnDnGqyvJO8tmsRdoeMWPvB/SQ8fEATbW9UdzoCPGlEU2j+5vzx9Vd8iGC
-	TQd8wOlGUAJ4UN13WJfGgo3gwO25pIQoL7hxQKHJ6HLgsqqkVHllqNRH4WAPOvEvcDVIjOLq8I4CS
-	iKrJWaHf7ccz0055ZDEx53leJJ0w==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZgxC-00000002faD-1mOK;
-	Sat, 05 Dec 2026 04:00:54 +0000
-Message-ID: <07bc3e1d6f96fe119ca943fcf497af8e051190f4.camel@surriel.com>
-Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into
- a KSM folio
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
-Date: Fri, 04 Dec 2026 23:00:54 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Hs4g4QT0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y3K+bWL5VxWooxVI+S7ggxwDKZ9F8YO+2UC1GgOB0nhfvZ3zY+Aabr50xI/IRq1Y+qj0ZNuFVB5Xk1M/DGH5O9BgIXtJ8If0PfBn94IJLV6QE2NynWMqB6dgnDhJR6qlw72L0HkhOcixvwB8gfNDS303E7fNmwfAQaCacYrP7Uws6G8hewOKyfnpUkjilsw1HT/shy0yLvd1Uo9Om2PDraU6wc0J0AmN2rIE3Us6+/UYImiFFqvoMfuvfDYQ9Lpa8iBebZKZCZ/68PXp1ObxlgScM+ZLxjdZ0mubR9Tmz5TOR065Dmnd1TBr77+LGPYA1/ObEm4mHLAr8RA7hTw1LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O3agby/RoX81cengW8DDVG02XwieA8vdaj0Z5CLEO/g=;
+ b=E4xgwpr8Ybmr4vg02wsTv9LOD5S5rhvGbjS1DGDGXXSoIWe36Vuz9dE42t9miR3yzKyAi647F/bml9kewUhbgt+C95iAQee5SXFVJhYwmyU6h34qWMZxMrCYR7RQOGYE2GTu1tpjnW9zpoD40JqsRkTZ8PYJy2IhW2duMsjQM9qoJU1bq6/99CXEdfvc7GunrEuqpsuf0PVaExtPc+Dgs2wLDn3me1mR7AXpDjQZm4fdMYyteRElYkvj8ARCq0zyelfLnNuTSo4+ojx7K4AIR/RHhigj/7/tgFhjYurfRJk+uUNtXBPZdNIghXTSYoqmJ+ibQP6wsrUMrm2W2Zemjw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O3agby/RoX81cengW8DDVG02XwieA8vdaj0Z5CLEO/g=;
+ b=Hs4g4QT06512NmlXaT02UPzLFG5qFqryVdIC671J7QsMLYtnN+N04RxYlqKMJaFqVzSRaABIyv1Ze68tlW+OK8Z4d1bsF1ZVyO7hq5bGOge5PeBW5gPoJrZ8J9/7Oo4cgAJpYOyUxQnZ0s1FML3oEz8ClmcMn8bCZ1MyH4MSuPhsE0Rn1PleXlN9opI4J0cgTfqHyky6UUZQp8Y6LJ4ediCIU7923xhU3dwdLDmGQwPSsEZjXRs3RpLu//dsKvIqIT8EudtCycXQdAjdPLPGntyM61VE4A3MTDol1wtpYyQTDOEVHuCjxu9ujCTtRJG9znzLYJQe9QGHAggxqVzV0A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DSVPR12MB827618.namprd12.prod.outlook.com (2603:10b6:8:3e5::24)
+ by CY8PR12MB7489.namprd12.prod.outlook.com (2603:10b6:930:90::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 04:15:04 +0000
+Received: from DSVPR12MB827618.namprd12.prod.outlook.com
+ ([fe80::c673:6b00:5b48:b56f]) by DSVPR12MB827618.namprd12.prod.outlook.com
+ ([fe80::c673:6b00:5b48:b56f%5]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 04:15:04 +0000
+From: Srirangan Madhavan <smadhavan@nvidia.com>
+To: Alison Schofield <alison.schofield@intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Ira Weiny <iweiny@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	linux-cxl@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Li Ming <ming.li@zohomail.com>,
+	Joshua Machauer <machaujo@amazon.de>,
+	Alex Williamson <alex.williamson@redhat.com>,
+	vsethi@nvidia.com,
+	alwilliamson@nvidia.com,
+	Sai Yashwanth Reddy Kancherla <skancherla@nvidia.com>,
+	Vishal Aslot <vaslot@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>,
+	Jiandi An <jan@nvidia.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	linux-tegra@vger.kernel.org,
+	Alejandro Lucero Palau <alejandro.lucero-palau@amd.com>,
+	Srirangan Madhavan <smadhavan@nvidia.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v18 01/19] cxl: Clarify decoder interleave limit
+Date: Sat,  5 Dec 2026 04:14:35 +0000
+Message-ID: <20261205041453.3946529-2-smadhavan@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205041453.3946529-1-smadhavan@nvidia.com>
+References: <20261205041453.3946529-1-smadhavan@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR05CA0135.namprd05.prod.outlook.com
+ (2603:10b6:a03:33d::20) To LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -136,55 +117,92 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSVPR12MB827618:EE_|CY8PR12MB7489:EE_
+X-MS-Office365-Filtering-Correlation-Id: d68854e0-4f9f-4455-06e2-08df5286569c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|22082099003|18002099003|921020|56012099006|11063799006|261009223027099003|10067099003|261102123227099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	7QdqYEaKksPRK/3ismFS6HSls4jO1Rdn//QWTbejDb3KL+WeEGq7m2sUV2Hk431txM/iEcqEaKPIZ7jpHxORdykQugGcWhOvhvQBDpBoVbU3lFjcC9hWYnVMk7ix6U2cc3yGZ2quiNxhULBdnmzcsb7+slbzGatp8fbGk9aRgoljxA7l9fbvedpX/5ELFpCXD9Kj/gXONyUk2O77oizGJcAyh7rbqC7crBnLeuGZ2WnvhczByv/vNehc39nMcra5ZWjVDcprGV1nL1CUYsH5/u6tWAYkzohUYutlrnKMQKpAbo3Z9VnCcTp1JAYKA5zJnwwESYuhy2RqEBO1YBxM6zavs/6hlp4iy4N/w7mRjZywY+hsyPngPAMmzjUvp6Wg5R3gJWw9KvKPWddi50U71MabGwG3m1IOjSDYtzyPPZaQPCGYzNoSQueIIKFNk3hPFItLDxoqDr/IJuqRZGMg3VZ8Q7yOPo+Qgcs6DbAOSbdCQpY7dxTHM0xSt5m5AD4zvp/Jzig2TdJkPe97YCaEnfg1qVwXwU+236Agzx7U02QYM4CbRzGxOdO0OnpTuxuorDABdDTxsvD4WMRCor2C1vxcJA5Kg4Ttn5LSKgZSQiU+CC4UcRE8/ui8MDSimC6+4urIYZ6Gg0E20zaIgGruv1LZcYLFUifRq1XPlvVGB13ok+ZJCMe6QKuvfAHinPjTe4KUDw+bY+tCHCk1uVQn9Q==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB827618.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(22082099003)(18002099003)(921020)(56012099006)(11063799006)(261009223027099003)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?2P8BB1YA/+QBAG1atyYlieJjtYdxrJirYaXN7MsYYJ4i20goQ8mEMMKOhE5b?=
+ =?us-ascii?Q?ZbND001FYHrjUnji4k99l4aswP28V6WdiQqNdujdr/GPsVt/Ukr72OgqGjqm?=
+ =?us-ascii?Q?0zcPEtsf5PxklaFXiawOYwgIrVUGJsp3ddfZATfsCTWcD/kgawHQ8R24ObIT?=
+ =?us-ascii?Q?de4rFo5fCl1WjoLzK+fNMcG5316ysngj6Tf4TVLsSe+Cy62Zt3Gkr6lvhwyY?=
+ =?us-ascii?Q?Sfoa8TaBeNT5d+UXX69JLIeGwgPacrmj8+UiuxK6wM4kskIBY+dZD4pM85kt?=
+ =?us-ascii?Q?mfEWQ6N7Yc1/UB130ZTl7Otzsl1CLcsE2IqJCil7Z7fTTYpJyqGEZwzC7VIX?=
+ =?us-ascii?Q?2IL7vPaTnhojD9IoOZDQoBqqbBR8V4pvIX4Qo0/p7KGVkx2d7x2ASOTdTwLB?=
+ =?us-ascii?Q?5SHieZiP1srCq2I8TpaBbK72LhLW7Q+mt/wgQ3CiZ9jLma8j6j1xkTknmrT7?=
+ =?us-ascii?Q?AjXcKOJ4+0EYZJTZ2gLGChBvKq8W9n6UZaInnrtxjzSMfy91953eAb9sx9Wj?=
+ =?us-ascii?Q?+aSKoyQ2+yO4XlfOE9CSlcC9I1iaU66gJLxWOhC0bhNba09WvDQkWpCDjA9+?=
+ =?us-ascii?Q?5V7TUTr/3y5yfhtuw4nxG8TzKEz63MV+usR6MmZL1N2LatxlYs9elEiwyyhm?=
+ =?us-ascii?Q?GRhyp3vT44npbIjI3ZwC2T+v6uV7iXxibyYJN+CAzqgZ8nIFAu8ro/zm8szm?=
+ =?us-ascii?Q?KYGQKBjR0i9TQWDFEqHNDxP0ijWyVzODspHshBfH1zRjQoeA4PzNcP7Ywsv6?=
+ =?us-ascii?Q?tP1NwFbpGHUFYO4xML++UtfYxVpi/cZb3aTp/hOYD0AqovakLylAZeaHaXtz?=
+ =?us-ascii?Q?7dNdnsZrqdA/AV4O16wmeHuVgqlkG3zUaPCibhG0i7kXWkS1M2IxVwd9yLjj?=
+ =?us-ascii?Q?N7KP716915CNIwP8PvJMRV7l7LC7mT1L30Pli+kxTjdz53lgzeoHQixr7x9c?=
+ =?us-ascii?Q?Hi3DpJJnemaH/hK7rCZlEtqPuHcafqVyn3BUcv5z77sb72yyoIyo6CWBE2ki?=
+ =?us-ascii?Q?dqo5y0WlrUV9GXUrlfSNwfEn0DnLCjxoXkYTmIYIemV4ofPGpOXu/fCMIGdY?=
+ =?us-ascii?Q?4eFlZeA+m6itDUNQfY/SrBPAmh76X62nkqSf3NPEQJVK4xxzQAd3JzRUiDGd?=
+ =?us-ascii?Q?isz9y9/pd1OAcmNI61/SalKA/XCXl7ejExRdO3CeEMOk+1J+4e+HhspIlD2l?=
+ =?us-ascii?Q?aqtHnoYIEEEBIyahLCFkrsUDXhJhARKMP0U14oSqR1blZ1q+Nvm5pgBoPKm5?=
+ =?us-ascii?Q?fs/OVHJzWC8LakDJAGPEqqCkNIc9+gI+ueXYH4i7jSZsKaTRXRn4luxbtvFx?=
+ =?us-ascii?Q?sPb2Z3io2rlCb93/JupRQwONYjmTsuwK0a+e0mihvFsITSPs1s4yLRwxVd66?=
+ =?us-ascii?Q?9wXLhLn1uNDoU5tV8DBfbzzATPXiFCko1rBlsNi7wdInAxQOldl75furQBsk?=
+ =?us-ascii?Q?MpDKxLm12NbjMpXL+iHghrBM3a3jBw6hpjF++AAP5RU5Zj4wvVP139DNFFqe?=
+ =?us-ascii?Q?TWWo/tAoA1ebcMjrIrmRZPCPvtvjWOpPIq/clYdrrIaicaMQul9bvClWvST+?=
+ =?us-ascii?Q?nbo0kgH8eFpUfBeEEkgxj3s5FAmamWegG4S9W27raglKx6FB/Am6QjHQbpVJ?=
+ =?us-ascii?Q?G9xegHlEcVsNsQ6qC6KNQdMO60EAYV20YKuy+6vbObWSCzbD73UJk+LMULGr?=
+ =?us-ascii?Q?fcCe7giuGROvhKNVwia9tpjyt92ZP67LFeZ+iowLxqMyEAA4/cbxAyLQ489l?=
+ =?us-ascii?Q?0+aylLlZ1A=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d68854e0-4f9f-4455-06e2-08df5286569c
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 04:15:04.6077
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PKY5v8CSphKTdhPUQPcVjHmZiiVRntyP+tz6xjwnHG3rYDONZVNPZKn7L3Gxpk+g/a4/UzamiL1CyAec6MbP1Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7489
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> So far we were under the assumption that only VM_MERGEABLE VMAs may
-> contain KSM folios, because we unmerge when clearing VM_MERGEABLE,
-> and
-> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure
-> (e.g.,
-> rmap walks) relies on related properties: for example that a KSM
-> folio
-> is always mapped at rmap_item->address, also in child processes.
->=20
-> We ignored one scenario: turning a COW-shared folio into a KSM folio
-> in
-> one process will make all processes mapping it suddenly see a KSM
-> folio, even if VM_MERGEABLE is not set for them.
->=20
-> Consequently, rmap walks can miss such folio mappings, resulting in
-> the KSM folio no longer being reclaimable or migratable.
->=20
-> Worse, if such a process calls mremap() while the kernel is migrating
-> a
-> KSM folio, mremap() moves the migration entry that try_to_migrate()
-> installed, and remove_migration_ptes() will not find it at its new
-> address. Once migration frees the source folio, the moved PTE still
-> holds a migration entry that refers to the freed, and possibly
-> already
-> reused, folio: the next access through that PTE will hang, or worse.
->=20
-> Further, if ksmd scans the child, rmap walks will not even find the
-> parent's VMA: the child's rmap_item references the child's anon_vma,
-> which the parent's VMA is not linked into.
->=20
-> Let's fix it all by refusing to convert a folio into a KSM folio if
-> it
-> might be shared with another mm.
+CXL 2.0 added 16-way memory interleaving, making the comment that the
+specification supports only 8-way interleaving stale. Explain that 16 is
+the largest interleave a decoder can express, without changing the limit.
 
+Suggested-by: Jonathan Cameron <jic23@kernel.org>
+Link: https://lore.kernel.org/linux-cxl/20260912003057.3db9335c@jic23-hlaptop/
+Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Reviewed-by: Richard Cheng <icheng@nvidia.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+---
+ drivers/cxl/cxl.h | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-> Fixes: 80e148226028 ("ksm: share anon page without allocating")
-> Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-
-> process server scalability issue")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
+index baa6df2d362a..0a5ab3a00001 100644
+--- a/drivers/cxl/cxl.h
++++ b/drivers/cxl/cxl.h
+@@ -275,10 +275,7 @@ enum cxl_decoder_type {
+ 	CXL_DECODER_HOSTONLYMEM = 3,
+ };
+ 
+-/*
+- * Current specification goes up to 8, double that seems a reasonable
+- * software max for the foreseeable future
+- */
++/* 16 is the largest interleave a decoder can express (CXL 4.0 8.2.4.20.7). */
+ #define CXL_DECODER_MAX_INTERLEAVE 16
+ 
+ #define CXL_QOS_CLASS_INVALID -1
+-- 
+2.43.0
 
-Safe from simultaneous fork because dup_mm() takes
-the mmap_lock for write, while ksmd takes the mmap_lock
-for read.
-
-Reviewed-by: Rik van Riel <riel@surriel.com>
-
---=20
-All Rights Reversed.
