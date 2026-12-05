@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488286;
-	b=y7kY0ykLzuiOcA3A/NF3eJrdAeKAouXALAHqdG10N6GpzPUcqHJqzs+AK2gSnN08Dzjg
-	 x54F+87J2qifYHGzdk6TWtePo8XKMDVkkRhfHGJKa7fsVjnAg9M4m75YqyyTX6QUFNyDR
-	 IAXUKeJW9fp+Qn23sek5SvFRbh+uO+I4L9j+BkI7dzoybU2u80JMT7TVy96V0B4me40mk
-	 8IvpgsCDzsDri7SdENV9sirwkuxr0SA9Xk7jTWQfBX9VwqRpBQhyYm3rjUF6K5t06hY1z
-	 HKxc7mwa6LTrspgLPjpNQpAOyUhsA7tQd+q/N1fZlbX50nt7sRcFbyArfh/bUBDQWPg==
+	t=1796489332;
+	b=aQnFiGVBkJ3O/gv693DKF0syfBvkU96XsmnVU/o73eJppujK7kZ03c5JeQ118qFCHdRu
+	 2CnXxBIkJnf0Was/YXodcy1ITaEVoV/OmPCcD2HrAhNUqqw2M2SlFWSihlRAahzEHPd7f
+	 mJTixaVk7/yKhk5Ic72G+lh3zOgIPaRsxRrVy0MJZfZnqKoH9+3LCV3wjW0sV9uk853E2
+	 2am5HK6h+Ds09eQ8BgeCBun5jVeI2DqEz51GomY8/yrH8hSjuYTMoFl2q1JuT4vJVYmbf
+	 4MCqW3XuHEqtpcZIyKLi64e0rVIpwAlkwGShu4eptzv9x+Ei8li8af1TF1B0l47Co+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489332;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=FgM5kJz/KfoERuQmtyCR3W+iHAEPLNAPXnrN2U9ZNX4=;
-	b=CN43u5+WRO8QQguESopKNmdADb7qDJlXPGUogxAyOK+r1urmIvb+FFvXlHwgfbeAyD71
-	 mFuFoKTFml0vTHZ2fPRujh4TQopTmQsYExvPphQJORrk9ZLg/dNjAOobR3fQZATHYcl94
-	 HWHW5H5rnUOr7kRnHcnVLbokxkXY4bLjxvzfziMps6xGTB0tUyziO9lb+acuO3dQg/p1V
-	 rTbdMWoZG6fTOa+No9tornMjirg7KydxGmEPOQ5OJDSjJ2xC5j+nOyOyDf1SYyF8AP1YB
-	 /AKv4rgG/Yo87E8XQw5Ps3oaE58eoXQPtcJOrpCVEwl1b83pWNxov2kIJC4unX20Wfg==
+	bh=H1Aa44pAlYV4vC/o2D4qczfakz5oWdw2PZm0pkKte2Y=;
+	b=U7Gjy1/ykWt/YYDTGPcBOmKzDVW9vOOv0EJKll2aWRSDYSxXHmdZZbtGPnhf4FcArTBf
+	 a5em6pcRtyT1B1KC7Xsin3Z9GUmI91Y4pfxW1UG0KfGLAs+H2W82DWBIJJa2/NEipVUiQ
+	 scnaamzf4O8tBO5LWTY6ABJCrNtHdfGQaDrU6RCBVVN+UavZ1VwsY/eW92bpfX+46qt1k
+	 n5Udf0iVYwNcTa6nyIhyLm4vwwFRvgzy715OrWd/t8IsbLlpb8PTKB3IKE7H7S1y0zeEN
+	 sjVheyNI2Rn+JtiBqSa3BvO7tPh7F39dfZB5e1cW21UntauQifOnvyMjFgUVjj3NedA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvfQpeaO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfzxTUqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C81606A31F;
-	Sat,  5 Dec 2026 16:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51439606A31F;
+	Sat,  5 Dec 2026 16:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvfQpeaO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EC81F0092B;
-	Sat,  5 Dec 2026 16:31:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfzxTUqM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A8E1F0092B;
+	Sat,  5 Dec 2026 16:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796488285;
-	bh=FgM5kJz/KfoERuQmtyCR3W+iHAEPLNAPXnrN2U9ZNX4=;
+	s=k20260515; t=1796489331;
+	bh=H1Aa44pAlYV4vC/o2D4qczfakz5oWdw2PZm0pkKte2Y=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PvfQpeaOCC2Rxd7UM/qhJcG7LxTbeOeCrNYx66oo1iAx2BAuVjRaXZjT0FfmrISwJ
-	 Zu4zu034AA7sZU6swCTXC1RtFInY6FOuoVKE3hnEcn2J6Vs2hUkHW6qoAHUel8KoE8
-	 jdBWWBbcYgzLyGpQLdyUwrguenQGhl7tqdiVw8rsE9H88/JEaoybRu8IgjFIX6lKMW
-	 UXFkXvjgC6OYiwvZTgFafxMEWELBJlBmVkfIdueU7s6kh2EOBz0uzmgzUNaV4nmJbB
-	 TIMWdiLsXES5ZCiQj2bQWaXVyhOqAof8Yr/Q2w+I+7qcbj9h3xDlMXyl0ntUkR6+AU
-	 yTX2wTqRZj4jQ==
-Message-ID: <d1ccc122-7d6b-478d-95be-2e26ff339d66@kernel.org>
-Date: Sat, 5 Dec 2026 17:31:01 +0100
+	b=hfzxTUqMxN4I4yDruZ0gVh81HPlGeBtrdtlrmpRIDmdvfc3PkDc/6myq3/3hh96/l
+	 0cIw9agsVkVNWGCG5l8cjqNdW5TLTOSkHINXeA9umfAgFWNUBUowtfK/PtsIE7bWOP
+	 UtMud1Z4vIE4rnTFplnffuxXR/fiT72IYpC6qm4Snbgo9LFSh0YpBRe/o5lbMHHOiD
+	 ERBXFFZnta2CADDPoRsNvBD2eL+fw6iAiqsEYAC6v0dO6vBZWAOc7zBV120fktPU7t
+	 CwHQSJKeymtzOqZPGMNX476iwXFppXX1QrRMFOWm8gl9U3Jxd+qGMKfdGsOKxLGUfL
+	 ehRU31z5U3c0w==
+Message-ID: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
+Date: Sat, 5 Dec 2026 17:48:25 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
- cmp_and_merge_page()
+Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a
+ KSM folio
 To: sashiko-reviews@lists.linux.dev, Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
@@ -100,8 +100,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
- <sashiko-outbox-251538@kernel.org>
+ <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
+ <sashiko-outbox-251540@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,56 +148,120 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-251538@kernel.org>
+In-Reply-To: <sashiko-outbox-251540@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/5/26 13:59, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm/ksm: commit message misidentifies split site in
->   cmp_and_merge_page()
+> - [Medium] mm/ksm: cmp_and_merge_page() splits shared large folios after
+>   -EBUSY
 > --
 > 
-> commit ed8f59006b0ed44569cb0213b72846e080677d95
-> Author: Chris Mason <mason@kernel.org>
+> commit 999d85f121ae9110b9d07446c1254f5c0a633c39
+> Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/ksm: look up the folio again in cmp_and_merge_page()
+> mm/ksm: don't convert a shared anon folio into a KSM folio
 > 
-> This commit reloads folio with page_folio(page) after calling
-> try_to_merge_two_pages() in cmp_and_merge_page() to avoid comparing a
-> stale folio pointer against tree_folio.
+> This commit refuses to convert an anonymous folio into a KSM folio when it
+> may be shared with another mm or still has unfreeable swap entries, returning
+> -EBUSY before locking or splitting. When merging two non-KSM pages in
+> cmp_and_merge_page(), it retries in the reverse direction if the first
+> attempt returns ERR_PTR(-EBUSY).
 > 
->> try_to_merge_two_pages() gets a page (not a folio) passed and can end
->> up splitting a large folio in try_to_merge_one_page().
->>
->> However, cmp_and_merge_page() does not look up the page's folio again
->> after possibly splitting it, but compares the stale folio against
->> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
+>> diff --git a/mm/ksm.c b/mm/ksm.c
+>> index 509bd78156583..fe7b3b60540db 100644
+>> --- a/mm/ksm.c
+>> +++ b/mm/ksm.c
 > 
-> [Severity: Low]
-> Is try_to_merge_two_pages() actually the split site that causes the stale
-> folio == tree_folio match?
+> [ ... ]
 > 
-> If page and tree_page belong to the same large folio, ksmd holds two
-> references on it, so split_huge_page(page) inside try_to_merge_two_pages()
-> fails with -EAGAIN in __folio_freeze_split_anon() and leaves it unsplit.
+>> @@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>>  		struct folio *tree_folio;
+>>  		bool split;
+>>  
+>> +		/*
+>> +		 * Try merging in both directions: if one folio is shared but
+>> +		 * the other isn't, one direction will work. Merging will fail
+>> +		 * if both folios are shared.
+>> +		 */
+>>  		kfolio = try_to_merge_two_pages(rmap_item, page,
+>>  						tree_rmap_item, tree_page);
+>> +		if (kfolio == ERR_PTR(-EBUSY))
+>> +			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
+>> +							rmap_item, page);
+>> +		if (IS_ERR(kfolio))
+>> +			kfolio = NULL;
+>> +
+>>  		/* We might have split the folio. */
+>>  		folio = page_folio(page);
+>>  		tree_folio = page_folio(tree_page);
+>> @@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>>  		 * split_huge_page should succeed.
+>>  		 */
+>>  		split = folio == tree_folio;
+>> -		folio_put(tree_folio);
+>>  		if (kfolio) {
+>>  			/*
+>>  			 * The pages were successfully merged: insert new
+>> @@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>>  				break_cow(tree_rmap_item);
+>>  				break_cow(rmap_item);
+>>  			}
+>> -		} else if (split) {
+>> +		}
+>> +		folio_put(tree_folio);
+>> +		if (!kfolio && split) {
+>>  			/*
+>>  			 * We are here if we tried to merge two pages and
+>>  			 * failed because they both belonged to the same
 > 
-> If they belong to different folios, splitting page's folio cannot make
-> tree_folio equal the stale folio, so split is false and folio is never
-> locked.
+> [Severity: Medium]
+> Does flattening ERR_PTR(-EBUSY) to NULL cause cmp_and_merge_page() to split a
+> shared large folio anyway?
 > 
-> The split that makes folio stale before unstable_tree_search_insert()
-> happens in try_to_merge_with_zero_page(), where ksmd holds only one
-> reference.  When page 0 of the former large folio is later returned as
-> tree_page, tree_folio matches the stale folio.
+> When page and tree_page are two identical subpages of the same fork-shared
+> large folio, try_to_merge_one_page() returns -EBUSY early to avoid locking or
+> splitting it.  Overwriting ERR_PTR(-EBUSY) with NULL leaves split set to true
+> (folio == tree_folio), so if (!kfolio && split) still calls split_huge_page().
 > 
-> Updating the commit message and comment, and reloading folio right after
-> try_to_merge_with_zero_page(), would match the actual split site.
+> That breaks up the shared THP across all processes mapping it for no
+> deduplication gain, since the resulting order-0 folios remain shared and
+> still return -EBUSY on later scans.
+> 
+> Retrying try_to_merge_two_pages() in the reverse direction is also redundant
+> when page and tree_page belong to the same folio.
+> 
+> Setting split = !IS_ERR(kfolio) && folio == tree_folio before clearing the
+> error pointer, and skipping the reverse retry when
+> page_folio(page) == page_folio(tree_page), would avoid both.
 
-God is this Sashiko output hard to understand.
+We could throw in a
 
-I'll leave it as is, the code is correct.
+diff --git a/mm/ksm.c b/mm/ksm.c
+index 33c270aae3285..330b06175d509 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -2478,7 +2478,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+                        }
+                }
+                folio_put(tree_folio);
+-               if (!kfolio && split) {
++               if (!kfolio && split && !folio_maybe_mapped_shared(folio)) {
+                        /*
+                         * We are here if we tried to merge two pages and
+                         * failed because they both belonged to the same
+
+
+But it raises the question how to handle folios that are "maybe shared" but have some
+unshared pages that we could merge after a split.
+
+We could also drop the early folio_maybe_mapped_shared() before the split this patch adds.
+
+But ... I don't think we care about COW-shared folios all that much.
+
+So I'll just fold the above check in when applying.
 
 -- 
 Cheers,
