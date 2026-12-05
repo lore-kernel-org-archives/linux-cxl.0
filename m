@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440571;
-	b=HSd3mbJHUSmnPUlLYGFvozLhVsdfzPgp/pYxrO9RIHDBNrul0sbcwoJuziikkiFz903h
-	 VqmlvXpOMDePkdNlw2Y/uqaYj3xnl1ge5CzDEAP5jgIseoOOAufDN1IYYLYjjG6Wz7YKO
-	 UUIuv4k7b0QgRm+w7f3EiIlchtKcpJOwOBP0tO7ZTU9bvNpFlCaji10ESl75tANrEguVU
-	 X8kXomxzQLWXIQR6Er+R979dwPKRckAURdupEgBOCjb05CytsG+ggF4jqTUAqcklHDJDy
-	 RTrYwyn1kOlpUjD9v/UUgfsHWkxDmdOy0+WkiYF6u+LVP3REwxs+UxmJ09QIkQ+jScg==
+	t=1796443380;
+	b=vfu6ADYV25/K1cogyi0pvniV0gSD1V8m02RQJplExOOE3VPDnvRCrB7JPhn0QS/S2pJ/
+	 OcOmsgu0+n9/lPgxNrOzdxkqyjW0QZBqY7dVD5AAUsMjsQOwhZQUtt3bQEMOUnj8bDoi/
+	 w0unUhMmQ/aaGBWxxPIShjn3uvX7BXhmER8lj1EFQELwDyrwXR5mWWife/epOfs22hsPS
+	 oiwZisVX5Kj5jXQanepql9LUeNrK9ZbOjSYgeF0yPEymcM+PlKVyUd6LyDENnRA1fsiXr
+	 T0B18dMpyhcQcNnw4P7j6ZN+hW/0p4HpDK69h/XAM8IaN9vhvWhA8udvJkiFOO5iWAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443380;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=;
-	b=EgrY6KxpYpseOcQ8bovNTBp3A5tF2XcKYnd2+EVFfpaAWeRE7MMb7RMiYJoIfAT9TlAf
-	 iwPp8Qppa8hnZDwAASOhz/Q+BoGCMq+MQw3iXkBf1J8svMr8XyacUGWq/QKQh/m6OV/nK
-	 UHGJoWf2Ne/lwiBVnc/qQV+AZOoMHiMO+JBQ25OMg2V5u++OhEub1RsP77X/GkR+DzKGG
-	 cXFa/l9ul2s8zcelCQ95poUEIA6e92dFhKwOBnXtVYLAbKRPAWhJmyLYhg4JcJKhUckaN
-	 Dt+36L9nvRoNpL+ogLGw3fCKAzS+mAWNAPt6pW1d/7fu7inPsWldglvkDy1WKEtEA1g==
+	bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=;
+	b=VJw7D6loPa78L9YDJ99Re+60YlobFbRto15Ws1hb9QzvtvPZau3ggfpJyDX+CDGHyrhK
+	 TWThTPFWXY920x/dOCHt2ZHWAJYFc+oqPFi0dIBop4m9RyUXbhx7Z0SD+D93xxAF34OAd
+	 /a3lH8FvCGlBhuVf+wN5+a4rT0GCjV1tLH2n4jVjd7Oe4cwXK7GZoBOhSbchCIufA0UH/
+	 4ENlG2x5NshQ+RH70dDSlLkfWL3V1ZStcfp0bbARieODMKvr2Dg+8iVBLQ8HT+5NyT/mD
+	 p5+XoOntBNgJdj4NQOEuoTymK5uKAT07LYZrSmOFhvVePROdumLfo7sfXyXo+uYEgsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=JBsIGQYB;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E5E606A322;
-	Sat,  5 Dec 2026 03:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E5E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FFC606A6A3;
+	Sat,  5 Dec 2026 04:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FFC606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=JBsIGQYB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=; b=c1362p
-	bg8Wr3wQvUg0aLwvYk2ZcbhlIMTF6Zgo4tQVuMBl1vaBRkcBLUX/YkwC17Ygqr02AJkfmxvzgE2aH
-	/JadwGHVZfbkXVL4PuQJFm1uOkiJ38E+ZmGd+NgnqaQMnPM5n1XJ1ijTLBRq0gYQQgpbaoMa1/SrV
-	iuWRCcOi1n3XeEVeoEPbi4WaX/5rqCcYuBbxSEYzeUusZe8AOF0qHwcIy2BvB/YkAX01A5dzkfOGh
-	S4fqbI9cM0TMSfUBb5C5yQUAr2L91awtEf4qb/6oU+YQRC/wf6Q+0glvmmkL3Ti+Q3Ailu83fLJjs
-	jBSR7FqBugk1eX4P4yJr/sccz5kQ==;
+	:Resent-Message-ID; bh=qFTmB/O4JfwieSj9C/UKv2kA/GpoeZSfq+Zofp5D62I=; b=JBsIGQ
+	YBdQWeKysy5SDL09At2FE+Ei3nlPGjkqYYj4ZHmp1dMYeQh2qATOyzXUzqCr0ubjSPUHjHhL67A9d
+	kIz1rtTtOByk1Sa/niyY84B9S1rRI3X2OZQSzMAwB4GWMtebogYKj1Cw9dJW1xsYjhuWKayiMg4nF
+	ZKzpMHRhq+MJp3zuRsGJnDnGqyvJO8tmsRdoeMWPvB/SQ8fEATbW9UdzoCPGlEU2j+5vzx9Vd8iGC
+	TQd8wOlGUAJ4UN13WJfGgo3gwO25pIQoL7hxQKHJ6HLgsqqkVHllqNRH4WAPOvEvcDVIjOLq8I4CS
+	iKrJWaHf7ccz0055ZDEx53leJJ0w==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZgEC-00000002f8e-2oPw;
-	Sat, 05 Dec 2026 03:14:24 +0000
-Message-ID: <d17cc18fdda59e8e2e661a16269c58051a7be61e.camel@surriel.com>
-Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
- cmp_and_merge_page()
+	id 1xZgxC-00000002faD-1mOK;
+	Sat, 05 Dec 2026 04:00:54 +0000
+Message-ID: <07bc3e1d6f96fe119ca943fcf497af8e051190f4.camel@surriel.com>
+Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into
+ a KSM folio
 From: Rik van Riel <riel@surriel.com>
 To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
  <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
@@ -94,12 +94,12 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
  <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
-	 <mason@kernel.org>, stable@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:14:24 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
+Date: Fri, 04 Dec 2026 23:00:54 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-27-9aad65727632@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -138,37 +138,53 @@ Precedence: list
 MIME-Version: 1.0
 
 On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->=20
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
->=20
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove
-> PageTransCompound()").
->=20
-> Consequently, we can end up locking a folio we hold no reference on
+> So far we were under the assumption that only VM_MERGEABLE VMAs may
+> contain KSM folios, because we unmerge when clearing VM_MERGEABLE,
 > and
-> never unlocking it, but unlocking another folio that someone else
-> might
-> have locked instead.
+> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure
+> (e.g.,
+> rmap walks) relies on related properties: for example that a KSM
+> folio
+> is always mapped at rmap_item->address, also in child processes.
 >=20
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
+> We ignored one scenario: turning a COW-shared folio into a KSM folio
+> in
+> one process will make all processes mapping it suddenly see a KSM
+> folio, even if VM_MERGEABLE is not set for them.
 >=20
-> This has medium urgency, as ksmd can leave a folio locked.
+> Consequently, rmap walks can miss such folio mappings, resulting in
+> the KSM folio no longer being reclaimable or migratable.
 >=20
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Worse, if such a process calls mremap() while the kernel is migrating
+> a
+> KSM folio, mremap() moves the migration entry that try_to_migrate()
+> installed, and remove_migration_ptes() will not find it at its new
+> address. Once migration frees the source folio, the moved PTE still
+> holds a migration entry that refers to the freed, and possibly
+> already
+> reused, folio: the next access through that PTE will hang, or worse.
+>=20
+> Further, if ksmd scans the child, rmap walks will not even find the
+> parent's VMA: the child's rmap_item references the child's anon_vma,
+> which the parent's VMA is not linked into.
+>=20
+> Let's fix it all by refusing to convert a folio into a KSM folio if
+> it
+> might be shared with another mm.
+
+
+> Fixes: 80e148226028 ("ksm: share anon page without allocating")
+> Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-
+> process server scalability issue")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
+Safe from simultaneous fork because dup_mm() takes
+the mmap_lock for write, while ksmd takes the mmap_lock
+for read.
+
 Reviewed-by: Rik van Riel <riel@surriel.com>
+
 --=20
 All Rights Reversed.
