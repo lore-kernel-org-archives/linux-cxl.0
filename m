@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491765;
-	b=JEOBgEtDLO20RfxxhFC5NhnhFcx2hkTkA0BW1NlbrT7VRiZlfA/cohY15QbvBL4KPo7w
-	 f9Ja1yKwH5R8x1okga0QT6dLsjI7tSLLQxD9/S7luwxnF/MZ9B8BGx2a7B0njpMgfh40o
-	 2I0qqP5AwXjsII9Q8hVZ53T5DTn0nGnOLezmDa9tKwpCPWF+L0wx0mYMj8x2F/JMAsxB/
-	 o0xrwYKYWe7H4epYQUm5wM8n8UfsjfxxCBX1Vdk//jShSdr+Skl4Ve32zrz0suF6A45ZQ
-	 5TX+lGE2PlrA3fruFFa3W8aWOrvs0AZPeXZCmfNINKMddNAwtqap76zmndewHV8z9yQ==
+	t=1796491824;
+	b=yXmIUrkhcj7OaztSwqyKg8dDevzP/icB/drHPEYH+OrPPq/aP/X6XjzIQZxz2PNvHz0H
+	 7sWvYtzsGvBq+sTHl7Xg1tMMA/r0sGE8cfWErCT2blNJSd7MEq5KeAtGvECQEMnv94cfG
+	 XMUEftrCnt8OS2sI9Mp4jbPXNKBRO/k+2RYT+kTZmzVYnRQxYlsu4SoXoKchNV3rMZN+C
+	 iOx6pDEFEZ0s9eXp3r09o++GqL0jkQM5qxUHbdh1rBwzOhCv0og2MTTC+9pFxw1DvkgC9
+	 ZqxKT5dgvVib7+Afs6eCCpDpQxX+MKSpjvAvwuA8wVbKem7+eUlaj6ux6lAkL8vVN0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491824;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=bJ/aswy2mS/SZDluA0crDGgcJ6KdraXkCKumXitYdfI=;
-	b=0nGoACE42NVylN9IT3svJqdMOrGqK8FXsYSECK8SjZczdeWVgYIDm+yi9GNG0oXuZ4u8
-	 pQJF+Dyw77W5uFOEdDdnuHMwQU9CALaAFucKz/JawMaw5Lh3n75+VzrUtO7yvB17b0ew3
-	 jGq6no+S1Gdwx+wnomgQUEdMXjaxwAFAKV5BEg2QnQudPxtw7ivHAcSjhc4//Mb4jdNxd
-	 PoncXaGqSNILLxuLGSfQhZ9t4xj13NR9CeRk/IXizcmWEQ+zJTXACjyRJcM26UB7HXCDq
-	 6QT0EY79eUktdf3IuIyG2nCpkWQHXWXOYuQOJervHQWv7bgyveEisY/bjjxiqAKnH8Q==
+	bh=XKI7YVIm0fKzileXe8CYxdk/Y1a/LwMDpB2s7YQPA5w=;
+	b=xix2w6qFRuI/x4ZyPefcH/VXPV10lCmENHzxXvTE7oTS45edZn6CRgqUhUDuukZLnKpB
+	 DMhyJfM3PoS6CeNWWfYhaASQ39NztmBIejrND4ml+UCdvP+43k1hbBIkx4+FHixLYte6A
+	 a/XdcFxcCZlk6ehwiqycZvUB3vlMnk/4rxklePH3FfWsmpTv1OEwZbYIg4LqD9HUPAR8d
+	 pvb78/FQ3GAeIUr8wCV7posM2kiQwRvG4u03WcguhqWOTKU5eEnEJF48KUTHM9lSIA+I6
+	 g7soTWJjhJmVF7WtsaQmEeHq0j0HNyC/SCwz8qCDA1LwelzzTMlDnbBChvokDB29hFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdOE3hcp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPc+HoFI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DCE606A31F;
-	Sat,  5 Dec 2026 17:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BA1606A32F;
+	Sat,  5 Dec 2026 17:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdOE3hcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500281F00A10;
-	Sat,  5 Dec 2026 17:29:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPc+HoFI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE17A1F0092B;
+	Sat,  5 Dec 2026 17:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491764;
-	bh=bJ/aswy2mS/SZDluA0crDGgcJ6KdraXkCKumXitYdfI=;
+	s=k20260515; t=1796491823;
+	bh=XKI7YVIm0fKzileXe8CYxdk/Y1a/LwMDpB2s7YQPA5w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kdOE3hcpVGPMzanjKYxvK9hIips6x7OaR0sqYYqE4BBxVb7oAHuwzi6MGEnxPrZKw
-	 v1r6RT1dxpc1M3exrzDFYQPB7KWM5JfcMwWT4qeed0R7QVIorvJ5IN9F1pT9xG4q++
-	 buiwbh4GaDEmRgb/6ptIVf1xnuGFRTPowpCJO3V8ONvoxVXpxVkkoxyW3XwZqbKU0y
-	 Td9da0xkhY7xi3HCUirT4jPcAG7jky/lvvsnIL+xGqtRxCQpiN6GKJLfhzfTMgJx4z
-	 TsoBUqu2KjzPfwveOnBI/D52UHMFuq9MEh6HXMUaDidWv55FufoNwJJ5TGqIA7ScZg
-	 gZ2fjSN2RePiw==
+	b=IPc+HoFI/bckpz8D+K8H5Vpv8vou3y3+nHPRFMVEdjivScWESOtjVlXu3HC4lAhUO
+	 XlFUHRaZT8gbJpRPtr53YbUoR5T/mShd7sBFcD0PnQOtpvWA78zRuMFVJS8FEdektC
+	 bME4yoYJzWYb2Bt0fpNL9NArfGi2kKm3k5lORTr/KwQzYfrs8zWqSen1oKpEC2HP99
+	 IyFIpvsF/sylsqUJYH5N+OL4I/oAFwF7Gx+xUibiwgFm6HQJYnqdhG+FKMrO8boZlb
+	 It6zZT8OIYce+2ttJdsPQOBYRWGhgaqA0QT+LkbFRxKLXpFLgQnj3HXFVYCiHy1Jzd
+	 bQedXpvr0qv0g==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -93,8 +93,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649174202.9187.11362610617548800231.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:29:02 +0100
+Message-Id: <179649179747.9863.1331480738838264926.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:29:57 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -121,7 +121,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: thp-7.5.misc
+branch: core-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -136,24 +136,12 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[07/31] mm/khugepaged: check the VMA before walking page tables when collapsing
-        https://git.kernel.org/mm/core/c/76cad9bd
-[08/31] mm/khugepaged: flush file after unlocking folios in collapse_file()
-        https://git.kernel.org/mm/core/c/ab22f6ff
-[09/31] mm/khugepaged: check for uffd outside the i_pages lock
-        https://git.kernel.org/mm/core/c/64dff956
-[10/31] mm/khugepaged: don't wait for userfaultfd
-        https://git.kernel.org/mm/core/c/5ee16c12
-[11/31] mm/khugepaged: store new folio before adding it to LRU
-        https://git.kernel.org/mm/core/c/5240bded
-[12/31] mm/khugepaged: check PMD support with the folios locked
-        https://git.kernel.org/mm/core/c/8b282f8c
-[13/31] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-        https://git.kernel.org/mm/core/c/d1c3f727
-[14/31] mm/huge_memory: split huge zero PMDs on unshare faults
-        https://git.kernel.org/mm/core/c/a790f45c
-[15/31] mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
-        https://git.kernel.org/mm/core/c/3e4a8939
+[16/31] mm/memory: don't clear a PUD leaf as bad in a zap
+        https://git.kernel.org/mm/core/c/e3a34863
+[17/31] mm/memory: drop the swap device ref before do_wp_page()
+        https://git.kernel.org/mm/core/c/4123607a
+[18/31] mm: consistently check MMF_UNSTABLE when populating in CoW mappings
+        https://git.kernel.org/mm/core/c/7770a483
 
 -- 
 Cheers,
