@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796444178;
-	b=KpMNPn3YLbyF9BN8jXp8aCytxWT9w7PX3AWgc9V4JpdRecwJ+DXM+984yfJJQNFRP/bG
-	 ztabY16P43sWfZl9mPIED0FG6wP2a688JQfY/8R+mGTml36TJrLaWuHNLx5xmKbdCRbet
-	 lrpO7bYCNYgJ+PpQBMqwUXLTSeHRonxdKiHb6LgS+XuBoLv+VaNUJLBPcYIfAvX2L5H0j
-	 qjf+IShQRaE/yQlMAE1bOqtfHKD2AIqC+LEoCUbqlkgFFRcgfoxTIPLuwmWaOhrioRlQg
-	 SJqh8hY6iPhiu/p2XG2gmTujytLB95FnFd1/kkxcuY/dPPu8B6vOpo66PAgAga/Qx9Q==
+	t=1796444186;
+	b=HhjrheMkiR84jbyfTpfw25lXZZHd5GeByxNElSMwtP3s5eYMacFhDUcXNE3eKBRSX9GI
+	 busmJgrDkRLDM9MTayHsTMWwnt0OPXDx5Gvr+mzS2fXhbfKcWkwvnDQPSte1d4PqH2VtA
+	 w8q/1kJcM0BpsbwhJxQP6Q1M+mIKTCGgSiTvTgWezmOVen5tVKAk/2GgLKifgx+R6mWJr
+	 54O9nIQO3RA22qLzlPj2AJDQMDCcJU6limTtJzUn5+ObXVCcUSqSMtaAlvZ5+5G0gxIaM
+	 oNCdMDXmxT83rEsZ262tF9vPvzgv1FFROKCJwU0fSJjXc43jfiGE5X/H9t5Ij4albxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444186;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pjEzFBw2PSiBT7HOtD37d3RVEoReVtB/4oM8j/w/3+o=;
-	b=mp4HxhjCO4ITtt6sPenjZHkB5F5xlMaTlUCAbv0MPVWVunvkETnEqpcJqXF0vyeHvJ8X
-	 Y/5HXftUaxPJshoV72Kq1eOondlSIKeuL0AOs6eBaHp7AwIrsm1iBGe0xVioDa3a/vKv7
-	 tYLk51FEmdC4NF7XrmKMumyvFe4Od02G03jbCqDF4T+PWvH+ZOF1zv71MjaOtNhLBh9al
-	 Qpk9WnQudcHWRlxQ2cGIXGc6IyZJVY5m2ywF5UTGQA748xd3ZeiBR4runh5ApMbqfNIqA
-	 +6E2yJOu2C0TDmpY8BOvKXAN2D9QBmNdGgT0N+6ppY2jHh9uOZzJ4tJ26CrQfKfnWww==
+	bh=hxnQpQ81K/MIWTeC3+flLxTqaI0udshk/4ja66fh3JI=;
+	b=Q7hM1lgfh9o7CE9Fox/noMcql4uojIeJ9H/0+PTGv3DNdD0gAAiFaSVQuiyN3LHZ0mao
+	 jVi3RZ/dPwIRnIS0VWXqi8G14aYYF2GmEjlOMh36nFLf/F1amgChtrhq1GVLj4I1KpFgh
+	 91R8jDIixH/SN0373sbOLbu8rKBQlzadi3DvKbpGQHiWdL/P54mmfYsS2DENux8oEkw4M
+	 wODYDDm7nHbbU2YBmUP/gIhRvWZgOEXMVw+gjR1TrJi540BkFnXlCe0XSAmm1jqZzoZEu
+	 sFwy7G5B8PBJy+kR1AdLpjhjRSFvHW8Vjc9uEbcgRhcwrkkc8ES0OqOgY7VObOHmU+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mGOLVZXx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.65
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013065.outbound.protection.outlook.com [40.93.201.65])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uVwPyIky;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013066.outbound.protection.outlook.com [40.107.201.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1F1606A332;
-	Sat,  5 Dec 2026 04:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1F1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07DD606A688;
+	Sat,  5 Dec 2026 04:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E07DD606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mGOLVZXx
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uVwPyIky
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kAIWzdLeK0328mknC5Vhu7/wICjceInK3zVJWcRfgoJPR38ORmR7ZP8lZM8ti+HJQVcprYjl3D9mxhix8aSb/8uTY661TrfneNZf3uxOySL+MYpkacrK45L618hAtjVgYnpNpT1kuDWu4p6BIpGvb6AGtzqT+gJynbBS2qvFDYYmR3PHC7qjS1Gjyt7IAoJMUoKIjEcXcBvx/OLillUv9CCZbMdvgvS1NCL3aQ4DwOnNkGeydFQ3mho8GpDHdDIGuz8swqHhVrQV6dBkDgXZZ+bnT43l7jnkPMS03xfKfdFrWP83mx8vhF7s9JxbzRwbcWdM8tjUPwD7oXibNSzEMg==
+ b=G7c1mrTUCkoqMiDxUIb9flTkqWYGblNEVC/KKxwYbjMYVrkzeDpZ54ETr5tdVfcHhH5QGIomOzawnUOuNr9VFCSXbGHITy9YoD9AahVOAaoEAS/RkKsSu3OOHLw/YaY6wmn6W/ihk3Q92abdgodMLzdFIJYm5WLCp97wiAAHLHqPyDEljil7rNuYqkemGJS0IaZm9oNVLoxzCHvJBTlcAOzuHATNEkzM10604fh+ifLVPwxZ+84+5b5cO9pLGxxQN4wm5g/hmw17ipr4qmVw685/cYxU2b2FzvCy1iX6E7iNChTZq4WkR+6Au9S+KigT9hzYJXKGVTdEEhc2yplDlA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pjEzFBw2PSiBT7HOtD37d3RVEoReVtB/4oM8j/w/3+o=;
- b=FeJwmQHzpeuYjbunV50r3VtvOvR9Tb4Tf+SNQEIpNTZcEN8/i167braVlerSRfCUvdQAICIehrQQXKdEaduCzjnzW5TFAJfYzuPRssEgPu7FboyIF/psrvuLxM45DuPG+t9r0pJIeP37o4Dm9GFexpFOeAbc+ycu9rC5kb1cmrOBbMZpSTYw9XXRn3e8PjUEplJm/eChTcgIkDFl1vM5akaVSEA0lhhRovLMXg/cR4U6W7E10Ih1UCF6qxQ/aggP6CnycKuhN/UrYWQHdrUmSG4mY1Kiy9Ngeof/tETorDXEaSSSOwA2S1YGyyK2djADsJxdbykNDzl+fdq/hJ7+8g==
+ bh=hxnQpQ81K/MIWTeC3+flLxTqaI0udshk/4ja66fh3JI=;
+ b=yBYG2TW/lowXyqi83wq67KK/FOxKQlO7uMIS8hGdLSA9kH+DZEa0lk/GMi/Fj6bIN7y0GG0+j8L+lTwgvU0xH5286JCqVL8MyDjqGFPWRCtsxVllvhAeeZ+sjcQhwS5J/uA9xJKVRU4kdEsGdUeFm5uG3NNDDbbAwbl5wS4wd1cAQuSeqSZWvrRnHQKSjyTb9mD7onkZkbQzBkOLKJ4fGUvJHszh/YG0Js/XADybIgvsV2ujGzjU8OyZ0syCecoBN53VqofjBr3fkmSHB/hPCwOVVtnFn3EthApnHsv1geqtCYZnTaWzfoDCfyIjzestIyofG0ybhlpV8JmHc3AUGQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pjEzFBw2PSiBT7HOtD37d3RVEoReVtB/4oM8j/w/3+o=;
- b=mGOLVZXxzM6Jv+t1S+SgyNpYvMCUzAu+eU/M/ODzXApVVTx6Yx5kGUoMz3+EAA61q6SY4VW+4IzrHLD96MvY0AYOcS4MBzwm2xoCp5Qecp9PvoU4a54iEIoqCmEhcM2/HrpooA8cFNj7MPdrRCMp7GCi27vFD+LYco6/L28VLC+gk5AFw9jBiqkb7jnFa0V7lDO19mduv+3L5Ro5FT7usJ8NnFxoWLsRSsBOPIRFldWNKba6E7YSHDkDsXHNT/P0vyqd0zZxe9ZTIWskzTsEIFpmrzIXx3LgkQDfllQJo3WN+MqyK5+otZYTGO9Nl7DdXPS/m9D/C4d2lEN4TVIO5Q==
+ bh=hxnQpQ81K/MIWTeC3+flLxTqaI0udshk/4ja66fh3JI=;
+ b=uVwPyIkyF5e4JAntuNll6pgvTzFEXxtd13P1BiHxJX1S3qvN61RtxeM3mWv5ctZqMEoyjK+BzasD4hER734PQ6181Ss73Cy4GQxr4feTrRMoQ1rtJT7A0cC+CRG6uPeYjuJYJFlZ5zBGi2WPGYyEfxVeVOM4pRNE4r7mjHoZeuoW0h1dOdcDij7HmbXVS5f9MBrjg9QIv3ygHL5BfazRjeXffRSqbnn9sbo2MBRPkXMeR08WZD4d9FSyHjiyb7viYBLAlSO74B9M7QKwo0R3z04/VtNDBo1Pos1fjzOUryHmEvvrSLgcqU8lKFokzLIXohk4+G7O6CCciIP8/EAJYg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DSVPR12MB827618.namprd12.prod.outlook.com (2603:10b6:8:3e5::24)
  by MW4PR12MB5602.namprd12.prod.outlook.com (2603:10b6:303:169::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sat, 5 Dec
- 2026 04:16:14 +0000
+ 2026 04:16:22 +0000
 Received: from DSVPR12MB827618.namprd12.prod.outlook.com
  ([fe80::c673:6b00:5b48:b56f]) by DSVPR12MB827618.namprd12.prod.outlook.com
  ([fe80::c673:6b00:5b48:b56f%5]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 04:16:14 +0000
+ 04:16:22 +0000
 From: Srirangan Madhavan <smadhavan@nvidia.com>
 To: Alison Schofield <alison.schofield@intel.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
@@ -96,16 +96,16 @@ Cc: Li Ming <ming.li@zohomail.com>,
 	linux-tegra@vger.kernel.org,
 	Alejandro Lucero Palau <alejandro.lucero-palau@amd.com>,
 	Srirangan Madhavan <smadhavan@nvidia.com>
-Subject: [PATCH v18 17/19] PCI/CXL: Restore CXL state after CXL bus reset
-Date: Sat,  5 Dec 2026 04:14:51 +0000
-Message-ID: <20261205041453.3946529-18-smadhavan@nvidia.com>
+Subject: [PATCH v18 19/19] cxl: Add KUnit checks for HDM decoder unpacking
+Date: Sat,  5 Dec 2026 04:14:53 +0000
+Message-ID: <20261205041453.3946529-20-smadhavan@nvidia.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205041453.3946529-1-smadhavan@nvidia.com>
 References: <20261205041453.3946529-1-smadhavan@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BY5PR04CA0008.namprd04.prod.outlook.com
- (2603:10b6:a03:1d0::18) To LY0PR12MB727857.namprd12.prod.outlook.com
+X-ClientProxiedBy: MW4PR04CA0182.namprd04.prod.outlook.com
+ (2603:10b6:303:86::7) To LY0PR12MB727857.namprd12.prod.outlook.com
  (2603:10b6:408:3ba::5)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -118,376 +118,202 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DSVPR12MB827618:EE_|MW4PR12MB5602:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2acc02a6-1874-48d1-431e-08df52867ff8
+X-MS-Office365-Filtering-Correlation-Id: 7545d72c-4ef8-4cde-88f7-08df528684e9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|921020|5023799004|10067099003|11063799006|261022113327099003|261026130827099003|261022105027099003|261022115727099003|261026135527099003|56012099006|261102123227099003|261021133027099003|261021135927099003|261021130227099003|261021121427099003|261021123027099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|18002099003|6133799003|22082099003;
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|921020|10067099003|11063799006|261022113327099003|261022105027099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261102130727099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	c+VX1pqEwgryM4hJF+HgHupSRwv59veLNr28Rzm8Gux3r6x3Xran1TUlzx9gm3HHHHy63jnCDKfHUQUmyeEehfmYua2Not/AZtY4a6Or/w8bggEvijFaOXcKHopjdtWyhYOgNLh4AGq0C38RpkNkJOoPrBk1tam/REz8aNG3gpKl+1C0Zo5IvdituwxPHYE5fbIN4xNdysXCNUhUIcwa5K36m6or+m5L4b0yFO+mQKeYMRUrKd9adHklsx0KwvlpMtyD0yaHznXx6Natw9Rr96WEy9dDmHsepBcTlQQAvR4Puly8344hW34pZ9xd/mgSJSXMAtjo3eO4rvwNTOlMVHAMlnjF1V3wZtOm1LtpEdLEPR7DgJB9h8DOImg2QZdiaHMr4KFgTbFIbEKh55/Lr97ZiB5fnJqyBLNxBoTS0lg2qFc//2urVCU6O9RS/WhZ1tDfheVdtoG1TNKQmSo/CM9hVHfazmfgfRq2HjXfTOZ+gEgV1PGRQLRN4o4gMdIWTWLnAxyw/vC5yDnYlcS+ZvX0Kh3hl+koA1CHycz/i0Dv7TeqcUnnbIq8BSKvEoirgd6xAXeqUHMV3G4NUomTt7IcL4E98INk7ArP6mPPwF9Qyh1mFU1ju4tw3VlBBNw2c2FwiuLaiOJe94TnJ7kxQ9IRKqbl0EmRkC2O2CbzimA6YsS/UBVFaS1Jtzs7zC/2XOghuaRL9pzbH2IDD+p1qQ==
+	BUXmX01oqygAQJKtyqGUIN7IsREwDJkKmFk/EKk7PmG3+5xtAKgECtpH8lbTnU7BXRfkjvjT11BsDjOTrQDW4Sxo5Ua+5/0rCUF2Mg8VPWJhBdIUXIr31sRhu4kpJhj7Loq2aikuKCyB9K+0DP54LhgUrwnV9HQsU8s+DUaxJNmeO9k7zUiITPQxfLAbdad+7MG7xurtsb9pZGN6bhJ2g7YNiwt//SyROTA98OCNDYVTG+2ksdnClXUWkuFrrTvZ31T9k++iq7MVIWHVJs9z+v2IFcyQ+reubU10Tv0r77QVt3opaz4QBm6Osi7Xf7iJMDPW+AezaAnPaXBhUiwcn3tYo73kIA/CfNQIiFcuUDEHp8gp26dxt5ETOvec9okbRpPAsvroVpe/9cdeaT11l5/458aJwGN57PLMZDj2yo+mPXHpgoE48DdEfZP19vuylVL/XCPdR2Ho1uQwy51M40BPsSv+byn2RDypbatcpummQhj697DGLlZa3C3OU5FXrFS1gllgkNpgYQesXflw83wKOTxW5CRbEqLwowYhugnC4Nd8l45TS7Nje+GXcPaPvTJTe++EF1eS1EvOx+do0VilAd30vBpTy5leTf+z2kkFRyCAc+iD84Y5/1LqBMw8YTmn/FuIx5aOyu05WnNnzzTTdsbc8nbkdFwnAwFNqIGsjuSL240d1XmImLwtzQEBhw05f/fo80P5gXPbbGLXdQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB827618.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(921020)(5023799004)(10067099003)(11063799006)(261022113327099003)(261026130827099003)(261022105027099003)(261022115727099003)(261026135527099003)(56012099006)(261102123227099003)(261021133027099003)(261021135927099003)(261021130227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(18002099003)(6133799003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB827618.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(921020)(10067099003)(11063799006)(261022113327099003)(261022105027099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261102130727099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?btQPWF5xZk/LWp6pJ9S61ad5eoy5Q1lhe2yFCVWV4ss+FuKC3vkhgrYuCUY4?=
- =?us-ascii?Q?8YgAtrwRHT9kFux85//sYB37K5EQUYiTYoZzd51N3mR6yCHAysAPFDnh1LZS?=
- =?us-ascii?Q?K/KY/TqkIgRL8nnuTB41KS8jZy2y+hglyc0jFC3AK3pJNsG2pGZ3/bzWvFYt?=
- =?us-ascii?Q?jhNyLCx+00vWVd+6rCFU65IpasWRByzUJv269qQoomz5RHgKFLjL0AHp4Sn+?=
- =?us-ascii?Q?2rbk/NapvwPebgkzdhjuuf95S5oljNuO/ck40TenlVB4+s1VNcd/9Yu/xHX4?=
- =?us-ascii?Q?an/4rHRUTZ7v8ZjwK4PBQ6+cBywsJlY+acCYx2geY1Rl2V3CPU9KcoHoSrFl?=
- =?us-ascii?Q?sVaD8AFyF/VBiwg4nuF47qO1l7EMkRQjg/YSJii2F7JzUTZ07acMcp8VJZWa?=
- =?us-ascii?Q?iz50/J09Ck0nrhZnyEKJIzy9t7+BPqYyVbU+Z85ZidIbpey8pHW+o0rILr6N?=
- =?us-ascii?Q?ByhM3gK1oUKgLSfXoXt7M4Oz4zSEfYYUpzVN9VWEcQK6peHlt4Ujl+tnR0wa?=
- =?us-ascii?Q?RnMhTrH3VHTTtPrOQ3gBlFshugGQXZjcGrtS5WvUjT71PeQgEnQtxl5wGNXI?=
- =?us-ascii?Q?qzd3SDeieivJ72TTt7wMgS3TVNx8DfYqELRypQ4Ii3/uOC46eVTcl+fLQ3sJ?=
- =?us-ascii?Q?M7RK1uYA8etejARWHfsjcy3TX2T1KTr623lnNnEVVSiAlJxgP2C7v4h3kYKU?=
- =?us-ascii?Q?gIUG+zjgT7URtoaw2zKfGkkeCJP1YCY5HkKwxTe9fatuDnRYqpdnSDwnOlVn?=
- =?us-ascii?Q?+BovSms2mRcO4/O3YIn12O3pefakFjuiL6gJpnPgTUOG9HxhtMgigN1ovkm7?=
- =?us-ascii?Q?t0f5HlnmPtTqUuNnYQMLdTlewSg5zYi85rn6u21wXdk7f/1L4Y+DtiNLHRct?=
- =?us-ascii?Q?41p3svU7SkznJa1EBJaHp/e9FPXums/XPa8F1SmQ6Rp/fh7tT/hEN4b6RoFp?=
- =?us-ascii?Q?0TEb4/bJhCTqZ49uve918nBpyVbgO5OVxfi42zoVkB3SV4AqVKyc7xbVUyTk?=
- =?us-ascii?Q?BI6JgaD/31Vekxzs4YFQg+RCSM82jGWy/ym1HfE6qwR1ePl7EMFIOliv6EZK?=
- =?us-ascii?Q?QZ/xIJS6wAl8eklCrZ2Q3MLjR2tSNobRC+0fE/oGZgDc4Qb6d8kGQigaFmtq?=
- =?us-ascii?Q?6hS6PyOrMGuOBpWhybps5Vq6dbsa3I54+yye7rbjXi30YUiwOTYzclJSnqPd?=
- =?us-ascii?Q?chD36cEpqypJvEPO8JvugRp9SAxhsZAWN+ayapu+ynyo4EWWCcYYrH3OvjR7?=
- =?us-ascii?Q?JZLMcqpgw6x8TGJ/EIDgR8Q6l/bZkDdoTe5i1LMGugCncS/x8HJFmMg9Ct4K?=
- =?us-ascii?Q?thNO6mJAuLynPJuTnNwGz1/jiYSb5BzKEmUjKmmOKD0X+q5uXPkfW6jF8DcP?=
- =?us-ascii?Q?cuNskX82fp4dvkG0tBdmAX2wOpdrkVQB/yVrKo7r1dqc97v+9xj+6wunaYIb?=
- =?us-ascii?Q?Rb/iUtGyiP0euN8OP9ZapQx+vrengV9wGCfyVEBrtvu7v6ahwDZQuwNkxkKW?=
- =?us-ascii?Q?ysZayK5K8Z0/Gf1uAerX21iz0G22BeppLRjixXjEKdB1YayKx+4r6R8Cu8Bp?=
- =?us-ascii?Q?IKKvW8Zio0P5qV69huh8KWBGRs6kENKcnphcp79J7tQ5pqZQSR8Nt3mLnWVc?=
- =?us-ascii?Q?sJJYcMao2GJ9tfFmp85FzS7gs1DphYOMt2TPbcc0psFdSlbirnzLmRXj8yOZ?=
- =?us-ascii?Q?WBU5+O+ITols9HU8euDpKc2pCi0/Dcf1kZxextdBuOpmEOChrbwZl4vBUI+y?=
- =?us-ascii?Q?wZ4KGH/3YQ=3D=3D?=
+	=?us-ascii?Q?RMpl1QwRDW1YJRcaSxGqe6seEc+Pw5i8mVCSh27LRsQAhxdqzMWizslRskbQ?=
+ =?us-ascii?Q?S2VUZ9d08SggN9Oamnr5A7wc1IlbhHbVa73in5Z1NFOxxYdpVXIHXLtXJIJd?=
+ =?us-ascii?Q?24QeCtC/B1J+PCUS1KUhxjvxjM+4j+BFhY6BE4AXHq9TbO0iozaS+hzSM+la?=
+ =?us-ascii?Q?kd0G8B7bHYE4RLUKGAkzeQnVCAFicxiJJvwE008zZT/bLGdSRAwVvwcFpBJd?=
+ =?us-ascii?Q?mU/gwK8TD3oqEjkkip6F0Vw2oLxOcMPsGlzMGZBpBTcwayIU+fcXPEYReHnp?=
+ =?us-ascii?Q?MT5PjKoC0Lb1fssMDVEZqHQ3AHUwwExQrTLI1rf2EluNeqpuH6yaGbDyhQgL?=
+ =?us-ascii?Q?c9t0XYnIQnwa436E/WcFyImpvTwvjgpzcTAfPLuRKQPOcvBNpJAJ4YQ+hAb1?=
+ =?us-ascii?Q?qu3Krvgl3LZ0mMHVcb8CpaHC4eTgYmbm1HEUqyvnqi9D/T+Vx47ddE+iV2TN?=
+ =?us-ascii?Q?O5EElhZyTK2SCtvDy89yOuVYwh7snLvDrvhPnbV8e+bmPzY4W/bqy2YM5lv/?=
+ =?us-ascii?Q?MKCC5fPYweZ1VHXgmlLTG6CbyAPifFrAe0tCM2GkvFU3xWF/SyuZJZdZl2lX?=
+ =?us-ascii?Q?7kKGlaf2F1Pq810KahHZAFrCDFpoVVnRzzOOiJrlrhi/M0cBu1U33mNLYClB?=
+ =?us-ascii?Q?aYS+VqyX4KusfUPvuoVjYZybVINtAe1wg4BQIayevbCXQEpFAlDVq8MQ9Wiv?=
+ =?us-ascii?Q?org1c6l4jyPFSpYnxR/g6+FtEVKliCKYrRh3YtvtFM1pX72XQPlpItfP2UO2?=
+ =?us-ascii?Q?ukycCh5QNKt2xq8m1vK/IzqGQ3U5hlrKs9G8i814bEzgpKIyK83tS0oaSCvi?=
+ =?us-ascii?Q?JOZ86ttQ58o/5yUeBcuVfsG6gYw/nL7ntCpa6kAZfvml5xs6PPXaY10hLhTS?=
+ =?us-ascii?Q?FUSGX/cGShS4jiB4QceOkYPnvT9toAZQZJPdvKZdD9/oYz3L/OkvIenibMeT?=
+ =?us-ascii?Q?RoGJSy26hhmsETdTDVoK/utr5up6P/LlGZeIpBk2MB1n9QAKwxGci/5Jnu1O?=
+ =?us-ascii?Q?/jw/KqViTtFMES5BAx7RFtyUcCfQ59BLGz+oBdT1AKwcXUWWCaQaPTR5ZDQv?=
+ =?us-ascii?Q?JKr6pFVwvzFZzaAAHnqXKGhlP+1HEoFTuBOXkJlkVH82AKEG5EmA5phbwX+W?=
+ =?us-ascii?Q?QQGy8JB67YZLbdjI4pG6Qv5nJiRB6OI1P3B9NgQnntMQ91hc1EAZ3e0zCGmp?=
+ =?us-ascii?Q?79JQ9Emy7SbqudWr53l04pSqvmI6rivePDqyn1h1fh5Oeb2xbEMpKRDLCDLp?=
+ =?us-ascii?Q?NDwcbEMsgn7BdAxm66TqEZk6RtvyXd45oIXqZcYROBugpmW8IOZxVWnfXR1f?=
+ =?us-ascii?Q?Ct7+tZaq52hpV7hcivVJm/sOTaZGIsKe2i9IKqYP9nszKhBxxKcRBviYjh7S?=
+ =?us-ascii?Q?hZMsjA7SwKPrlNIUa474HPqKSeLmhc7WVVW5TL8rymul98+nJQxUAjPU6Ocg?=
+ =?us-ascii?Q?lTXbyoIUA42s6+EQ3mKtqSS+t6ccj0HptPqU0ILmJVcGA1aR+n10lw7Cnrpw?=
+ =?us-ascii?Q?v5kaDgkDePwc4wao2GRt0QnznnRYWVuNQLpRgAx9JOEYh9+DGcqcNGGts5IM?=
+ =?us-ascii?Q?zOVwMd9HvNhQyttdtsAfZvTyURz6yRbE3I6hEC5MCI/3BiLqn6+chOi79c+D?=
+ =?us-ascii?Q?kkdHx0fI4xWA5ByRyHysd3KAkEo29kRSj1of2mwz5pnUdXbGWbO9l35i+D66?=
+ =?us-ascii?Q?ORCWcnS0+8KiQIVOQmyXnhSC+Urb19tfxtgzxRy0peK1JyaIvj6skTATfr62?=
+ =?us-ascii?Q?KbA9N1QfNQ=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2acc02a6-1874-48d1-431e-08df52867ff8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7545d72c-4ef8-4cde-88f7-08df528684e9
 X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 04:16:14.0078
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 04:16:22.2709
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6gfntTWvBkQnJUEq/7DMLet52eMZIiwAmQBj2ke5l+YS8e5jwIzyCFXk1UcDFQXdKf/0aOaC2irXNAc2/tzyTw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: gO/3x0+GRiJY12UiAA6v+4aKKT0QKo+gtX6dxBjq4ZKx1Y0UmBqppcfX785SQhCAKKN5ynCDwHsWzXP5EbfdDA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5602
 
-CXL bus reset can clear HDM decoder programming and CXL Device DVSEC
-control state. Restore the cached state after a successful cxl_bus reset
-while IOMMU exclusion remains active.
+Test cxl_hdm_unpack_decoder() without a PCI device or HDM MMIO. Cover
+range boundaries and overflow, an all-ones base, zero-size and uncommitted
+decoders, and a locked host-only decoder with 12-way interleave.
 
-Restore PCI configuration first so HDM MMIO is accessible, and preserve a
-disabled state if restoration fails.
-
-Copy the cached state before the reset, then refresh its decoder settings
-from the cache under the CXL region quiesce once the reset completes. A
-region decommit during the reset updates the cache, and restoring the
-earlier decoders would leave the endpoint decoding an HPA range that the
-CXL core considers free. Keep global and DVSEC control from before the
-reset, since a refresh during the reset can read them as all-ones.
-
-The prepare/restore interface and decoder-refresh structure follow Dave
-Jiang's cxl-type2-reset reference branch.
+Run the checks as a KUnit suite rather than during cxl_test module loading,
+so a failure does not prevent unrelated CXL mock tests from running. An
+uncommitted decoder has no meaningful target type, so do not check it.
 
 Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
-Acked-by: Bjorn Helgaas <bhelgaas@google.com> # pci/pci.c
 
 ---
 Changes in v18:
-- Refresh the decoders from the cache in the shared restore window, so
-  the CXL Reset path also restores the decoders as the CXL core last left
-  them, now that a region can be torn down during the reset (Dave)
-  https://lore.kernel.org/linux-cxl/5616c825-454e-4eba-9352-b06d98dc123a@intel.com/
-- Turn CXL.cache back on in cxl_restore_command_after_pci_reset(), after
-  the DVSEC Control is restored with it off, so the device does not cache
-  again before the host caches are flushed (Sashiko)
-  https://sashiko.dev/#/patchset/20261105185917.2667656-1-smadhavan@nvidia.com?part=18
-- Declare and initialize the __free() snapshot in cxl_reset_bus_function()
-  in one statement (Sashiko)
-  https://sashiko.dev/#/patchset/20261105185917.2667656-1-smadhavan@nvidia.com?part=17
-
-Reference branch: https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/commit/?id=b93f0c8e67b198a63786fd3721b7177ab9df60be
+- Rebase onto the KUnit support in the base tree: drop the Kconfig and
+  Makefile pieces it now provides, and allow the KUnit module to use the
+  cxl_hdm_unpack_decoder() export
 ---
- drivers/cxl/core/hdm_state.c |  31 +++++++++++
- drivers/pci/cxl.c            | 104 +++++++++++++++++++++++++++++++++--
- drivers/pci/pci.c            |  14 +++++
- drivers/pci/pci.h            |  28 ++++++++++
- include/cxl/hdm.h            |   2 +
- 5 files changed, 175 insertions(+), 4 deletions(-)
+ drivers/cxl/core/hdm_regs.c          |  2 +-
+ drivers/cxl/tests/Makefile           |  3 +
+ drivers/cxl/tests/hdm_unpack_kunit.c | 91 ++++++++++++++++++++++++++++
+ 3 files changed, 95 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/cxl/tests/hdm_unpack_kunit.c
 
-diff --git a/drivers/cxl/core/hdm_state.c b/drivers/cxl/core/hdm_state.c
-index 497709bffff2..139a141c0eac 100644
---- a/drivers/cxl/core/hdm_state.c
-+++ b/drivers/cxl/core/hdm_state.c
-@@ -284,6 +284,37 @@ struct cxl_hdm_info *cxl_hdm_cache_snapshot(struct cxl_hdm_info *const *slot)
- 	return copy;
- }
+diff --git a/drivers/cxl/core/hdm_regs.c b/drivers/cxl/core/hdm_regs.c
+index 358e2ba7495d..0c43956c3c86 100644
+--- a/drivers/cxl/core/hdm_regs.c
++++ b/drivers/cxl/core/hdm_regs.c
+@@ -188,7 +188,7 @@ int cxl_hdm_unpack_decoder(struct cxl_decoder_config *config, int id,
  
-+/**
-+ * cxl_hdm_cache_copy_decoders() - refresh the decoders of a snapshot
-+ * @slot: cache pointer owned by the device
-+ * @dst: snapshot of the same device from cxl_hdm_cache_snapshot()
-+ *
-+ * Copy only the per-decoder settings, which region commit and teardown keep
-+ * current. Leave the rest of @dst, including global and DVSEC control, as
-+ * captured: a refresh during a reset may have read those registers from a
-+ * device that returned all-ones.
-+ *
-+ * Return: 0 on success, -ENXIO when nothing is published, or -EINVAL when
-+ * @dst holds a different number of decoders.
-+ */
-+int cxl_hdm_cache_copy_decoders(struct cxl_hdm_info *const *slot,
-+				struct cxl_hdm_info *dst)
+ 	return 0;
+ }
+-EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_unpack_decoder, "cxl_core");
++EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_unpack_decoder, "cxl_core,cxl_hdm_unpack_kunit");
+ 
+ int cxl_hdm_read_decoder(struct cxl_decoder_config *config, void __iomem *hdm,
+ 			 int id, u32 ctrl)
+diff --git a/drivers/cxl/tests/Makefile b/drivers/cxl/tests/Makefile
+index aa5e4f8e3638..1ade68d8b002 100644
+--- a/drivers/cxl/tests/Makefile
++++ b/drivers/cxl/tests/Makefile
+@@ -3,3 +3,6 @@ ccflags-y += -I$(srctree)/drivers/cxl
+ 
+ obj-$(CONFIG_CXL_KUNIT_TEST) += cxl_hdm_encoding_kunit.o
+ cxl_hdm_encoding_kunit-y := hdm_encoding_kunit.o
++
++obj-$(CONFIG_CXL_KUNIT_TEST) += cxl_hdm_unpack_kunit.o
++cxl_hdm_unpack_kunit-y := hdm_unpack_kunit.o
+diff --git a/drivers/cxl/tests/hdm_unpack_kunit.c b/drivers/cxl/tests/hdm_unpack_kunit.c
+new file mode 100644
+index 000000000000..c1131e145757
+--- /dev/null
++++ b/drivers/cxl/tests/hdm_unpack_kunit.c
+@@ -0,0 +1,91 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright (c) 2026 NVIDIA Corporation & Affiliates */
++#include <kunit/test.h>
++#include <linux/bitfield.h>
++#include <linux/sizes.h>
++
++#include "cxl.h"
++#include "../core/core.h"
++
++static void cxl_hdm_unpack_test(struct kunit *test)
 +{
-+	struct cxl_hdm_info *info;
++	static const struct {
++		const char *name;
++		u32 ctrl;
++		u64 base;
++		u64 size;
++		int rc;
++		unsigned long flags;
++		int ways;
++		int granularity;
++		enum cxl_decoder_type target_type;
++	} cases[] = {
++		{ "valid", CXL_HDM_DECODER0_CTRL_COMMITTED,
++		  SZ_1G, SZ_256M, 0, CXL_DECODER_F_ENABLE,
++		  1, 256, CXL_DECODER_DEVMEM },
++		{ "overflow", CXL_HDM_DECODER0_CTRL_COMMITTED,
++		  U64_MAX - 127, 256, -ENXIO },
++		{ "all-ones base", CXL_HDM_DECODER0_CTRL_COMMITTED,
++		  U64_MAX, SZ_256M, -ENXIO },
++		{ "last address", CXL_HDM_DECODER0_CTRL_COMMITTED,
++		  U64_MAX - 255, 256, 0, CXL_DECODER_F_ENABLE,
++		  1, 256, CXL_DECODER_DEVMEM },
++		{ "zero size", CXL_HDM_DECODER0_CTRL_COMMITTED,
++		  SZ_1G, 0, 0, CXL_DECODER_F_ENABLE,
++		  1, 256, CXL_DECODER_DEVMEM },
++		{ "uncommitted stale size", 0,
++		  SZ_1G, SZ_256M, 0, 0, 1, 256 },
++		{ "locked host-only interleave",
++		  CXL_HDM_DECODER0_CTRL_COMMITTED | CXL_HDM_DECODER0_CTRL_LOCK |
++		  CXL_HDM_DECODER0_CTRL_HOSTONLY |
++		  FIELD_PREP_CONST(CXL_HDM_DECODER0_CTRL_IW_MASK, 10) |
++		  FIELD_PREP_CONST(CXL_HDM_DECODER0_CTRL_IG_MASK, 2),
++		  SZ_1G, SZ_256M, 0, CXL_DECODER_F_ENABLE | CXL_DECODER_F_LOCK,
++		  12, SZ_1K, CXL_DECODER_HOSTONLYMEM },
++	};
 +
-+	lockdep_assert_held_write(&cxl_rwsem.region);
-+	guard(rwsem_read)(&cxl_rwsem.dpa);
-+	info = *slot;
-+	if (!info)
-+		return -ENXIO;
-+	if (info->decoder_count != dst->decoder_count)
-+		return -EINVAL;
++	for (int i = 0; i < ARRAY_SIZE(cases); i++) {
++		struct cxl_decoder_config config;
++		u64 size;
++		int rc;
 +
-+	memcpy(dst->settings, info->settings,
-+	       flex_array_size(info, settings, info->decoder_count));
-+	return 0;
-+}
-+
- void cxl_region_quiesce_lock(void)
- 	__acquires(cxl_region_quiesce)
- 	__context_unsafe(token maps to cxl_rwsem.region)
-diff --git a/drivers/pci/cxl.c b/drivers/pci/cxl.c
-index cc2d5a4f67df..0d5225e8141b 100644
---- a/drivers/pci/cxl.c
-+++ b/drivers/pci/cxl.c
-@@ -479,9 +479,14 @@ static struct cxl_hdm_info *cxl_reset_hdm_prepare(struct pci_dev *pdev,
- }
- 
- /*
-- * Restore window. Take the region lock again to write the HDM state back. The
-- * pending mark stays set: the caller does the host cache flush without the
-- * lock and then calls cxl_reset_hdm_unmark().
-+ * Restore window. Take the region lock to refresh the decoder settings in
-+ * @snapshot from the cache and write the HDM state back. Leave @pdev disabled
-+ * on failure.
-+ *
-+ * Refresh the decoders now rather than rely on the copy taken before the
-+ * reset: a region commit or teardown during the reset has updated the cache,
-+ * and restoring older decoders would leave the device decoding ranges the
-+ * CXL core considers free.
-  */
- static int cxl_reset_hdm_restore(struct pci_dev *pdev,
- 				 struct cxl_hdm_info *snapshot, u16 *command)
-@@ -489,7 +494,9 @@ static int cxl_reset_hdm_restore(struct pci_dev *pdev,
- 	int rc;
- 
- 	cxl_region_quiesce_lock();
--	rc = pci_cxl_restore_state(pdev, snapshot, command);
-+	rc = cxl_hdm_cache_copy_decoders(&pdev->hdm, snapshot);
-+	if (!rc)
-+		rc = pci_cxl_restore_state(pdev, snapshot, command);
- 	/* The registers are usable again; later teardowns write them. */
- 	cxl_hdm_cache_set_regs_offline(pdev, false);
- 	cxl_region_quiesce_unlock();
-@@ -521,6 +528,95 @@ static void cxl_reset_hdm_unmark(struct pci_dev *pdev)
- 	cxl_region_quiesce_unlock();
- }
- 
-+/**
-+ * pci_cxl_reset_prepare() - allocate HDM state storage ahead of a bus reset
-+ * @pdev: device about to be reset
-+ *
-+ * Copy the cached HDM state before the reset, so that restoring cannot fail
-+ * for lack of memory. The decoder settings are refreshed when the state is
-+ * restored.
-+ *
-+ * Return: storage for cxl_restore_state_after_pci_reset(), to be freed with
-+ * kfree(); NULL when @pdev has no cached HDM state; or an ERR_PTR() on
-+ * failure.
-+ */
-+struct cxl_hdm_info *pci_cxl_reset_prepare(struct pci_dev *pdev)
-+{
-+	struct cxl_hdm_info *snapshot;
-+
-+	device_lock_assert(&pdev->dev);
-+	snapshot = cxl_hdm_cache_snapshot(&pdev->hdm);
-+	if (IS_ERR(snapshot))
-+		return PTR_ERR(snapshot) == -ENXIO ? NULL : snapshot;
-+
-+	/* Raw reset callers may not have saved the PCI state needed for restore. */
-+	if (!pdev->state_saved) {
-+		pci_err(pdev, "CXL bus reset requires saved PCI state\n");
-+		kfree(snapshot);
-+		return ERR_PTR(-EINVAL);
++		rc = cxl_hdm_unpack_decoder(&config, 3, cases[i].ctrl,
++					    cases[i].base, cases[i].size);
++		KUNIT_EXPECT_EQ_MSG(test, rc, cases[i].rc, "%s", cases[i].name);
++		if (rc || rc != cases[i].rc)
++			continue;
++		size = cases[i].size;
++		if (!(cases[i].flags & CXL_DECODER_F_ENABLE))
++			size = 0;
++		KUNIT_EXPECT_EQ_MSG(test, config.id, 3, "%s", cases[i].name);
++		KUNIT_EXPECT_EQ_MSG(test, config.hpa_range.start, cases[i].base,
++				    "%s", cases[i].name);
++		KUNIT_EXPECT_EQ_MSG(test, range_len(&config.hpa_range), size,
++				    "%s", cases[i].name);
++		KUNIT_EXPECT_EQ_MSG(test, config.flags, cases[i].flags,
++				    "%s", cases[i].name);
++		KUNIT_EXPECT_EQ_MSG(test, config.interleave_ways, cases[i].ways,
++				    "%s", cases[i].name);
++		KUNIT_EXPECT_EQ_MSG(test, config.interleave_granularity,
++				    cases[i].granularity, "%s", cases[i].name);
++		/* An uncommitted decoder has no meaningful target type. */
++		if (cases[i].flags & CXL_DECODER_F_ENABLE)
++			KUNIT_EXPECT_EQ_MSG(test, config.target_type,
++					    cases[i].target_type, "%s", cases[i].name);
 +	}
-+
-+	return snapshot;
 +}
 +
-+/**
-+ * cxl_restore_state_after_pci_reset() - restore CXL state after a bus reset
-+ * @pdev: device that was reset
-+ * @snapshot: storage from pci_cxl_reset_prepare()
-+ * @command: returns the saved PCI_COMMAND value to apply once the IOMMU is
-+ *	     restored
-+ *
-+ * Under the region quiesce, refresh the decoder settings in @snapshot from the
-+ * cache and restore: first the PCI configuration needed to reach HDM MMIO,
-+ * then the HDM decoder and CXL Device DVSEC state. Leave @pdev disabled on
-+ * failure.
-+ *
-+ * Bus mastering stays off, because the caller has not yet restored IOMMU
-+ * translation and a DMA request now would hit the blocking domain. The caller
-+ * calls cxl_restore_command_after_pci_reset() once the IOMMU is restored.
-+ */
-+int cxl_restore_state_after_pci_reset(struct pci_dev *pdev,
-+				      struct cxl_hdm_info *snapshot,
-+				      u16 *command)
-+{
-+	int rc;
++static struct kunit_case cxl_hdm_test_cases[] = {
++	KUNIT_CASE(cxl_hdm_unpack_test),
++	{}
++};
 +
-+	device_lock_assert(&pdev->dev);
-+	rc = cxl_reset_hdm_restore(pdev, snapshot, command);
-+	if (rc)
-+		cxl_reset_save_disabled_state(pdev);
++static struct kunit_suite cxl_hdm_test_suite = {
++	.name = "cxl-hdm-unpack",
++	.test_cases = cxl_hdm_test_cases,
++};
 +
-+	return rc;
-+}
++kunit_test_suite(cxl_hdm_test_suite);
 +
-+/**
-+ * cxl_restore_command_after_pci_reset() - re-enable the device after a bus reset
-+ * @pdev: device that was reset
-+ * @snapshot: HDM state from pci_cxl_reset_prepare()
-+ * @command: PCI_COMMAND value from cxl_restore_state_after_pci_reset()
-+ *
-+ * Call after the IOMMU is restored: this can enable bus mastering. Save the
-+ * restored PCI state, then turn CXL.cache back on, now that the host caches
-+ * are flushed. Leave @pdev disabled on failure.
-+ */
-+int cxl_restore_command_after_pci_reset(struct pci_dev *pdev,
-+					const struct cxl_hdm_info *snapshot,
-+					u16 command)
-+{
-+	int rc;
-+
-+	device_lock_assert(&pdev->dev);
-+	rc = cxl_reset_save_restored_state(pdev, command);
-+	if (rc)
-+		return rc;
-+
-+	rc = cxl_reset_enable_cache(pdev, snapshot);
-+	if (rc)
-+		cxl_reset_save_disabled_state(pdev);
-+
-+	return rc;
-+}
-+
- /*
-  * CXL r4.0 sec 9.7.2 defines the reset completion timeout encodings.
-  * Sec 9.7.3 leaves config-space access behavior undefined for 100 ms after
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 9ab647719c9f..3d9647c110dd 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -5062,6 +5062,7 @@ static int cxl_reset_bus_function(struct pci_dev *dev, bool probe)
- {
- 	struct pci_dev *bridge;
- 	u16 dvsec, reg, val;
-+	u16 command;
- 	int rc;
- 
- 	/*
-@@ -5092,6 +5093,11 @@ static int cxl_reset_bus_function(struct pci_dev *dev, bool probe)
- 	if (rc)
- 		return -ENOTTY;
- 
-+	struct cxl_hdm_info *snapshot __free(kfree) =
-+		pci_cxl_reset_prepare(dev);
-+	if (IS_ERR(snapshot))
-+		return PTR_ERR(snapshot);
-+
- 	rc = pci_dev_reset_iommu_prepare(dev);
- 	if (rc) {
- 		pci_err(dev, "failed to stop IOMMU for a PCI reset: %d\n", rc);
-@@ -5112,7 +5118,15 @@ static int cxl_reset_bus_function(struct pci_dev *dev, bool probe)
- 		pci_write_config_word(bridge, dvsec + PCI_DVSEC_CXL_PORT_CTL,
- 				      reg);
- 
-+	if (!rc && snapshot)
-+		rc = cxl_restore_state_after_pci_reset(dev, snapshot, &command);
-+
- 	pci_dev_reset_iommu_done(dev);
-+
-+	/* Enable bus mastering only once the IOMMU translates again. */
-+	if (!rc && snapshot)
-+		rc = cxl_restore_command_after_pci_reset(dev, snapshot, command);
-+
- 	return rc;
- }
- 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 5bfa77fd1d37..cdbe4a8b4050 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -736,10 +736,18 @@ static inline void pci_doe_destroy(struct pci_dev *pdev) { }
- static inline void pci_doe_disconnected(struct pci_dev *pdev) { }
- #endif
- 
-+struct cxl_hdm_info;
- #ifdef CONFIG_CXL_RESET
- void pci_cxl_hdm_cache_init(struct pci_dev *pdev);
- void pci_cxl_hdm_cache_release(struct pci_dev *pdev);
- int cxl_reset_function(struct pci_dev *pdev, bool probe);
-+struct cxl_hdm_info *pci_cxl_reset_prepare(struct pci_dev *pdev);
-+int cxl_restore_state_after_pci_reset(struct pci_dev *pdev,
-+				      struct cxl_hdm_info *snapshot,
-+				      u16 *command);
-+int cxl_restore_command_after_pci_reset(struct pci_dev *pdev,
-+					const struct cxl_hdm_info *snapshot,
-+					u16 command);
- #else
- static inline void pci_cxl_hdm_cache_init(struct pci_dev *pdev) { }
- static inline void pci_cxl_hdm_cache_release(struct pci_dev *pdev) { }
-@@ -747,6 +755,26 @@ static inline int cxl_reset_function(struct pci_dev *pdev, bool probe)
- {
- 	return -ENOTTY;
- }
-+
-+static inline struct cxl_hdm_info *pci_cxl_reset_prepare(struct pci_dev *pdev)
-+{
-+	return NULL;
-+}
-+
-+static inline int
-+cxl_restore_state_after_pci_reset(struct pci_dev *pdev,
-+				  struct cxl_hdm_info *snapshot, u16 *command)
-+{
-+	return 0;
-+}
-+
-+static inline int
-+cxl_restore_command_after_pci_reset(struct pci_dev *pdev,
-+				    const struct cxl_hdm_info *snapshot,
-+				    u16 command)
-+{
-+	return 0;
-+}
- #endif
- 
- #ifdef CONFIG_PCI_NPEM
-diff --git a/include/cxl/hdm.h b/include/cxl/hdm.h
-index a7e342bf645e..594ee8da2c11 100644
---- a/include/cxl/hdm.h
-+++ b/include/cxl/hdm.h
-@@ -75,6 +75,8 @@ bool cxl_hdm_cache_is_regs_offline(struct pci_dev *pdev);
- void cxl_hdm_cache_release(struct cxl_hdm_info **slot);
- bool cxl_hdm_snapshot_is_dvsec_decoded(const struct cxl_hdm_info *info);
- struct cxl_hdm_info *cxl_hdm_cache_snapshot(struct cxl_hdm_info *const *slot);
-+int cxl_hdm_cache_copy_decoders(struct cxl_hdm_info *const *slot,
-+				struct cxl_hdm_info *dst);
- 
- /*
-  * Region quiesce blocks CXL region commit and teardown, and with them decoder
++MODULE_DESCRIPTION("KUnit tests for CXL HDM decoder unpacking");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
