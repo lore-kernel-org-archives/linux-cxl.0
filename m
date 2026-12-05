@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492000;
-	b=IUA/5bYq+XcmxWYTJjL9ZV9ufqot3+Pq3OEC3fGR09/okHvMXy0UvK0NHzyk7x4QYcFw
-	 03kUMDh5y4BA+1FTO1pXtR953wkMmatIpWw8Nc7aiDHup7AMzgZGwtReSPJgeEJKa8W+B
-	 b1dqOrY6soH9gmLs3/1KtCqwTkxWBRodHC7q8srE9Q3swGTr1mQUwsxp5jSMuyMMjEzH2
-	 MM5JD8cF+xV2pcqZstoKkq3pt4kxfPXAuvAuCZT9Ng1yltVtl4ZO0DuxYgIY+grWLFWFo
-	 GgIj8iyDuOzq8EaggrNyIOXU5EJk/z0RAwB+KpI1cYJlGmX+7JTDZIC2CpcyDmmHwVg==
+	t=1796492064;
+	b=mBFMnuDjN5OcWU8nIdg4DVBomkD8PCsG690DmC+oaMOfk+y2PnKKGmzs+I+LosVed8Qg
+	 y3Ve1HMa1hliS6XOlwEWFdFq/lPIECRt93CZ/Tb5wBRdxlMahz3sYLH3h7fM6j2a471KC
+	 aGJloLDMb+cvl96QKZn/Dal2jeptKLg4S81+reRZazByPiwAtvPlU00ssmsMvJpR+6yVh
+	 iRJ9/xgmPvvJoynHYpSS3IX4SWqOLJS6tbQdNLF+yFez3Bu+QOdtVz0YaLN4Jr6JUD2Ks
+	 gPuCDNQRitsxW4Nn9K3IIgaIB8KVz1lDE9zz76sfVHYaSbWrdniiNb0hv8LZkoygLnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492064;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=Oecp6/jpUTeRRBZEG9YX/z60NPi+q9gG4pSWvTKedvs=;
-	b=SuAugu7pQsJk84g6mJHauOVAcZLj5OjE+fomj0NqvQ405m96AO3ODj5qb98CAGTIDxIn
-	 cGxKAkzE3SZRwlSFTROpUuKiLmEB1V9ADVUpvaQ8UGWKDx3g4i2dth3yv5DDIP5b/+xpX
-	 Fo9wdAzlXvZzGM39FHyPUwhjjUOEk18njQ2Ts5kmIOfwYJ95Gwew1V6sYtXvy/PBkYq7U
-	 BjxAiajWjq9FIECu75v/S9uSs1soG17ibNhOcMfToICuzTS/3gR+sAXgSQn0naIiFgcxP
-	 jj8/+otWF6qMUHTeeu2VMn2/wzODJokkXzB3HA/EGkd/tIzMmbGj3ml5PmNrfzn2W2A==
+	bh=MTIKlfDOC3KzBvC+Ex8PsTh0ybE7ntdTNqHtelVdVFM=;
+	b=ribO99WyJAX6xbMdUFQuRqvK7AKqbBh10Cc0FxEWo2U00jTceUogA/GmPNE0/so2JyDk
+	 ieDzVAyKaVjFtMSutnJx9/EOHzpIqskOQNzNUkJZ7cNvKmRZjCkRhPX4xahjkqgIGlQSz
+	 l51R6+3wdInbkFT0S9tvsmIxnIvpX7y9J8Ofqrb0OB+gql9Uiibv1Q473bNpF6OasD+fV
+	 wHfXZGA6bbxFO2mckrh4oPhBMSaNnkRe5aULTPQCLnq0BsWtelveotuqEqj1/MnEjlZea
+	 OMRluHNo2TuBA6J1ZeDilAM26I7eNL8wWGkysHl+tIHANVcDrXe5lmX+OCgUf0mJIPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXYvbvwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlxOxzz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A44A606A322;
-	Sat,  5 Dec 2026 17:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15C1606A31F;
+	Sat,  5 Dec 2026 17:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXYvbvwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE9B1F00936;
-	Sat,  5 Dec 2026 17:32:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlxOxzz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0871F00936;
+	Sat,  5 Dec 2026 17:34:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492000;
-	bh=Oecp6/jpUTeRRBZEG9YX/z60NPi+q9gG4pSWvTKedvs=;
+	s=k20260515; t=1796492064;
+	bh=MTIKlfDOC3KzBvC+Ex8PsTh0ybE7ntdTNqHtelVdVFM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fXYvbvwpzjslsq5wKKSq8xGjcnToHyxcbkqEkf6d15ICtDsVFGkBk2JsloYBGj1ze
-	 5hrKhRTWsXjNYDovHUYHnvNZTjh+F3rp2zM7c3dkZkp5gtI69MntCi4bHE0f3RePGL
-	 eELqDFEV6uZObkkTUix4n3xK+e9M3TVfGrzsv0H5uOrm90waa7eaLMh6uuu5rpc/h7
-	 bBpnLklitmxiuLKu3+Eg6H7vp6h9NYVIRJ2yS35lEJwQjAEQvVYdMRrx1jIq9tLe+d
-	 8oRT8uKzAZkxDissWdDs3S9+twUKAubfus2QLgrZyr056J7pZVlvjp6iDm0aVjYVSN
-	 xuofh0TRLwIRQ==
+	b=XlxOxzz0XzI7f1qz1/T1p4S6l2SCLnWSt/RDpRZx6t3a5y5K3IwIfan90IfEjed5G
+	 4EAMkXoNj/T//YIxb3/vZptBzq3CprRvA7XeUls4kK6MCLUCB9cPIm3oRygvTJD+lX
+	 vhPu0rvf6p/NEYjvygOAk+TyavuDUISG8aHfaEzKtjWurjlgDVs5p44uOLlaPTK6pW
+	 YvwjNnRiqU/Da7N8Et7HbGm0M4DuL08oKwucDU5VDtdp8Cun4wxbgAgRUQ26gVndni
+	 gtBmRTztlEGUNpwm47GAtciek6k3yw4bhvcUO67lHq35NLYEcEr9BR0ecLFHpQ+yji
+	 8Hx9M9bFiaGSA==
 From: David Hildenbrand <david@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
@@ -93,8 +93,8 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
 Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649197365.11916.14568773087527888048.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:32:53 +0100
+Message-Id: <179649204189.12735.17402367660049032364.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:34:01 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -121,7 +121,7 @@ On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: migrate-7.5.misc
+branch: memhp-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -136,16 +136,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[20/31] mm/migrate_device: don't collect secretmem pages
-        https://git.kernel.org/mm/core/c/46f27cc5
-[21/31] mm/migrate_device: mark folios leaving device memory dirty
-        https://git.kernel.org/mm/core/c/08beadf3
-[29/31] mm/migrate: fix KSM oddity by checking expected refcount without mappings
-        https://git.kernel.org/mm/core/c/c8d4e1b1
-[30/31] mm/migrate_device: don't collect KSM folios
-        https://git.kernel.org/mm/core/c/a65c121d
-[31/31] mm/migrate: use consistent folio locking logic
-        https://git.kernel.org/mm/core/c/d11ceab8
+[22/31] mm: taint device sections before setting subsections valid
+        https://git.kernel.org/mm/core/c/eb2e40ff
 
 -- 
 Cheers,
