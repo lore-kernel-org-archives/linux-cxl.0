@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562261;
-	b=h+d4XRMBf90QK5GwERJyyuqrJmGRupbALsWTY5Oa0kJPMnabQhtqGi0cVS+jG9/9sEzP
-	 FZq/3e2RYHN5vcCQsasQo2mlN1FQFdDLc1RAq/dU2dg5tgNh62ckNC81oF7NonAq+ZPfb
-	 vQJV/+BIUJU1FdTT4S3egSpxNd202dZE3eeH4A+l/F15CF8M+uXEaCSsIRxEaED0fH0OU
-	 AQ67P2LyPGk81vM0MxLtVstbh2T5R9KCMic/nwTXiVkOKkjKeT89taqRAdjRgvtu5So6P
-	 4pUVOu9V8a1DwKki9YD+PwRS26ewWT8aaOPLdYGyjT39e4cp50TMWQjgWntyKQCrLdQ==
+	t=1796569369;
+	b=IhV7kGC6MlPiDLfllFb5c1tLNHJXaDdPUsTwG8l+r/yTgAOKpoPR2D3uXiGkt11+ttBH
+	 ei6u6c2IqktwCUjKV+4ALyqVMO+oaKTpOrC+QBnQ6+4MGuUeuGx28/U1WN9/9MmQNp4pp
+	 vT59RoZm2HM6J995uK2/GHNkF1RZ5qdzf14b9xo5FjhLw3j/GAMEpDpJbjj2pYbDKKe3P
+	 6H9xMaxFRWzyfHtgP+roSZKRMRaPQ+qCYWQSa/Ed9UylR/fAvPhdyCDq0+qrGa0JWQZ+s
+	 u7BcS6aEkmlCXfu6/yrBUHlhpxM/3LEqW8F3Evq1qCUFZpMx6MWe4xQ6cmqm50TrFOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562261;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nQeIySjTJeiJp3Q9V9yk0XpQGOPBsI8OVHzyYY0qrBg=;
-	b=Za3pvsaLMCnGBQQ8z/Ubd3kmAX8gksLr9B8IOAIiNUzutceCgFaNsGS7H0fA6OFnF776
-	 HEwXM5Dl0fi+x1D/NjLaD0yhiAiHL4CpTL81B1Whri+zj7oOZQexV4fJjQMGV+Tt3fzOe
-	 Jue0GTMvCAx5QX+IC12Z1x5+zWsXgeLTnKdyHAh9sP2G1YDW6wjdm9pZOaqM458d7AOJS
-	 khlr+Wp7x1GlxNkYlOaLpxkpUszsATsaHmydAEB0CJFeeLLx+DK7fk2rN3NBsTuA5ayrJ
-	 gqK3nM9p8YVN/VzEuI2Klf+cSPdfcZJBiXERxhFIsjGK1+ar4cLH6NR7V3vYOEiR0Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569369;
+	h=DMARC-Filter:DKIM-Signature:Date:Cc:Mime-Version:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:Message-Id:To:
+	 Subject:From:X-Lms-Return-Path;
+	bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
+	b=DWWzbL20RI+kBCRP/EpjXYYfgntUjvlmaa3VuzwwEmgLsD6ia5Qp0k/cNsqb59P3hhWy
+	 YG4KNmBu9u08dyWQsz+0pygpgY6NqifKCCqjJzkbOsCA2GuX8nVCLLMqFyhxZGP9oA5ZM
+	 5aKKVppM+wDJMa46I3Tg7ZhX/Xw7dJzwK3TUa20UgXI8/uSwdk5Xyi8HBblaDJbHvI8tb
+	 Fhjb68NlNtIkQP5ozqdpf0ylUYQGbHXJWKAfQFRTDclAM6yEDx+qSU5quniwXLSfmmEhx
+	 1tPusuubSNfj7ywLP5LTq70FizTg2YSjWbFerFIlKTvqWkgkL70uznQO0/9hThAraxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+bKo+3x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BF7606A33F;
-	Sun,  6 Dec 2026 13:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F21A606A322
+	for <linux-cxl@vger.kernel.org>; Sun,  6 Dec 2026 15:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F21A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+bKo+3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75BB71F0092B;
-	Sun,  6 Dec 2026 13:04:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796562260;
-	bh=nQeIySjTJeiJp3Q9V9yk0XpQGOPBsI8OVHzyYY0qrBg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G+bKo+3xO3abIpUYA/3/Q4eCE5hm/75xGFqETUvwb2KXoK/Mg+eVGkBBBeqOsqPNN
-	 VhVTV2A/KdQr/ww+V+hL4FPad36+prncgbam4L59cXhZUJwD3lPeQjQehroXu5TG+w
-	 PZHeIrIdZDYIFYM2MU8c0RpMclX1f/qvFLep3txs1FV+T3QwXGn3LvUWPUgyvuZ5fP
-	 /n0Dl7GLglaLmkIMFD+Adepi4ho/jckwIfKXh5P7XDynTAWLw76sbNbeBOYxJ1hFSk
-	 03ngCm53htNAjdIQtaC9kHq3VX2sNEPrjQ9606Mju7hxg8xUAm+XFLaYIfXVWun4Cj
-	 gJBsqS7+ROO0A==
-Message-ID: <sashiko-outbox-252437@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/9] vfio/pci: Add per-BAR excluded ranges and put
- the MSI-X table on them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mhonap@nvidia.com
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261206123843.1727988-9-mhonap@nvidia.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
- <20261206123843.1727988-9-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:04:20 +0000
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796569363; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
+ b=bT7r5wNFRCPpqk6QCIceOl0PVGOxkbU/aYbLBIJDAOUkjp/F39CeLvkgsrL3apJaCBcaZH
+ 4PBahj7fFz1cZlHzKhnOCaK4wVb1lWO5Z4sLBk5fbQz1yeuwtNnkxStHcclawE+I44xTOH
+ DxWa53i//MapDHxhuR9QBleRujA/K4a3BPUDzQj8fbufcqMJ9cnpn54VXP6TNFs8Q6OHfy
+ GdD6wCV8Jkvbr1T/FW/2oxCyJ8kn63t0IkjE2IWDOeSrOGz69eo4t5/XK3xoWWm5Btu7dT
+ kHo9MhFsUol8i8Pb/wW+iaL7dPhDBnGHNMLd/VBFcfTIy6NXaF0MqHWksqLB3A==
+Date: Sun, 06 Dec 2026 23:02:39 +0800
+Cc: "Dan Williams" <djbw@kernel.org>, 
+	"Vishal Verma" <vishal.l.verma@intel.com>, 
+	"Dave Jiang" <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, 
+	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Guixiong Wei" <weiguixiong@bytedance.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -61,78 +57,128 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+In-Reply-To: <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+References: <20261030050639.3462-2-weiguixiong@bytedance.com>
+	<axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
+To: "Alison Schofield" <alison.schofield@intel.com>
+Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
+From: "Guixiong Wei" <weiguixiong@bytedance.com>
+X-Lms-Return-Path: <lba+16b157911+7bee6b+vger.kernel.org+weiguixiong@bytedance.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio/pci: vfio_pci_core_add_excluded_range() accesses private
-  refcount
---
 
-commit b87b2e852f0275eb6075e14599432a2e4d3e5ec1
-Author: Manish Honap <mhonap@nvidia.com>
+> From: "Alison Schofield"<alison.schofield@intel.com>
+> Date:=C2=A0 Thu, Dec 3, 2026, 10:22
+> Subject:=C2=A0 Re: [PATCH] dax/bus: avoid deadlock when reading mapping a=
+ttributes
+> To: "Guixiong Wei"<weiguixiong@bytedance.com>
+> Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.=
+com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-=
+cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.o=
+rg>
+> On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
+> > Reading a mapping's start, end, or page_offset attribute takes
+> > dax_region_rwsem while holding a kernfs active reference. When
+> > size_store() shrinks a device, it holds the rwsem while unregistering
+> > mappings. Unregistration waits in kernfs_drain() for active references
+> > to be released, so a concurrent attribute read can deadlock:
+> >=C2=A0
+> > =C2=A0 Reader =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 size_store()
+> > =C2=A0 kernfs_get_active()
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0down_write(dax_region_rwsem=
+)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0device_unregister(mapping)
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernfs_drain()
+> > =C2=A0 down_write(dax_region_rwsem)
+> >=C2=A0
+> > Setting range_id to -1 before unregistering does not break the cycle
+> > because get_dax_range() checks it only after acquiring the rwsem.
+> >=C2=A0
+> > Use down_write_trylock() and restart the read on contention. Returning
+> > from the show callback allows kernfs to drop the active reference, so
+> > mapping unregistration can finish. Keep active protection throughout
+> > the callback to preserve the existing teardown synchronization.
+> >=C2=A0
+> > The same inversion existed with the region device lock before it was
+> > replaced by dax_region_rwsem, so the problem dates back to the
+> > introduction of mapping devices.
+>=C2=A0
+> Hi Guixiong,
+>=C2=A0
+> Thanks for tracking this down. The change breaks the deadlock you describ=
+e,
+> but I=E2=80=99d like to see a revision before taking it. IIUC the trylock=
+ and
+> syscall restart can spin whenever the global dax_region_rwsem is contende=
+d,
+> even during ordinary reads of unrelated mappings. AIO and io_uring can al=
+so
+> turn the restart into -EINTR, so contention that previously caused a read
+> to wait can now appear as an error.
 
-vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+Agreed. I will drop the trylock and restart_syscall().
+>=C2=A0
+> Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_tryl=
+ock
+> from device attributes")? It uses `sysfs_break_active_protection()` so th=
+e
+> callback can wait for the lock without blocking attribute removal. Would
+> that work here with the lifetime of the mapping device and its parent, an=
+d
+> the range_id check under the rwsem? If the callback needs to retain activ=
+e
+> protection, please explain what it protects. Does get_dax_range() need th=
+e
+> write side of the rwsem?
+Yes. get_device() on the mapping while the kernfs active reference is
+still held, then break that reference, then take dax_region_rwsem for
+read. The read side is enough. range_id is checked under the rwsem,
+and the range fields are copied out before it is dropped. range_id < 0
+returns -ENXIO, the existing error from get_dax_range().
 
-This commit adds per-BAR sorted lists of excluded ranges to
-struct vfio_pci_core_device and populates them with the MSI-X table
-location during vfio_pci_core_init_dev() instead of on each open.
+The extra device reference keeps the mapping, and the mapping's
+reference to its parent dev_dax, alive across put_device() in
+unregister_dax_mapping(). That reference is dropped after the rwsem.
+The callback does not need to keep the kernfs active reference.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
-_core.c
-> index 92887de0c83cb..84d178d72bcf0 100644
-> --- a/drivers/vfio/pci/vfio_pci_core.c
-> +++ b/drivers/vfio/pci/vfio_pci_core.c
+>=C2=A0
+> There also seesm to be another instance of the same lock inversion-
+> unregister_dev_dax() holds the rwsem across device_del() and that can dra=
+in
+> a size, mapping, or align store that is itself waiting for the rwsem. Cou=
+ld
+> you confirm that path and say whether it can use the same fix or should b=
+e
+> handled in a follow-up?
+Confirmed. device_del() drains those stores while dax_region_rwsem is
+held, and the stores are waiting for that rwsem. The same sequence
+applies there: pin the dev_dax, break active protection, then take
+the rwsem. I would handle that as a follow-up. Please say if you want
+it in this patch.
 
-[ ... ]
+>=C2=A0
+> Please include how you reproduced the hang and tested the fix.
 
-> @@ -2165,6 +2149,117 @@ static void vfio_pci_vga_uninit(struct vfio_pci_c=
-ore_device *vdev)
->  					      VGA_RSRC_LEGACY_MEM);
->  }
-> =20
-> +/**
-> + * vfio_pci_core_add_excluded_range() - Exclude a BAR sub-range from rea=
-d and write
-> + * @vdev: vfio PCI device
-> + * @bar: BAR index, below PCI_STD_NUM_BARS
-> + * @start: offset of the range in @bar
-> + * @size: length of the range in bytes
-> + * @flags: VFIO_PCI_EXCLUDE_* accesses the range is excluded from
-> + *
-> + * Ranges on one BAR do not overlap and lie inside the BAR.
-> + *
-> + * Return: 0, -EINVAL for an invalid or overlapping range, -EBUSY once t=
-he
-> + * device is registered with vfio, or -ENOMEM.
-> + */
-> +static int vfio_pci_core_add_excluded_range(struct vfio_pci_core_device =
-*vdev,
-> +					    int bar, u64 start, u64 size,
-> +					    u32 flags)
-> +{
-> +	const u32 valid =3D VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE;
-> +	struct vfio_pci_excluded_range *x, *pos;
-> +	struct range r, bar_range;
-> +	u64 bar_len, end;
-> +
-> +	if (WARN_ON_ONCE(refcount_read(&vdev->vdev.refcount)))
-> +		return -EBUSY;
+=C2=A0 daxctl reconfigure-device --mode=3Ddevdax --force dax0.0
+=C2=A0 daxctl disable-device dax0.0
+=C2=A0 daxctl reconfigure-device dax0.0 -s 1G
 
-[Severity: Low]
-Should vfio_pci_core_add_excluded_range() avoid reading vdev->vdev.refcount
-directly?  In include/linux/vfio.h, refcount is declared under the "Members
-below here are private, not for driver use" boundary in struct vfio_device,
-and is otherwise only touched by VFIO core in drivers/vfio/vfio_main.c.
+Readers looped on mapping0/{start,end,page_offset}, which is what
+daxctl list -M reads. size_store() returns -EBUSY while device_dax is
+bound, so the device was disabled first. This then hung:
 
-Reading device->refcount also does not strictly match the documented
-"-EBUSY once the device is registered with vfio" contract: in
-vfio_main.c, __vfio_register_dev() adds the device before setting
-refcount to 1, and vfio_unregister_group_dev() drops it back to 0.
+=C2=A0 daxctl reconfigure-device dax0.0 -s 0
 
-Tracking registration state on struct vfio_pci_core_device (for example in
-vfio_pci_core_register_device()) or exposing a VFIO core helper would avoid
-reaching into private struct vfio_device fields.
+=C2=A0 daxctl:=C2=A0 size_store -> devm_release_action -> device_unregister
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -> kernfs_drain
+=C2=A0 readers: start_show / end_show / pgoff_show -> device lock
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206123843.1727=
-988-1-mhonap@nvidia.com?part=3D8
+Thanks,
+Guixiong
