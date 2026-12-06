@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796561919;
-	b=OWAV32Hzl2mjVIjCCEfUi1qkwiNMTph/Ss5kihd6541PeQRAqH1vASM0JgzFpeblbUnG
-	 4uIOxXo2hTXHlfLwaEB/d8YBd0NizBFh+REptjprqq/LzEZ5hXNhhv+/ruZRpPbzwab+1
-	 6UGjZBPETHK2F0RnfKHgrW6iSy5F7zh81rsRZxXpbQgZdDKdcI389az5qvsJbDIKAt/5g
-	 HHsGnfIWiH5ddeoXZ1K8mpEiXXxkUkWlSHRmQHoSotgKYFPIhUlfZek/MNFDDK/vm8XzG
-	 pOJYY3RCJxFBlcUFiori+tiJg/cz9NDOFq0ta8+mGYQxOdv0JzMXTa0uHtbYeXRaepg==
+	t=1796561940;
+	b=eAxAAsjSDpoc3vugdxLi+FscarAdWk7lKj0rK9tQ87N1Sj4dpi5r5bvYBGpx40wrfewa
+	 kNeeenN2FeBmMm1ofkYOLzK4NcUnt1UiXggZrIRFn3ZxrECsB4wwXutgSGOdasvU4/CAd
+	 9KEzPI9YEaCTdbUvdzNEnC9yRELZi6KAZKCidVmUpTGNQJohjcpj+GaAsMwkA8v9w/0Tp
+	 1mGmr98MKYpSKRdiLEMrCVae1PwQikZyd5g/4pZWOAuRLym/dZQpihM2GaNezpdBWcagD
+	 En3ww3W8eYwcWrnAS42HNPPw4ocFSn/wYN9K1vN0Pk34sJX/NhKlegkdH8FKf1RK8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796561919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796561940;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YE47rQhexaUnD4WyupV6w7i0kKTMquqipLJZWeOL9PI=;
-	b=WyMeROyFkg8RVZhIwOXxIPFeSS7M0mnCOxt51WCszMuMDMor+OEfKLLnBLVcjcWR/mia
-	 bFpm7XOz7Aw3j528bxjX/Fphareg5U6KSSULToh1wUpQVNKzIGf44K6vxsbbm0h4DOboY
-	 wxXWTD9x1jsAQEk+yNb2f3SdwpXMbNO0hz70LIUk5T3CnbiTtSvm1XposXczMeivmmJIL
-	 1fRXfOHihSVgqhnoSkHkV5+mR04NdFmZ5M+Zko9jd4C41X9GGnipXKyL6QNfYP8+nJ2H5
-	 FI2dDRZ2cedM0fCdrGSf405ShFkqalBt4qZyRc7osfV/reqpL1yAKY//uoHiKzObu/Q==
+	bh=w3S6b5ugOcpy3TOtCYvXAna5wqsOWHxYXciwkNnmgjQ=;
+	b=XRwwY+nzFDsbPV1vYvKgVNL4eM1HSuhtQQ3W1fTG4vjEhu9bQ/YzGVVSVTLQEKbtRaMJ
+	 PKp3N1FQhxBV628qRIwhBWEVK+a+f87eLtWRcRq7/zJGTyd0RGW69e2FnWEW5H6VmGCSx
+	 C3dCSmK/+Nb+CiC3jUIL3VrRx3eLZRnkOMnGeKuf0BMNnnKo6Exfvk4TlFLrAdeeCq4TP
+	 DljT74C07J/ili7IoaDoXfJitiDzlTBm00VcUFPgUMELUnPTh485WUFQOeiXI/29D3XV9
+	 iGuhY2jUvQOSib6jE+q3NqSHjw58SgRFjNnh8qqK4hZpJbfZAK75DGVxLkTWojokjnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2pTgeHN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2t65HhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0B4606A324;
-	Sun,  6 Dec 2026 12:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CED5606A31F;
+	Sun,  6 Dec 2026 12:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2pTgeHN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7491F0092B;
-	Sun,  6 Dec 2026 12:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2t65HhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D494E1F0092B;
+	Sun,  6 Dec 2026 12:58:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796561918;
-	bh=YE47rQhexaUnD4WyupV6w7i0kKTMquqipLJZWeOL9PI=;
+	s=k20260515; t=1796561940;
+	bh=w3S6b5ugOcpy3TOtCYvXAna5wqsOWHxYXciwkNnmgjQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V2pTgeHNFcks+99qrB8pg5eho9mmcqHf0WptawJvTIVAmd3Kh6N6knmm3i0Uc0tTg
-	 YI0Pndj8jXF0vLtXpsLf5TX+D2KTqTrFccjyHQkg/NJ4wopBAeewk9VQ8uN2MkIa1H
-	 E0Oe6ABYuixtVzQkZe1nRfIEQwZHoilXGegop1WAVVgMuhm4AlWywpF4I4in6ykC3u
-	 eh2X15VF5Z1TkEcobbCfPuhqZxUTp1NdBT0cMeE6s8Ucu1EK9iaU9J8c8J3USJqLg5
-	 QMIDRJzsV5TmP2aEW672V2ySFJNk8BDC1QE0rkLwISUyG5FL5qj91GtJb7Z7rohBI5
-	 Btp+mfCsUeuoA==
-Message-ID: <sashiko-outbox-252433@kernel.org>
+	b=B2t65HhPuEL9FqukrijDYd3kE4QvkX0oU9EjQw8dM+i9uqqFlcSCR+6jcbtkeG1bq
+	 RZ7hatzHixUCCpsRIm9vSbERl0ejbzeit/4wd1VlK6fOVcZWbNbYibSLoFl56e7vd4
+	 sqY42uIGGmhayKHs/rvSrOWu+zGJQ7sy7vpg2F4xaVPsBQsZv4Z4bFpUMaAk4Mkcvg
+	 fqJo9hSjoXWgmUxAigCq20/Z7HE9XTNFtJIgCUsiDmqrTpUGBnsB1vOYW7zKD6GS99
+	 Egig2q/2iki/hS1wt1LxwsOA1IL3goPfUZcD+mdPWlehMR2QSU+3o6u7el+8UqGaMb
+	 BmC4DA0RCTpFg==
+Message-ID: <sashiko-outbox-252434@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] vfio/pci: Make the CXL DVSECs read-only
+Subject: Re: [PATCH v2 1/2] vfio/pci: Find the start of abutting
+ capabilities with the same ID
 Reply-To: sashiko-reviews@lists.linux.dev
 To: mhonap@nvidia.com
 Cc: kvm@vger.kernel.org, linux-cxl@vger.kernel.org
-In-Reply-To: <20261206123637.1726947-3-mhonap@nvidia.com>
+In-Reply-To: <20261206123637.1726947-2-mhonap@nvidia.com>
 References: <20261206123637.1726947-1-mhonap@nvidia.com>
- <20261206123637.1726947-3-mhonap@nvidia.com>
+ <20261206123637.1726947-2-mhonap@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 12:58:38 +0000
+Date: Sun, 06 Dec 2026 12:58:59 +0000
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -60,83 +61,162 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] vfio/pci: hidden ecap aliasing and over-expansion in
-  vfio_ecap_init()
-- [Medium] vfio/pci: missing cfg_size check for 6-byte DVSEC clamp in
-  vfio_ecap_init()
+- [Medium] vfio/pci: OOB perm_bits read when overlapping caps break
+  vfio_find_cap_start()
+- [Medium] vfio/pci: uninitialized/OOB vconfig read after loop
+  exhaustion in cap init
+- [Medium] vfio/pci: ecap ID truncation lets userspace break
+  vfio_find_ecap_start()
+- [Low] vfio/pci: unlocked vconfig data race in vfio_find_cap_start()
 --
 
-commit de8b194ee8f5b953c922b959dc436163c4fc414f
+commit 56035ec8d88007482112bc029be5461c4c4ac566
 Author: Manish Honap <mhonap@nvidia.com>
 
-vfio/pci: Make the CXL DVSECs read-only
+vfio/pci: Find the start of abutting capabilities with the same ID
 
-This commit drops userspace config writes to CXL DVSECs in a new
-vfio_dvsec_config_write() callback and ensures vfio_ecap_init() maps at
-least the DVSEC vendor ID into vconfig.
+This commit replaces the backwards pci_config_map scan in
+vfio_find_cap_start() with capability chain walks over vdev->vconfig in
+vfio_find_cap_start() and vfio_find_ecap_start(), and ensures at least
+PCI_CAP_SIZEOF bytes are mapped for each capability header.
 
 > diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
 ci_config.c
-> index 7eb174b6d5fc8..44494b33ebabc 100644
+> index 9914f3ac69aef..7eb174b6d5fc8 100644
 > --- a/drivers/vfio/pci/vfio_pci_config.c
 > +++ b/drivers/vfio/pci/vfio_pci_config.c
-
-[ ... ]
-
-> @@ -1709,6 +1727,10 @@ static int vfio_ecap_init(struct vfio_pci_core_dev=
-ice *vdev)
+> @@ -1129,21 +1129,42 @@ int __init vfio_pci_init_perm_bits(void)
+>  	return ret;
+>  }
 > =20
->  		len =3D max(len, PCI_CAP_SIZEOF);
+> +/* Abutting capabilities with the same ID cannot be told apart in the ma=
+p */
+>  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int po=
+s)
+>  {
+> -	u8 cap;
+> -	int base =3D (pos >=3D PCI_CFG_SPACE_SIZE) ? PCI_CFG_SPACE_SIZE :
+> -						 PCI_STD_HEADER_SIZEOF;
+> -	cap =3D vdev->pci_config_map[pos];
+> +	int loops =3D (PCI_CFG_SPACE_SIZE - PCI_STD_HEADER_SIZEOF) / PCI_CAP_SI=
+ZEOF;
+> +	u8 *map =3D vdev->pci_config_map;
+> +	u8 cpos =3D vdev->vconfig[PCI_CAPABILITY_LIST];
+> +	int start =3D 0;
 > =20
-> +		/* vfio_dvsec_config_write() reads the vendor ID from vconfig */
-> +		if ((u8)ecap =3D=3D PCI_EXT_CAP_ID_DVSEC)
-> +			len =3D max(len, PCI_DVSEC_HEADER1 + 2);
+> -	if (cap =3D=3D PCI_CAP_ID_BASIC)
+> -		return 0;
+> +	WARN_ON_ONCE(map[pos] >=3D PCI_CAP_ID_INVALID_VIRT);
 > +
->  		for (i =3D 0; i < len; i++) {
->  			if (likely(map[epos + i] =3D=3D PCI_CAP_ID_INVALID))
->  				continue;
+> +	while (cpos && loops--) {
+> +		if (cpos <=3D pos && cpos > start && map[cpos] =3D=3D map[pos])
+> +			start =3D cpos;
+> +		cpos =3D vdev->vconfig[cpos + PCI_CAP_LIST_NEXT];
+
+[Severity: Low]
+Can this plain load of vdev->vconfig[cpos + PCI_CAP_LIST_NEXT] cause a data
+race with concurrent config space accesses?  vfio_pci_config_rw_single()
+does not serialize access to vdev->vconfig:
+
+CPU0                                CPU1
+vfio_pci_config_rw_single()         vfio_pci_config_rw_single()
+  vfio_find_cap_start()               vfio_default_config_write()
+    vconfig[cpos + 1]                   memcpy(vconfig + pos, ..., 4)
+      <-- data race
+
+A 4-byte write at offset 0 of MSI, VPD, or AF writes bytes start..start+3
+in vdev->vconfig, and vfio_msi_config_read() performs unlocked 16-bit
+read-modify-writes across vdev->vconfig[start..start+1].  Even though the
+logical value of the next pointer byte does not change, concurrent readers
+walking vconfig will trigger KCSAN data race reports.
+
+> +	}
+> +
+> +	return start;
+> +}
 
 [Severity: Medium]
-Can clamping len to PCI_DVSEC_HEADER1 + 2 overrun vdev->pci_config_map
-and vdev->vconfig by 2 bytes?
+Can vfio_find_cap_start() (and vfio_find_ecap_start() below) return 0 when
+overlapping capabilities exist, leading to out-of-bounds perm_bits reads?
 
-vfio_config_init() allocates both buffers to pdev->cfg_size bytes.  If a
-DVSEC with reported length 1..4 sits at epos =3D=3D pdev->cfg_size - 4,
-vfio_ext_cap_len() still succeeds because pci_read_config_dword() does
-not check pdev->cfg_size (e.g. under pci_ecam_map_bus() or quirk_nfp6000()).
+vfio_cap_init() and vfio_ecap_init() tolerate overlapping capabilities with
+a pci_warn() and overwrite pci_config_map and vconfig.  If a later-visited
+capability overlaps the start of an earlier one while leaving its tail bytes
+in pci_config_map, map[cpos] no longer matches map[pos], so the walk returns
+start =3D 0.
 
-Raising len from 4 to 6 then causes a 2-byte slab out-of-bounds read in
-the conflict-check loop and 2-byte slab out-of-bounds writes in memset()
-and vfio_fill_vconfig_bytes().
+vfio_pci_config_rw_single() warns via WARN_ON(!cap_start && cap_id !=3D
+PCI_CAP_ID_BASIC) but proceeds with offset =3D *ppos.  For capabilities bac=
+ked
+by alloc_perm_bits() (such as EXP, MSI, ERR, or PWR),
+vfio_default_config_read() and vfio_default_config_write() then read out of
+bounds past perm->virt and perm->write, and write callbacks using
+cap_start =3D 0 can corrupt vdev->vconfig[0..] or hardware registers at
+offset 0.
 
-At write time, vfio_dvsec_config_write() also reads
-vdev->vconfig[start + PCI_DVSEC_HEADER1] without checking
-start + PCI_DVSEC_HEADER1 + 2 <=3D vdev->pdev->cfg_size, so both places
-need a cfg_size check.
+> +
+> +static int vfio_find_ecap_start(struct vfio_pci_core_device *vdev, int p=
+os)
+> +{
+> +	int loops =3D (vdev->pdev->cfg_size - PCI_CFG_SPACE_SIZE) / PCI_CAP_SIZ=
+EOF;
+> +	int epos =3D PCI_CFG_SPACE_SIZE, start =3D 0;
+> +	u8 *map =3D vdev->pci_config_map;
+> +
+> +	WARN_ON_ONCE(map[pos] >=3D PCI_CAP_ID_INVALID_VIRT);
+> +
+> +	while (loops-- && epos >=3D PCI_CFG_SPACE_SIZE) {
+> +		u32 header =3D le32_to_cpu(*(__le32 *)&vdev->vconfig[epos]);
+> =20
+> -	/* XXX Can we have to abutting capabilities of the same type? */
+> -	while (pos - 1 >=3D base && vdev->pci_config_map[pos - 1] =3D=3D cap)
+> -		pos--;
+> +		if (epos <=3D pos && epos > start && map[epos] =3D=3D map[pos])
+> +			start =3D epos;
+> +		epos =3D PCI_EXT_CAP_NEXT(header);
+> +	}
+> =20
+> -	return pos;
+> +	return start;
+>  }
 
 [Severity: Medium]
-Should this check !hidden and avoid the (u8) cast on ecap?
+Can vfio_find_cap_start() and vfio_find_ecap_start() read uninitialized or
+out-of-bounds memory from vdev->vconfig?
 
-When the first extended capability at 0x100 is hidden (for example a
-zero-length DVSEC or an unknown 16-bit ID like 0x0123), this clamp
-expands the 4-byte placeholder into bytes 0x104..0x105, overlapping a
-following capability at 0x104 or marking unassigned bytes as DVSEC.
+vfio_config_init() allocates vdev->vconfig with kmalloc(), leaving unvisited
+offsets uninitialized.  If vfio_cap_init() or vfio_ecap_init() exhausts
+loops after mapping a visible capability (for example on a link-down
+returning all-ones or a hidden-capability cycle), *prev is left pointing to
+an unvisited offset instead of 0, so later walks read uninitialized slab
+memory.
 
-Because memset(map + epos, ecap, len) also truncates ecap to u8 for
-hidden placeholders, a hidden first capability with ecap > 0xff can
-alias PCI_CAP_ID_INVALID_VIRT (e.g. 0x01fe) in
-vfio_pci_config_rw_single().
+Both helpers also lack an upper bounds check against vdev->pdev->cfg_size:
+cpos =3D=3D 0xFF reads vdev->vconfig[256] out of bounds on a 256-byte devic=
+e,
+and epos up to 0xFFC overflows vdev->vconfig on PCIe devices with quirked
+cfg_size < 4096 (such as quirk_nfp6000 with cfg_size =3D 0x600).
 
-Userspace can then write vdev->vconfig[0x100..0x103] via virt_perms,
-corrupt PCI_EXT_CAP_NEXT, and force vfio_find_ecap_start() to return
-start =3D 0 for a later CXL DVSEC, bypassing vfio_dvsec_config_write().
+[Severity: Medium]
+Can userspace overwrite vdev->vconfig[0x100..0x103] and hijack
+vfio_find_ecap_start() when the first extended capability has an unknown
+16-bit ID whose low byte is 0xFE?
 
-Storing a dedicated read-only sentinel above PCI_EXT_CAP_ID_MAX in map
-when hidden is true routes hidden placeholders to direct_ro_perms and
-lets this check use !hidden && ecap =3D=3D PCI_EXT_CAP_ID_DVSEC.
+In vfio_ecap_init(), a hidden placeholder at offset 0x100 executes
+memset(map + epos, ecap, len), truncating the 16-bit ecap to u8.  When
+(u8)ecap =3D=3D 0xFE (PCI_CAP_ID_INVALID_VIRT), vfio_pci_config_rw_single()
+selects virt_perms (vfio_virt_config_write()), allowing userspace or a guest
+VM to write arbitrary bytes into vdev->vconfig[0x100..0x103].
+
+Writing 0 truncates the chain so vfio_find_ecap_start() returns 0 for every
+subsequent extended capability, causing slab out-of-bounds reads past
+perm->virt and perm->write in vfio_default_config_read() and
+vfio_default_config_write().  Writing a crafted next pointer up to 0xFFC can
+also read uninitialized vconfig bytes or read out of bounds when
+cfg_size < 4096.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206123637.1726=
-947-1-mhonap@nvidia.com?part=3D2
+947-1-mhonap@nvidia.com?part=3D1
