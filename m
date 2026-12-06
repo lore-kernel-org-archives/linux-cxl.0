@@ -1,54 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569369;
-	b=IhV7kGC6MlPiDLfllFb5c1tLNHJXaDdPUsTwG8l+r/yTgAOKpoPR2D3uXiGkt11+ttBH
-	 ei6u6c2IqktwCUjKV+4ALyqVMO+oaKTpOrC+QBnQ6+4MGuUeuGx28/U1WN9/9MmQNp4pp
-	 vT59RoZm2HM6J995uK2/GHNkF1RZ5qdzf14b9xo5FjhLw3j/GAMEpDpJbjj2pYbDKKe3P
-	 6H9xMaxFRWzyfHtgP+roSZKRMRaPQ+qCYWQSa/Ed9UylR/fAvPhdyCDq0+qrGa0JWQZ+s
-	 u7BcS6aEkmlCXfu6/yrBUHlhpxM/3LEqW8F3Evq1qCUFZpMx6MWe4xQ6cmqm50TrFOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569369;
-	h=DMARC-Filter:DKIM-Signature:Date:Cc:Mime-Version:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:Message-Id:To:
-	 Subject:From:X-Lms-Return-Path;
-	bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
-	b=DWWzbL20RI+kBCRP/EpjXYYfgntUjvlmaa3VuzwwEmgLsD6ia5Qp0k/cNsqb59P3hhWy
-	 YG4KNmBu9u08dyWQsz+0pygpgY6NqifKCCqjJzkbOsCA2GuX8nVCLLMqFyhxZGP9oA5ZM
-	 5aKKVppM+wDJMa46I3Tg7ZhX/Xw7dJzwK3TUa20UgXI8/uSwdk5Xyi8HBblaDJbHvI8tb
-	 Fhjb68NlNtIkQP5ozqdpf0ylUYQGbHXJWKAfQFRTDclAM6yEDx+qSU5quniwXLSfmmEhx
-	 1tPusuubSNfj7ywLP5LTq70FizTg2YSjWbFerFIlKTvqWkgkL70uznQO0/9hThAraxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF;
-	arc=none smtp.remote-ip=209.127.231.114
-Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796599135;
+	b=jxsoMFKCx8YwRWDUzxNYETuN4/qWlKzVsVVxbY3QBTnN6SndLD2jWNY6f4DIVbKifHug
+	 sKkSzSnS3XGn8QHdTc8+nK9A2v9VE1Afv7CIkRiaGgXCWRcSe7gZHRXRyzBLw8wmJeGtQ
+	 lJaN7FHhqLpXg66zhiCYpyZpikvZo6shaEHXKogHZVhsdPjdyJ7Y0OS0f60eUWiU20iug
+	 GJDPJS2gAh2M9c4t4x4nzsRl55iY1+TrkopYb1opj3q2BrTM459/eR0mQ5MxU96k19dh/
+	 X8zIMyJLyDLM2+kcCI0RPMlgEgrROf8nDULO8Xk7t3emn6l97rOtA8/1FygL3OXk+QQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599135;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=S5z9NthIzirwks4Mz6KZKKMxlPpLIqJPar7VJGRrs+M=;
+	b=26cmq0IF/PmTnWPBNM5OnEbf1K/iz+d5PM7lINpgl4UV0cwm2GF40pBEdqVzcFdPxlgV
+	 L3lbmaCX6GcE2juNkwo8ytuvBykgK1VlyxNRcoEbezokomrH4gRhiXCPYoTRO3dIBVAIz
+	 58foTp7dWIBCOkVqJVVSRJQPKwV4P0UJwk8MD5uG8o/F9iQJJZaBh2js9UY51QTwD2vkV
+	 5HtMQypE4XDu061lGrl3a/xCBXBQvdA2wHcWLhtOnEGZ0thmFtiB9fYU7CAdzfXsAZHSC
+	 K8/jIOvAkIN7NhS8cF49sSpJYhRBDRnYQYZvLidif57DrgsynHgsgkOSepp1R5DT8SA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cPDDO9md;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010010.outbound.protection.outlook.com [40.93.198.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F21A606A322
-	for <linux-cxl@vger.kernel.org>; Sun,  6 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F21A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A245606A321;
+	Sun,  6 Dec 2026 23:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A245606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bT7r5wNF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796569363; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=ijCdWMatcCXnwXY7j72Ddd7fk+69sNeaiMHocKII3fQ=;
- b=bT7r5wNFRCPpqk6QCIceOl0PVGOxkbU/aYbLBIJDAOUkjp/F39CeLvkgsrL3apJaCBcaZH
- 4PBahj7fFz1cZlHzKhnOCaK4wVb1lWO5Z4sLBk5fbQz1yeuwtNnkxStHcclawE+I44xTOH
- DxWa53i//MapDHxhuR9QBleRujA/K4a3BPUDzQj8fbufcqMJ9cnpn54VXP6TNFs8Q6OHfy
- GdD6wCV8Jkvbr1T/FW/2oxCyJ8kn63t0IkjE2IWDOeSrOGz69eo4t5/XK3xoWWm5Btu7dT
- kHo9MhFsUol8i8Pb/wW+iaL7dPhDBnGHNMLd/VBFcfTIy6NXaF0MqHWksqLB3A==
-Date: Sun, 06 Dec 2026 23:02:39 +0800
-Cc: "Dan Williams" <djbw@kernel.org>, 
-	"Vishal Verma" <vishal.l.verma@intel.com>, 
-	"Dave Jiang" <dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, 
-	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Guixiong Wei" <weiguixiong@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cPDDO9md
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n3Uz81PcUfn5SWAV251H1tjrsX9Hv/jWvbmZtzxllqmPQsKxHH6GeozHr3oXT1SjvgoZI9zwRT3dIFm0RCaGRupL9AA4nHy8xqpQS+2VWxWp/yLzSgRBC4k0X7VQ0MXMpt5tx72V67Hma39a1A6260SdMkLzxvx0BrZebzp//9sTmbxlqHcrxHKd9WKyvgZe3i1dEraPnOEOMKyPW4R2VODhfuaOc7uVpcYt7W8MS29hkDk5UnOwqjU8jg0FdCOxtiezQiAkak/j2NL680eMdM9T8lnni1ena3KUwAy+N8gi/fAS/t3RlLAWgj3yktEJJg8uEghKy3osmllepizydw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=S5z9NthIzirwks4Mz6KZKKMxlPpLIqJPar7VJGRrs+M=;
+ b=eZXsR5ewq4Ml/fl6qXx0LOm3LABDUKuxNt8RNdQGyT7o5/d8qnRerUgdovCaMjXhCdKKTdqQCv/miH34T+bgLK3Le96IdRtRneTNboNeqxEAjzUQZm5IRUGxhvkLX4+2wFbebcQ3EDipuxFIoFj7F113VvnQwH9rUaq9HTLFsQvavydFWUDtAFPvvqYPXXUPF8/p1zKrY94FB32YOXCKRK4eeoy0IHhB2WNwdpuR7M7VrIf8X9fiUdoqC22Lzb9xDbVTqM/3a45m6tMHmqhG1fijdajnMOcmPmHne/wRqE6NP8qreAGSVzFNeEZZb6nZLe/g1v9MM8Ukb1L+Kd6Bbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=S5z9NthIzirwks4Mz6KZKKMxlPpLIqJPar7VJGRrs+M=;
+ b=cPDDO9mdYOJH3KoSZ3wL8cDO22gySfNpC+M3WKHZwyHnYZedjZc7QMzxDGIcdGeSiNhqrxS/0aZdX00kssJxhm00f1SvJ5g8JOIw3kFidKTTyrWuPNmeV/ObWnyaJaWtkJEKehwqWf//ZIQYnwe++KhHU9wZWWzXzOMqVnQLqoqzCdMWdR0yxS+ENJduMkp+QS393SM7CmRCz59QHMaBejoqXe3Mw7BMDqtf4OMBbsDL42ExpSKSVLOCowzvXAIfoEPlzv/jO+dzHme7wnIRrlQ0p8sye0RQkVyyihEBblAFBlfuAoYGePTI9HcRmFV2COqM3J9FVmBLSVIIDVmtNw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by DM6PR12MB4204.namprd12.prod.outlook.com
+ (2603:10b6:5:212::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sun, 6 Dec
+ 2026 23:18:39 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
+ 23:18:39 +0000
+Date: Mon, 7 Dec 2026 10:18:34 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 20/31] mm/migrate_device: don't collect secretmem pages
+Message-ID: <axXtHz52-GGvyjiv@nvdebian.thelocal>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-20-9aad65727632@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-20-9aad65727632@kernel.org>
+X-ClientProxiedBy: SY5P282CA0036.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:206::13) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -57,128 +128,123 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-References: <20261030050639.3462-2-weiguixiong@bytedance.com>
-	<axDSOfkSmZk6QBl8@aschofie-mobl2.lan>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <451788d5e97cba38274e663d2b7952c593e959be.e19995c7.8d63.48de.b345.af14b396801b@bytedance.com>
-To: "Alison Schofield" <alison.schofield@intel.com>
-Subject: Re: [PATCH] dax/bus: avoid deadlock when reading mapping attributes
-From: "Guixiong Wei" <weiguixiong@bytedance.com>
-X-Lms-Return-Path: <lba+16b157911+7bee6b+vger.kernel.org+weiguixiong@bytedance.com>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DM6PR12MB4204:EE_
+X-MS-Office365-Filtering-Correlation-Id: a991ae48-ccda-43e3-c6bb-08df53ef42b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|11063799006|4143699003|22082099003|18002099003|261021135927099003|56012099006|261022105027099003|10067099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261102123227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	wzOqjd1QmulDXC22p83+YjgLe0r1xtdtW/ZJCA3WV5VnXuNfO9HnvgTKkOf2NHbeZG637XODMVh5Eocx/6fCpntfMibSWqLG0Sq/2do0uI2GqNSGXOxPBJQjscxZ/Rv3OCVdKCM+YpjH6xyqhSY4LcMw2XTmGKbnwO9xhAn9V2pDKiQfHWn621ObSIBB7KsFVOLncSPj4zRztdQOzgLjYKDLk0cODM3ani5lv24xQPAB2ZHU5bhIW/OPi+ojszpdG870OuK4KTwwVfjq3dcJjXvzHkvsw6SFUM93Ns/rrsaQON1GRfvq++M2r9rWqIjbkk0+9fwogCZ85a/BKBVE4CdF6ACRoYtuTzHksmU2vyIbDJ09igffaqDP+I/iFiRKEPxyjlEJKWtO3h8rADBY7e579NYnx8PIXB4/pSiMM22Yg2f77cg8oo8uOFbgZKiBE+f7GtPR14d/4mJuHt8NLUrrE0LExcrfxFgOYEmSBhS0QmZbSVXwIIkAqDy8SQmKdZuVAgfjL2U9j/Vfecf32YZFFyNAAkfni0Y50gabC0Wa08CxJ7TCNK2FsP+TUjG4wodTu+Fyw4ULrbljg+19AMm0B5nv5l3fLOlYPRW+/+w58aigGza9TMMm1IeWqc8H4y7vQTLdI05ANcHAMwFwyv1WnLZk6K14Wtp1I7hDx2U=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(261021135927099003)(56012099006)(261022105027099003)(10067099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261102123227099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Yg2iM1ApqyAqzh1j6tUUiSrrthvpSDmgZljhiewQz9TNOQ3yVGuEJHXMh18F?=
+ =?us-ascii?Q?+ZEGWd8vuGP441n/q8NDvPpOVJZnHLJzH/y/E+khQqlrsyUon3oalwyyW7u1?=
+ =?us-ascii?Q?53owsHWyZTm+Grf/EwfTwmFD/KOl8iUM/BotXSCs1HFx8Yu7jfghcf1oOdtw?=
+ =?us-ascii?Q?gR1hUQALpW6qvd58eWdoadiwvlwWy/vUBO/IIA2fOssFadUAHuMSbkHgpw6y?=
+ =?us-ascii?Q?WvTTunq63nTjMeEix26XMohx50gB/GMiqJs1VxstzSZbL0eQTp1lJJX+Fpnz?=
+ =?us-ascii?Q?ycg10F0B1tVUm/PUobXS+C2PG9b7XmNHxlqOoXx/ZT7OthIyQsiasyPKI8a/?=
+ =?us-ascii?Q?E5/Grw4mlGwzrIJUscpGmjeQCtnmBtPVUQIdA1oiHIKcQxCpOxaryBmYnRXL?=
+ =?us-ascii?Q?wEjY48erMuHTH+JvEbLiV+nRrDHX94mXDznsXxP6V1d8I085cdYjZ2xrBvEn?=
+ =?us-ascii?Q?6ZP/gLBcnIdhiBi2k2GEzcl4m88CU/ktNYLsaty59EjBZ/HVteRzfTzk1pkQ?=
+ =?us-ascii?Q?sy8kXB8MVeMYD3wL7MSS1ew2Tso3SxF3NiLoJRNJAB84Yp8W9mOn9azQ2wXf?=
+ =?us-ascii?Q?m86oCZ4X+x36i10qGu7J5RrA+5yWgddvgAcupJRMiBnbI8so1dOStDegjt1A?=
+ =?us-ascii?Q?PJ+pGHh3JpT9CgCDzuKYfrK42Jfr+aX89P5CxmIRE4vhFiANcORsaUvm3ZeJ?=
+ =?us-ascii?Q?M/AM30k/YqsN9yEZsU6D5gaFNVChdHw3MZNUXD7L0bNSXkfR/txlynmuEK0d?=
+ =?us-ascii?Q?3PT4HcY0b7fdb7/u6+WxL29SpdDf9iPO+BAigPWTp+Cj4mdQUK3vdWR3KlU3?=
+ =?us-ascii?Q?mDRA+s35oluo8zBu8z7NVTi03k+pk3g/+LgtQPftKCh854BiOrfRqrfSV3Wi?=
+ =?us-ascii?Q?LUFxK0YGMDrYCwgmCYuODD9R9yP/XYUIz1wM6WvCITCXmPnlpLVe7PdJRk/l?=
+ =?us-ascii?Q?Wxksh4DZHMG0MPl0bZQHvZ77LZE0d/elNFCQqCRT3szQtEPzsSDP0Y4LYjnv?=
+ =?us-ascii?Q?b4iWlKEjv+DVhPq4UdXEkAAAk+iHSKxqykQ/Q3IjQY5Se8j0xfexZ7f90dv8?=
+ =?us-ascii?Q?gBqwXux2ACRNsgnw1LGvOIExDdKDC8CwNU1qZaEg/0iCNx9tLtvqU7Uy0sWw?=
+ =?us-ascii?Q?uAxVh7u497X94C1rqKSu+WcdciJYH1j/6WRRtqKKUc9B1ElncQCOvDtMxnQM?=
+ =?us-ascii?Q?XZ1Fz1BM9TvZTRhY7Od+WGThky+BouNP+TPL80djFErbiwEgJMLwlF/KR3TA?=
+ =?us-ascii?Q?7/fnOyln0h6+mveKWjNnvTu2LcWLYe4vgI/D3k1YnhdXYCYkqtRabAK7G70d?=
+ =?us-ascii?Q?iLkN9nTWI2Hou2zJYw5TaChU8yNi0DNENbajoquiwrwzATGuDlPYChcJbhPJ?=
+ =?us-ascii?Q?9GweAVGHrU44VZZrW+fv6Yqw5owhq4Vose7qpmWiZ6FFVlhImyzal5LOxzK5?=
+ =?us-ascii?Q?4q5eikpySW0ovNLHNkOSBxUUlwd6J0Z1zIldUM6dMIkGU4gOxdIbX1puk7/K?=
+ =?us-ascii?Q?V+scGzuVRUQSuOMRFRotREEkxlcho/UOt3x9pk3YFxsU2qh1DUJiXU8HLtjE?=
+ =?us-ascii?Q?E7w3ujtbBsz/seKFBUaoiF1CtnEeeOUnECkhJTsbwZXOx4HjDtIuA6mCrxkH?=
+ =?us-ascii?Q?YgzpILAhwx6Ut9iPSzv4yyq6WgRnlp/2Fbn9uBhSGz8pAL3j3yhqokpXLKR6?=
+ =?us-ascii?Q?jUkJSL9YCxrCAdgfMMsk661tHv+ey9aVlCt0bMHy27tWmrDlszMCww4KAjBV?=
+ =?us-ascii?Q?gofC2Du+WQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a991ae48-ccda-43e3-c6bb-08df53ef42b3
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 23:18:39.3799
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iVngfwbSMG8td82qJ7F50MBUTdiCZoCeTdqFyS9nrYjcnIBuoSW22cR+MiBeYYgqpaPZdYwlfh20Y20w+HVbkw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4204
 
+On 2026-12-04 at 23:50 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
+> From: Chris Mason <mason@kernel.org>
+> 
+> secretmem folios are removed from the directmap. GUP refuses secretmem
+> VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
+> to drivers.
+> 
+> Consequently, drivers that are not aware of this might access these
+> folios through the directmap, resulting in a kernel page fault. For
+> example, test_hmm copies the folio content using copy_highpage(), and
+> nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
+> reads the folio through the directmap.
+> 
+> Note that migrate_vma_pages() refuses to migrate file folios to device
+> memory, but only after the driver already copied the folio content.
+> 
+> Let's fix it by refusing secretmem VMAs in migrate_vma_setup(), just
+> like GUP refuses them.
+> 
+> This has low urgency, as it requires a driver to migrate secretmem to
+> device memory.
+> 
+> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust description and comment ]
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/migrate_device.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index a953e7acbea61..578a4419bb083 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/oom.h>
+>  #include <linux/pagewalk.h>
+>  #include <linux/rmap.h>
+> +#include <linux/secretmem.h>
+>  #include <linux/leafops.h>
+>  #include <linux/pgalloc.h>
+>  #include <asm/tlbflush.h>
+> @@ -772,6 +773,9 @@ int migrate_vma_setup(struct migrate_vma *args)
+>  		return -EINVAL;
+>  	if (vma_test_single_mask(vma, VMA_SHADOW_STACK))
+>  		return -EINVAL;
+> +	/* secretmem folios have no directmap; GUP refuses them as well. */
+> +	if (vma_is_secretmem(args->vma))
+> +		return -EINVAL;
 
-> From: "Alison Schofield"<alison.schofield@intel.com>
-> Date:=C2=A0 Thu, Dec 3, 2026, 10:22
-> Subject:=C2=A0 Re: [PATCH] dax/bus: avoid deadlock when reading mapping a=
-ttributes
-> To: "Guixiong Wei"<weiguixiong@bytedance.com>
-> Cc: "Dan Williams"<djbw@kernel.org>, "Vishal Verma"<vishal.l.verma@intel.=
-com>, "Dave Jiang"<dave.jiang@intel.com>, <nvdimm@lists.linux.dev>, <linux-=
-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.o=
-rg>
-> On Fri, Oct 30, 2026 at 01:06:40PM +0800, Guixiong Wei wrote:
-> > Reading a mapping's start, end, or page_offset attribute takes
-> > dax_region_rwsem while holding a kernfs active reference. When
-> > size_store() shrinks a device, it holds the rwsem while unregistering
-> > mappings. Unregistration waits in kernfs_drain() for active references
-> > to be released, so a concurrent attribute read can deadlock:
-> >=C2=A0
-> > =C2=A0 Reader =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 size_store()
-> > =C2=A0 kernfs_get_active()
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0down_write(dax_region_rwsem=
-)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0device_unregister(mapping)
-> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernfs_drain()
-> > =C2=A0 down_write(dax_region_rwsem)
-> >=C2=A0
-> > Setting range_id to -1 before unregistering does not break the cycle
-> > because get_dax_range() checks it only after acquiring the rwsem.
-> >=C2=A0
-> > Use down_write_trylock() and restart the read on contention. Returning
-> > from the show callback allows kernfs to drop the active reference, so
-> > mapping unregistration can finish. Keep active protection throughout
-> > the callback to preserve the existing teardown synchronization.
-> >=C2=A0
-> > The same inversion existed with the region device lock before it was
-> > replaced by dax_region_rwsem, so the problem dates back to the
-> > introduction of mapping devices.
->=C2=A0
-> Hi Guixiong,
->=C2=A0
-> Thanks for tracking this down. The change breaks the deadlock you describ=
-e,
-> but I=E2=80=99d like to see a revision before taking it. IIUC the trylock=
- and
-> syscall restart can spin whenever the global dax_region_rwsem is contende=
-d,
-> even during ordinary reads of unrelated mappings. AIO and io_uring can al=
-so
-> turn the restart into -EINTR, so contention that previously caused a read
-> to wait can now appear as an error.
+Much nicer, thanks!
 
-Agreed. I will drop the trylock and restart_syscall().
->=C2=A0
-> Please look at the approach in 79c61899b5ee ("net-sysfs: remove rtnl_tryl=
-ock
-> from device attributes")? It uses `sysfs_break_active_protection()` so th=
-e
-> callback can wait for the lock without blocking attribute removal. Would
-> that work here with the lifetime of the mapping device and its parent, an=
-d
-> the range_id check under the rwsem? If the callback needs to retain activ=
-e
-> protection, please explain what it protects. Does get_dax_range() need th=
-e
-> write side of the rwsem?
-Yes. get_device() on the mapping while the kernfs active reference is
-still held, then break that reference, then take dax_region_rwsem for
-read. The read side is enough. range_id is checked under the rwsem,
-and the range fields are copied out before it is dropped. range_id < 0
-returns -ENXIO, the existing error from get_dax_range().
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
 
-The extra device reference keeps the mapping, and the mapping's
-reference to its parent dev_dax, alive across put_device() in
-unregister_dax_mapping(). That reference is dropped after the rwsem.
-The callback does not need to keep the kernfs active reference.
-
->=C2=A0
-> There also seesm to be another instance of the same lock inversion-
-> unregister_dev_dax() holds the rwsem across device_del() and that can dra=
-in
-> a size, mapping, or align store that is itself waiting for the rwsem. Cou=
-ld
-> you confirm that path and say whether it can use the same fix or should b=
-e
-> handled in a follow-up?
-Confirmed. device_del() drains those stores while dax_region_rwsem is
-held, and the stores are waiting for that rwsem. The same sequence
-applies there: pin the dev_dax, break active protection, then take
-the rwsem. I would handle that as a follow-up. Please say if you want
-it in this patch.
-
->=C2=A0
-> Please include how you reproduced the hang and tested the fix.
-
-=C2=A0 daxctl reconfigure-device --mode=3Ddevdax --force dax0.0
-=C2=A0 daxctl disable-device dax0.0
-=C2=A0 daxctl reconfigure-device dax0.0 -s 1G
-
-Readers looped on mapping0/{start,end,page_offset}, which is what
-daxctl list -M reads. size_store() returns -EBUSY while device_dax is
-bound, so the device was disabled first. This then hung:
-
-=C2=A0 daxctl reconfigure-device dax0.0 -s 0
-
-=C2=A0 daxctl:=C2=A0 size_store -> devm_release_action -> device_unregister
-=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -> kernfs_drain
-=C2=A0 readers: start_show / end_show / pgoff_show -> device lock
-
-Thanks,
-Guixiong
+>  	if (nr_pages <= 0)
+>  		return -EINVAL;
+>  	if (args->start < vma->vm_start || args->start >= vma->vm_end)
+> 
+> -- 
+> 2.56.1
+> 
