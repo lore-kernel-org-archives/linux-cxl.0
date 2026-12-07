@@ -1,126 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.218.248
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671442;
-	b=c7PT5GCcXPaOuAlXHfaXSUD3L8eHG1ReUFZ+FOHUHueaiCZHUAkSP0tB3oeEAR6jmgCk
-	 M4gfGgUfLtLrFJKgi4mWUnsAlWBNdInFrdsUV1jCcTLa45BZ/DkhCLVeMFf2gagAfqzNd
-	 9XWBnq7xHjzRuHSxXB1OUvCtBzVfS8ecJKrwz/H4QjqjkM5V76K1NbZoChBlb2gEHscdI
-	 Olot/aP43Tcegs53P3M1JKFCnovtKjq1nC/aPWQmmiSzkdDaRb5W6Tfv0zobQ0j+BcCBj
-	 veGs9EOafDCR0YYOYTkuzXGLveqVSJjBU4M1/sMosAA1fli9a+c+waWg2icZR47pCHw==
+	t=1796672542;
+	b=AUkNFKuSr8nWCttIRTGoOR8o93lOxcXLSNJgw+wPpoSqHhZGz29RiGPOwJx/1RFKRK+Q
+	 tctToXJjW5gzAnzBAqm5aki2yMM96I8qtshQ79dAN54GOLEtWnU153qY79FwmVfgNw6m/
+	 jpqvLxl4OIbwOQGllVmgIQfmYA5srxIp6iIBRWYaH8/EM/K/kmKigEFF7vebtpBCGq19d
+	 q9mkFE6oVi6tUfTQ4lf1KH+FCz+BX/NNZSShSIKyXoMpG2KtdiwfoR2o/Gjpf1eoIxy5D
+	 uORYvZG4j/RcyZtAk0XHm0HbtCrQE4M72AK/WkLPxboxsA3pqzartofn9PrYFbQpHVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671442;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=;
-	b=3M7xBdIL60Mqdd9YihTsJ1wdq3dJLCqMm+R4Zg0v6ubFpCxr+fTbLpdgOwSrqaWb84iS
-	 Kc2KAuf2/gMFTDHX7rt3nU7Q8msNpXhaHLDn5MdVXEnr2+Fg62TWf8BNi/agY5ptCFFZH
-	 R1YJScyGbPC2EJpdTDfWFavRQM98PbhV3uudeezWNT5zM5huTiJGhaAAgAnGoOyb7U5UL
-	 wCrYu0nMyaGZUxcjhKMzUKbJwp9vSmGWUewl/b2ZzxHMxHgUSbeB1YoD4G8/1aAKrN8Z8
-	 SIUMYzyp5DAQj9poLLqdnEQheWu1xxW1eT7Iv8m/1ZX6335nq5X28WbziltwapZ3jBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672542;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Keen-Tank:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
+	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=VW5GBiEA2NOF/PRFB1qVmkYcqubofWOynO2HSIQzNGg=;
+	b=WI8Zlmm2oHjVj/wcykX6Ut6zijGdTr5odFoRDSi8dPnkI/MhAPORvPNmJxNF/bTs/0Qs
+	 Bz7LLxTK6kNV6Hkpv23ECOsy7oXd2+x7q1uJ4hZ+2qs1Q3mPmsWbOoCMVvsrQecpdB5uw
+	 jLbGAjEdjaR5k6seYAYG0xTtg+DcRhwyV7tMVNPvAnBka6JHLBJlbZeOM/OfMgz+5mtH9
+	 kv0v/lynfoMTBiPEDe+TS2I8R18jiIO7Z7VWu+17IAiuT83IxW/NG+V7n6AoLFZ95mVrc
+	 P/0GTyRVem67C/CSn1dFVjF9Cw9eNsPMpMiRXRO2BbSQKyUnP9XUZXWasiE869gTMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dmarc=none header.from=stgolabs.net;
+	spf=fail smtp.mailfrom=stgolabs.net;
+	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=etGuT0am;
+	arc=none smtp.remote-ip=23.83.218.248
+Received: from tiger.tulip.relay.mailchannels.net (tiger.tulip.relay.mailchannels.net [23.83.218.248])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B238606A334
-	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 19:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B238606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59148606A31D
+	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 19:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59148606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 7FA667A01B3
-	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 14:24:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 14:24:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796671439;
-	 x=1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=
-	hn+KcTSSSbnaCjAwzQ8qY3DMm9ZXFBuEnyM/jSK4/bdCCpCxvc1nggrqCHeC0YMU
-	djgQAY7Jo//sC/rrYPH6HY/bNnVfJcvk/S1BZ4HPT+dnFE+FM+gEsq1DTc3pYVBJ
-	CuzHINuJFBLNeFa+RpNtL1KVQxJU94XGx3sDwElkGeBrZIf/jrv5C6bZkvb9BKAR
-	WehOd36s00PYfL+JQtmVxbtpzQx0kArsxw0++g6bY8KTEAG6txd4ZDsObjMuXP//
-	Y0pdIkHKdCo+PbmHgpDPCb+4s/7dDCVvxsQloGMB8Pt2s6dWgpkoJ/EpBPuzsxNs
-	gO0qE4NLfo4ywf3I8Z09BA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796671439; x=
-	1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=1
-	m80Ayl6QCKusA+WpZPpL3/84YlnwjE5KO9fJ6HnDxETVPwwbxbCmMgNX5ltHmE8a
-	j3OPRBRYu1FXoKFZuRz1acwNaGGsGNaaPGYzvrkQkRlxpo4LMU3IXTshungrxbW4
-	/qztXsaaVnO7yXvzJo8aZ+iqv96iR34PtHUsbjq6lxa27vqZfuJb+WMgX0aEv+Vq
-	8Nd/osBJ2h07QQtXYf0dr2mIwM7eLiBRlwBlhSq3J8H3iNILn07Dr2w2FZoLNOiF
-	nVel4KuMcNZF7XURgvLllGlRj4g1mZbDWlRL0mJzv8yB8rgBqETn0YfLNRNAUVAK
-	itYQXv9SOaLP3KKjX0+qw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796671439; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Cd+bMuefFlmLrnDWG4XwfCxCjIRemanEfbPJrEiMX4AXJv9
-	Jy71gRq2QXyyIHycl2lGLKJS0VTd+66AJgypr3HMSjrHtjfGhatGv+ZUB1L0Kk/O
-	GzEJMuN3pGa5912rDJmnFstAefpE7NmwUVgCZyAljDh9jftJq671FOe+cIlQid7L
-	RnFWM72aZwmLmxchYI4O/5Oreuw4NdOQC0BjkaLUuyIsl0Rhc+MVe17LK0NfIZMw
-	e0/+Z/uQWO2IFCc/MHlkYeMf11uYXfhlnwj9Mlrt5sNrfeQhBgoi2U0fBO1HGp/5
-	yQp3hcGx+9TFi1ZgcihhgSkfyp+l/zss8qVWzrQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UgpkOGo5+qKNPrGxMG00j6XDJ3kIxGtvlXxq9IFuC5A=:B29TE8EUGaXJieq56hiDm+Nb3h6jD3A7uK5LOZDOQH8=;
-X-ME-Sender: <xms:zwcXazMFH43SHkr6HPXeq6OoCRFSdlkAXEacI4XP_WwBDf-8U1qrEg>
-    <xme:zwcXa2Ha4yTutJ4Dvw4h6YKz8I3sDmRpTxs-gP3fHEU1vks4fcTPpa9oV-s73sQEp
-    2eMuCAvAZaMBwEPiEgjJPOiPo7T3NRjQQbNShcVzIX7L75h8UV0F8Y>
-X-ME-Received: <xmr:zwcXaxwvPKQ6dhyFWsmgVsjND3AOfBxqgcaqGfDnusbUxB7GpOmpOTwyvjdyKA>
-X-ME-Proxy-Cause: dmFkZTFnHh8MGcTh2g2m2Syae7XqjCJzA3zKOLfoUBgKJcQpayYyy8uIoyOzhmk15yS/zQ
-    aMGXGxrZoXwlbuh+YJli79p2jl3n22jEKTP8pVWt+ZeVKgyAJx6CloSvoxZndsWBUP87ba
-    ua9ynj+0wx1QKOUMo795B5GmrN4IvPJJC/+Co2hySBnyCZzCPOmxHElflGYvZcQPK+se8F
-    wIChTLkgkUzTGiNowbSMQVyShVpVdS1pPnhzT0ckkSiqzygx6xdrfecOpAFJJ9RRGgZPhI
-    Z8IoDqSRvGAgUKlPgHiRBFSbSUpu47TNmCDMHPv6qVkqNbMGBrjCfCKi/s+p/WbEmoP5Oj
-    +9b7QjTyVtPiBWC3rcw8Cue2i6pIXpvBfCLznPe7S/LW0/Uuwn6iGYNYd0THyBMoBqYmhb
-    pkhMXAsriPZS9hKmFg3BlrCP3yGdhxEaKLqht2gMeE/o2AOEfYSWtjau6cuLoxwJxfmRLo
-    0Qb6lDYNKHr2u59soY7zU/kYOz4rJOuC4CHrKs95+4YB6pr6OcYgjE1ogKec5KMzC2qY9I
-    SXpXqEhN+wltvBz+XvSQz+HlcCyjHQjDBD6FI1FuOOMOdfXctOGJtI4DdRWH5FGtbz7LfB
-    jcpLYNmIXl/qXH6lftPVKg2J8+w+uGQ3Jd+DRf6mfMdHljmF/21Ys+ywCydA
-X-ME-Proxy: <xmx:zwcXa3q1LQiiT-83w46PAcAR_RMifRKgdBQ6lA-3RqSWRMjgvWcnlQ>
-    <xmx:zwcXa3kC6iEZEcI_QMm8pqFEJ4z3NpOxUZUn8bFSiAWZ34dirvu5Jg>
-    <xmx:zwcXaxVj1Uln6X8weHpfq9NBjpEv1fySI_xfK8LXsWuzBDSCPj73Mg>
-    <xmx:zwcXa7oYJk3dLlEJ2k9r3Wn6UCdZ8R7fM8t3NpRionFDoBbrpt_YIw>
-    <xmx:zwcXa_6A7KvA2g9YmGPw-0Y8yOmSR5qM9pE6tV8Hi4L3JadT5YDVsSOY>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:23:58 -0500 (EST)
-Date: Mon, 7 Dec 2026 12:23:57 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
- <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
- alex@shazbot.org
-Subject: Re: [PATCH v2 3/9] vfio/nvgrace-gpu: Return 0 for a successful
- resmem access
-Message-ID: <20261207122357.10fa96d8@shazbot.org>
-In-Reply-To: <20261206123843.1727988-4-mhonap@nvidia.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-4-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=etGuT0am
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 871594E3299;
+	Mon, 07 Dec 2026 19:42:15 +0000 (UTC)
+Received: from pdx1-sub0-mail-a228.dreamhost.com (trex-green-8.trex.outbound.svc.cluster.local [100.96.1.178])
+	(Authenticated sender: dreamhost)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 08EBD4E2C1E;
+	Mon, 07 Dec 2026 19:42:15 +0000 (UTC)
+X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
+X-MC-Relay: Neutral
+X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
+X-MailChannels-Auth-Id: dreamhost
+X-Keen-Tank: 18afe66d030dcb09_1796672535284_1936552702
+X-MC-Loop-Signature: 1796672535284:581866387
+X-MC-Ingress-Time: 1796672535283
+Received: from pdx1-sub0-mail-a228.dreamhost.com (pop.dreamhost.com
+ [64.90.62.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.96.1.178 (trex/8.0.2);
+	Mon, 07 Dec 2026 19:42:15 +0000
+Received: from offworld (unknown [76.167.199.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dave@stgolabs.net)
+	by pdx1-sub0-mail-a228.dreamhost.com (Postfix) with ESMTPSA id 4jjstt2Qk1z12b;
+	Mon,  7 Dec 2026 11:42:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
+	s=dreamhost; t=1796672534;
+	bh=VW5GBiEA2NOF/PRFB1qVmkYcqubofWOynO2HSIQzNGg=;
+	h=Date:From:To:Cc:Subject:Content-Type;
+	b=etGuT0amQCawrt4P74yR/19DfUoZPYUaQlgnjsM08uVC2+DgALl1SRJw/PQLFjpHt
+	 QceqDth6z30shIhUO3CNCK8+HXUnAI3wdV7suYBl9K4oqZsIIZOlvz2o41fhahBCog
+	 sAw3JZzEMJt35iqrWWf2eWZdMdTZb5EQFB7mIAU+mU8l2RwAPBxjmnE1/qP1icNthh
+	 6H91bIVX3aZ1SM3l+lP+UTJUkVl5rqD/bF3UhkS2u8J0ClI3Ijq8jX/EZ7gw5LlRxv
+	 68Cyd0PJediRQxqd9MsM3BXpk44Zl9MPuT7AGxk9FS8rBF3w7hKpUhDc//aerplNEh
+	 r8O7B5vqEIQHA==
+Date: Mon, 7 Dec 2026 11:42:10 -0800
+From: Davidlohr Bueso <dave@stgolabs.net>
+To: Unsung Lee <unsung0317@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
+	linux-cxl@vger.kernel.org
+Subject: Re: [PATCH 2/2] cxl/memdev: Report a firmware upload timeout as such
+Message-ID: <20261207194210.oa5fig6caqik4j7p@offworld>
+References: <20261204125028.540278-1-unsung0317@gmail.com>
+ <20261204125028.540278-3-unsung0317@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -130,94 +94,52 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261204125028.540278-3-unsung0317@gmail.com>
+User-Agent: NeoMutt/20220429
 
-On Sun, 6 Dec 2026 18:08:37 +0530
-<mhonap@nvidia.com> wrote:
+On Fri, 04 Dec 2026, Unsung Lee wrote:
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> For resmem, nvgrace_gpu_map_and_read() and nvgrace_gpu_map_and_write()
-> return the byte count from vfio_pci_core_do_io_rw(). Their callers
-> treat any nonzero value as an error, so a resmem access returns early,
-> without advancing *ppos and without the 0xff fill of a read past the
-> end of device memory.
-> 
-> Return 0 on success, as the usemem path does.
+>When Transfer FW or Activate FW times out, the device may still
+>complete it, yet the upload reports read-write-error or hw-error.
+>Report timeout instead.
+>
+>Signed-off-by: Unsung Lee <unsung0317@gmail.com>
 
-The scope of the issue isn't well positioned here, we can return short
-reads and writes and (depending on the caller) will continue at the
-next offset.  We're typically using QEMU, which exclusively uses
-pread() and pwrite(), where the positional update isn't used.  This fix
-is therefore limited to streaming use cases, ie. read() and write().
- 
-> Fixes: 701ab935859f ("vfio/nvgrace-gpu: Add vfio pci variant module for grace hopper")
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/nvgrace-gpu/main.c | 22 ++++++++++++++--------
->  1 file changed, 14 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 5ddec340b73b..40bdb83cd8e4 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -757,6 +757,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  {
->  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->  	u64 offset = *ppos & VFIO_PCI_OFFSET_MASK;
-> +	ssize_t done;
->  	int ret;
->  
->  	if (!mem_count)
-> @@ -784,10 +785,12 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  		 * BAR through PCI_COMMAND config space register. Pass
->  		 * test_mem flag as false.
->  		 */
-> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> -					     nvdev->resmem.ioaddr,
-> -					     buf, offset, mem_count,
-> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> +					      nvdev->resmem.ioaddr,
-> +					      buf, offset, mem_count,
-> +					      0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +		if (done < 0)
-> +			ret = done;
->  	}
->  
->  	return ret;
+Given 1/2 is a no, please update this changelog to just mention
+Transfer FW, but otherwise:
 
-There's a simpler fix for both:
+Reviewed-by: Davidlohr Bueso <dave@stgolabs.net>
 
-	return ret < 0 ? ret : 0;
-
-Thanks,
-Alex
-
-> @@ -900,6 +903,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  {
->  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
-> +	ssize_t done;
->  	int ret;
->  
->  	if (!mem_count)
-> @@ -922,10 +926,12 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  		 * through PCI_COMMAND config space register. Pass test_mem
->  		 * flag as false.
->  		 */
-> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> -					     nvdev->resmem.ioaddr,
-> -					     (char __user *)buf, pos, mem_count,
-> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> +					      nvdev->resmem.ioaddr,
-> +					      (char __user *)buf, pos, mem_count,
-> +					      0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +		if (done < 0)
-> +			ret = done;
->  	}
->  
->  	return ret;
-
+>---
+> drivers/cxl/core/memdev.c | 6 ++++--
+> 1 file changed, 4 insertions(+), 2 deletions(-)
+>
+>diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+>index 85edcced308d..c2b5452ae8dd 100644
+>--- a/drivers/cxl/core/memdev.c
+>+++ b/drivers/cxl/core/memdev.c
+>@@ -1123,7 +1123,8 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
+>
+> 	rc = cxl_internal_send_cmd(cxl_mbox, &mbox_cmd);
+> 	if (rc < 0) {
+>-		rc = FW_UPLOAD_ERR_RW_ERROR;
+>+		rc = rc == -ETIMEDOUT ? FW_UPLOAD_ERR_TIMEOUT :
+>+					FW_UPLOAD_ERR_RW_ERROR;
+> 		goto out_free;
+> 	}
+>
+>@@ -1137,7 +1138,8 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
+> 		if (rc < 0) {
+> 			dev_err(&cxlmd->dev, "Error activating firmware: %d\n",
+> 				rc);
+>-			rc = FW_UPLOAD_ERR_HW_ERROR;
+>+			rc = rc == -ETIMEDOUT ? FW_UPLOAD_ERR_TIMEOUT :
+>+						FW_UPLOAD_ERR_HW_ERROR;
+> 			goto out_free;
+> 		}
+> 	}
+>-- 
+>2.34.1
+>
