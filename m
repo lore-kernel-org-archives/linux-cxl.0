@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796628959;
-	b=Shz5ns+PU9e7xZlDTZVULd1Z+7PnTR3FAqz0JFMZp4IrCgdDVNHxkqbucVK6P+hdVkvq
-	 vPKmNzCZC0VffUs+qnYY5JAhenyfDmoXjwMslkKgR2O9lqsj7YvY78hAYl2nbJ9IYv2nK
-	 DLxGfbxGdmcFhIA1EkkwyMVsVDG/C/EsVnuVRCXfq3jHAjA5vLIzNtqOqA0rNq8RLxL06
-	 542uUsOHIh/rplziAkW/PF59JBmeoJzMSr1iz2ipG1v2/ur1S0VAXsOEdFB5lXIFp/fFf
-	 OxXkfFCSLto4GsIx4Lo4BJTWWuh1M444FZDGfGPbNv9CBzmdv2uoCHTfT2ZA6/OQzMA==
+	t=1796628965;
+	b=rcndWctD/UOZYHKZSSzlekJwPWk3w9IA4jWEFfou87rvwo1DDaMfFGZj3JZ0C6rB4/br
+	 Owy3BgF4foOVcMbJ381LvXtNxg8ix0pSLfyBx/PBVfhQ9m4z9S/HDd5I0Arn+Gl/7GGzf
+	 GxWMRcr/ySqCap9b0zQFbH+6Hkvl1BK/dCl0oJrWdGToY6IVsiv6rRE2T47VHUCgbcmdN
+	 q8R5jwx5yvMIqP5S9Io3lJk73Ni3uf/DvNfXZrvVCDEFG8Wh1fhGB2YhaW4uFtS6aXqeQ
+	 nNF/DM1v0Rnzz8PLJ1fCMwB5bDmKIjHmmOjgHE5AHuEer2LG1WNHsSdH9tg4EGYzlcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628965;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zHktaL8FAOjH6h47PGyVczQBk29nsIlwh1irhbucuag=;
-	b=ptNkgox9Gnic080sEoUe9TZFeSZ/fZmtIHk6NdRCcn2rC3tstGsZLjutRrmKQgxPfZFk
-	 w3HvOpyjJPPRgF31TBIUedyvSAU9zUjFVYP7cm7PSOjl0KcS1CdAfgQuW7ESfUtPgxAwS
-	 N5Fvz1i2jJinHy8Hz3HnCwfgTX/IDhtG3kE7l3PPTb/w6Ue/ciSyIKjJpM38pSrtB1WTy
-	 GjFdioq2HJ9fn+6XPi/JUUP4QHYwYJV22EYAgOpeJmncCveguqbpUKUwNtoVrRh/Sz+Rs
-	 lO8lci7f2qskyrUMnU+eC+od+xvW6KN3XXt0z7FKadpSNjFzaRAwuTYFIFdCdZZSbOQ==
+	bh=5SoCvG31oJxA4hUIIDZViKzlPL4lObTrR1jHV+KuSGY=;
+	b=W8A901uLt0qjGoPQUygdpn7Wj6RuQXiNVqEfbqJZrr9htQZgD4FOn1IJf0Ypz9B6FQNr
+	 gmtzhHdm+1jlu78WF3r4hTWrwMOCMlEELKws9nihAgVrW3L24mNBcQ4wlPo9WY0P9lBXz
+	 3rwqRP8t4pRdlWzGPsvp73+dkoHi7BlCewAK/xW7eRdsfxA9Czx0Otqaj5jq1ZNseYGzQ
+	 7tP8bIPH1S0phvhKd64es/0t0WfztLJoYgEw/uv4H20wh8gf/LI9MSPO5uwbd3EgP1/ve
+	 lV8cZEi1mLcX5Da6BC3oua/n6CKjcvInXUZwcYI8KzhNMVbkTENHfOIaJytZFYU9rFA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=idzS3ylL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.20
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010020.outbound.protection.outlook.com [52.101.61.20])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eXNdPIHV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011056.outbound.protection.outlook.com [52.101.57.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67B5606A330;
-	Mon,  7 Dec 2026 07:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E67B5606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F532606A324;
+	Mon,  7 Dec 2026 07:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F532606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=idzS3ylL
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eXNdPIHV
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tDC1o7b/EjvKDH71n45FVf1FzOxqGXHmPRZv9ifnrKDmObELWCeafxhEUkfkZLjKbWg8xVQGdlFYd1bHg10UMpBkNGIaXdQvnVEEQGaunkx62jmzPWSknuKPStAYeD1Uev/g2ij/18CcWZjQWEA4QEB9aa2ipK1+pg+WNRkpePFm0GPiM1uolPS+RQSHaBAK/zzQ7o/+Cf2iTAUd8Lz4+kcH4uM3Nl7bxAgJWgSeLMkFjkKpmvP/z0Xp6i4fmHvNCGH+RudM1V4w17LjkhXgENqOzLhwaF1dD3mletCnfTj0Opu9rLbqkAL0mcO1v5WVgUmiHCLUAUwsvVOGsHfbtQ==
+ b=w0Mfqn526sEmHfke/yP4I4/jbEov5ZcFBSdKNBEJSWWKN0SvlqHGd2eWsayILDmlkvc21081NPIHLvmAM+2BXpTxVIozG0ndrMyB7I97oq6094fdkZNWawm8jJFOYX7rZuyP+B4w469mKT1xcTBx2zQGKu4vkrSBxYGmj1qaUHVAOVoyruuy5yZP0QzBQx5eaThqm6OvRx6x8kSJiCoulXn7pZvxmHziRHDZ6WvR/79Rd+MG/1TapupYz0t+4nBVNLm+jXP7r3As+oggvKH3VGtwdyWsgn6ncjDU4tzTEolqTF1EjGsvi/2C+v1C7cbqh9xVN2YevbGdtBZP6CB8iQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zHktaL8FAOjH6h47PGyVczQBk29nsIlwh1irhbucuag=;
- b=GGLV3WL1H+cuGAbsJ4tJK4GQK35k1rt9KPS8IoXXW1leJG03UiZ1o1i/ku5qbgGDtbZS1hV5wHeaadFljO3hXkaocAw/T5LIdATnT3jcGlU9hP4n2HU6zEBUD55G1LbsVY/g100ARwkjyZ1yeg16Ek4zxXAEtIySLsIX1VsKZVYau4ndk1Ig/IloOpkZf9plQyQalMwSaTo016wkW/rqxV93HNdn8zTp2pQRSqNe4a2bVNGHUmls9EwpgE70iVC+wxU0cS10Z8pN9digfWP5s/e60J7ImhTy2wu0z4SM4UxTe7c4BgPPSs97pOlbvrkhg2cXXHF2E19Kkm5X1QtDSQ==
+ bh=5SoCvG31oJxA4hUIIDZViKzlPL4lObTrR1jHV+KuSGY=;
+ b=oLDsB/QPkVWwmDAa5aJFJ3U6HXxW468jQUadT2c24X1UuB0rWGtW7CR0Dvz1rZdIgQa9bcbQv2/qMWryepA5J9+z+4fsEkEaqCdobrA+6sPQNywnd6p6nO6D+ESRya+GplFvF0LuapSgfe5ung006XzlXozEfv/myLInbGmOPtuiewFJCqkhljWbMQ+GjTdTJpajheNtA8EMLzBR5fUnVo3MMLOabRJjDHj/CpAqrfsTQ35LiTHLirtLo+5VX+CY0H/LtEoCfG5XvkgsLOoNpP9MTtDbjPBzt8ZYMFQlk5HWnpMH9jlpuxWvTtdChmP8dXiN9L/hYcFpYvgCvrOL5g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zHktaL8FAOjH6h47PGyVczQBk29nsIlwh1irhbucuag=;
- b=idzS3ylLRc6M62beAkqCxK+cgJCuhCBVvSqcwTQEW3p3jWpoqFDKl/QxkH5vne5KnPqrQsIsgs8JXNWNRK7pYQdIogHw6FTDhNXm/vryRCY51Wxm924oDe+KCAH+MjQuh0uWjSPxsKzdjrJevzxJ5EuUI5Ge6nISMWatzzErCELzI4u2456+OCeFwHK/nyQy0hvSS0e47855oOO5Ki2X1hdJVstmcJkW6/OV9H1zjPvRmiCrCIWCwqqCmQLKmQKK9HXZIMNb7h1fdI2NC2OCGbehFfUJb6ECA8r2wks8Bz8g7bw0IQ/tYjSBpZd7Gp+f3QPGCOyKIuIgoU1dqvnliA==
+ bh=5SoCvG31oJxA4hUIIDZViKzlPL4lObTrR1jHV+KuSGY=;
+ b=eXNdPIHVlIzlJLHTF9AOfwo/wdbbEThPztPDjb37y1vhEJGdRo/nSv2LmvMYvMY1ouZbiccaRKDT85zWrxRsFuXSlrooK5Vjxwp1x6T+6/+IE3DaPqm5RN3wAyUDE/3RCsx2wWOkZhxla1rUG28mguCUeyv30ySlRWp4FDOTheRVnHapqXvwGIg3jt2TIvKGaNkglo3Vgd3qlEEcbcPW/g6FjXEnfKGWBkYwJWQXMmtjIMcnlICZhNEZsTEpfYFrrGTEm1pffLEiNr0ekzuB2pJdv1Ny/wxBZ7YlLJ4ySiUmKTC1xwFd88AtldKSmWz/eUi/JKdfIqJp1DU670+NDQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from LV2PR12MB903269.namprd12.prod.outlook.com
  (2603:10b6:408:40f::22) by PH7PR12MB6441.namprd12.prod.outlook.com
  (2603:10b6:510:1fb::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 07:35:55 +0000
+ 2026 07:36:01 +0000
 Received: from LV2PR12MB903269.namprd12.prod.outlook.com
  ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
  ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 07:35:55 +0000
+ 07:36:01 +0000
 From: Richard Cheng <icheng@nvidia.com>
 To: dave@stgolabs.net,
 	jic23@kernel.org,
@@ -86,17 +86,18 @@ Cc: iweiny@kernel.org,
 	kaihengf@nvidia.com,
 	kobak@nvidia.com,
 	newtonl@nvidia.com,
-	kristinc@nvidia.com
-Subject: [PATCH v11 3/4] cxl/region: Start unmapped poison scan at the committed decoder boundary
-Date: Mon,  7 Dec 2026 15:35:18 +0800
-Message-ID: <20261207073519.66191-4-icheng@nvidia.com>
+	kristinc@nvidia.com,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v11 4/4] cxl/memdev: Don't overwrite the error from an earlier partition poison query
+Date: Mon,  7 Dec 2026 15:35:19 +0800
+Message-ID: <20261207073519.66191-5-icheng@nvidia.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261207073519.66191-1-icheng@nvidia.com>
 References: <20261207073519.66191-1-icheng@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI2PR04CA0005.apcprd04.prod.outlook.com
- (2603:1096:4:197::16) To LV2PR12MB903269.namprd12.prod.outlook.com
+X-ClientProxiedBy: SI3PR03CA0001.apcprd03.prod.outlook.com
+ (2603:1096:4:297::16) To LV2PR12MB903269.namprd12.prod.outlook.com
  (2603:10b6:408:40f::22)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -109,137 +110,149 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|PH7PR12MB6441:EE_
-X-MS-Office365-Filtering-Correlation-Id: c8c7e490-bc37-4146-92df-08df5434ba11
+X-MS-Office365-Filtering-Correlation-Id: b7dc64db-7696-467e-1118-08df5434bdec
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|5023799004|11063799006|6133799003;
+	BCL:0;ARA:13230040|1800799024|366016|7416014|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	vVMrDE/eA6b88Mp6f4cWVk1SUX1Y0xA5aNMREu1FXMIOHX2WXUYAiP3VPMPeoizCJL63x9FRNUOrzOgNC63XW7K2KHdUbZDDGv7Xx+ZRiuov925cRbmgoNQKbIBrH4TG25ueVx//R0KFQUXBU0LKLj7WXYtG98zqVymz3ksTmvuHoavs2UpawW9CzWZw1Ej/y+4UrajDfgDdqzgCgTxA8dReIPeIePf7mRjH/7mFMJLY62IC/KdcXzoDbvDaqp7EddLf7U89E1N30m80BvVsX5CQYppup6ZXuCkADIUkcNaN+5ncRIyzeteDfFMSg9enWdc0EdYHeytTQyS5FuoplVAWHZug0W6wSB/9VLGxRDioQmfLoCfABoIbf6ohkGQPFT7jfTNGU/7Pqmt0uifDjjQfDhZ65CShdu1Po8HZkVLjRevLROnolWa2IBSm2v4y8UTRWWx+NbnAoOWexN60RXT6Dq6PQtcEpkJ58mXZXAx1A5QlESlC8s6k07Z8GgQvnF8GFl58YCPswj9IBwSpA58T6MaHm6O18JmFs+4txp6apLCxSUJ+6xQhaX1BKItfLvD0u2jZzc30cuTpNYzmbX7Vfa8aDor4VpdExmGkVYEfRZ/UsLsGVbAF3yBUuSIMSJ69VpuYgx980q87w/owZLy7N03Z6LIdTFOp3oKwdb8=
+	UdFr0yatNip91/dG8Lj8BRQxWy87HfCtREGUh97m+OTRix7ktq2u9Qy+h2/wsZzt/KP0ePbzVjIgA2gxHc76sGNgJQcgmTp6fIUJY2YCpFusn093LzsT/UEvzAtzN36cZsX2EZXH83W6ZrZhlASa2eKGhj9xSuh7aKQBalPZZneiLyZNcQsCH/5aYUD79ABfaxFhb2xjCxULlDso5kJQjvgfjaXdIjplYM41N5X0Ravliv4FInD3NdXiHIfodnQmFRIQ5I+SuKHJpHM2FKHFhOYtkFDcR+dvXz6gn+BIb8MQwzocvF0aQ5Vgqy7kFoYda3gJ4L24W2CGvZrdjWtNovEXUV7ut99xu7y3k1TOXBKCQIfas/8i5jkbpbl2ICNOGPthZX7euBeO9syXKH/dIcJ+xjOtxjo06IZB/apjFAosasHeFh9bCbiRuNtWgNvYrVkFNKx7zKFt3pQtUBBpD9Y37iJLckopOs9bVey7u4dlAPHJMXTNUid5jNHQ3BcL8VVCzTHjZZAd7FCoPB4w7tzQY84LmVjPxi25NuEWM4N+LqByAlbaHBOp42XMTmtOeMp+Xf1VKM61Bi0iEcfI2iEjkoiPJNl7ntGgH6keWGuU+TrSsRc/atNjdlOBTRKS8KkqHThbL1Z/uZx26eJVB0VMflZ8YAyA1soMhYv7/TQ=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?XwifWafnxtfy1cVwRjRo8w5e4R7FMrT0So9Z3GyxcH67A9/ragyY/3Ca+drX?=
- =?us-ascii?Q?kSRM7JF6Y62vqL2sBk6xEI4bcaU/+GIuG0EhKYVklxfty0df3GbsUx7m68uf?=
- =?us-ascii?Q?FOWKK7XCpzlifrZLsnJlJf88jtdkYwg8uknnJzgx3oymWoA0c0T/GfOLoUlO?=
- =?us-ascii?Q?PWO16RL2Y+7ZYTO+MkK3JK/yhBRbQdI3nDji/D9rCB6EslbJnFI5ICcMU6y/?=
- =?us-ascii?Q?hEsEpVQVMLJCsW+Njrok+s5SxVnIpDl2Q/LQcX1/TUTLs9eYbqgrW4r7WZ1p?=
- =?us-ascii?Q?thE/GikkFoVEcZcPccvg/B6yGnqtzb1ml53uaNscXDFYC17JTPqyYQpbdA6S?=
- =?us-ascii?Q?Ev33XKg/MwvMHePtF16HOWb23N0BKdoloka2Yv3tMYviIAZm2ZZffHJGJw2h?=
- =?us-ascii?Q?Vu7JYiOzGf1y6ZjyNdyr5R8PSzkRH5Zq6ZEWPifNUyHaVAYQTwWw6ufdGGlW?=
- =?us-ascii?Q?zFTY3b/WZHpaHmkUrXN57cEw9J8iDaVDDnAtBLDHoUM1u+gOrKprbrECYJ8o?=
- =?us-ascii?Q?a1H1/FnAKeX9yvhF8+HG2vFw4MRg5OtfsHODa6sN8rbiDFiqoiiddg3p7E/0?=
- =?us-ascii?Q?3ZeWAp1RE0qXAG2rXhZt04Qen30aGLWD8uuKNBz4ZLrgyjdhQXhhlKRog1wB?=
- =?us-ascii?Q?G15tXWZ1Suu0I4m8iRdyGyucbp2DNWGCV299QLaP7sERZ5a+xatB8aU+g9A2?=
- =?us-ascii?Q?M0BUhnqJQoQW872Nh/+3Q0ToVD9rk/v9sarGqJoThORNBaV9pLNa23Glx/Bg?=
- =?us-ascii?Q?9fDx6hNWMV5a+kHlrR62qY9Rnc+7FdbQmqAHw1PaF887CKB/Ad3CHinqx5Ah?=
- =?us-ascii?Q?sR1ON2WDsemDVbaermDB54UJs7Hhg0/10tT0XKcg1iiQ4Yz/kyBWuzG2dh5X?=
- =?us-ascii?Q?rO5Ut9jl3p2Oy12/SU+rhV2tIwMyg73qCK3MMU9ICas+pFtBNCis/L1cJLDQ?=
- =?us-ascii?Q?i1fHAQVV3wYu4mkWM3bH2U+eSgE5gWufsqHM47spsZG1hB+TXZpC4/OZSdrA?=
- =?us-ascii?Q?0ekzrzhpxzXZqTHthmuZoYBzFSmzCm/a9acj3nCqLLjKGYD9iuSjJWZDwbqV?=
- =?us-ascii?Q?QZACcEAOYphrH6uruklX6SpmRfem4pE+xRNu3GPg/O9oTjwDIJMf5rqDdQW/?=
- =?us-ascii?Q?mNCWPjYB6xQkuSzcD6uQt8d5YU7o9h9Ti5P9Kww6mkuDH3VU0BAx9dlczeXn?=
- =?us-ascii?Q?pq9TqRshLpBXSJd2a+/UKoAR2W1ojPBQ/+UaUAeC0K2Nl7kXyPg5NvH0OSYy?=
- =?us-ascii?Q?cm1RIgVduEEMkgz1T8PX1am4C+lHYLRcEq4cGsbsLa1iCbuHr3Goz6WPOQ3E?=
- =?us-ascii?Q?pL7CXbpFMYOwOsiJ543CMQfyW1vNRtSVVM2Mk9Gpo3OpFS0jGxmL3eWn1FDN?=
- =?us-ascii?Q?xWBZNLRbzMRgbiLeK3gaZw4wGhfgbmbFtiBTG5uAPM/bVa/HcR72GZ0oo+9N?=
- =?us-ascii?Q?mUFHnyM+GUr42fKjqq19elSN3XpFwInGDzCZRh3dnO7MW/57l6OhgZ+sz/L1?=
- =?us-ascii?Q?M3yGI+dnO+3+Ql+WmRnsdIJY6uJ0Eug7C9y7jEjTdkWErz6CV/LG6mpMBGkJ?=
- =?us-ascii?Q?OkrHTpXoM6UUkcNCv/WFGaimNyIDb9EOcXfkq9OZJApSYTmLFKC1CHDpZOh9?=
- =?us-ascii?Q?UHThwy5dzfb+3ZqEpH5Oqz3AwhTlwV9vPRY2sarlDyUTEMpIFRoY3/dG+kBd?=
- =?us-ascii?Q?95HZkttoxeBBkq0QzcwCIPaHmhugffz3SyRAUTvqv3FXDZtbjAvDbWwXAxX2?=
- =?us-ascii?Q?te3D/SoxbQ=3D=3D?=
+	=?us-ascii?Q?v8HP2o1tKv/orEjhBfGtRgQeWedAzXaG5ea2VqbIc25YqO4GqGK9aCMlu1Bc?=
+ =?us-ascii?Q?8FbW35UDbtydCiz/Z6OPbU8liKIS8O5BQuwl/VUZoPLMGIqpjW6DjhA8wGFJ?=
+ =?us-ascii?Q?f1anz0hRFFxntd24+MroPiBSFo+ubHP0367EWJTplbWTijkrHfBTKYwlYBn5?=
+ =?us-ascii?Q?hEwh+8GunVWCa+atAB4gcpZ1YDkkAiw/MjVDwiE4ARaVtIXQLSltd2RQukqi?=
+ =?us-ascii?Q?EGHqOKfIXhBjkHO3suH4aHi4cXG7VtKggW1ZnLfSPQ9IZQbq7poUhonj344K?=
+ =?us-ascii?Q?Il9Jfth0+GdDK803bR4eB3DBsR4URJt9VXbjU+5Pn6ma7EXM0+1e6hlVwzUq?=
+ =?us-ascii?Q?es0Ouksx6/a90CFdRrkkA3H+nST4SVC0l9vAZ3EiVH9EEjaxfn7YE7CG+sRB?=
+ =?us-ascii?Q?TLO2w/fxDSub75w3uds68n7HO5v/4dUFAL/UGKkerjrzj2HUnJQr8PDu7kXM?=
+ =?us-ascii?Q?LfrFOEKpMiV8mzEa2jIVbiOc/kDVokYzOFYZlWjT/kBQZohOwWwql+Ji1W2V?=
+ =?us-ascii?Q?qe2XyI7vDzlN9xu3cbJMkFE1q6x8FXsqwAwUm9RAXDpHSH9aG+jAgej+Rz0u?=
+ =?us-ascii?Q?iz9zGFbDX3+p9k/4Qggk8AjuE4nRQlRjtJDPj6l7hcbbVv+TU0+p3QWV6qF0?=
+ =?us-ascii?Q?V01MNt6zhNMDztveLEkUrtKMQFdXTobcm/dwrBBVoNkNE3bpN2gTnjMRH6QG?=
+ =?us-ascii?Q?oFQWJy3JiXbGNe0roBnJ7XIMsQc4kWhS1lVqfTx3XxjRsVF1rsLXVBG24OI/?=
+ =?us-ascii?Q?GKDOB8RDsSRQLBqWy80HMiY5c7JxjBXkTUtNMqsXWD57pGC+87EBotVfUz/D?=
+ =?us-ascii?Q?Hjd8lQy/gSO8lpRgmRKodi7CuC7MLR8M9CaybwqTDUme00uT4ahVQZKK4upl?=
+ =?us-ascii?Q?qpMNc8xZhOC1A+5nQwn2vJiYPw+JFbV8FxoY4wsakehI2I8Am+RA0J1t9IGY?=
+ =?us-ascii?Q?gVZqar5JA4v8NCI3s8mp3nwAKlT4k4bUNtrOfb3IbxRTYBV2RP/2mC9ufn5g?=
+ =?us-ascii?Q?HouljrmFJOS/+GapJCd90Lo1+q47QJtVs7zBMdQE8quNy32REZO65EPks3By?=
+ =?us-ascii?Q?MEuwxcAwt8WPDFh7yP48/FlAmw/+s023kADrCgS2HiqdC5n4XYfD9732Gw+Y?=
+ =?us-ascii?Q?1vJZK8Lx0AyMf1ZPyp4cVUh2MJKHFR1VkQgMDqWMR3c7SboSjKL1TuOn3L37?=
+ =?us-ascii?Q?CLiK/Na7pmtqqWgWRpH2+9xLyY8vGVr2WN3d4XLWIwFzykYINVafBnmcQpBZ?=
+ =?us-ascii?Q?LAyM3q1iCieTUfYijvPjI5uB0Fmwyr8jPoyelfL4AHOhY8WmIkLG8BcPkGcC?=
+ =?us-ascii?Q?Np3DYvefxYLdmgOGJJd0bwbgsO3BK4RfFW5+y05CBp9ebISuPxIXkLDTEtic?=
+ =?us-ascii?Q?+NDaKHodD/Z2hxtouWfVqL6wBaOisy8cugHB9ZgKdTsMGy4O4fyYr1BSocvo?=
+ =?us-ascii?Q?Uo12d5ss/DvsON4G1WZTt4GjTA/jvQzamRH8rdyvfYOx0+bELQTV27KUYBt7?=
+ =?us-ascii?Q?mbud5VFY3W1QRjFvi1fe82yU/Y9AZqi2/S+iP8YzK2Gkl+MqtD47RgGgtLVm?=
+ =?us-ascii?Q?ENVgSbD5vJuYO7Oca4vLXG6K8dKYQAOgc0vRe+8C5uROE6qHZOqOHAxoHiQX?=
+ =?us-ascii?Q?+y0b+lcNODII0/R7zaznxOLLw30eRHlrVGuI+8mhanWdnu8soOvkhoxVw+RA?=
+ =?us-ascii?Q?Z0K4iHG2nNRgRXyEQ4yPVLwV7jW3hYRAVFoUw3HTyQxRaetmmi5VLokAvZAX?=
+ =?us-ascii?Q?xBUDVuk1Zg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c8c7e490-bc37-4146-92df-08df5434ba11
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7dc64db-7696-467e-1118-08df5434bdec
 X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:35:54.9557
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:36:01.4068
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cxdqEfI+ssAFu91X6DvomMi6Fzhox9aT+CLhVlta7/oTts06vAclO0SlJf0ieCPdHiIT0ekVIv5aLkr3q2ptjw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: tQcU4Mg8qWjydike2qAFE7MILYGAfkK6XH6BVgGCd5c4LiQToCZycxVdoKKdx6G/8E4A2T9JUPixBPGNdICIiw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6441
 
-Endpoint poison enumeration is split into a producer and a consumer of
-the poison context. poison_by_decoder() is the producer: it queries
-each committed decoder and records where it stopped in ctx->part and
-ctx->offset. cxl_get_poison_unmapped() is the consumer: it continues
-with the DPA that the producer has not walked.
+cxl_get_poison_by_memdev() queries Get Poison List per partition but
+never checks the result inside the loop, so a later partition's success
+overwrites an earlier partition's failure and the whole scan reports
+success while that partition's poison went unlisted. Before the loop
+conversion the PMEM query returned early on error. Stop the loop on any
+error not already tolerated as a RAM -EFAULT.
 
-cxl_get_poison_unmapped() ignores ctx->offset and starts after the
-highest DPA allocation. Uncommitted decoders have allocations too, so
-their DPA is skipped by both and poison there is never reported.
-Resume the scan at ctx->offset, and scan later partitions in full.
-
-That requires the context to describe DPA that was really queried.
-Some decoders might not be contained by a partition. Such a decoder is
-not queried, so it must not overwrite the context. Update the context
-each time a decoder is queried, so ctx->part and ctx->offset describe
-the end of the last queried decoder, and ctx->part == -1 means no
-decoder was queried.
-
-cxl_get_poison_by_endpoint() already resets a negative ctx->part before
-calling the consumer, so drop the unreachable ctx->part < 0 check
-there.
+Introduce poison_efault_forgiven() in core.h and use it in the memdev
+and region poison paths to keep the RAM -EFAULT exception in one place.
 
 Fixes: be5cbd084027 ("cxl: Kill enum cxl_decoder_mode")
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Davidlohr Bueso <dave@stgolabs.net>
 Signed-off-by: Richard Cheng <icheng@nvidia.com>
 ---
- drivers/cxl/core/region.c | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+Changelog:
 
+v8 -> v9:
+- Rebase onto v7.3
+- Introduce poison_efault_forgiven() in core.h as suggested by
+  Davidlohr Bueso.
+---
+ drivers/cxl/core/core.h   |  9 +++++++++
+ drivers/cxl/core/memdev.c |  8 +++-----
+ drivers/cxl/core/region.c | 10 ----------
+ 3 files changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
+index 79918fde1575..79c64e33e353 100644
+--- a/drivers/cxl/core/core.h
++++ b/drivers/cxl/core/core.h
+@@ -153,6 +153,15 @@ enum poison_cmd_enabled_bits;
+ bool cxl_memdev_has_poison_cmd(struct cxl_memdev *cxlmd,
+ 			       enum poison_cmd_enabled_bits cmd);
+ 
++/*
++ * Volatile poison-list support is optional. A device may return Invalid
++ * Physical Address for a RAM poison query, which maps to -EFAULT.
++ */
++static inline bool poison_efault_forgiven(int rc, enum cxl_partition_mode mode)
++{
++	return rc == -EFAULT && mode == CXL_PARTMODE_RAM;
++}
++
+ long cxl_pci_get_latency(struct pci_dev *pdev);
+ int cxl_pci_get_bandwidth(struct pci_dev *pdev, struct access_coordinate *c);
+ int cxl_port_get_switch_dport_bandwidth(struct cxl_port *port,
+diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+index 787988e92965..2b103ef1770b 100644
+--- a/drivers/cxl/core/memdev.c
++++ b/drivers/cxl/core/memdev.c
+@@ -217,12 +217,10 @@ static int cxl_get_poison_by_memdev(struct cxl_memdev *cxlmd)
+ 		offset = res->start;
+ 		length = resource_size(res);
+ 		rc = cxl_mem_get_poison(cxlmd, offset, length, NULL);
+-		/*
+-		 * Invalid Physical Address is not an error for
+-		 * volatile addresses. Device support is optional.
+-		 */
+-		if (rc == -EFAULT && cxlds->part[i].mode == CXL_PARTMODE_RAM)
++		if (poison_efault_forgiven(rc, cxlds->part[i].mode))
+ 			rc = 0;
++		if (rc)
++			break;
+ 	}
+ 	return rc;
+ }
 diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index df663f925967..f4d63c3b1a34 100644
+index f4d63c3b1a34..cf20d18ad329 100644
 --- a/drivers/cxl/core/region.c
 +++ b/drivers/cxl/core/region.c
-@@ -2937,23 +2937,17 @@ static int cxl_get_poison_unmapped(struct cxl_memdev *cxlmd,
- {
- 	struct cxl_dev_state *cxlds = cxlmd->cxlds;
- 	const struct resource *res;
--	struct resource *p, *last;
- 	u64 offset, length;
- 	int rc = 0;
+@@ -2922,16 +2922,6 @@ struct cxl_poison_context {
+ 	u64 offset;
+ };
  
--	if (ctx->part < 0)
--		return 0;
+-/*
+- * A device may answer a Get Poison List request with "physical address
+- * specified is invalid" (-EFAULT). That answer is tolerated for a RAM
+- * partition and the poison walk continues.
+- */
+-static inline bool poison_efault_forgiven(int rc, enum cxl_partition_mode mode)
+-{
+-	return rc == -EFAULT && mode == CXL_PARTMODE_RAM;
+-}
 -
- 	/*
- 	 * Collect poison for the remaining unmapped resources after
- 	 * poison is collected by committed endpoints decoders.
- 	 */
- 	for (int i = ctx->part; i < cxlds->nr_partitions; i++) {
- 		res = &cxlds->part[i].res;
--		for (p = res->child, last = NULL; p; p = p->sibling)
--			last = p;
--		if (last)
--			offset = last->end + 1;
-+		if (i == ctx->part)
-+			offset = ctx->offset;
- 		else
- 			offset = res->start;
- 		length = res->end - offset + 1;
-@@ -3011,15 +3005,15 @@ static int poison_by_decoder(struct device *dev, void *arg)
- 		rc = cxl_mem_get_poison(cxlmd, offset, length, cxled->cxld.region);
- 		if (rc && !poison_efault_forgiven(rc, mode))
- 			return rc;
--	}
- 
--	/* Iterate until commit_end is reached */
--	if (cxled->cxld.id == ctx->port->commit_end) {
- 		ctx->offset = cxled->dpa_res->end + 1;
- 		ctx->part = cxled->part;
--		return 1;
- 	}
- 
-+	/* Iterate until commit_end is reached */
-+	if (cxled->cxld.id == ctx->port->commit_end)
-+		return 1;
-+
- 	return 0;
- }
- 
+ static int cxl_get_poison_unmapped(struct cxl_memdev *cxlmd,
+ 				   struct cxl_poison_context *ctx)
+ {
 -- 
 2.43.0
 
