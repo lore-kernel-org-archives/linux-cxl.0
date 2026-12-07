@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796655362;
-	b=E1cK0kP3NDcqllKXPvAj7iepTx021GWKivbZUNm7WxUc9W8jqxoGsOlGe+G/NKRx/g3H
-	 s0etp2HqKL9cZoY5l+vJpoxfvtILVm1N2RpZo7tHSo4s0cuvEXLdiU83312GqUNoWIK6I
-	 1rEP+90kJNh+Q2MLqRZqS2FXDnVCvus8enU/yAMthBaHaP1WCzIZtFq02vWV5DoZUwIRD
-	 gMRE1cMORAxFWRHsXCF2Zi5zQ/aK7ydM5vGeulLmYOCynHU/WSxIOyfFtM7UvPYe7rBRi
-	 WJIyv8Bdf159ahCdPFr8MjdZN+nlceMMIjw6HMRNuU8X6oQho+UydDUN9rb0mXv8FPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655362;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657776;
+	b=oZnjEp1u52FE1MLnWz5mFY9qYWcsqKIXZmtSckw2mgC1jvUf5cNlQJlm9XluLz/Rh0/d
+	 P5P4LmcKs0xmfJpCpVn846FXvXgIzVxDpAaKf+yi/2beOR6zpLNdihUc9oOHv0R3VmAZW
+	 TWkDbiID2x3TSFeRe5ZhDJfLtfBNVo/LSkl9C3RoN3T2kQuBkZiT745HBVlHl9YOTkBoq
+	 fAQgOFg2nSF/wrNOnDETQDLtm/OMg8B1BHdo3j8kfYizQHLGeCxo5+1J+uQJKmsG8YEwp
+	 N2AB83oFNlkIWJi0XVuu9uMGfBauoHEFzX9vYR3dLpZuKKO9ED1OzpBdnljHR3FjCbw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-	b=YOwroqNJ+vRyMGQcZUYG9HPsH27mKeo2gO60CAaUd5/PTRsB8xVv9utOhhbwEmmmdv5D
-	 ao+b0V4jFSU38f/dFM/DzgYBuat759qJbg+rU5aWWnp+hjoWShM89TS2zmD0nyrcAfSW6
-	 ZaBWRFRhZmeFiUn1Tyllj4gAQ353qNJK970vPV5R0e0opK2rJItQ0dmdL9RSxi7yDZaGJ
-	 nbYsXIg0yBsPD+Q0Hu5U3f3vlGqKeARrORD3N09/nK1Pazs24yp0bAguLAOV3e36WP1ru
-	 y6a2WIobL94U7xUbhVsYqt04Kaq0eZchMB6/ieiT+T0zOPSKZ2JSuzM/omD9XClQ1xQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MXRVIqed;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
+	b=ypVJeqr7MN/FQpwu5puqUW24HGZwZHw6tkxcejE2sM9CP/O01mNnNNbZcMtP2vc417v/
+	 SKwejD1uVPAm+wj1q85ErJpGAip88Z+a9pD2g+nYYv7UOJqsyjvVkJwXmH+mC/NeSLpcW
+	 GQfHZ6LcIbAlo2f6JGcVzs/z3LhgRfsWWcZ0Gee3wjzw6Kh7MkfAUNgjfrvVFoYTn7oyo
+	 hdKqX9Y8TxmKiBOKvVzgisvDsJWnWB+ZpUG9eEi1AvYrQWe7e/3JaawKGAZKAzYO90f4z
+	 RmLBshf8Q0toEfFWd/qHc0GBHuDL09YL5cz+h1LaXq0X676irXuEspa9KSKldK7nqOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lists.scylladb.com;
+	spf=pass smtp.mailfrom=scylladb.com;
+	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=mK8wBhRw;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78691606A680
-	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 14:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78691606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D492606A687
+	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 15:36:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D492606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MXRVIqed
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c7445cf85so420831cf.1
-        for <linux-cxl@vger.kernel.org>; Mon, 07 Dec 2026 06:56:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796655361; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nx7p0Kr5/8HF9MFvQ77Oo09oP0VhZ5DyIjU0ZHdCte+IXzfHQIQ47Eh84RbqCLVYM0
-         LIOHbgTGLP+4jliOw1+xOG2dEuoNJ3WNk+qpmdAxC8a6w3rlc5GY2MyVU5Y6EIVh1l5m
-         SBZu9Jpr6GmdVjfvwbS+a16fny4WMREXGkX9VlkpPb8uUh/AydJUFU8gJ5bNrlRPVUlQ
-         5jOoTg0yMfRUoUOzD7Ztbresr1CpFJcWQZeY1npLcv2Hxa3HyQjFgkYvEgWQhNDWgkPE
-         V6D9gXzWzPwU6zz++l2LZ+gz2TpHJGGigS4sq+zi9L5V0+a+CHeSo8PrGkyVcPomGPP0
-         M2TA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        fh=PIZy92FAtgoB8F9pDKqjhbNbxk/mMCFtaJ8ArAhk+3k=;
-        b=qgx9FKJ+51hr3PrIdrVNsQw8iAfRmU/2SZpoBazo72utUB8k6rsswKA03TjtliyjkB
-         bEgbNm4C/A8iSoF/fjTSFdyESlgfT/01D1IPYJHythcOSOaj93zkohTTUFNh9FnD51au
-         w92Y1tNVKx3R0k4ovemWSZg8XzSar7Fik42HUF/gp2/OPLGTBM7G4Yl+5a4ogvof/zw5
-         ExRYgXsYJEpbDK22vDHVnQRTykt5e+o9mfEXAZG8k+3QVsqxENbZB1lUSVdEQyB63AOV
-         ILTi5LSf8B5OknUfCIqABnQ0p7kaWlhtVzwwY8Cl85z9AKed8C2gjQ37D6kDZ6CGa4x6
-         uBJA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=mK8wBhRw
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so39233765e9.1
+        for <linux-cxl@vger.kernel.org>; Mon, 07 Dec 2026 07:36:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796655361; x=1797260161; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        b=MXRVIqedZuqedTvf3hOeIGA5sw582znfjhti+Dz0m27e8fdZNZulBmlt0MNNtDtqd5
-         kroQp8C1APPOURmDIuqEjwDJv5oxT6xROWOCzzmhOzvcPk6J7c8GNi1p1daRNMERJt4K
-         lmdL8vcdr8mjDSFBn4vEDyv5Re66oVTCJdNsUoq5Nu0okmfJR+b3zHOJ6giwlLXpInj+
-         /dqZVx+Upsndfaf20dvBbIIeLiJn4O9wAAM/qPWuEWv32/cvQRqejNey00qs3rYFzHhE
-         O1ZmjnX6pTSoz7Om3hgiWWyNcJ0Qch3aPa0Sze9uRwMnfQxLFWnYC45d144irj7yFi3B
-         voiw==
+        d=lists.scylladb.com; s=google; t=1796657774; x=1797262574; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
+        b=mK8wBhRw+Nf3MDvGp/+C6pqOybzftSg4hAOaSMMrBbH6HTO5btifW2fkaLBZa0eDfi
+         oxaWgJW7P32x+YBKXA2g0AcnHRuhEWeku+qr2vtMdySl+9xpavqatQVX/A9Ut04MfhBi
+         CA2yxUgc2xhZ5lB1g5fzbKa2+jzw+sDcP4+tCMHDIZOHmDdeIPwGayPDII7LGrSiLdRM
+         azh67FrcnOkK/QwP8WM4QH5TpvnsYaFOje15T1OFpYn0hnf0yTc8EMBZowpzy6aYmI+l
+         CHDBiJV3jGH5NEqfVcbCZZWgOv49+HwzYu1Puq6RtKcS5tuv0nhBOAPZtNATZ6xrpAZZ
+         VTxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655361; x=1797260161;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
-        b=LLJFKDbWylyFalNAmHeyduhfQE+H7B7nUUhJvXg2mNCNhKhrwFWE7QwxCwjfZ0qo6D
-         mH9MotJ/P4WXRnmSN0Qi54+BeKab5N/ELfJMachVqMrxTjaTDz8JZKGHryGhrLlpfG6i
-         0SI1HBMuINksD+kbFRwMtlVjbAG/pbPhi/eEOxtNUI37MMy+1/KvsRQ9K+wWa3d34yg5
-         fgunjLr9GwCte+iEFHXyp2UoWJqDaMu0m9BV6mywIadhPAx8FuQXPx+CABllF6UgbLDy
-         RcFfYjnKLNtwOnnAW3iMrcysq7C6fgHtfip0nYZGIUAYa1MmB5blWZg/SH4UMftmgiNb
-         P0BA==
-X-Forwarded-Encrypted: i=1; AL+hErEi9Q+6+h+0ETn1KiKIcvbsUenBDhWqLsL77L8xrpHs5s013pCjgKAwFmkOiaNMEAlH5evlZFaqXOE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vAQX6vR3uafTLnEec1yXdRFgncPtbAXcLu5Zs11GkJRckcW4V
-	GHFgr0GbX0DpfvHNrY8aTuAq7QHx5UqU40XHtSuCugrg8G/QKmcmf8dYZVR7kzekQOIDhe4BXw5
-	OKADkRFb5T75IDKr8B2lOY84VxBvqxIcHW0Qbz1on
-X-Gm-Gg: AZFdTZduatABSZ+Im5Fn+lkfx2CLIo/vPHTioROv0TRb/JYS9uuUcZMR7VDu6/ft43U
-	4DpEa7YGWva/dYqoyGSGRTaWdISigy+U/G48TWGaYhLqqajTO/XvZtS6Mzl1xSkMAC+VQeB73xt
-	s6uBEzAWlcgE4KLu6EjaFhHyHkHmlPnPRO62Uhq8S9Naw2bQ7q43KxNwUP2vMLDbPRfuXetFDoD
-	GVbm2zpfmYMcm19nZlg1gYgw2v4CKNA3drvy+QCseLohiz2/rbtIvoGVv+4zguJPpFQMCNSohQW
-	ltqxq6RvRvIhUum0rPtMAsNMQUJLMKdU8tHRrem9L1dLJAsfMTAy4pcPM6loOL/1Rk+Zu3kJNvD
-	iIaJsESiE0X40rttcm2zrPWBa4y+X1F4ErdJu6Q2L57bYeaNZrNsyAXOhqH9+MjAZW/RJAavs
-X-Received: by 2002:a05:622a:2512:b0:55e:36f7:edc3 with SMTP id
- d75a77b69052e-55e4879699emr18714411cf.30.1796655360715; Mon, 07 Dec 2026
- 06:56:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796657774; x=1797262574;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
+        b=NJfc45/fZPzzr7PBHdewXsvbkwcM9tUV6t87Gm/fM1QsLyJ3u5Z9W8cvmSXRC7OBfI
+         9/2hxixq9gVh1pO+jp+5X4kKZKjokquJ66C3WKc28xSTOt78Ov6G9v/VW64quZbUvT57
+         uY8yBOGvI0Ra27M4sOfCjxtvRupkv6oEoDR/WqO2upElVNoPtDYGhjf08EjYjm/2ShKo
+         78u9EI2vG7gXDTh0jLF8fTZ07SegOHGcjX6AtTnOSAXRliCLjCb1xR5IvASp/I0+YCGl
+         BOTz7bOa6N8RhRfimwgDe5GWrAWZ+tD0VWzUxA/n1d4yB+Cej1rDNfiTk7e09CKpuD1q
+         1jHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmMoKKmPRdkGdmZC4Wa0bd85klkc9bf/VaogsHTqS8Yk4XDMeZfsj2uwbTg8p1uOhtofjpitbT21c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+N15wDcTIirg4KxO6Uf5ViIj2BDpmJwfBB02C6tduXxt5gOnoe
+	yXaVGTREWWs9kHOuQFcL0Fyn4mTly6hSpdHfv1d3/MdAHeuh+Fi9dIG5lH9Qkv1lvU0=
+X-Gm-Gg: AZFdTZep2hJ2t203dGuvkDZ4r52LqFqCOqd/8WfFz7mfwXTFSJ+5HwmpvIxBohY0x8w
+	v/J2+udcSZL/eGUtQY4PAjJtcQo/tWz+XJWHvDDWJnYx0YSLVD4WR6zdFJD7cvtNokE0mN0Gy8K
+	4vOZrXm1dNUrAVNOfuEFFTROP3uPrgNIHIR6+Iu0CFrVRBraQS9IUn2nNcv7H8AFLQkNKYY8OYZ
+	HLEQZlavTGCgFOBARIEuXHOxu8w8TlyYrMjFJw4pis1g5UiEG937qUCXWGUwpPKSGdY6MkIlGtn
+	IZRlPTl7iuMCGzS3xOYDQHi2pvpU+1FKnSBtxMYxaGUyYZXY+HCFx6+YIkfQ0JQ+pi7bDh8GMTg
+	oNZye5dnRHQNa07zAuIgwbsUOkxusfWRTZrKZWl7g+krEsRyULcRQvqWZ5tsZ+A6g3YbuSWp8ea
+	hy+tHaG8rOhimB8alV75/VNgtiUFvcFXQKgRcam4XOh3u7Nj/cbTlOwYkrM7QltnGuR37sjeOWP
+	+3AQPCj9JFkmzYDQuvbIs+/Czjky1FEGtx+iMh5Si+ZJ5s0V6e5wIOCkqyeMJIlPpD6AkTFbloh
+	jI4WXkRqX2afsbLrh/S2n26n0nCZ3xmu9dcsTA6LLI1fiFlIOfpsyM8JQRFROig=
+X-Received: by 2002:a05:600d:82d1:b0:4a1:c6f5:2450 with SMTP id 5b1f17b1804b1-4bbeb8c45a9mr264776735e9.17.1796657773629;
+        Mon, 07 Dec 2026 07:36:13 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:36:13 -0800 (PST)
+From: Avi Kivity <avi@lists.scylladb.com>
+Date: Mon, 07 Dec 2026 17:35:51 +0200
+Subject: [PATCH v2 1/2] mm/page_alloc: add release_cma_pageblocks()
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -103,124 +92,209 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205100518.687948-1-arighi@nvidia.com>
-In-Reply-To: <20261205100518.687948-1-arighi@nvidia.com>
-From: Vineeth Pillai <vineethrp@google.com>
-Date: Mon, 7 Dec 2026 09:55:49 -0500
-X-Gm-Features: Aa3M54p_UXV-Vaz7pJjuNAoo_c2ZOuK3gjcQ7NElnwenGr1ep5kDYPXMPDpX1d0
-Message-ID: <CA+HDTgT=oVU41n17bZtP0ksB-0e4-tJ6CPm3PqN=qTRLyym=pg@mail.gmail.com>
-Subject: Re: [PATCH v4 bpf-next 0/5] bpf: Import external pages into an arena
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Vishal Verma <vishal.l.verma@intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
-	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, Lee Trager <ltrager@nvidia.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
-	Himadri Chhaya-Shailesh <himadrics@protonmail.com>, NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, 
-	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-kho-runtime-disable-v2-1-6cd810c34767@scylladb.com>
+References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
+In-Reply-To: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
+To: linux-mm@kvack.org, kexec@lists.infradead.org, 
+ Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Avi Kivity <avi@scylladb.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=6400;
+ i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
+ bh=GADHCxg27XDQgw3o1dsYirRq4ftOM9pfXP0nIb9CNrg=;
+ b=LrfAVsva2NkqNps9ovrW6Szv5vpG6wU2nujmbltYd26T47yhxZ3kJSArHz+Mk2viNkTg5Niat
+ YNm9E+3fjXLAugEuOFFf8d4R+0XLtycesiqSaTqzd4oCGz88H3jnihJ
+X-Developer-Key: i=avi@scylladb.com; a=ed25519;
+ pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
 
-Hi Andrea,
+From: Avi Kivity <avi@scylladb.com>
 
-Apologies for the delayed reply to your v2 response [6]. Replying here
-on v4 so we don't reopen the v2 thread, and pulling in your v2
-questions alongside feedback on v4.
+Pageblocks handed to the page allocator with init_cma_reserved_pageblock()
+stay MIGRATE_CMA forever. KHO uses this for its bootmem areas, so that they
+only ever hold movable allocations, but it has no way to give that memory
+back for general use when kexec handover is not needed.
 
-Thanks for adding Patch 3 (bpf_arena_map_ext_pages() /
-bpf_arena_unmap_ext_pages()).
+Add release_cma_pageblocks() to convert a MAX_ORDER_NR_PAGES aligned range
+of MIGRATE_CMA pageblocks back to MIGRATE_MOVABLE. Free pages are moved to
+the movable free lists and zone->cma_pages is adjusted; allocated pages
+stay in place and are freed as movable later.
 
-From your v2 reply [6]:
-> I'd still like to keep the device-dax import as an optional supplier,
-> since it works with existing VMMs and lets people experiment with shared
-> arenas right now. It may be deprecated in the future in favor of a
-> paravirt transport like pvsched/pvshm once that is available. Does that
-> sound reasonable?
+Since free buddies can span several pageblocks, all pageblocks of a
+MAX_PAGE_ORDER chunk that belong to a zone are converted under a single
+hold of its zone->lock; buddies never straddle zones, so the lock is
+switched when the zone changes. Isolated pageblocks only get their
+migratetype updated: their free pages sit on the isolate free list and are
+moved to the new migratetype on unisolation. Offline pageblocks and
+pageblocks that straddle a zone boundary are skipped, and memory hotplug
+is held off while converting.
 
-Yes, that sounds completely reasonable. Keeping bpf_arena_import_dax()
-as an optional supplier lets people use shared arenas on stock VMMs
-today while pvshm/pvsched matures.
+zone->cma_pages could only change during boot so far. Update it with
+WRITE_ONCE() and have auto_movable_stats_account_zone() read it once.
 
-On Sat, Dec 05, 2026 at 11:03:56AM +0100, Andrea Righi wrote:
-> The third one is a kernel API, for suppliers that own the pages, such as a
-> paravirt transport:
->
->   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
->                               struct page **pages, u32 page_cnt,
->                               void (*release)(struct page **pages,
->                                               u32 page_cnt, void *priv),
->                               void *priv);
->   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv);
->
-> The arena calls release() once it no longer maps the pages, whatever the
-> reason. bpf_arena_unmap_ext_pages() revokes them synchronously: when it
-> returns, BPF programs can no longer access the pages and release() has run.
-> release() is called under a mutex of the arena, so it must not take a lock
-> that is held across bpf_arena_unmap_ext_pages(). The only user in this series
-> is bpf_testmod: the API is meant for transports like pvsched, see the
-> discussion on v2 [4][5]. Once one is available, bpf_arena_import_dax() may be
-> deprecated in favor of it.
+The range must not belong to a CMA area managed by mm/cma.c.
 
-To answer your v2 question: yes, this API and release() model fit our
-/dev/pvsched (and future pvshm) detach path well. We can invoke
-bpf_arena_unmap_ext_pages() from our sleepable teardown path right
-before unpinning the guest pages, without taking any transport lock
-inside release().
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Avi Kivity <avi@scylladb.com>
+---
+ mm/memory_hotplug.c |  9 ++++--
+ mm/mm_init.h        |  1 +
+ mm/page_alloc.c     | 85 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 92 insertions(+), 3 deletions(-)
 
-Two small observations while looking at Patch 3 and Patch 5 (no API
-changes needed based on my observation below):
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index b9f02bc6ed0d2..83266da20bd77 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -788,14 +788,17 @@ static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
+ 	} else {
+ 		stats->kernel_early_pages += zone->present_early_pages;
+ #ifdef CONFIG_CMA
+ 		/*
+ 		 * CMA pages (never on hotplugged memory) behave like
+-		 * ZONE_MOVABLE.
++		 * ZONE_MOVABLE. They can be released concurrently by
++		 * release_cma_pageblocks(), so read them only once.
+ 		 */
+-		stats->movable_pages += zone->cma_pages;
+-		stats->kernel_early_pages -= zone->cma_pages;
++		unsigned long cma_pages = READ_ONCE(zone->cma_pages);
++
++		stats->movable_pages += cma_pages;
++		stats->kernel_early_pages -= cma_pages;
+ #endif /* CONFIG_CMA */
+ 	}
+ }
+ struct auto_movable_group_stats {
+ 	unsigned long movable_pages;
+diff --git a/mm/mm_init.h b/mm/mm_init.h
+index 0034e37dbabd6..685b9a271a5be 100644
+--- a/mm/mm_init.h
++++ b/mm/mm_init.h
+@@ -40,10 +40,11 @@ struct zone *pfn_to_zone(unsigned long pfn, int nid);
+ void init_cma_reserved_pageblock(struct page *page);
+ #endif
+ 
+ #ifdef CONFIG_CMA
+ void init_cma_pageblock(struct page *page);
++void release_cma_pageblocks(unsigned long start_pfn, unsigned long end_pfn);
+ #else
+ static inline void init_cma_pageblock(struct page *page)
+ {
+ }
+ #endif
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913c..c104a10416f9a 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -2050,10 +2050,95 @@ static int move_freepages_block(struct zone *zone, struct page *page,
+ 
+ 	return res;
+ 
+ }
+ 
++#ifdef CONFIG_CMA
++/**
++ * release_cma_pageblocks - convert MIGRATE_CMA pageblocks to MIGRATE_MOVABLE
++ * @start_pfn: first pfn of the range, aligned to MAX_ORDER_NR_PAGES
++ * @end_pfn: end of the range (exclusive), aligned to MAX_ORDER_NR_PAGES
++ *
++ * Hand pageblocks set up with init_cma_reserved_pageblock() back to the
++ * page allocator for general use. Free pages are moved to the movable free
++ * lists; allocated pages stay where they are and will be freed as movable.
++ * Pageblocks that are not MIGRATE_CMA, not online, or that straddle a zone
++ * boundary are skipped.
++ *
++ * The range must not belong to a CMA area managed by mm/cma.c.
++ */
++void release_cma_pageblocks(unsigned long start_pfn, unsigned long end_pfn)
++{
++	unsigned long chunk, pfn, flags;
++	struct zone *zone = NULL;
++	int new_mt;
++
++	if (WARN_ON_ONCE(!IS_ALIGNED(start_pfn | end_pfn, MAX_ORDER_NR_PAGES)))
++		return;
++
++	get_online_mems();
++	/* Read under mem_hotplug_lock, which build_all_zonelists() runs under. */
++	new_mt = page_group_by_mobility_disabled ? MIGRATE_UNMOVABLE :
++						   MIGRATE_MOVABLE;
++	/*
++	 * Free buddies can span several pageblocks up to MAX_PAGE_ORDER, so
++	 * convert all pageblocks of a MAX_PAGE_ORDER chunk that belong to a
++	 * zone under a single hold of its zone->lock, to never expose a buddy
++	 * that straddles pageblocks of different migratetypes. Buddies never
++	 * straddle zones, so the lock can be switched when the zone changes.
++	 */
++	for (chunk = start_pfn; chunk < end_pfn; chunk += MAX_ORDER_NR_PAGES) {
++		for (pfn = chunk; pfn < chunk + MAX_ORDER_NR_PAGES;
++		     pfn += pageblock_nr_pages) {
++			struct page *page = pfn_to_online_page(pfn);
++
++			if (!page)
++				continue;
++
++			if (page_zone(page) != zone) {
++				if (zone)
++					spin_unlock_irqrestore(&zone->lock, flags);
++				zone = page_zone(page);
++				spin_lock_irqsave(&zone->lock, flags);
++			}
++
++			if (__get_pfnblock_flags_mask(page, pfn,
++					PAGEBLOCK_MIGRATETYPE_MASK) != MIGRATE_CMA)
++				continue;
++			/*
++			 * Only zone->lock of the pageblock's first page is held;
++			 * leave a pageblock that straddles into another zone as
++			 * it is, like move_freepages_block() would.
++			 */
++			if (!zone_spans_pfn(zone, pageblock_end_pfn(pfn) - 1))
++				continue;
++
++			if (get_pageblock_isolate(page)) {
++				/*
++				 * Free pages sit on the isolate free list and
++				 * will be moved to the pageblock's (new)
++				 * migratetype on unisolation.
++				 */
++				__set_pfnblock_flags_mask(page, pfn, new_mt,
++						PAGEBLOCK_MIGRATETYPE_MASK);
++			} else if (WARN_ON_ONCE(move_freepages_block(zone, page,
++						MIGRATE_CMA, new_mt) < 0)) {
++				continue;
++			}
++			WRITE_ONCE(zone->cma_pages,
++				   zone->cma_pages - pageblock_nr_pages);
++		}
++		if (zone) {
++			spin_unlock_irqrestore(&zone->lock, flags);
++			zone = NULL;
++		}
++		cond_resched();
++	}
++	put_online_mems();
++}
++#endif /* CONFIG_CMA */
++
+ #ifdef CONFIG_MEMORY_ISOLATION
+ /* Look for a buddy that straddles start_pfn */
+ static unsigned long find_large_buddy(unsigned long start_pfn)
+ {
+ 	/*
 
-1. Map refcount cycle if a supplier holds bpf_map_inc(map):
-   Patch 3's kernel-doc notes "@map: the arena, which the caller holds a
-   reference to", and bpf_testmod.c takes bpf_map_inc(map) on map and
-   drops it only on explicit unmap (or module exit). For a real
-   transport, holding bpf_map_inc(map) across the lifetime of an import
-   would prevent map->refcnt from reaching 0 if the BPF scheduler exits
-   or reloads while VMs are still attached. So arena_map_destroy()
-   and release() would never run and the old arena would stay pinned
-   until every VM detaches.
+-- 
+2.56.1
 
-   I am thinking of an option like:
-   Without changing the API, a supplier can avoid this by storing a weak
-   pointer priv->map protected by a leaf spinlock (never held across
-   unmap) plus a completion: release() (which arena_map_destroy() runs
-   before freeing the arena) clears priv->map under the spinlock and
-   signals the completion, while detach grabs rcu_read_lock() + the
-   spinlock, tries bpf_map_inc_not_zero(priv->map), drops both locks,
-   and either calls bpf_arena_unmap_ext_pages() + bpf_map_put() or waits
-   on the completion if refcnt already hit 0. If you spin a v5, it might
-   be worth clarifying this in the kernel-doc and adding an "arena
-   destroyed before unmap" case to test_kernel() in Patch 5.
-
-2. @pages array lifetime in Patch 3 kernel-doc:
-   arena_map_ext_pages() stores the caller's struct page **pages pointer
-   directly (without copying it) and hands it back to release(), so it
-   may help to note that the pages array itself (not only the
-   underlying struct pages) must remain valid until release().
-
->  - On x86 and arm64, a BPF program that accesses pages after their release is
->    cancelled, as with any free page of the arena, and sched_ext disables the
->    scheduler. Whoever releases them has to stop the programs from using them
->    and wait for the ones that are running first, e.g. for an RCU grace period.
-
-Good catch documenting this after the bpf-next rebase (in v2 I had
-assumed zero-on-fault). This works cleanly for pvshm: on VM detach, the
-transport can stop exposing the VM's arena pointer / notify consumers
-and wait an RCU grace period (synchronize_rcu()) before calling
-bpf_arena_unmap_ext_pages(). Cancelling a consumer that ignores that
-contract and dereferences a detached slot seems like the right
-behavior.
-
-I haven't had a chance to finish the pvsched/arena PoC yet, but I plan
-to build it on top of v4's Patch 3 API and share it early next year.
-
-[6] https://lore.kernel.org/bpf/awIR5y9x9sK8j7dB@gpd4/
-
-Thanks,
-Vineeth
