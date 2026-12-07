@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669808;
-	b=qetm9OWY5OVCmk1F5kpMS9v6JN/brLEIaOs7SEs1HMU0ErmT0yI5KzkfZTWxTKJ2dyK1
-	 zPXfWBcFnCUhl5rnOcC+C/jnj1itbwjAzHFg8bw2Sxcsh3CNYv5V6wV7p8RR5dET+AG/r
-	 cDNKHuYaJs6QpkVqGlMm7E2Ww/CICf3kLJWKTc4dVVNcaX75u8qvTygufMkp5Cmw7tGJC
-	 n445GJecGPmHIGsue0P7XBY1xORXCSeRdkLHOY8D/UEUcYYwl4iTojL9FYlwI87izlpEr
-	 jcoNglMUJq/EOlrYclauG2dM6WumQJY97dhbQRjTSmn/QiX2J+gzZjthcxCWT3OigWg==
+	t=1796670264;
+	b=YjJXP8XhkRimp3A5B1oZMSLyMZkWCAmCiBS4U8FnvopsNck0JLefpxaq46Hx2diKUrqW
+	 OkfCq9TibGdOqbMaMCt1iKzHRHJ0d+geGEetBY7V+/O19eHuDGcBHxoFbWHlV4/lWXPe6
+	 yw+oZuddObiPbZq/sBAgUB7xnbxIQW93tpTP0LakUYarswajXMsWuygprAW4DzZmxweA/
+	 NsYH8MUaA/y0izezIDmI15p4xWHMW8QtsWQJctD4IwGM3dVl+hIqxuXgeRCptae6EmctB
+	 JS/Qxi7P9xTjmLKfPnrhrUAC8MVJLATPsK5sy6AsKAyO+27/UhocTr1asp+lOj7kvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670264;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
-	b=bPiyD78Vr0EN0vqAnbBkrjaRwtUrpY/ANjY3IRsu49qwnU2jV2tTfN+QpPW3KjDRRAsx
-	 Xaa4X46aLL+SqDYm7XUBf6NFEZnso7gAW9DJEp7XibEdJhGeHHTzwiSvdgexnzIy+O1D5
-	 lzATKjHAPaKf/QdKqfPN4TW9m0q2G9PEE3IVFwj4zmwpP8wcP/SyG4raSqy9jYo1MX2aS
-	 sxB9KAx16ZzliHGg5C9PLjffm1dEJcTWSpNvIomclvoKwjrl5q9M7o4nEzJt2ltM7VNH9
-	 GfHOgg9l1+8VJ4G7aJWZcVFSiUW37KXpmUHip7m4PwzQI5h4vKiKXwlNkFc0lUuT/SQ==
+	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
+	b=4Agj5tKWw5VorZAO+JGZ7TL3s1HgK7LWs9CPnOJY3WhStJZ2n/zlp7oZQ5ueuAF8vof5
+	 e7RQwj2FPdmNX7CvAViBvMRugxqFV7kkOcgEL5ro3bMAK3tqwhXPYR/FqdyEQVv7t+zU+
+	 iJadsLvbGSWTbfdkuFod+hF2AgSIm3pnps0R9SNETh4TaA0obgA6FSTftgarFf9xReStw
+	 dngUpUc10YFDET4pYPgd0FzN0fkjnzhVfqjn1FuPVsuDH5Hbdvsm78gBq/A7O9jKqFbl/
+	 ikdXIZvVSKzJHOHwiWCSBIZtKxj6qV+FY8unDkNHwiFav5n+d9bPUxrET97R9IeH+OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWgag9ne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC6C606A336
-	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 18:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F93606A31D;
+	Mon,  7 Dec 2026 19:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3ED1F00A06;
-	Mon,  7 Dec 2026 18:56:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWgag9ne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16DC61F00A10;
+	Mon,  7 Dec 2026 19:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669808;
-	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	s=k20260515; t=1796670264;
+	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QSGHUAqTX9pbu/sS+3OD+b4MgvOhorMaiXJ+wk0XlvI2/nzPBvyCYMYtdeYL3l9Nw
-	 x5+sZ8AACuElnwWS6JnqxjgdpyhiLuXpeBqtE3keWXeQl7aS5f1unyantjvwsFRt9q
-	 OXCWq9HK/Yl5t1JvNPn8J71abam6d9w8XpaUTfW9LaGFUqa6I23oELGuGRcz+niIPj
-	 My0OvlyWdOXEJC5cqL1fY2N8I7P+35fuy8mVeL25QRI0+YreH+uOzT85opDGWAgDPP
-	 8xtSTkXYxE2f4gs1lt2dadpHRyh3dUFuro/LR15HKSSoFnlU5X0DkKzxKY76+wZMDL
-	 v3Ak1NJl80Tmg==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id AB7A7198004A;
-	Mon,  7 Dec 2026 13:56:29 -0500 (EST)
+	b=VWgag9neyglaoUKAVcoek69OqUzZ6A78hV1y85AnYq6ulIwaascsVjSRrLWeFqVNM
+	 ROUTVl39o/PRtAofAwTU9BKAjOEY2DIyYapPqkGydr4ZBTXYJMNPAeppKPDDa8uzc7
+	 F0+uKwQBXe97Rg4mZ55CQ2eIQcb6ImDKB1UNUhvyjqz0j/LrtqB7dEO+eHa2g0CO22
+	 2822Js6JCwPtzHcmRkbJ0SdSFWwz8iEOkv6sPJ3POS7sl9t12+mOPhXOgpEn5MX+pF
+	 D4E1NC9EkMt2mrpygeQ/QubyLBXN32YNQHWZx4Ag915xFeNhbnQqo4pXSjDqJQbG+n
+	 RXm15fOM8al1w==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 8CE2A198003A;
+	Mon,  7 Dec 2026 14:04:03 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:56:42 -0500
-X-ME-Sender: <xms:XQEXa6eYbcpVGTKSkxazbYLBJRzHZyQM1IIJQGGESf04hrUw3rknBA>
-    <xme:XQEXa8YGKUlZSYLPTjcf7pUdsCBE5prYoPJ5_RxZL9QjtMuDd0YXWmybW6YKGyH2V
-    ixt__FoBTwZvoJEa6rxHlKTJ4vMKVK9MB6iX47wkY5-joVCoRWURm-P>
-X-ME-Received: <xmr:XQEXa37ILo5gEkplesH6Vxqqej1Pnh6vWgjuau3hWysjVCA9_oWP6xsam8w>
-X-ME-Proxy-Cause: dmFkZTEmXPji9bUAbvtBgS/f39vYbXiViBbmYpunq79/ISoUOHzsvyK0++rMSMs0edI/sY
-    3SDGdBFEyNIUUfJkZjl9Ie0X1mYud2ljeaqSQkg2g+YZUeU78g6hGRP3YHRK+h+OdFTBZh
-    tOgDjrqd3BTsIsG0nRQAPAY2YXw+2gu7Vi9dgmg6HDUV/s2xuJM4UawGAZ+NCbiQ5CNWCA
-    7HRFD9PSQKWYgGS7xT7wJfAZNXd5YZBn4POMbnxpSNQwjp585LcwCO+9qwbS0W8ySmfAss
-    WELrVXJ+3HEdXzyMwGU4s7PT/bI1P8B3Ml9iveIYd9P6W1TH0j3xupxWpxxVdWBKcMjiAX
-    G5b60hPeKzX3IjVyahN+ADkgIx08DfXkmesWJGtvMGeV5M81Sum2vHmfbqZlUn9XstCfq+
-    Y9Bfj631BF8WFU8ba+Wyx1W6otrVcJmA7Hm3fp0hUHtw70VDKiNEwDnFmkCQSQrwSv/mYL
-    dBXxCTAr0e2ydlVIziDyWYRnZMc1BA8iiwrYBcgnOpUoGSDWT5Gc9v1G2TS0hlTAcFKhFG
-    sHl6XsPw9iG9tACAXyyOtb0A0yoevUhtBDmLkyYmKKTPGtXMy20VjrMLG73Iuj5C50ugS3
-    /fCFKU5ZqWoL4/gP9bhVvKkqmokm2k1WOK/l7KwvVMgJ2drOoM3KFxTfTsGw
-X-ME-Proxy: <xmx:XQEXa7-fquVnrthUAs495edeJGOkxIynIy5NEVUd038FHTfm8UM5Pg>
-    <xmx:XQEXaz0cLn9xi3Ck4Dlq_JZ3PBS8mecU2FaUAX_ZuweGu6gnbc_bDQ>
-    <xmx:XQEXa7RpKB4z0JWlWpe92H-6mjQNr6YWZI-4bwMrr18aDuV2S5gqAQ>
-    <xmx:XQEXa-cNu0vymSPRqGQ4jrEo16URJhFNRa7GfSxh-HnZVtmw3ib96g>
-    <xmx:XQEXa22wx6uAoJrem56k0cukUDeR6AAPSdWOI4LzLouFn3jQg8KN4FgM>
+  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 14:04:16 -0500
+X-ME-Sender: <xms:IwMXa68dIfWzTWYwS79hhuFajmhzQf66szXGzE9pQU0y2O_GcpwH8A>
+    <xme:IwMXa36wYWlFt9QKRhVIkVutZSprs3dZZH_PyS_O-Y615k_S3AEoFGvWjsv5sWLP3
+    ad-vt6SwTkqOmBUwv4mcJXAmDFRoCj9tWrKXue3ZEw7A-TslgaBCx49Hg>
+X-ME-Received: <xmr:IwMXa1c6lxdqpKoo2qlN3nnZ3XS0Ldw2b74R1nrIdg66A3B54HCPVERXn4U>
+X-ME-Proxy-Cause: dmFkZTGWxdE4i9tMb+P8XBmZNaJ4tOMEQS+2nesLwQJu4h8vNXJ7gzBLXiIlOzSicGuQpo
+    RXTutrII8fVPLsb8wUR5c4E1j4xHMrnyngJZpnbzdEAqrxb/TyR0uBAySPjp4uGFw4sGvg
+    EtV5lABx561Ot3k7MErRd8KCAyyJEri1/Pr09fIycywSvNO0CAgkBq87VmNi8SeO0W0K3u
+    gFvD93HlMKnRb5eDEHYDF2/FI9xBc2G6quw3JodcjRWnsbsdcu7fnbrk8pZ/7BK02txtH8
+    S56p6PQkdVzKgFdUsIeVpljji+MtaJ608yyyIGViM0B2Nt5xqiv5veS12d+WW0NPlNu4AP
+    noZvTsJ8HI3fZxV9r0vUx7XQQzgSI3hbMvh6nNAbQZqH/uQJnxXyqL6IqF0HRK/ZE+YQ9T
+    XuUxQlkR6nIecjHqGBYa/H2Zh9lTyIAbsBfd/JEuqihPKqp4MWiK1EGr+vVvqeVAuEF7dm
+    cs/Fq0uOChlUwX6OoJOgdPXPBcb99OmN2XjBP1pO13DGxg1VZ+qewKTgsmTBoNE2vSDmnv
+    2JtJBh3TYm60Pk8VZBoOydXTGSz7TDx7Kfq+8O7ZaqlmOj7O6WcGZjQ1hETquP0Z1Gr1l5
+    Aoj01jdSvHmBidiNvJ7GzATVm6uiCj7kBJh0eYCrW5L0pwZHAwLNmJYj8FTg
+X-ME-Proxy: <xmx:IwMXa9gQwe4RoqZYertKaas1qyhkcTLitTEE60gp6ilWtMuw0WJ2gg>
+    <xmx:IwMXa1Y48H9wuehWtoK8zwx8MpTeGTWZKlTK6JueG6g8PTtGQga1Mw>
+    <xmx:IwMXa2OWLzNE1ETVaItf8ac7NyRgqnVUbIosbl2-EyPZn-NvsVGCfg>
+    <xmx:IwMXa2sbdf-TfoTLid2Oz2Xgxu5R78atQSn1aAGrdM8kDJL37xIBGw>
+    <xmx:IwMXaxyiJRoSl7Og2nWfL0MTi3de2MwLLv5mqziIC4e0ae3JX2XiB7ws>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 13:56:25 -0500 (EST)
-Date: Mon, 7 Dec 2026 10:56:24 -0800
+ 7 Dec 2026 14:03:57 -0500 (EST)
+Date: Mon, 7 Dec 2026 11:03:56 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -105,12 +105,13 @@ Cc: Hugh Dickins <hughd@google.com>,
 	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
 	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
- requested range
-Message-ID: <axcBFKnzC3CBc6cZ@shutemov.name>
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2 02/31] mm/shmem: don't skip parts of a split swap
+ entry when punching holes
+Message-ID: <axcC7sP43nn3DXgN@shutemov.name>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -122,34 +123,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
 
-On Fri, Dec 04, 2026 at 01:49:52PM +0100, David Hildenbrand (Arm) wrote:
-> shmem_partial_swap_usage() counts whole swap entries even when only part
-> of an entry falls within the requested range. Further, when a walk
-> starts inside a large entry, xas_pause() can resume beyond its end and
-> skip subsequent entries.
+On Fri, Dec 04, 2026 at 01:49:53PM +0100, David Hildenbrand (Arm) wrote:
+> The final loop in shmem_undo_range() looks up a batch of entries and
+> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
+> folio that is smaller than the swap entry splits the entry. The first
+> piece keeps the value of the original entry, so shmem_free_swap() only
+> frees that piece and reports success. The loop then continues with the
+> next entry of the batch, skipping the remaining pieces:
 > 
-> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
-> smaps_rollup, especially for private writable mappings where the
-> function can be called once per empty PTE, but we can also undercount
-> it.
+>     hole punch                        read()
+>     ==========                        ======
+>     find_get_entries()
+>       index 192: swap, order 6
+>       index 256: swap, order 6
+>                                       shmem_swapin_folio(), index 200
+>                                         shmem_split_large_entry()
+>     shmem_free_swap(), index 192
+>       order 0 by now: frees 1 page
+>     shmem_free_swap(), index 256
+>       /* 193 to 255 are left behind */
 > 
-> Let's fix it by clamping each entry to the remaining range and advancing
-> "start" to avoid counting pages twice, and by using xas_set() to resume
-> at the first uncounted index after cond_resched_rcu().
+> While truncate scans again until nothing is left, a hole punch only
+> makes a single pass and does not revisit these entries.
 > 
-> This has low urgency, as it only affects the "Swap" statistics in
-> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> Consequently, punching a hole into a shmem/tmpfs file with large swap
+> entries can leave old data behind if it races with a read of that range:
+> fallocate() succeeds, but later reads return the old data instead of
+> zeroes, and the swap space stays in use.
 > 
-> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> Let's fix it by letting shmem_free_swap() return the number of pages the
+> swap entry covered, and looking up the remaining entries again starting
+> at the first index that was not freed.
+> 
+> As the first loop in shmem_undo_range() already frees all swap entries
+> within the range, these additional lookups are rare.
+> 
+> This has low urgency, as the race is hard to hit.
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 > Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
 -- 
   Kiryl Shutsemau / Kirill A. Shutemov
