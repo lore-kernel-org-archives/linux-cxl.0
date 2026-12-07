@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686462;
-	b=egUAtQpvcrZBro+c4qAo8hqfaOAwlD/UZZAy5gOF713rT6GC1IoGPwGBKwmOoC9Q4TrH
-	 2jf1skmOiOLqZ8sSqFS5fSYrFf36EROOihu1Oei28EKQX6xyWRkeEuV1ba1HLJDkehYjO
-	 Ao3ws5ER426v7yrkQF7xq6Efxz4gdRm8G1dqFf0HD6VBfH90/92xIYCeisr7WtwoUJevH
-	 QcEyjNE/Xrlg+gVOsG8XBRh/ANr3j6gPioclc2Pkv0LGCB0CWQJAoRQECzAeMayhQIMoF
-	 ddqotsnLi1/aveMy2XBDZjK/GsJB4l6UDeaDXqmOplvKKdd8jCgU6eJOJ4nl67AIpPA==
+	t=1796686692;
+	b=2QeFTEbMmZ5GPEFMSi252ODIKoe2Dfr+Pvuc9mAMPPnYjmk1aNceLYcRs+VVaZ9/QFBy
+	 bQ8uBMlOXMTys4eBfq84HPCUdlqYEvIdVJ5mquVg7HonyH1jgaBe93okI6+zeEkDylaFe
+	 HPfTL8w+eRGCHbpnmoJolbYQvW2fMVUIIhH6hgNS42yVhKDY5/qHHKviTnn3JnepXw5GE
+	 joYDM6/iv7J8wd+RqwyMKU0AR6lP+Pak0nWXOGsnH4VhfEkwSm/FXd8oQi3zRFXiVe60n
+	 T7MyBwpce+dwNVgStecQVBQe0X7KYZ0xh5MToiZEP7X9Hm1gngOHMYXMZ8sLM1h+pRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686692;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
-	b=evnibWZN435BwgSrn2KVcK5UfuAudLLnZRnUWcyDnwoDoYECdh3lL6pZRi2HeInUFheK
-	 LKsNCerqkv0/3sjZzLi8x1ACknp0xK3f98ZAyoly3y65AwKCY9rn1iodJfKnsgeFEXV87
-	 WlR8v2cgCqjOa/NxQoq071LZGfsZ1dOwNPFr8LMgjyGKdF5eQO7kic/KsvqJcbcRtK8Cx
-	 0E/7Pjyeee06G+EekKX01dJnbK8Ib+NEid72wbcWLxzxZ7e+P0a+R1TiI7HMQPRVbdGc/
-	 mtQVDV9okwTA5vyTqf9Ae16dBjiMZm4lFbowgRgVQ5bBmmoNnhYkrQEjxIM4M4JWVlQ==
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
+	b=XoZ+g6NmX1SROh6OS4JYm07z16LUMelKNg0AN6pOstUQa7iMo4Xme6hG7oZk9lNw5N0B
+	 y+aO/xV08xmj7GqmEyIqSIIsY1SH0cfd+dmirYg/79K2BfFnbwrYGN0/xSJ5lIfFOBFgg
+	 gP+xuncabPUnWpy8MR5ym5Hnum/AexS/RumdEFqBWiSnWBM7Q+gt+D0EebNFk6aBsJ3xp
+	 vYrpLwwkXRq0vC4FwC3Hxd9ZScFNG/G2+td9vkP+qvfgefCBSDsLk1sD2HJsKtj6z5l/a
+	 PM68JZW1Tk/OP6fZI3Jxvh7b2zNNt9yfaaEj3689nTuxwnpJy+dsNoEOENa2uro7emg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni9FPObP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E1D606A31D;
-	Mon,  7 Dec 2026 23:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9885606A31D;
+	Mon,  7 Dec 2026 23:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E0D1F00936;
-	Mon,  7 Dec 2026 23:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni9FPObP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F821F00A04;
+	Mon,  7 Dec 2026 23:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686461;
-	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
+	s=k20260515; t=1796686692;
+	bh=Fd5YcPbuoFAk9OaP4GKo6bNnmKLRjZrDbyLR1TRgAi0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jf42bwUMMjPDC400l7qYEGCvFQfYEyrfuxukM26109wEzNxvNlWhNJzibDojXrgSZ
-	 nuWxx+VkWbnVCuJGLXSnapyQKTY+vkxH+LvDQwpy3X82t+ntEIYt2rloUpHjZDR+Gi
-	 IXmy+rcxxbNUiGK0QwyJCgGb/KRzGSOiJ8FoRuWW0gp/+BLnmDVna7xnQKWQcXyEwg
-	 1+PhJQSE352Yu8+sIOT86l/ezdOGcuBTxev+IEu3Ji2ptqfajgPKhUhQI1E4XN6OHe
-	 17I6M8LlJY66oRgShBESST+1djn9rsQ/OqI6CtTwBbQ2C+S3ADpn56EZSZKi9gUnj+
-	 xnM4DNJ5WHsmQ==
+	b=Ni9FPObPHtueaUgnp+kVuWdmsn1V0xyVe6vYBumHsdiS7Yns0fk4VZoOiAjM76VgH
+	 G7VV7E7RQm7D3VxfM94i0YG4vO2wGs3mOX5hEBNoePPxI7mkn6PAUhT8396uGtHlVE
+	 7ndH5hmtqL9jWux4AQivHEfI+sa4xr19/l/T3O1j6SXj/B5Q2Zpqitgn+vr8mXUE8j
+	 jdjJvUXdfrOk+h06qfV9E98KZaJsD42hCgWcDCsd4CevniNvhJQ2bJydkFGWm7eQND
+	 FrkvznbgvXSRGeS4q/fb5G8WhEqlRbGhIWeLS9SnU1dgC1PoQ8BepElodZkuqoAa/o
+	 yT97MS5S3ulSg==
 Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0EAF8198004A;
-	Mon,  7 Dec 2026 18:34:02 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 5A537198004A;
+	Mon,  7 Dec 2026 18:37:52 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:34:16 -0500
-X-ME-Sender: <xms:akIXa8CbdpQBLoaDc5ctm7E9D456dgTcDsb4kimhrc_Gcge454Iwiw>
-    <xme:akIXawHl6jyPD2rctyySJYJ625N9uYwohsJGFRbPP4sWjHq4gxM7p4s-vlEDHDx5p
-    8iibBOWyCTwJkhaJ0z8Mamfr-WB9F13BwmK37vcqAneRYeh0yAna-lh>
-X-ME-Received: <xmr:akIXa2w0W6hc0ovrG28iA7uT7TFLyWZf7jEqfycgZBhpboWxemrSPMwPj_I>
-X-ME-Proxy-Cause: dmFkZTGpDXYqCg3DkO8DfuZjvbsFtT2fUFVwbLgYXqQVcRuNKWKhmnPKbIcZAsFm0eqcPa
-    nKjcUHiaJQMsfaVqC/bMAEn9aqOh9QnTvdqAojfUOVezX0cSDg6aJRDeCD7njw4xQSCM74
-    3sTZlZfXIC7Bv9slAtzIs6+ZiA1s+h5xdJ3coewwhRtOEuxMI/k6XWyioBep17Gr0iQnK6
-    VhI4kBn4j51J/rPBuHwP+wZYpK5ngAKRIt6t6zJPApyG1gQVRZ5DJv8b/lgJ6Lf0vZqbsB
-    sLXci7mDIpRWS4RnIvgomajdrHlm49l1TcTu2NABbsJz0XbLtmGTwWI6I2CMMtNkEREKjG
-    wMPirlQYZyy7jZVbjFe+CtrTImmCp4/gEnZTo9DfUHXAWorMHWPYyJ45OcFT6vaJFBGY+P
-    rkRyP6vymc2fngiOvvDArsEr/mth1AI+j2Hb1qHuD9TsotunjDn+cMKc6LeIty97tSjOv/
-    I0Tgn2OztRO6KlosdoQbjbsferP7SVOb3/Vj4BoKGN1HIqh78lujboSULO2qf3OQQ9xO9N
-    Fc9BtuMwF3XSF96UqBJlDlLYfRTldlt3aMyBSSH7fwEUehLbANpu2pKBIwE9KT2tYrFiI1
-    BRxMbvBcpSq2jXqtdpvbTW1IG6tmXrg7hWc+21Am7DZv5+Jl/oc1lDsPvPew
-X-ME-Proxy: <xmx:akIXa41iQAwJSgqXnpeYwpaCldAap_qIgDO00WtHBSrDv5XLi7oIow>
-    <xmx:akIXa9PMqcIFc74b6H4e1BK4k74YDXZGOPfvi2M9dvvTgU5nf8QMGA>
-    <xmx:akIXay3S1ylaoaB2WbWVkJHIwSpYYru14nlRHST8odAFoWdRKgOXuQ>
-    <xmx:akIXa67No5PtHo-cyKE_ZHVDhXzd650svrO1JN4Q9mVoXDXwcAx53w>
-    <xmx:akIXa-dUr1ekXZdgJvbj-IU4gxvurftqW64vNYQ8z-Yt_OWzuYjsYc90>
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:38:05 -0500
+X-ME-Sender: <xms:T0MXa_ZDZdK9kBuIeoLIeqihoIQnlVRcG7ZX0fqOJiNLHZSd2fR45w>
+    <xme:T0MXa0_8tvux0hYlHqhIX0oaZCweT6z-dOUMgqojz_4YszfOtzm8zsD_iMBufUnzl
+    MAsrUAitG2pxhq1Nw9w2yuLA3pxAHFQlzmxmvSxsCmN70578xWx6i7R>
+X-ME-Received: <xmr:T0MXa22QJUH7qwq3Iyu0NvmKMSVbAiR08badbS6ZJNdkqiLVrJP1iNzp5qU>
+X-ME-Proxy-Cause: dmFkZTENR5wh5he4GaJoKyluA0BBK89ZSKGBvxt+XdfpwGUMgFvCPCPiCSm9iTcrq6WXkq
+    v5RJaqiU7NHV5ob3V71SeSwgbsoCPXj3rRjTgMuBkGbRpqUDLklW+0fyMvQ1OtmlIV53/F
+    mV3S1fYARkpgyhl+DaM6DY8gqUbxhV3OjVJ5G/N9/T4JoPXnqhcVHd2RtPFc6/f1R0xx8r
+    uPsIZg3xQJp8Q7rm/Q6BNQqu4j9+LBa4rGv+dSbYJsMphe+gdbzkXYXKJ4SEf8HF8WzyRV
+    8gkb/3TndP/8Aw/GkgIc0ahM4BSwaEDHyWdK/U6bjUlEHgmrjSSC4jMHtQquuelR95D4Lt
+    M0TwjoitoJcv0oNkQWEoPPB6Yv2rAxopjDitte7lRjh6jl8uySlxIZDD3/GRmpufifRdCo
+    UdRpWXv5ljmsIwiemDijB3GPLLmlok7YUHAFYmKEajX33BNCrQs0MJb6yZGyIU9Z+IS8mY
+    VMtWC8M5/Qn7HICx3vBqGJzlDLg6PJ72xFCas1WBIcpb2PsRjI7ezV5bwwACEjMkPDISBQ
+    20yEiv+oGRj+J3YCKe7VylBUCT6YLjj1QaGApQ1MvdI86RJaX/in5BIIhxRdQfFp2PCNcP
+    F1pSs69vw4TfNzY2DdRAQ8+ooyCTqpFtTQmdGQP73wnWMbEQbiEQ3T3ohtUA
+X-ME-Proxy: <xmx:T0MXa792PhSo-Ckl37afmQzLNx--94L66mJrJciybG1eaYXcxmXcFQ>
+    <xmx:T0MXa9gLy-tkj0eqz1fx4Fv-9xn9spmtQnGa9C7IMYPwNLNDMoOIAA>
+    <xmx:T0MXa8mI9tyIArz6X0IncISsr58XR6FhrtPzWcF3dHdtmQQTiSn7ZQ>
+    <xmx:T0MXa9N5zMMRMV2cGcupzIN4pYv2K8GnbkhMC4UHKcYiAVPSyfXyMg>
+    <xmx:T0MXa-L-yh5xNEwGCsbZ9e_e40g3lA9LgQ2rQvwIet_lNviUMpULONrb>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:33:58 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:33:57 -0800
+ 7 Dec 2026 18:37:48 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:37:47 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -107,11 +107,10 @@ Cc: Hugh Dickins <hughd@google.com>,
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
 	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
 	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 09/31] mm/khugepaged: check for uffd outside the
- i_pages lock
-Message-ID: <axdB265k2AcATuJy@shutemov.name>
+Subject: Re: [PATCH v2 10/31] mm/khugepaged: don't wait for userfaultfd
+Message-ID: <axdDLEyJ1-xAgukY@shutemov.name>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -123,32 +122,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-10-9aad65727632@kernel.org>
 
-On Fri, Dec 04, 2026 at 01:50:00PM +0100, David Hildenbrand (Arm) wrote:
-> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
-> missing registrations before filling holes. It does this with the
-> i_pages lock held and interrupts disabled.
+On Fri, Dec 04, 2026 at 01:50:01PM +0100, David Hildenbrand (Arm) wrote:
+> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse on a VMA
+> registered for both MISSING and WP mode. The fault flags are
+> FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+> TASK_UNINTERRUPTIBLE.
 > 
-> Consequently, a large number of mappings can cause excessive interrupt
-> latency.
+> Consequently, khugepaged or the MADV_COLLAPSE caller can sleep forever,
+> if user space never resolves the fault.
 > 
-> Let's fix it by moving the walk before taking the i_pages lock. Hold
-> i_mmap_rwsem for read until the retry entries are stored, and take it for
-> write when registering UFFD missing mode on a file-backed VMA. This
-> prevents new missing-mode registrations between checking the VMAs and
-> installing the retry entries.
+> Let's fix it by rejecting anything non-present that is uffd related by
+> checking pte_swp_uffd_any(), just like in collapse_scan_anon().
 > 
-> Move hole counting and retry-entry insertion into
-> collapse_file_mark_holes().
+> This has medium urgency, as unprivileged users can make khugepaged sleep
+> forever.
 > 
-> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
-> inclusive last index. Otherwise, a UFFD missing-mode registration
-> immediately beyond the collapse range can incorrectly prevent collapse.
-> 
-> This has medium urgency, as unprivileged users can trigger it.
-> 
-> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
+> Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
 > Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
