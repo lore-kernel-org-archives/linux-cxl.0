@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657780;
-	b=XZ7Il8j/4/gcutQPx39xlSaEgiGaorkVg3p0qNJh48sN6HoZpRYLK61Eyh2FS5YNQ3GH
-	 pUos6nKU/M1JBLbq/5/U64Vra6joHC3yxgYXD7fetAvoH09VKMsdx/p4wp3MUafb+ness
-	 ZfqxPp6QTWA5a0t7rjlKazUECyiOLPGHi/NRtwnyBVDsaEKuOrjuOZBiSS9bNKCwkr9rM
-	 ApyLtPNQwjZiDE0i9JWEog/Hl7pdutvnH3vzxGfRO4CCBo52sOlqhcLxvwflT7SB0HXIW
-	 us2sW01IbFQcao0p1vIbXvPpa9bJSQWoWsl0lRRJSv2eRtBFZdcO+9Fe+UnZ7pVL5Yg==
+	t=1796665788;
+	b=DRfrknuHa+zS1RrZmv/Omziuf1rS7AXCqGFYHSxHlqUYBMca6jrjaAuKLJ6f2RNJ1QVn
+	 BOu5/9EDq2WDSB4/Uu7gJmW3ssH+pnyTGVOZVvuaqqHA8I2t3z5y+5I72qpFeESQ72Fdi
+	 2MyLekMLsSV5pKAB9dxKNbu96wzVv+0qQSZuH4xS+5QQC2CN4s6OK1LZ31aeVuHFtyLHK
+	 pW3A9g6FCfASwQ+Otw52a1x7FWO9AhkXLId4wdEeI3aw48zr/zVKPIZE+OY/QXy2P8nJL
+	 5ZtmuXzlpSYiTztmDw3Pietm2A4s9StT08lKprbcjztuHtkeCdvKDi5EC2GwJfCPWUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-	b=Lc4UgdOQ1qCohs9463uyvdtdvyP/fahIBpn2i9bN46QNyy6Z2z2BOQ259pMulXYlRagA
-	 bZ70ri+xo71HaDWOa2vCn1Yg+6KibrAWhUltvjNJnsVSNNvWO2PiA1WRxn3DNYaFRJNQG
-	 JeeWSD9+MDhAZiP+26UOqK7VSfYoozCLzAQiVzmxK8+cKNg9rnmVNhQVNpuQb15WACO0c
-	 gDekJSyqGqtZB6yQjE8YetrYWL2EtddZMqgKPcPLn43Tic239YjdmQdyABR8PgT8uDcMm
-	 QTj4CEB/XLamhRd1Ohz6U3D9qcjTMr0EZl6HsdD6xCohVfGLZiDHMJjtOQUrpMGry8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665788;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	b=XdVIrJn+5l9Kw93yARy4JUHEeIpLrSczqWe2PyH6Jbr3kxxdaDF06XF+rO3zHDDc18Ej
+	 p5lkkq7ntySA1tE7KnKR1F4k9vLw8eEfm0Hc5thoRGu1XSLVyht6UEK6Q6nPhuMV57tAd
+	 Piaa54hZvxnOu4X6tggFHKEb4dMbs0xO1ekOR5QVqEdHbZmVmZmSlgLUmV8/BKc6OtgUJ
+	 yKmi6gC+uXNZv8j3MD3Dpkt0MyPEROYB8q7GxjeOCprPTpc0c1B65BJyy9N5VNnmHIWB5
+	 ho5OKRLYSahGqmTbzSUtlgsCyismPJVZtxDoOv0BaXdxit1nuCwxyW55D/JqwDm9iQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lists.scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPdSZ9m6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27F5606A68A
-	for <linux-cxl@vger.kernel.org>; Mon,  7 Dec 2026 15:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27F5606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9FA606A692;
+	Mon,  7 Dec 2026 17:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so23710695e9.1
-        for <linux-cxl@vger.kernel.org>; Mon, 07 Dec 2026 07:36:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796657777; x=1797262577; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=kk0yS9VwfaZNva7sENeiUiQRZ4e60YPt4y1phtpcBLsEfg95lP4fp2jdbAVU/mJyE7
-         91/I58sRx7K9lRDiyLRyYWZ6ijuHN8P7c2DiUSz03DfMEF0L1/HmAQvlZlKnFrYoXXR5
-         THFphzQ+1ssKr4HIZlWNjfCP5gXxWi+xB/4N2AnUMk8XmemlTXPtbhZenGYUbpvYpDAd
-         B97Q3k0dEksjM1ihNFkAtvDyc6qUfGGDH85Z7Eya44PJAz9dmFaJs13vx8u9UNg6/OKk
-         lWszoynQdClETZc0aucm8ntJL2iFUFxbANWIBAthP6DchSl7hT3+RD1oYKTh2AYLrwGx
-         KMmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657777; x=1797262577;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=iMOPW+rAF3EOoTecLsttc0TxqXENB3CNjEzUvDSsK6hL1ZyoVRhkxINGxpGfdjdw2w
-         NWppjXZzR0qia65hXdfzbxrRWAR4/q2xrhl7K76aPQY4ZoEsey0pcyZ8IfBki+afBriJ
-         vMOMaDPU4QIpXfJxJcX7Nt9XoNFgnPle6YJDj4L96R2pt9MZK1PUliBLYQr5nTPnDgo4
-         HG4LMg0Qyir7+EA4TtwEIVcBi6qmV/1KgR0PqfeP3MIzjGq5h88AgOdTcTkM82WyBWfm
-         9JEOoRBtDAyn9bZc0Q7Kei9WP6BOGltUGR3Aa/z+IQAbuQIyRimJJh9Pref/UFpzsnOP
-         ajIw==
-X-Forwarded-Encrypted: i=1; AL+hErEXFICVHT2bnBHcOm1FsrI4BeITJawKjcwU5FDuWn6OMc3DFaIrCbgqKVUAkW+7+zY3hwM/zTmPVoE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MGQWSJa7Q3W/GuK5omMs0e7T6vY7t75OFCC4pRJuifSWkDbhN
-	FT/D6VpT4tnbZThGxmC6AZzWhLPS/a01VAnoE5SAdyqoK1iWDhsWnTmFxKPGodK3fjg=
-X-Gm-Gg: AZFdTZfvf89WTilLnTIlrdDdQHbPWYljnCmzKTz4lo7Lmr4tU9Q/E72oxPaVXG/o7UU
-	T2ejrLqRidN/Mxs6dF02r9P1moZjDJfsyl+RBuQfGBHJ2fTvtjNn4ftTkBCdWI2kouhGYwkCbYE
-	f0TwW64zAhbB6mAGiQSwmgI2lIGwom0MGiMRDMXQFai+TBBVjUe14rSouTSiV0PktCSu3gHno2q
-	ToshxHD29le0qpKRdBilDf+4neCbxM4ia1OvBFQDCPVX0UNeMs+1PpXDztJifRT8osSD6vGVppQ
-	+++ms2oOl9MPbjP6mVCyfSqMN6qJctWTQ1ah0Iw09sOh0cIVNPLgqYP4DkLpw54KGDncsNFKGGX
-	SgljTsV7uaAuw1GVgzjLfnubdVeN3E8dBZuLDEhKsAfklQLVdT38U7e3H60gRwWt/V2vnCmc6pl
-	7vFDydfOh+e3BADfaD53OFvHDvXh6EKTZWs1JpaPjrHXWYGbPaY9TtnxKgZ0CQWyPXgi3uBiC+B
-	48K9/6eZGFAKDwMdEjd4C+MosYoieFv0fFStKsUACIFeFX+ollWX7VP8+/kkiWCSHrFHGB2DtP6
-	8kraXm7E/pBdyn1u2Mx7slRcTdA55PoJNV0EgNLc6HW0mmKZ9uZZbBPaN/WkXMRdtXwJZ/llApV
-	UOxnS6h2O
-X-Received: by 2002:a05:600c:354f:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbeb8cafc3mr235244135e9.12.1796657777112;
-        Mon, 07 Dec 2026 07:36:17 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:16 -0800 (PST)
-From: Avi Kivity <avi@lists.scylladb.com>
-Date: Mon, 07 Dec 2026 17:35:52 +0200
-Subject: [PATCH v2 2/2] kho: allow disabling KHO at runtime
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPdSZ9m6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6ACE1F00A1B;
+	Mon,  7 Dec 2026 17:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665787;
+	bh=eOqVEYqKENP1XfOFlVc57HH3SDj9PMYfwDGCMstvbQo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NPdSZ9m6JfY1W7kZeiWdc/PjJV0vPg81v9wS0O2ac4w1ncfJesZZDKgoXU8za/hD8
+	 RMl6sAgndFAn/v7m7rx2ydatKWy+ardss/4FkQJ+OCH/hxIpg7Q1gBPiNEizd/IxNp
+	 t8qK9fKcVxQAfT36Gcp7dOK6BrQMZYOMMRoYJY7Fbb9vyNlbw6ykaq2bsqSpb3/YPV
+	 uP+APbqdE7R0We6wS2hIigF/oB6k8y4ctMpOIRUmK50Qfu9+ybQjaN9VsZHE5b/iaz
+	 rReNNlBVUHs53lqEbsxAWh6DM/nmMoZ/YI1TGMdpCd17OwugHQjsbXe2XPumlk9xtT
+	 xmcQRqTBgOhmg==
+Message-ID: <e2fce073-d972-45bb-8377-3552b07a6dce@kernel.org>
+Date: Mon, 7 Dec 2026 18:49:33 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -93,351 +51,143 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+To: Suseendran Bhaskaran <suseendranb@google.com>,
+ Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
+ <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
+ <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
+ Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+ x86@kernel.org
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org>
+ <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+ <20261203002447.1164611-1-suseendranb@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203002447.1164611-1-suseendranb@google.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
-References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-In-Reply-To: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-To: linux-mm@kvack.org, kexec@lists.infradead.org, 
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Avi Kivity <avi@scylladb.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=10732;
- i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=LIj1UmW1BrmpS2toanAUlaApxoC9gffVxJ7jOpb2lDA=;
- b=bZO91i13bkO165s3uuV3OoVWXc7mDGoPYou0LZVut8CBUUM+zZ2qpivoPfPRkAbjhU2J20++e
- 5ZJeJFaQ+CwDTcrkVp8i0HuR6zQynJyKLs3M0O/dOp9Tvqw8vMiM/O9
-X-Developer-Key: i=avi@scylladb.com; a=ed25519;
- pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
 
-From: Avi Kivity <avi@scylladb.com>
+On 12/3/26 01:24, Suseendran Bhaskaran wrote:
+> Hi Mike, David,
+> 
+> Thanks for taking a look and sharing your feedback.
+> 
+> On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
+>> I agree that we need a generic way to define memory carve-outs, but I
+>> doubt that a command line parameter is the way to go.
+> 
+> The primary requirements I am trying to address are:
+>  1. An arch-agnostic way to carve out memory across ACPI x86_64,
+>     ACPI arm64, and DT arm64 without per-host firmware changes.
+>  2. NUMA-aware carving without hardcoding machine-specific physical
+>     addresses or firmware holes.
+>  3. Preserving the exact carved ranges across KHO kexec.
+> 
+> Specifying the carveout via the kernel command line was the most
+> straightforward way I could see to satisfy those across both ACPI and
+> DT platforms. If you have a different mechanism in mind, I would be
+> glad to hear it and explore that direction.
+> 
+>> That sounds backwards to me. These ranges should not be mapped from
+>> the start.
+> 
+> Agree that not mapping them in the first place would be much cleaner.
+> Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
+> run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
+> kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+> 
+> Please let me know if there is a cleaner way to avoid mapping them from
+> the start (for example, parsing NUMA topology before setting up the
+> direct map, if that's an option).
+> 
+> On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
+>> And I am also not convinced that we want more of special+weird core-mm
+>> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
+>> kexec").
+> 
+> The motivation here is live-updating hosts where carved regions back
+> running VMs and the exact same physical ranges and contents must survive
+> KHO kexec.
+> 
+> Existing KHO preservation mechanisms (reserve_mem= and
+> kho_preserve_pages()) operate on System RAM tracked in memblock.memory
+> with boot struct page arrays, whereas carved external regions are
+> removed from memblock.memory before struct page allocation. Because cold
+> boot specifies sizes rather than fixed physical addresses, Patch 11
+> saves the resolved region descriptors in a KHO subtree so the next
+> kernel revives the exact same ranges.
 
-When KHO is enabled, its bootmem areas are released to the page allocator
-as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
-memory available to unmovable kernel allocations, which hurts workloads
-that mlock() most of memory, even when kexec handover is never used.
+Maybe you'd want a way to represent them in memblock. mm/extmem.c sounds like
+the wrong approach.
 
-Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
-writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
-with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
-since unmovable allocations may now land in the former bootmem areas.
-
-Disabling is refused with -EBUSY while a kexec image is loaded, since its
-segments may live in bootmem with checksum verification skipped, and when
-live update is enabled, since it relies on KHO to carry its state. The
-kexec lock is held while switching KHO off to serialize against
-kexec_file_load(), which consults kho_is_enabled() when placing segments
-and deciding whether to verify checksums. It is dropped before releasing
-the bootmem areas, so crash kexec and crash hotplug updates are not
-blocked by the scan.
-
-Disabling is refused with -EOPNOTSUPP after a KHO boot: the bootmem
-pageblocks are then made MIGRATE_CMA without being accounted in
-zone->cma_pages, and early CMA areas managed by mm/cma.c may have been
-placed inside bootmem, so they cannot be released blindly.
-
-After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
-are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
-memory or new preservations. Readers of kho_bootmem_cnt snapshot it with
-READ_ONCE(). kho_enable is no longer __ro_after_init and is accessed with
-READ_ONCE()/WRITE_ONCE().
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Avi Kivity <avi@scylladb.com>
----
- Documentation/ABI/testing/sysfs-kernel-kho      |  13 +++
- Documentation/admin-guide/kernel-parameters.txt |   2 +
- MAINTAINERS                                     |   1 +
- kernel/liveupdate/kexec_handover.c              | 144 +++++++++++++++++++++++-
- kernel/liveupdate/kexec_handover_debugfs.c      |   8 +-
- 5 files changed, 162 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-new file mode 100644
-index 0000000000000..994333c284d76
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-kho
-@@ -0,0 +1,13 @@
-+What:		/sys/kernel/kho/enabled
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	linux-mm@kvack.org
-+Description:
-+		Reads 1 if Kexec HandOver (KHO) is enabled, 0 otherwise.
-+
-+		Writing 0 disables KHO and returns its bootmem areas, which
-+		are otherwise restricted to movable allocations, to general
-+		use. This fails with -EBUSY while a kexec image is loaded or
-+		live update is enabled, and with -EOPNOTSUPP if the kernel
-+		was booted via KHO. Once disabled, KHO cannot be enabled
-+		again until the next boot; writing 1 then fails with -EINVAL.
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae980..587e926d5ca27 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3021,10 +3021,12 @@ Kernel parameters
- 	kho=		[KEXEC,EARLY]
- 			Format: { "0" | "1" | "off" | "on" | "y" | "n" }
- 			Enables or disables Kexec HandOver.
- 			"0" | "off" | "n" - kexec handover is disabled
- 			"1" | "on" | "y" - kexec handover is enabled
-+			KHO can later be disabled at runtime, releasing its
-+			bootmem reservation, via /sys/kernel/kho/enabled.
- 
- 	kho_bootmem=	[KEXEC,EARLY]
- 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
- 
- 			Defines the size of the KHO boot memory region. The
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c498..713a4b7693fe3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14788,10 +14788,11 @@ M:	Pratyush Yadav <pratyush@kernel.org>
- R:	Alexander Graf <graf@amazon.com>
- L:	kexec@lists.infradead.org
- L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
-+F:	Documentation/ABI/testing/sysfs-kernel-kho
- F:	Documentation/admin-guide/mm/kho.rst
- F:	Documentation/core-api/kho/*
- F:	include/asm-generic/kexec_handover.h
- F:	include/linux/kexec_handover.h
- F:	include/linux/kho/
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index 42c6609a1766a..c972c764aa8b3 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -17,10 +17,13 @@
- #include <linux/count_zeros.h>
- #include <linux/kasan.h>
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
- #include <linux/kho_radix_tree.h>
-+#include <linux/kobject.h>
-+#include <linux/liveupdate.h>
-+#include <linux/sysfs.h>
- #include <linux/utsname.h>
- #include <linux/kho/abi/kexec_handover.h>
- #include <linux/kho/abi/kexec_metadata.h>
- #include <linux/libfdt.h>
- #include <linux/list.h>
-@@ -65,15 +68,15 @@ union kho_page_info {
- 	};
- };
- 
- static_assert(sizeof(union kho_page_info) == sizeof(((struct page *)0)->private));
- 
--static bool kho_enable __ro_after_init = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
-+static bool kho_enable __read_mostly = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
- 
- bool kho_is_enabled(void)
- {
--	return kho_enable;
-+	return READ_ONCE(kho_enable);
- }
- EXPORT_SYMBOL_GPL(kho_is_enabled);
- 
- static int __init kho_parse_enable(char *p)
- {
-@@ -804,14 +807,14 @@ static phys_addr_t __init bootmem_size_node(int nid)
- 	return round_up(size, BOOTMEM_ALIGNMENT_BYTES);
- }
- 
- bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
- {
-+	unsigned int i, cnt = READ_ONCE(kho_bootmem_cnt);
- 	phys_addr_t bootmem_start, bootmem_end;
--	unsigned int i;
- 
--	for (i = 0; i < kho_bootmem_cnt; i++) {
-+	for (i = 0; i < cnt; i++) {
- 		bootmem_start = kho_bootmem[i].addr;
- 		bootmem_end = kho_bootmem[i].addr + kho_bootmem[i].size;
- 
- 		if (phys < bootmem_end && (phys + size) > bootmem_start)
- 			return true;
-@@ -2112,5 +2115,138 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
- 
- 	ret = kho_walk_bootmem(kbuf, func);
- 
- 	return ret == 1 ? 0 : -EADDRNOTAVAIL;
- }
-+
-+/**
-+ * kho_disable - Disable KHO at runtime and release the bootmem areas
-+ *
-+ * The bootmem areas are kept as MIGRATE_CMA so that they can only hold
-+ * movable allocations, which leaves less memory for unmovable kernel
-+ * allocations. This hurts workloads that mlock() most of memory. Users that
-+ * do not need kexec handover can give that memory back to general use here.
-+ *
-+ * KHO cannot be re-enabled afterwards, since unmovable allocations may land
-+ * in the former bootmem areas.
-+ *
-+ * Return: 0 on success, -EBUSY if a kexec image is loaded or live update is
-+ * enabled, -EOPNOTSUPP if the kernel was booted via KHO.
-+ */
-+static int kho_disable(void)
-+{
-+	unsigned int i, cnt;
-+	int err = 0;
-+
-+	/*
-+	 * Holding the kexec lock serializes against kexec_file_load(), which
-+	 * places segments into bootmem and skips checksum verification based
-+	 * on kho_is_enabled().
-+	 */
-+	if (!kexec_trylock())
-+		return -EBUSY;
-+
-+	if (!kho_enable)
-+		goto out_unlock;
-+
-+	/*
-+	 * After a KHO boot, the bootmem pageblocks were made MIGRATE_CMA
-+	 * without being accounted in zone->cma_pages, and early boot CMA
-+	 * areas managed by mm/cma.c may have been placed inside bootmem.
-+	 */
-+	if (is_kho_boot()) {
-+		err = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	/*
-+	 * A loaded image may have segments in bootmem and no checksums, and
-+	 * live update relies on KHO to carry its state over.
-+	 */
-+	if (kexec_image || liveupdate_enabled()) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
-+
-+	WRITE_ONCE(kho_enable, false);
-+
-+	/*
-+	 * Stop treating the former bootmem areas specially: preservations
-+	 * there are now allowed and hotplugged memory is not made CMA.
-+	 */
-+	cnt = kho_bootmem_cnt;
-+	WRITE_ONCE(kho_bootmem_cnt, 0);
-+
-+	/*
-+	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
-+	 * rather than hold it across memory hotplug locking and the long
-+	 * bootmem scan below, where it would make crash kexec and crash
-+	 * hotplug updates fail their trylock.
-+	 */
-+	kexec_unlock();
-+
-+	for (i = 0; i < cnt; i++) {
-+		unsigned long start = PHYS_PFN(kho_bootmem[i].addr);
-+		unsigned long end = start + PHYS_PFN(kho_bootmem[i].size);
-+
-+		release_cma_pageblocks(start, end);
-+	}
-+
-+	pr_info("disabled, released %u bootmem areas\n", cnt);
-+	return 0;
-+
-+out_unlock:
-+	kexec_unlock();
-+	return err;
-+}
-+
-+static ssize_t enabled_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			    char *buf)
-+{
-+	return sysfs_emit(buf, "%d\n", kho_is_enabled());
-+}
-+
-+static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	bool enable;
-+	int err;
-+
-+	err = kstrtobool(buf, &enable);
-+	if (err)
-+		return err;
-+
-+	if (enable)
-+		return kho_is_enabled() ? count : -EINVAL;
-+
-+	err = kho_disable();
-+
-+	return err ? err : count;
-+}
-+
-+static struct kobj_attribute kho_enabled_attr = __ATTR_RW_MODE(enabled, 0600);
-+
-+static struct attribute *kho_attrs[] = {
-+	&kho_enabled_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group kho_attr_group = {
-+	.attrs = kho_attrs,
-+};
-+
-+static int __init kho_sysfs_init(void)
-+{
-+	struct kobject *kobj;
-+	int err;
-+
-+	kobj = kobject_create_and_add("kho", kernel_kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	err = sysfs_create_group(kobj, &kho_attr_group);
-+	if (err)
-+		kobject_put(kobj);
-+
-+	return err;
-+}
-+late_initcall(kho_sysfs_init);
-diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
-index 3a91c47ad7a6d..4d2c04aaae04d 100644
---- a/kernel/liveupdate/kexec_handover_debugfs.c
-+++ b/kernel/liveupdate/kexec_handover_debugfs.c
-@@ -76,20 +76,24 @@ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob)
- 	}
- }
- 
- static int bootmem_phys_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].addr);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_phys);
- 
- static int bootmem_len_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].size);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_len);
+I don't want any further KHO special-infrastructure in core-mm.
 
 -- 
-2.56.1
+Cheers,
 
+David
