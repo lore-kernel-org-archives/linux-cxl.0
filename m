@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796765324;
-	b=a4TlZoT1b8i4pABHH7IW97sny1Jndj15vgMwhn1mRbPpxlBuxBff5I2E1QI2mDwaiT1k
-	 55gaYs/hl49yZWANRXKy2DhMhENq0W6Wx34JK49uaDHL43fDjLR1M37uQSBSHXutIeTuU
-	 MN+2w6IXkDcDvbEl091vbP+514P4lLCyyZDedRL/9SeZooc2ofMmiBAEw9Hs25Sg82TIi
-	 pQRycKRd5kVw5LpuH6ByXXznD3AsfAolCDoh5NmCUX7YC5SI1fZSL5r+fOrD9x/VpDMLC
-	 h8j9X9N7Mnxg1ZUUhFqkZimW9STlpcyyUwnyifLQBiCeFimBPHqP13q0pojF8XZXX3w==
+	b=BPxXsBHcKjLEEnq0f+JTVGoPjxm8LsJ7dsEud5EzOmLDlujIIHk7imJFPIsjr5BReHh4
+	 WuP4IZGhPEcCuyjdr9aG9BGU4TIzQI7cGemerb4hZF8lW3mns90LjLUttdjasuoQ72ea5
+	 c6SESSmcrp4GUU2kmbX5xnFaUsvbRnv2vhVYqALXDScHX4wZDEhV38N2w8S03yBs67tnY
+	 xnCXl76BGFfXUzSg02ZlB+fJoKxnzHAnY5bIusVo4BQcnz/5OBeRHAIc9KZMKKiXBvmgS
+	 yUrp2J2pw3Zq3VJYEAe+69WJZiI9nY5GEiFE2iWe+r4a/8RRi2LnSMQ1ulaOAVUNG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796765324;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -14,57 +14,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=gyzKZKh/CkyrX0CY2+rLsL89lOhFY6AEI3XoG54vEPM=;
-	b=Nld9DKX9LUJtRngNGZhLNvu7uG8sq9JrCJJp6rDa6E7SCOm5fjJI6AQaqVN5jlOkP4NC
-	 Ie4NeSghK3v04n2I/9TTAxnVJ47NM6EYjgFk1FZ05HsAQ/bIG94aKIbusT19P3md3aQ9O
-	 0XbOXJGGiVKj7pRH3JCDQ1uxS4H0KdzsyKZ3cOjpIbFB0ckiYDmVNhFzhoGLa46QWeQVO
-	 /WmdGgpJgRtgUvAXdGndSX0KlcYCtIRIrPASsPSj8AkPT/kWi0Fq2skonFbHhqfNarynL
-	 DYG3/TVNmp6Wu4Uv+qmzDIDHho42Gi6g/90H2v7goOJa3dLq+5RyXdIjc9IdVGaChQQ==
+	bh=cIc4mPq1GAnlpuahb/gRse9kT7FjUZs8FLNWKRSJGc8=;
+	b=Siwj39W8kBnJRUvBiwZ90qyqpFOkOkaE5x3DXbYyztgijvObVplNSo7W0DgZIwlkWVAg
+	 /wFbVkXrlbzxCAb3w+pwRUqkz7oe/xE9e24+FACa8/CWn4eCFqBByllvvSOQ7BhSSsyfS
+	 Quenz97rl1VDO/oFk4vdW5giRBhVUHm3YV+D3lXeWO1fo0LZQm42VG9keECKC6N1Ej/JX
+	 OEtmq9WRpwuki2KOAD3Hej91VUBpx9+3c/LglZLEhmkUHXNKOlMjVF9dzWHUzPzq9UVX6
+	 5g1juf+yDFDogNbPCA/BX9z+FbRYPgu7AftNLI4aJRn2E6oLk3ixQecH3WuZh7Y2zTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="c/xQPo9Z";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBUh5mNF;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D35606A335;
-	Tue,  8 Dec 2026 21:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D35606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1BC606A681;
+	Tue,  8 Dec 2026 21:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1BC606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c/xQPo9Z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBUh5mNF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796765324; x=1828301324;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=n1D7MPvSpbmoKu5LBPDcftL5V8ZvcauIe/073JVMD8w=;
-  b=c/xQPo9Z5k6XO+I8Le68WloFCCBUe2qUCbw1q5cnJ12G5g2+y3x2U0aY
-   8s+XhWnmvPUKyCNE9sJu3Gbxto3LKbvL2dJtzEcZA2F5TOwd/2Nul530M
-   MEO2o0g30l65/KGvfn4clmfHxZDcNVMBJQ6WXQkYY5vCnSAhl92SRkgO0
-   qAuNELkeupKg2f4frxjRJIC/2j80dAeScRCYdY+JfRnJ2QMjy+PbFq+PT
-   Sd68VO/cCo8ys8B3dhqtOe2OBVHLUahNeQPFZeQnz5w0ALpQrmCbZDd3W
-   IITdWAIk5yeqaQrsYfZZ2L6l172Gs1/keuifNk516oGOkCtHioYILkpgQ
-   w==;
-X-CSE-ConnectionGUID: 70AgDV/gQr6vKKOWXKLg4Q==
-X-CSE-MsgGUID: mXyiYEkSRz+7iRTTz+ZVSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70074"
+  bh=gmOM/tJy8v1t8trRhnmnDsi/UWPhJr9dkbGbiqZJSCU=;
+  b=gBUh5mNFdj1ApA91arJMiDV1Xo5RNb9ZsZS6hA1xU71zGpqSIBu7dLtK
+   B3NX/H3qWx5eHP4nRfAE1DSDZqe16Bjfjx84qgtYpn+JPxO4SKFWE2NSs
+   N1o+3kV9xjDvtLkQNeXLzCAOYPSVAyP507ngXbFYzFc1I19GmzoCsMfCQ
+   sg2jtqZtaDZUc7Fygu1OvR4qFcrGnwp1AyDiuXfpQmzQCX3eNEKoL2btb
+   JtcpRMkSe6FJNd2VW4aK8vLipK3rgvTsYs1CTGN5T1WG7p2mrNUFwkhD9
+   IgtNyi52PGjKxKYciZgEVkY6Oui66HH5DxWpgjQQXwnJOiRk/9b3NC40v
+   A==;
+X-CSE-ConnectionGUID: yp7e7/FLRyOs5owTEbrdag==
+X-CSE-MsgGUID: VgYtVb00R9KXtrBUQ/+uJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70077"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="70074"
+   d="scan'208";a="70077"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
   by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:43 -0800
-X-CSE-ConnectionGUID: UEko1MFQRwaV2gWmX/gSdg==
-X-CSE-MsgGUID: 7FhAxLwpTmuMUXdAauDAsw==
+X-CSE-ConnectionGUID: +lFXkwNCT96rizMYNBiONw==
+X-CSE-MsgGUID: St5b8kT8T2e5+5I1Yg0jaQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15227671"
+   d="scan'208";a="15227675"
 Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.202])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:43 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:28:44 -0800
 From: Vishal Verma <vishal.l.verma@intel.com>
-Date: Tue, 08 Dec 2026 14:28:29 -0700
-Subject: [PATCH 1/2] mailmap: Update Vishal Verma's email address
+Date: Tue, 08 Dec 2026 14:28:30 -0700
+Subject: [PATCH 2/2] MAINTAINERS: Move Vishal Verma to reviewer for CXL,
+ DAX and LIBNVDIMM
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -76,7 +77,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-b4-vishal_maint_update-v1-1-0ec55310424b@intel.com>
+Message-Id: <20261208-b4-vishal_maint_update-v1-2-0ec55310424b@intel.com>
 References: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
 In-Reply-To: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
 To: nvdimm@lists.linux.dev
@@ -85,38 +86,85 @@ Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
  Alison Schofield <alison.schofield@intel.com>, 
  Vishal Verma <vishal@kernel.org>
 X-Mailer: b4 0.17-dev-e5168
-X-Developer-Signature: v=1; a=openpgp-sha256; l=996;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2529;
  i=vishal.l.verma@intel.com; h=from:subject:message-id;
- bh=n1D7MPvSpbmoKu5LBPDcftL5V8ZvcauIe/073JVMD8w=;
- b=owGbwMvMwCXGf25diOft7jLG02pJDNkSZS19Kum3/hdb+rf6T10w3W/5zfzGFtlvegtsW5r6h
- UXXFgV1lLIwiHExyIopsvzd85HxmNz2fJ7ABEeYOaxMIEMYuDgFYCLBjYwMm7qfu33aE+4x0/hY
- 7qxfnot65Z457V+RJat/19aNy0JuFSPDNIPNckcrJJkNmC+fXpTEe979H6+8EKuccdaMl9Nuqrr
- yAAA=
+ bh=gmOM/tJy8v1t8trRhnmnDsi/UWPhJr9dkbGbiqZJSCU=;
+ b=owGbwMvMwCXGf25diOft7jLG02pJDNkSZS1B+8p2ejh43+ALSPbije/TusJamVSyoM36csa5i
+ MbQsxs6SlkYxLgYZMUUWf7u+ch4TG57Pk9ggiPMHFYmkCEMXJwCMBHnEIb/DvfiUgNqJ7yecHJC
+ eWLiIdcm05Xfj0y/zbXU6OrZzDfFoYwMpy4V8IUHeaUoeV9KXbep1jRzy1WxKZtTGBdPEKm6tUi
+ KAQA=
 X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
  fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
 
-My Intel email address will stop working soon. Map both my @intel.com
-and @linux.intel.com (which hasn't been used in a long time anyway), to
-my kernel.org address.
+I'm starting a new role, and won't be able to keep up with maintainer
+duties for CXL, DAX and LIBNVDIMM. Move myself from M: to R: for these
+entries so I can stay in the loop on patches, and update my address to
+my kernel.org one.
 
 Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
 ---
- .mailmap | 2 ++
- 1 file changed, 2 insertions(+)
+ MAINTAINERS | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/.mailmap b/.mailmap
-index eea09e36f8525..b685b711eaea6 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -1028,6 +1028,8 @@ Viresh Kumar <vireshk@kernel.org> <viresh.kumar2@arm.com>
- Viresh Kumar <vireshk@kernel.org> <viresh.kumar@st.com>
- Viresh Kumar <vireshk@kernel.org> <viresh.linux@gmail.com>
- Viresh Kumar <viresh.kumar@linaro.org> <viresh.kumar@linaro.com>
-+Vishal Verma <vishal@kernel.org> <vishal.l.verma@intel.com>
-+Vishal Verma <vishal@kernel.org> <vishal.l.verma@linux.intel.com>
- Vishnu Dasa <vishnu.dasa@broadcom.com> <vdasa@vmware.com>
- Vivek Aknurwar <quic_viveka@quicinc.com> <viveka@codeaurora.org>
- Vivian Wang <dram+linux@dram.page> <wangruikang@iscas.ac.cn>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa26..db92aa7ae3005 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6727,8 +6727,8 @@ M:	Davidlohr Bueso <dave@stgolabs.net>
+ M:	Jonathan Cameron <jic23@kernel.org>
+ M:	Dave Jiang <dave.jiang@intel.com>
+ M:	Alison Schofield <alison.schofield@intel.com>
+-M:	Vishal Verma <vishal.l.verma@intel.com>
+ M:	Dan Williams <djbw@kernel.org>
++R:	Vishal Verma <vishal@kernel.org>
+ R:	Ira Weiny <iweiny@kernel.org>
+ R:	Li Ming <ming.li@zohomail.com>
+ R:	Richard Cheng <icheng@nvidia.com>
+@@ -7625,9 +7625,9 @@ F:	scripts/dev-needs.sh
+ 
+ DEVICE DIRECT ACCESS (DAX)
+ M:	Dan Williams <djbw@kernel.org>
+-M:	Vishal Verma <vishal.l.verma@intel.com>
+ M:	Dave Jiang <dave.jiang@intel.com>
+ M:	Alison Schofield <alison.schofield@intel.com>
++R:	Vishal Verma <vishal@kernel.org>
+ L:	nvdimm@lists.linux.dev
+ L:	linux-cxl@vger.kernel.org
+ S:	Supported
+@@ -15291,10 +15291,10 @@ F:	include/linux/net/intel/libie/
+ K:	libie
+ 
+ LIBNVDIMM BTT: BLOCK TRANSLATION TABLE
+-M:	Vishal Verma <vishal.l.verma@intel.com>
+ M:	Dan Williams <djbw@kernel.org>
+ M:	Dave Jiang <dave.jiang@intel.com>
+ M:	Alison Schofield <alison.schofield@intel.com>
++R:	Vishal Verma <vishal@kernel.org>
+ L:	nvdimm@lists.linux.dev
+ S:	Supported
+ Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
+@@ -15303,9 +15303,9 @@ F:	drivers/nvdimm/btt*
+ 
+ LIBNVDIMM PMEM: PERSISTENT MEMORY DRIVER
+ M:	Dan Williams <djbw@kernel.org>
+-M:	Vishal Verma <vishal.l.verma@intel.com>
+ M:	Dave Jiang <dave.jiang@intel.com>
+ M:	Alison Schofield <alison.schofield@intel.com>
++R:	Vishal Verma <vishal@kernel.org>
+ L:	nvdimm@lists.linux.dev
+ S:	Supported
+ Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
+@@ -15322,9 +15322,9 @@ F:	drivers/nvdimm/of_pmem.c
+ 
+ LIBNVDIMM: NON-VOLATILE MEMORY DEVICE SUBSYSTEM
+ M:	Dan Williams <djbw@kernel.org>
+-M:	Vishal Verma <vishal.l.verma@intel.com>
+ M:	Dave Jiang <dave.jiang@intel.com>
+ M:	Alison Schofield <alison.schofield@intel.com>
++R:	Vishal Verma <vishal@kernel.org>
+ R:	Ira Weiny <iweiny@kernel.org>
+ L:	nvdimm@lists.linux.dev
+ S:	Supported
 
 -- 
 2.56.1
