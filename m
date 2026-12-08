@@ -1,122 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768558;
-	b=J/G9ljJVqrf7qsmazFU+reqeiFhOnBak2GX3ynr32TitiAqnTa8wnPLxg/EzXTaIqs+Y
-	 F3HNNMWh6LowDgDUMKBuMWeBjKRAET5twYGJMJvueN93jiiBrZG9RERTWWrdz3H2gCh5o
-	 Ncfp5ZF/dZknvdLJdLdaUGKWotEbN3+XSVr+/qIShgEluvClIUmLIhIZoQF4tHJ41Wxh2
-	 dw8Op8ho3Yth0OQpnvS7MnsbaVABtV+1bLp7SzKWv688ZSg9og+ThO1+UgKkiR97PjHdE
-	 2KfIqICSUkTIIbSbDoIaLZ8FJyTWpoO0fUnEh7geH0uS9AzXyz49xOFkUsALm6TVitg==
+	t=1796768572;
+	b=nQzJ+ayl9Bq4BwFGQGjrwzSI2jKYm7HtltMSt/VLEowqTwaFQ3g+yj8l86pMriSS9fB2
+	 rX1lS0eGL1vNCh0+A9ePU2lq3xR+ZxuVTU1x9ANlsxdtvQBBX6jxxkUNYaJuKO0nNVjW/
+	 SvK+Ho3e5T0ihQd8tQ94AFe8d1JLDH9fZ2d1nJkaPWQEeEq/c4vIWkGKK0dDhyrbFUoga
+	 GPXKeh7zBEb3DzdycaiDISdfvgfVqxRuUC2kl6xBuKUu/Q5EzP8CoxVzTNyiwHvSD8X2w
+	 4Ks1oF3WUEzT1rFbgjcGlUuNNC4pZnI9PVmTF+xknSYpN7nCAxDXJvFi0bRUDsO3/EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768572;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B6uRaDHMqyUL+YP4R+ZgrfvstBfBzL0nHL4R3Cx5evo=;
-	b=J+ZaWDkc4LaPcWscbxMPJ8SIykIgAbslYHZuau0o7EIcQ7DN4ysKgA/d8L1tt+emsJSY
-	 ci/gZDPbM9oRmawzxlTwNHEqEgx/etr8sa1jFkPiOQfMnMg7sUfXMb/iUvE76+YgOXzJP
-	 QIHtLVvCpRxlgAt75tqjiNuoIVILq6+W2iD4xb7PgB7A7PQDmFJob7UjHykd0BsZGp8gC
-	 RBuP+KnrdzJqN/MMfx5uu0uv6dmph5LD9k0rXh+JoSg8qQDxh7d5iwV602f0w5KrRfZ1E
-	 wt2BCzYucAkhzmbR6zWLlSIpa7/02OoA+JxUwlbflVbNPdizWUpqnebOysdSb7GPwXg==
+	bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=;
+	b=M5AI3uwxwhcKQmPLbb4uO5Ye25YlQZ18dz4JhCXNsMT6zmVSGaPyAR20fcznnH+GuPr6
+	 eQsfvOo858cHTV2MWLxlV+TRtuuunMrIYFgg2dpGy/h2LFE2hZy0bWXkyyBaEHphc835C
+	 srT3QQlV7y4pcbD1ViyOHVKT29G4g3sHM/CY5xP8nEjANz1wEZn3mVzVzWzZe9I3UIWgq
+	 QV8cHpWnd97HxjN/o8YUlnuycgHPB0o2S6YT0w6v+odSmu0gmGY96uzsGV5rIwqDsT5gI
+	 Y7Bl81Gh8KRuZSGebpzUfPBzSKja7LNEs7RSNuol7L/5q6mKy6/NLJJfN+ktDGF/qVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=shazbot.org;
 	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="E5r6ER4/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2RIL4H0u;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=VX9CHyj2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TMaiaJNF;
 	arc=none smtp.remote-ip=202.12.124.151
 Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83CD1606A31D
-	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 22:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83CD1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082D60A2611
+	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 22:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E082D60A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=E5r6ER4/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2RIL4H0u
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id E16BF1D00247
-	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 17:22:31 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=VX9CHyj2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TMaiaJNF
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id 710A31D0023D
+	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 17:22:51 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Tue, 08 Dec 2026 17:22:31 -0500
+  by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 17:22:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796768551;
-	 x=1796854951; bh=B6uRaDHMqyUL+YP4R+ZgrfvstBfBzL0nHL4R3Cx5evo=; b=
-	E5r6ER4/gYS+ahKwrjK2XApYJhgX02AHWEtIoXKz9qOM3mLrPFWUsX6PTXyCt1IY
-	pHFlWIS9D/KIP7qTz67fwfqilZj4gRVSD95e3sZZj979tWd1HKaA8uuitDR8Vh95
-	6ShDHbO+A33lpJaJ1OT1gCHCC1Xgh6c1Lh2xc8ZCtACZ6YgF2nU4vItnkyrg8CKw
-	SzxUzl7rO2RXth1VOFIyMw9G2pKTxvUVEpwo1ptd3ZQoRwjjIR9KZKzvr8ZE2vXl
-	Z5pPxi1lmhvTcCTs1ArPpIGSr0b3eWX6p9zKr1f6OJic7/WljsyWTUSCA37wX0So
-	wwnvhKEos/uHlN7Txx0w0A==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796768570;
+	 x=1796854970; bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=; b=
+	VX9CHyj27KOqC3jBbCTNFA+DtktWmSDFZAZ49hlAO/6vDIi2Xk24OmtJ4UNuGd26
+	2RL3qZi6Q1YikFqFDlxshNULf3ly8o/Qop3clhTRL4rgGPeNqThycmjycaKEMQV6
+	RHg/O/A8F0YnDA7utCvaIKR7JD1Z4puJy5dprC5zo4QFIIoSKIL+T+enE2u7Db91
+	fmOpQQf36F0IqRXrTksNOFMi1Oeso1XjRsShn4/d0vh3M/iSchqUqajH87kYnOgR
+	a8+AP4yAUZvuqD77bn9Sm/5x6TZZnvhwbnTaSDmD7Hmzt+oGJAsKuCkKtj6R9ChB
+	8pc3HN0hvLK1sxqKy7xGUw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796768551; x=
-	1796854951; bh=B6uRaDHMqyUL+YP4R+ZgrfvstBfBzL0nHL4R3Cx5evo=; b=2
-	RIL4H0uh//NMObHlpMlDbUitQvG9vnh+9cSeVXkSSvKgkDrMt8XrNl5Zwk3xZJt0
-	ADAuPMrzkwzuXzOFvoUarPR0q+IpH5eUDsq4/DC6t6FDMc8HmZdhkz7vdb9wis/C
-	N6tiQOelG6fFf3NPqyCMnEUOZX+leM12QGnUAf+OZJ+Ogm3kijbIvrqdIIxWu3wD
-	Usl3+m11jUIUWzAKGqg1ip6+ShaLd0xjgns5EF5l3s9NM70Bqzc9NNH3Fm2jQsAy
-	Y0s+T2FdI76SVph6sk/qDBpozFYwwThwSEuQdsRMj79X89hzWQnjJnmPMlDN0UBs
-	8qGPfOucwLV/+iBvy11kA==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796768570; x=
+	1796854970; bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=; b=T
+	MaiaJNFatcw8+FNisjyBKKa5L5fZYFCm+Xtywj4AAyrNIs7gLLrInbAz/csI1bhB
+	R36e/8TKdib/IESeGhah1JM60T2+eNPIfvi8XM2vSJ/XwN/JJ74fEZmTDaN1QYYr
+	JXtbJ4m7HGNqTZbrcpbYq54nTmnz2ooVF8WHlg5oo71O4RNL1MzitR/OJI++2xPZ
+	XdQOSAHFsCG9mnSFK4vkmAx6rGQqGiEo4ab8x9az26pDjg6DLKZmS0Jd/aQaHSX4
+	Cg+uXLOau7OyboE1pspIATanQGVAL/aOTlPZdfmOI2Nhx/2+C79DHNlvL6alTu6+
+	OPE0d+zC9arvKqOZ9kmqg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796768551; d=shazbot.org;
+DKIM2-Signature: i=1; m=1; t=1796768570; d=shazbot.org;
 	mf=PGFsZXhAc2hhemJvdC5vcmc+;
 	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:OqNO+sYw5zfRp4bUIHBwagLFmMrRJ2PLS5cJHE1LvrHCu04
-	dArrGCi7AKj0q7oayCRgfzImMtysNu4f1W2NYZ9nhaRy9VRaD2/hZo+F+L+LEEHb
-	j7eycD+Ocsw2d1FsCV6U8+xk1nBJkwydrQbcWkxBHv9vGX81I2Niu27GVrSS4eGn
-	0ve0sFqe4EGf7v/cNScF4nG3Hn2rEbWqWMMr1jVDkT7EhfheP7Axx7ik4WKiKNNA
-	ebHcKeG3I64Y8v2g3/Qx4uU62RELMJgF03YRsM3zrm2Av2JJuNhf6IvgC+eQWrdX
-	OyM2tA5OArTUPqc0sTRfTbAKMeWvipKLYvVlbGg==;
+	s=fm3:rsa-sha256:Yk5UcPrcb1bL534x2ybQg7EcZTDki7BH1Q/422UajH/QEtS
+	bLhdkItxzggJ8W/QM8MMvFBE09uAxdEQGbY9nTmlDd5RP07ewN1lrrD0/zejMPMA
+	VPY2qjJ0Mq+HNRFLVfWiLSkWcy0I1Z8pIg+M9i9ScIG/NafcK1w0TzJXAuNAQ0yu
+	ClLgjL33Xd+N+Vp/LPFwUcy/+l09tJtD8iR5Qh4b0gQpXj5nkiPT08f8wrTFaZya
+	Hj7ddrPqU0XwJXNGzZ/lSWUCJEKmNwzd6jn5uSZYw53vHhoJm/wM594ffv3i99is
+	1t9jUGfLN037CDJilNlnMuIeDKP0Tc+BMfT4wJQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SAV7F6UEjtoKGSlQ5nBLXx2fbptj2Sjla4OAsxrl6uA=:7J44bhhZtyvjL7D6+jkzu+J4Rais3yQFV3ImpPYvOOo=;
-X-ME-Sender: <xms:JoMYa-nMxvnleEYVo9IBMTTu5fKjPyNFMPEMC1tnDH7HB4A8fnOyTw>
-    <xme:JoMYa2gDOnlUTrY-CsI5X6XYDyOsF9d0ygcoaYV0JuGOFEIBp0CDV5ZsxhaeEFTCm
-    qxKViHz20g5DxS3tcGEjZVo1HpUBavnwOir6jH5aewrbiAik9TfBpMP>
-X-ME-Received: <xmr:JoMYa623V1j4dGkmxd5h9V4ZhXJgTjQuzu6mXXHkqvHrmhLEirTnv6POZx0MJQ>
-X-ME-Proxy-Cause: dmFkZTFddx8LACpG8KrR7K1tjxHU/DPEGCWvpoP5b+nnj3erJxIAVoiDhYzGg2W3+zKIiC
-    I3RX9S3jKHrmTXMbFyr4Q48Zv15+k/5ps7iVpVmMTzAU3mRYpabHC6OZqvwR7Wv46WzsMY
-    sTpLWqmb7QI0XM+ii3VE2v/Rc/GlnCNt6cEJlhKLx4gEe4CZla3KwE3l3I0N2ogYtejqOF
-    PCz5dgq4r5FIKUrZnsaPcVLIRKaIgpbla2dDwXc2HYLTOMQFF8IhfJRDrVsOq1sdYWMahQ
-    zTo26sBg7mpznAVKEK2P8mdfICK7dNFEpjLh7tHhiUyNEgG7Nj1HzfGqbRgwmXJUXsqdkn
-    3ULbKJ9kfvB/K/5kPPJqR65jqQrRsSd5iCSiN/4FLrNxa6ejPHTu/SjOyh9OjB4k/7h/uu
-    wkKhkF1UaQT9L7wXHXMe/0Eb+PRduWo1tTecKtrVQaCbGY44LQrUId+9oRr30iynIChp2y
-    pwaiGNjVv50G2P6FwX6hSx0PvaESBoWy1+SNX9qrAqEMFnj+jH3vdjOgCYpjLYqkyXmo+L
-    mgoQ+U6+YYdBBQFAVIhKnruY8q1blGAu6fp31K9r3zUqfNi21nYxagT8NLOgs5rzYwS5gd
-    +ObuxWpYYxCfNFG7hI2gfg3dnR4mFEQyMLsQ5hpGnXacnnKAyWHxFV5cYb2w
-X-ME-Proxy: <xmx:JoMYa3ICKBjHE68DOellr7Dx5Cn1vvXNe02Pc21GrmnmA6AD2Q6asw>
-    <xmx:JoMYayzSLcwAbeHdD-VvD2JmxozvgSeR6oq7T62_SKK8wP_WiKMz8g>
-    <xmx:JoMYa9X_TpHdWA1D3fv_fN9xE-uBI_lBQQdvsF-fmW7y_541Tn4X-g>
-    <xmx:JoMYa6gJZfonOdula6wT_LKQRZcGj47fv7La7W9Ho8wAYbu3wsz28g>
-    <xmx:J4MYaw4VBc5XI6PQcUBrxFss8Il0HVTYvIeRZZBWABeYHfBitJjWPGw1>
+Message-Instance: m=1; h=sha256:anyZr1LhxXaaQnNo1qRzUuBy/MmD4PsiUauLocaOhUM=:iDiuPUMoKjGgdV/1xEHjFHYUJ1qfrlhyEu1dYw9I/qE=;
+X-ME-Sender: <xms:OoMYa9jFKvVIzYApmAHOEjBM2dxxBjznZIkxaD2WXVlp7exRFLRzQg>
+    <xme:OoMYayu7xRKjSEMUTUleIli1YPDt6be7XdOz6t_2LuO94_1W644hZtq35jKZPrJM3
+    ZSirfQ5nrMsUKZu4PSRGyosiPJiFDWfJMeCPXtDsD8xWSBGKW2N2mo>
+X-ME-Received: <xmr:OoMYa7QnssGSeY_9L2xjvoMx8Ic6y1UsftZ81bAua6AOvEBx0rxqvaZUAXKCow>
+X-ME-Proxy-Cause: dmFkZTFK3UNM7o/E0gFq4uriUndCwv23c8qTcuHCPgHGK0a8dVCeHAuOyEZ0CRv+jRaL34
+    O/ghVaeT9nzMXaohRho1/vATq9k3uhp6TElJ7cBoyuZxCf2BZnhQ5QlhOocLhqbyWzSBb1
+    X8SPF5yuZ2jjFQHYigaDapX2ZinZF/kLBLrP+x7cE/TQ33C+eEpSl8kGLVJlmOKz3iSMFp
+    Xl+dDDTO8lATyDPS4RizhduDOz1Pz7bb2gIovSYqYeH3ULTktrKIkHLzVmbkcButj8ssdK
+    GUZBvclTdQbhASEdWDfgShU7tHme2ci64svYuOvpYpk9KVEEvES78EIH8qWVDXtS/w3qNJ
+    x24sleEfMt2zf2K2vPEDnUHfNqYOorCWeR4ca5L4paPn85jE2Nvpu4VsaYFB5can2rLjWn
+    Xxxwm0bhWUKONfCbu8Gf2qjT3T+E0oRmpeaDY251aliBMQsIYfsl4nSJiyta9dEWPIR1ZW
+    gUjC4nEM9z+PPYNtzBl4f0+7+umB1NNxp33CSkm62447gpTyCv38yzeGfbPw1qKw5yRAEe
+    ORL3V/baJjI0i/AeTZaEDrT2OUU+ae3//yvg5/v+5oPRtxq6s0FIRnwTnnEtpky4pdaSu5
+    iO/lApBUCj64PdJ615AlqpxY+iB23FjFpA0SgNBvSuRTfr1ejA9aIUNJ/ZGA
+X-ME-Proxy: <xmx:OoMYa23_w4zIeI1MWYG3PKHjou3gqFkfAr5ataVEXBSk9pbP3IvXOA>
+    <xmx:OoMYawsLRnk9uNPtz1hSmjsQV5v6pBlrX1cGin-CMb3CUMrKdrrPSA>
+    <xmx:OoMYa8iQS9fwHQPQF42DVc9XDtjCrRBTt4geKakHVNjV_IYSwnJP5Q>
+    <xmx:OoMYax8TLQuZKY0C_tqp2HicQlEalUxv7DMT9cXS1x1ua6QP-aZRfA>
+    <xmx:OoMYa_lYWiovK-rbCdTDnpm-8T4VGRtJb9AF2JBbaG6vPH3KVKaXyR86>
 Feedback-ID: i03f14258:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:22:29 -0500 (EST)
-Date: Tue, 8 Dec 2026 15:22:27 -0700
+ 8 Dec 2026 17:22:49 -0500 (EST)
+Date: Tue, 8 Dec 2026 15:22:48 -0700
 From: Alex Williamson <alex@shazbot.org>
 To: <mhonap@nvidia.com>
 Cc: <ankita@nvidia.com>, <satyanarayana.k.v.p@intel.com>,
  <kjaju@nvidia.com>, <kvm@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
  alex@shazbot.org
-Subject: Re: [PATCH v2 2/2] vfio/pci: Make the CXL DVSECs read-only
-Message-ID: <20261208152227.09903963@shazbot.org>
-In-Reply-To: <20261206123637.1726947-3-mhonap@nvidia.com>
+Subject: Re: [PATCH v2 1/2] vfio/pci: Find the start of abutting
+ capabilities with the same ID
+Message-ID: <20261208152248.6b148970@shazbot.org>
+In-Reply-To: <20261206123637.1726947-2-mhonap@nvidia.com>
 References: <20261206123637.1726947-1-mhonap@nvidia.com>
-	<20261206123637.1726947-3-mhonap@nvidia.com>
+	<20261206123637.1726947-2-mhonap@nvidia.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -130,98 +131,142 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 6 Dec 2026 18:06:37 +0530
+On Sun, 6 Dec 2026 18:06:36 +0530
 <mhonap@nvidia.com> wrote:
 
 > From: Manish Honap <mhonap@nvidia.com>
 > 
-> Since commit 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
-> Capability to user visible list."), user writes to every DVSEC reach
-> the device. Every CXL device has the PCIe DVSEC for CXL Devices (CXL
-> r4.0 Table 8-2), whether it supports CXL.cache, CXL.mem or both.
+> vfio_find_cap_start() walks back through pci_config_map while the bytes
+> hold the same capability ID. For two capabilities with the same ID back
+> to back, such as two DVSECs or two Vendor-Specific capabilities
+> (PCI_CAP_ID_VNDR), it returns the start of the first one for an offset
+> in the second. The header of the second one is then at a non-zero
+> offset, and vfio_direct_config_read() returns its ID and Next pointer
+> from the device instead of vconfig. The user leaves the virtualized
+> capability chain there and follows the physical one, which includes the
+> capabilities vfio hides.
 > 
-> In it the user can:
-> - clear Cache_Enable or Mem_Enable (sec 8.1.3.2),
-> - start a CXL Reset
-> - cache write back and invalidation the host does not know about
->   (sec 8.1.3.4)
-> - set CONFIG_LOCK, which only a Conventional Reset clears (sec 8.1.3.6)
-> - optional Test Capability DVSEC has writable fields too (sec 14.16.1)
+> Take the start from the capability chains in vconfig, which skip hidden
+> capabilities as pci_config_map does. Map at least a full header for a
+> capability that reports a shorter length, so that the chain in vconfig
+> is complete.
 > 
-> vfio-pci gives the user no CXL.cache or CXL.mem resources. Drop writes
-> to every DVSEC with the CXL vendor ID in the DVSEC writefn. Map at
-> least up to the vendor ID of a DVSEC that reports a shorter length, so
-> that the vendor ID is in vconfig. Reads still return the device values.
-> 
-> Fixes: 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config Capability to user visible list.")
-> Cc: Ankit Agrawal <ankita@nvidia.com>
+> Fixes: 89e1f7d4c66d ("vfio: Add PCI device driver")
 > Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > ---
->  drivers/vfio/pci/vfio_pci_config.c | 24 +++++++++++++++++++++++-
->  1 file changed, 23 insertions(+), 1 deletion(-)
+>  drivers/vfio/pci/vfio_pci_config.c | 48 +++++++++++++++++++++++-------
+>  1 file changed, 37 insertions(+), 11 deletions(-)
 > 
 > diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_pci_config.c
-> index 7eb174b6d5fc..44494b33ebab 100644
+> index 9914f3ac69ae..7eb174b6d5fc 100644
 > --- a/drivers/vfio/pci/vfio_pci_config.c
 > +++ b/drivers/vfio/pci/vfio_pci_config.c
-> @@ -283,6 +283,24 @@ static int vfio_raw_config_write(struct vfio_pci_core_device *vdev, int pos,
->  	return count;
+> @@ -1129,21 +1129,42 @@ int __init vfio_pci_init_perm_bits(void)
+>  	return ret;
 >  }
 >  
-> +static int vfio_dvsec_config_write(struct vfio_pci_core_device *vdev, int pos,
-> +				   int count, struct perm_bits *perm,
-> +				   int offset, __le32 val)
-> +{
-> +	int start = pos - offset;
+> +/* Abutting capabilities with the same ID cannot be told apart in the map */
+>  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  {
+> -	u8 cap;
+> -	int base = (pos >= PCI_CFG_SPACE_SIZE) ? PCI_CFG_SPACE_SIZE :
+> -						 PCI_STD_HEADER_SIZEOF;
+> -	cap = vdev->pci_config_map[pos];
+> +	int loops = (PCI_CFG_SPACE_SIZE - PCI_STD_HEADER_SIZEOF) / PCI_CAP_SIZEOF;
+> +	u8 *map = vdev->pci_config_map;
+> +	u8 cpos = vdev->vconfig[PCI_CAPABILITY_LIST];
+> +	int start = 0;
+>  
+> -	if (cap == PCI_CAP_ID_BASIC)
+> -		return 0;
+> +	WARN_ON_ONCE(map[pos] >= PCI_CAP_ID_INVALID_VIRT);
 > +
-> +	/*
-> +	 * Writes to CXL DVSECs can disable CXL.mem or CXL.cache, start a CXL
-> +	 * Reset or set CONFIG_LOCK (CXL r4.0 sec 8.1.3); vfio-pci does not
-> +	 * track this.
-> +	 */
-> +	if (le16_to_cpu(*(__le16 *)&vdev->vconfig[start + PCI_DVSEC_HEADER1]) ==
-> +	    PCI_VENDOR_ID_CXL)
-> +		return count;
+> +	while (cpos && loops--) {
+> +		if (cpos <= pos && cpos > start && map[cpos] == map[pos])
+> +			start = cpos;
+> +		cpos = vdev->vconfig[cpos + PCI_CAP_LIST_NEXT];
+> +	}
 > +
-> +	return vfio_raw_config_write(vdev, pos, count, perm, offset, val);
+> +	return start;
 > +}
 > +
->  static int vfio_raw_config_read(struct vfio_pci_core_device *vdev, int pos,
->  				int count, struct perm_bits *perm,
->  				int offset, __le32 *val)
-> @@ -1121,7 +1139,7 @@ int __init vfio_pci_init_perm_bits(void)
->  	ret |= init_pci_ext_cap_err_perm(&ecap_perms[PCI_EXT_CAP_ID_ERR]);
->  	ret |= init_pci_ext_cap_pwr_perm(&ecap_perms[PCI_EXT_CAP_ID_PWR]);
->  	ecap_perms[PCI_EXT_CAP_ID_VNDR].writefn = vfio_raw_config_write;
-> -	ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn = vfio_raw_config_write;
-> +	ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn = vfio_dvsec_config_write;
+> +static int vfio_find_ecap_start(struct vfio_pci_core_device *vdev, int pos)
+> +{
+> +	int loops = (vdev->pdev->cfg_size - PCI_CFG_SPACE_SIZE) / PCI_CAP_SIZEOF;
+> +	int epos = PCI_CFG_SPACE_SIZE, start = 0;
+> +	u8 *map = vdev->pci_config_map;
+> +
+> +	WARN_ON_ONCE(map[pos] >= PCI_CAP_ID_INVALID_VIRT);
+> +
+> +	while (loops-- && epos >= PCI_CFG_SPACE_SIZE) {
+> +		u32 header = le32_to_cpu(*(__le32 *)&vdev->vconfig[epos]);
 >  
->  	if (ret)
->  		vfio_pci_uninit_perm_bits();
-> @@ -1709,6 +1727,10 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
+> -	/* XXX Can we have to abutting capabilities of the same type? */
+> -	while (pos - 1 >= base && vdev->pci_config_map[pos - 1] == cap)
+> -		pos--;
+> +		if (epos <= pos && epos > start && map[epos] == map[pos])
+> +			start = epos;
+> +		epos = PCI_EXT_CAP_NEXT(header);
+> +	}
 >  
->  		len = max(len, PCI_CAP_SIZEOF);
+> -	return pos;
+> +	return start;
+>  }
 >  
-> +		/* vfio_dvsec_config_write() reads the vendor ID from vconfig */
-> +		if ((u8)ecap == PCI_EXT_CAP_ID_DVSEC)
-> +			len = max(len, PCI_DVSEC_HEADER1 + 2);
+>  static int vfio_msi_config_read(struct vfio_pci_core_device *vdev, int pos,
+> @@ -1594,6 +1615,9 @@ static int vfio_cap_init(struct vfio_pci_core_device *vdev)
+>  			continue;
+>  		}
+>  
+> +		/* vfio_find_cap_start() reads the header from vconfig */
+> +		len = max(len, PCI_CAP_SIZEOF);
 > +
 
-This should be in the PCI_EXT_CAP_ID_DVSEC case of vfio_ext_cap_len(),
-where we could generically impose a minimum size covering HEADER2.
-This chunk could actually be folded into patch 1 as part of auditing the
-length sources derived from the device.
+My best guess is that this comment is trying to describe that the
+capability ID and next field need to be filled in vconfig in order to
+have a valid capability chain to walk in vconfig.  However, it's
+conflating the dword alignment requirement of the capability with the
+minimum size of a capability.  It's entirely possible that the
+capability is only word length and the second word should be accessed
+as unassigned config space rather than fall within the capability
+mapping.
 
-In general for the comments like the one immediately above, think about
-how it reads two years from now when you don't have the implicit
-dependencies between the DVSEC write function, the vendor ID, and the
-vconfig all active in your brain.  The previous comment has a good
-foundation, but could also go on to be explicit that as a result, we're
-dropping writes.  Thanks,
+I don't think we have any examples where that could be a regression,
+but that's in part due to the virtue that capabilities that describe
+their own length happen to have writefns that allow full access, the
+same as an unassigned offset would.
+
+The more accurate map representation is to make sure the length is at
+least a word, but I think that's probably better done by auditing the
+sources where length is read from the device to enforce a minimum size,
+rather than a blanket catch-all here.
+
+>  		/* Sanity check, do we overlap other capabilities? */
+>  		for (i = 0; i < len; i++) {
+>  			if (likely(map[pos + i] == PCI_CAP_ID_INVALID))
+> @@ -1683,6 +1707,8 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
+>  			hidden = true;
+>  		}
+>  
+> +		len = max(len, PCI_CAP_SIZEOF);
+> +
+
+For the same reason, we should audit where we read the length from the
+device and enforce a minimum rather than apply a catch-all.  Extended
+capabilities do of course have a dword minimum.  Thanks,
 
 Alex
 
 >  		for (i = 0; i < len; i++) {
 >  			if (likely(map[epos + i] == PCI_CAP_ID_INVALID))
 >  				continue;
+> @@ -1931,7 +1957,7 @@ ssize_t vfio_pci_config_rw_single(struct vfio_pci_core_device *vdev,
+>  			else
+>  				perm = &ecap_perms[cap_id];
+>  
+> -			cap_start = vfio_find_cap_start(vdev, *ppos);
+> +			cap_start = vfio_find_ecap_start(vdev, *ppos);
+>  		} else {
+>  			WARN_ON(cap_id > PCI_CAP_ID_MAX);
+>  
 
