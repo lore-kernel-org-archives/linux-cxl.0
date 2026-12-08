@@ -1,47 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742856;
-	b=csOhdhg7MfkQEf23PL3qxKDAhMIKfNTK+HEBL+Net7O97y/50XSm5pFQz8BvnAy0jYr+
-	 xD6jV3yGUy1mAljvMmwni2ta6d1rVCPTcn3vrI6WSzZG0wf8vX+tBfYdR+1+4/ac8T5Ut
-	 NPIGc9IIuHQTR5WkeakQKM0/Ob+lO0SNvvNbnjla2a/pXhtMCP3cCsMM/QCwwwTiOkYwL
-	 gQFv1jlYTl9+kAU7f4Ps2GOH1eRP9QkWs1DRISNqJP4lIVPdA701ZB2+WcYlK2dkTQxTy
-	 nGnEVfzC2EFGyTBsO31z7Bf+fSVsJO1ECLvfx1cw0Fn7Dx8cbVmV1TnkXc/m12TjMCQ==
+	t=1796744188;
+	b=UHKN1V4ExXfJcj2/PFeVrf2MzJhLJmcVpWeEasBrWgZPuZpsxmngCFB/uDEvMsMukF5G
+	 ZDem4mdvVVKFQyyXVJm/hSM/7EXuX4IGGndqlIlJn4+SN7iEYHQsV7scgGZKMEroLJ3tW
+	 O8LucEFXV1SnM0GCenXCz4EJMhWyVGubvrWL+rro7Dz0nWWbBq0cFzgdtbahZA9kD//WM
+	 L4TX4WfjRE71inM2jgzuJJ+5LjF4aCuj80tF+lzYyNLktn/hZB3oAu8oxu52NxVqpTVZw
+	 4Z8rQh6nB8sYX8JVaHtwQznnZ/D6pzPe/8COIg8t1jw1h/GqyL7pKalb29jozXGN0yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742856;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kkVz8FwmOXTazN7QUDQKzOvutYeoz4kxPRwqXC+Z7SE=;
-	b=NZpF2WEkkzZEbVuY1uc9nvexe657Xz14pzsJ8yZrNqtU+ga9PyR42BLqmF2JDOcF+m7h
-	 O2in2joQMD2XHpimmL9lgGvJrMijVYh0jfKVz09WqCnd0s2fDmJKRc0t8gSmkR87e16Io
-	 PlFBbPUAkTFIQfkYVFbRQcOw/zl5o1vgh/Lj/enAgl3v6Pg3dtX3mUjFxmstdbb3X3+s9
-	 1k1wioy8mZOTS4ZfdDn8wrtcj2uQc4PcGI405y5OIU7hJZItgyH7IhMb3e8DoX09SyVUF
-	 boLv1i5vZZ30Edj/aAgfWkrmo2r5QNSr+J2gMDTCkSwsN/SE9Np7KfqSMnsqJWnZ8JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744188;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D1UMHqWuzsdCM2yJ9e4H6pQnGzY6LSp6ebcrlqx5ZaM=;
+	b=gBy1YvRwYyho6U1DApn9nRX09aUQeXai9tTthjDkabbgYHUT4yTOG2tXapEkdXtNU2fe
+	 ++vssKh8jKN5g8+1b2rd2qHM4w5/qoY9IzpI2CXYnwbZWwYiS7SyS+P/KjYqHjbhd690Q
+	 zrlqqsN8DRfROIOQtnIirGlBZHOMWRNAj2+10fo5lHXRbA4qFhc/XXnQO80vnDbaIyvYh
+	 2uIJt7ItKoOhLs3ppvNbHxYML8DeFniZH83ADWO0xpVQui6LFGYHBMo9hGSWGI5vJoIuq
+	 +cUimsrKlQom0e4U11SKqBCBtAzAjnw99JYQMFo+o142lenXj2DCJDnzUtlVzqDPWiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4aYcYBt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff0Tnogb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8066606A339;
-	Tue,  8 Dec 2026 15:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D307606A31D
+	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 15:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4aYcYBt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41AE11F00A04;
-	Tue,  8 Dec 2026 15:13:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff0Tnogb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A2D21F00936;
+	Tue,  8 Dec 2026 15:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742856;
-	bh=kkVz8FwmOXTazN7QUDQKzOvutYeoz4kxPRwqXC+Z7SE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=T4aYcYBtEZwRPF/lXhZi/CkEYzoLEDCbNYoXPo8aDgaMHPUlhSXGj3fN9THMljJwT
-	 4KpMO9ypsSoOHAtF1wDpwL/3msgTuSFchu7ZrnYKk4CbC5lBHOc/oBZ8NTuAksH6p0
-	 2a937/0Y6hNNFwI35YomTCWBuzTq0jiFrhIO09vYgwgsUyXwtQm/R7UF/rPLRkvyos
-	 2X/OFmDhcmLrB2ZxzvZ32hsv/O3UXwDFD6U/YFzTq/P0bSUD6SlWEThsjJTHd+31N/
-	 +Igr8RIrOlcZomWhVsFJoervBqT5BMpI9E7zMxKLRJVEzOdiO+KFDOhmJNOjZG5IMq
-	 jN9EFH5tl3+9A==
-Message-ID: <b1f33295-5840-43f2-8d61-e1f96ce8a683@kernel.org>
-Date: Tue, 8 Dec 2026 16:13:53 +0100
+	s=k20260515; t=1796744188;
+	bh=D1UMHqWuzsdCM2yJ9e4H6pQnGzY6LSp6ebcrlqx5ZaM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ff0TnogboZkT2xPDgooP6JFpGqUYY5Gy64xTawIPHzUU/vp9+fl0jpcY5A+IXDDMw
+	 meeTUm5VC1lWb4q7ghe400bT5aLLl277J4vVVBihSrsJtkjjozR4NgpwTQgNItOP6b
+	 sc91mY5YzgEws2rGBBnx1wVz+yfvNnZfaAwA6QJrNPOVKfm299lJ3P+90qmjQPXLuc
+	 GWKoMmjh2gzY+ieMs7hxaSCYhppvKzCDfq+zC4nkXLocJnSJNn6wu2vad+To68eUcL
+	 /gZ9o9SwiaOuq7y7RB3QwZigkLsV2zvLOwdITlmNexMrAWDjdooQsIwPznku/zqUW6
+	 RILN6pU9zbUyg==
+Message-ID: <sashiko-outbox-256918@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] kho: allow disabling KHO at runtime
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Avi Kivity" <avi@lists.scylladb.com>, linux-mm@kvack.org, kexec@lists.infradead.org, "Alexander
+ Graf" <graf@amazon.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Pasha
+ Tatashin" <pasha.tatashin@soleen.com>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Oscar Salvador" <osalvador@suse.de>, linux-cxl@vger.kernel.org, "Avi
+ Kivity" <avi@scylladb.com>
+In-Reply-To: <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
+References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
+ <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -51,160 +68,109 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/31] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga"
- <azpijr@gmail.com>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-7-9aad65727632@kernel.org>
- <axc-HI80tfXMs1uH@shutemov.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axc-HI80tfXMs1uH@shutemov.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 15:36:26 +0000
 
-On 12/8/26 00:18, Kiryl Shutsemau (Meta) wrote:
-> On Fri, Dec 04, 2026 at 01:49:58PM +0100, David Hildenbrand (Arm) wrote:
->> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
->> through find_pmd_or_thp_or_none() before verifying that the VMA is still
->> as expected.
->>
->> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
->> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
->> a pointer to a PMD table.
->>
->> Consequently, we can end up interpreting the memory mapped by a PUD leaf
->> as a PMD table.
->>
->> Let's fix it by performing the thp_vma_allowable_order() check before
->> the page table walk.
->>
->> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
->> by rejecting any pgd/p4d/pud leaves.
->>
->> This has high urgency, as unprivileged users can trigger it, although
->> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
->> in most setups.
-> 
-> The patch looks okay, but high urgency gives me a pause. Maybe I miss
-> something?
-> 
-> As far as I can see, the bogus walk ends with a single read:
-> 
->   try_collapse_pte_mapped_thp()
->     find_pmd_or_thp_or_none()
->       mm_find_pmd()
->         pmd_offset()            /* __va() of the PUD leaf + pmd_index() */
->       check_pmd_state()
->         pmdp_get_lockless()     /* the only access */
->     thp_vma_allowable_order()   /* rejects hugetlb/DAX/PFNMAP */
-> 
-> For hugetlb and DAX the leaf points to memory in the direct mapping, so
-> it reads 8 bytes of user data. At worst MADV_COLLAPSE returns 0 instead
-> of -EINVAL, if the data looks like a huge PMD.
-> 
-> PFNMAP looks worse: vfio-pci can map a BAR with PUDs, and __va() of an
-> MMIO address is not in the direct mapping, so I would expect an oops.
-> But that needs access to a VFIO device.
-> 
-> Am I missing a path where it goes beyond the read?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kho: concurrent kho_disable() can return before bootmem
+  release finishes
+--
 
-Yeah, I think you're right. I default to "High" on anything that looks like a UAF.
-I'll change it to medium.
+commit 33b026729d2b4af249ef3bc68d8c0ccc0468cc30
+Author: Avi Kivity <avi@scylladb.com>
 
--- 
-Cheers,
+kho: allow disabling KHO at runtime
 
-David
+This commit adds /sys/kernel/kho/enabled so KHO can be disabled at runtime,
+converting its MIGRATE_CMA bootmem pageblocks back to general use with
+release_cma_pageblocks().
+
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec=
+_handover.c
+> index 42c6609a1766a..c972c764aa8b3 100644
+> --- a/kernel/liveupdate/kexec_handover.c
+> +++ b/kernel/liveupdate/kexec_handover.c
+
+[ ... ]
+
+> @@ -2114,3 +2117,136 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
+
+[ ... ]
+
+> +static int kho_disable(void)
+> +{
+> +	unsigned int i, cnt;
+> +	int err =3D 0;
+> +
+> +	/*
+> +	 * Holding the kexec lock serializes against kexec_file_load(), which
+> +	 * places segments into bootmem and skips checksum verification based
+> +	 * on kho_is_enabled().
+> +	 */
+> +	if (!kexec_trylock())
+> +		return -EBUSY;
+> +
+> +	if (!kho_enable)
+> +		goto out_unlock;
+
+[ ... ]
+
+> +	WRITE_ONCE(kho_enable, false);
+> +
+> +	/*
+> +	 * Stop treating the former bootmem areas specially: preservations
+> +	 * there are now allowed and hotplugged memory is not made CMA.
+> +	 */
+> +	cnt =3D kho_bootmem_cnt;
+> +	WRITE_ONCE(kho_bootmem_cnt, 0);
+> +
+> +	/*
+> +	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
+> +	 * rather than hold it across memory hotplug locking and the long
+> +	 * bootmem scan below, where it would make crash kexec and crash
+> +	 * hotplug updates fail their trylock.
+> +	 */
+> +	kexec_unlock();
+> +
+> +	for (i =3D 0; i < cnt; i++) {
+> +		unsigned long start =3D PHYS_PFN(kho_bootmem[i].addr);
+> +		unsigned long end =3D start + PHYS_PFN(kho_bootmem[i].size);
+> +
+> +		release_cma_pageblocks(start, end);
+> +	}
+
+[Severity: Medium]
+Can a concurrent write of 0 to /sys/kernel/kho/enabled return success before
+release_cma_pageblocks() finishes?
+
+kernfs_fop_write_iter() only serializes writes per open file description, so
+two separate opens can enter kho_disable() concurrently:
+
+CPU0                                 CPU1
+kho_disable()
+  kexec_trylock()
+  WRITE_ONCE(kho_enable, false)
+  kexec_unlock()
+                                     kho_disable()
+                                       kexec_trylock()
+                                       if (!kho_enable)
+                                         goto out_unlock  <-- returns 0
+  release_cma_pageblocks(...)
+
+CPU1 returns 0 while former bootmem areas are still MIGRATE_CMA, and
+enabled_show() likewise reports 0 as soon as kho_enable is cleared.  A
+workload waiting on the write (or polling enabled until 0) before starting
+mlock() or unmovable allocations can race with the in-progress scan.
+
+Also, because kexec_trylock() runs before the !kho_enable check, writing 0
+when KHO is already disabled can spuriously fail with -EBUSY if a kexec load
+or crash hotplug update holds the kexec lock.
+
+Serializing kho_disable() with a dedicated mutex held across
+release_cma_pageblocks() (while still dropping the kexec lock before the
+scan) and checking kho_enable before kexec_trylock() would close both
+windows.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-kho-runtim=
+e-disable-v2-0-6cd810c34767@scylladb.com?part=3D2
