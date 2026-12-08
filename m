@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691244;
-	b=xXVKQg1WqpRBfHDqdzeJCLMB337k7NujiH235ztdTETCWkGM/+m2KRdUJWYwSd3ukkSh
-	 DP8xeAyokm8gBcGsFzQ+51Pf+ZK8FNv8ALiKWEgzYGyjKPlO4KOQxht5x1068IzZjXDI7
-	 Pegw8K9quLFxEwOKUNnd9IeE4Hq0kbGDtwwj14XuxxjrGlqh5wiv02qvzoEWALPFhfBE6
-	 rbyQszFrJ4D/xpRrAqGmc96vvYhal9A1sxBhMtW0d8abIgFHl6YPiH0ssvPW2/D21p/xO
-	 UJBc22cEA+fM86SDKI/q70ps7d1zZzNubZKCdotC4ZnGqhma6OhaEiU9/TVryqAEoJg==
+	t=1796691339;
+	b=uYt+kcM7U0r3G+fdEPVqtTbFxclbtGoAIEUUZ/wYnw7bC2V2fTn1FJNHgdpUnP3kM9gt
+	 CFGCnS4eTLqYf+y7MUKYVVKgdC8NOMNd8ZXWrf/rBB0OaP5pP36AOv1Pj31b3JSWT8NJR
+	 xJFsW3MmAvwiMs+osmzhMlpqTCN+ZyG3S43Y7LZpTsV/mXTyQFUOjz8fgtYFsSJY4V1zO
+	 SaT0edmkJcQFeIkSVUcpeMeqd1LMz9uzQEFEEfRa0MWYeNKG7lHgvt7FDePl388TOV/BC
+	 eIim4dtj6FSsgtf3RU+Q0HsWjpncJSIoX90cMY3ka3UPv9te2GMVmU3rdrAcagdldbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691339;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Xzx4hBLZPXkrplie64TDf2EsBdXKWKc5Lr0Gr+G/TkI=;
-	b=hQGcN4kjLQ3A6iyc79YLbOnwHvHirQRX3N8ykSW+gjNdebn/Vbx7f4/mZoLdn2iUxbvQ
-	 s9oEISj7A071yG2Mw/YuR2/Sr5mmfqCn/d3Mne0O4v8JySZ4opkS+AvYdVs5tH5cBI8qS
-	 Itsrt3irKwOJXLH06zYBwOugGhmawIFlDG+1pI5amtdWGr9l0y4SonGFlUguFg/Wdo+1L
-	 RVahgmwxeTJGcVemOGIi7usKRZlPta1/9Gn5s4pl3eMGtm4sp5f6NIEe4pCYufWQfm4iW
-	 APdsb/KbBo8nidXyD31JxLwbXLxo5n3UOuCD2H+8BJdZMTbGajPrQIbVcoyDmg5nF3A==
+	bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
+	b=cfqJBs0yxpSccnXeewc8AqTYx8wOXU5PhogvwKKMhtKXxOm4Rh13K2kWvtmD0PkJI4T5
+	 Z7/PKrqDGg+q4nOORSPlCm9oQ+TW989tt1Sz1oA+5qYnm9Qdk89D0qpFc6lem1cqLWoNx
+	 ynD4tuAj3txHVsw2Ln1GCfeFa/Y64rDMgMVGDWB+X0VSmf8es6hOpuXz5hPgmrtCcPv1G
+	 GeNOr84ixVkctnv9SZEJ8G/W8/LL8L9QIfjxm666r0uW71FhbFAMqAfGBOGpoJ+A5x/0d
+	 4mo2BcqyG0q+gWBkgJJXnam37tGehnuwN+fZLHtsLt+LrfiGCqkJ9YF8iH95qi0tmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hm4dNPef;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0C4606A31D;
-	Tue,  8 Dec 2026 00:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0C4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A300606A330;
+	Tue,  8 Dec 2026 00:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A300606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hm4dNPef
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796691244; x=1828227244;
+  t=1796691340; x=1828227340;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=Xzx4hBLZPXkrplie64TDf2EsBdXKWKc5Lr0Gr+G/TkI=;
-  b=hm4dNPef6gZHFnMOisrx6BPiCsc3DIkAhpXXwo6n2Q1YXELmFqSuN60/
-   ILQGkgxhkIi/IEZtHkeLLHiXsmzWw2MGTyb0ljFoecE4C8gtHN7YECXrz
-   T8LPwltxWr5ym/PzmFsqIifD1yILI2XbsriZy72AbWwhQjoRbD1q27QWI
-   bujL/x+EsLgwW9ZjgYoqkb+H2NhhavoIJ+sOEFkNdsZjsCchv5ir/9etu
-   IFEKhlG1PS8+Pkr4WQT31wQd1oeAqOmCngkwbkLdTGLDuJo21ARZNKb0H
-   ahLFtp04oq1NndJDFfkD/ax/ZzCBkKOvAveTh8xJ+2YJwvjRt+2qFh9i0
-   Q==;
-X-CSE-ConnectionGUID: a1p93DBbTfOnQjOO5M1uXQ==
-X-CSE-MsgGUID: kviamqXFS52Xm/zmDfeJqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5537328"
+  bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
+  b=Nhc3xFrafDUKpfuBzXlvLwJrs3lMjCm25sgMTxbVsmtYVp0QFlhxubBh
+   fSnlHhVo9Lq0Sc48QADiSloRUTf/i5tgEvCAct5ixvUe9s+n42TNZzzl+
+   yyZ8cdRe4t06aqTw++4qI9w0WEX/E0XvCEDY+d1Lt2pDX0zY3wA31VZyV
+   BReAmQT5gYOaQXkQ0hy2wcVo3DQX5uCOkHRONC0JYsX/MeXDG4/GuNMpS
+   +V7YFGEOutGI78wX304GbtgEu0XI7SlL0rEw7H4AuLwmQOZg3SUOSleE6
+   UjafY2a16jpUB4yq1wc0pef0D3s3fHhQWInpA9YSrQFZeKoLmFKnU26Fe
+   g==;
+X-CSE-ConnectionGUID: gCeMMkjtS7KIKea67DrEHA==
+X-CSE-MsgGUID: d0nVdy+TS++rSQGo8wk5gQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5598977"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5537328"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:54:04 -0800
-X-CSE-ConnectionGUID: 7Y0sT6g7STK+8wTiB/Sy4Q==
-X-CSE-MsgGUID: lfRZ7x4+TTeJm12KIg9LMQ==
+   d="scan'208";a="5598977"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:39 -0800
+X-CSE-ConnectionGUID: bfs5ZM+2R2O80qc9D51OuQ==
+X-CSE-MsgGUID: GTSZoHchTYitR4SWACOBTg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15088699"
+   d="scan'208";a="14645689"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.108.159]) ([10.125.108.159])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:54:03 -0800
-Message-ID: <d476095c-35e4-44e2-9075-32cefd1fa0e9@intel.com>
-Date: Mon, 7 Dec 2026 17:54:01 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:38 -0800
+Message-ID: <b49e9d4c-3a7a-40c1-a069-13d40a167499@intel.com>
+Date: Mon, 7 Dec 2026 17:55:36 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -73,79 +73,149 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 0/4] cxl: Repair poison enumeration regressions
-To: Richard Cheng <icheng@nvidia.com>, dave@stgolabs.net, jic23@kernel.org,
- alison.schofield@intel.com, vishal.l.verma@intel.com
-Cc: iweiny@kernel.org, ming.li@zohomail.com, linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org, kaihengf@nvidia.com, kobak@nvidia.com,
- newtonl@nvidia.com, kristinc@nvidia.com
-References: <20261207073519.66191-1-icheng@nvidia.com>
+Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
+ cxl_memdev_attach_region() fails
+To: junho.cha@xcena.com, linux-cxl@vger.kernel.org
+Cc: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
+ Li Ming <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
+ Alejandro Lucero <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261207073519.66191-1-icheng@nvidia.com>
+In-Reply-To: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/7/26 12:35 AM, Richard Cheng wrote:
-> This series repairs four poison enumeration regressions introduced by
-> commit be5cbd084027 ("cxl: Kill enum cxl_decoder_mode").
+On 12/3/26 6:53 PM, Junho Cha via B4 Relay wrote:
+> From: Junho Cha <junho.cha@xcena.com>
 > 
-> Patch 1: cxl_get_poison_unmapped() ends the partition walk when it
-> encounters a fully mapped partition. Continue to the next partition
-> instead, so unmapped poison in later partitions is still collected.
+> A devres allocation failure during cxl_mem probe can deadlock the
+> probing task. devm_add_action_or_reset() then runs
+> endpoint_unregister_region(), which waits for cxl_rwsem.region for
+> write while the task holds it for read. The wait is killable, but a
+> fatal signal can interrupt the detach and leave the decoder attached
+> to an unregistered region. Lockdep also reports an inversion: the
+> cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
+> cxl_add_to_region() takes it before both rwsems.
 > 
-> Patch 2: the unmapped scan tolerates -EFAULT for RAM partitions but
-> leaves the error in rc. If no later query overwrites rc, enumeration
-> incorrectly reports failure. Clear rc before continuing past the
-> tolerated error.
+> Register the action with devm_add_action() while holding both rwsems,
+> so the region cannot be detached between validation and registration.
+> If registration fails, release both rwsems before unregistering the
+> region to avoid the self-deadlock and the lock order inversion. Keep
+> the endpoint device lock held throughout.
 > 
-> Patch 3: use the ctx->offset handoff from the committed-decoder walk
-> as the starting point for the unmapped scan. Starting after the highest
-> DPA allocation leaves ranges allocated to uncommitted decoders
-> unqueried. Resume at the committed boundary and scan later partitions
-> from their beginning. Record the handoff each time a decoder is
-> queried, so a decoder that is not contained by a partition, and is
-> therefore not queried, cannot overwrite it.
+> Tested with cxl_test (type2_test=1), failing the devres allocation
+> through failslab with the stack filter limited to
+> cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
+> unregistered, and lockdep reported no inversion.
 > 
-> Patch 4: cxl_get_poison_by_memdev() can overwrite an earlier partition
-> query failure with a later success. Stop on the first error that is
-> not already tolerated as a RAM -EFAULT, preserving the failure. Move
-> poison_efault_forgiven() from region.c to core.h so the memdev path
-> can share it, as suggested by Davidlohr.
+> Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
+> Signed-off-by: Junho Cha <junho.cha@xcena.com>
+
+Applied to cxl/next:
+2b6244e10d57
+
+> ---
+> Dave pointed at this reset path while reviewing the Type2 multipf
+> series [1]. This is a standalone fix for the existing code that keeps
+> the region teardown when registering the action fails.
 > 
-> Changelog:
-> v10 -> v11:
-> - Patch 3: Update the poison context each time a decoder is queried
->   instead of only at commit_end, which fixes the issue Sashiko reported
->   against v9 patch 3 [2]. The ctx.offset reset added in v9 and the
->   ctx->part < 0 check in cxl_get_poison_unmapped() are no longer needed
->   and are removed.
-> - Patches 1, 2 and 4: No change
+> [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
+> ---
+> Changes in v3:
+> - Rewrite the commit log as a short summary (Alison).
+> - Rename the out-parameter to region_out and the caller's variable to
+>   cxlr, and drop the comment before the call (Alison).
+> - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
 > 
+> Changes in v2:
+> - Register the action under both rwsems as before and only run the
+>   unwind after dropping them. v1 left a window where the region could
+>   be detached before the action was registered (Ben).
+> - Add Reported-by/Link for Sashiko.
+> - Drop Alejandro's Reviewed-by, since the fix changed.
+> - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
+> ---
+>  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
+>  1 file changed, 23 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index 237172b33f55..e22a0e3a4590 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
+>   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
+>   * simple case of single mapped decoder per memdev.
+>   */
+> -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
+> +				      struct cxl_region **region_out)
+>  {
+>  	struct cxl_attach_region *attach =
+>  		container_of(cxlmd->attach, typeof(*attach), attach);
+> @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  	struct cxl_region *cxlr;
+>  	int rc;
+>  
+> -	/* hold endpoint lock to setup autoremove of the region */
+> -	guard(device)(&endpoint->dev);
+> -	if (!endpoint->dev.driver)
+> -		return -ENXIO;
+>  	guard(rwsem_read)(&cxl_rwsem.region);
+>  	guard(rwsem_read)(&cxl_rwsem.dpa);
+>  
+> @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  
+>  	/* Only teardown regions that pass validation, ignore the rest */
+>  	get_device(&cxlr->dev);
+> -	rc = devm_add_action_or_reset(&endpoint->dev,
+> -				      endpoint_unregister_region, cxlr);
+> -	if (rc)
+> +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
+> +	if (rc) {
+> +		*region_out = cxlr;
+>  		return rc;
+> +	}
+>  
+>  	attach->hpa_range = (struct range) {
+>  		.start = cxlr->params.res->start,
+> @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  	};
+>  	return 0;
+>  }
+> +
+> +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> +{
+> +	struct cxl_port *endpoint = cxlmd->endpoint;
+> +	struct cxl_region *cxlr = NULL;
+> +	int rc;
+> +
+> +	/* hold endpoint lock to setup autoremove of the region */
+> +	guard(device)(&endpoint->dev);
+> +	if (!endpoint->dev.driver)
+> +		return -ENXIO;
+> +
+> +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
+> +	if (cxlr)
+> +		endpoint_unregister_region(cxlr);
+> +	return rc;
+> +}
+>  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
+>  
+>  /*
+> 
+> ---
+> base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
+> change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
 > 
 > Best regards,
-> Richard Cheng.
-> 
-> Richard Cheng (4):
->   cxl/region: Scan all partitions for unmapped poison
->   cxl/region: Don't leak tolerated RAM -EFAULT from unmapped poison scan
->   cxl/region: Start unmapped poison scan at the committed decoder
->     boundary
->   cxl/memdev: Don't overwrite the error from an earlier partition poison
->     query
-> 
->  drivers/cxl/core/core.h   |  9 +++++++++
->  drivers/cxl/core/memdev.c |  8 +++-----
->  drivers/cxl/core/region.c | 34 ++++++++++------------------------
->  3 files changed, 22 insertions(+), 29 deletions(-)
-> 
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> --  
+> Junho Cha <junho.cha@xcena.com>
 
-Applied to cxl/next
-d2281515182a cxl/memdev: Don't overwrite the error from an earlier partition poison query
-62810d7b83b1 cxl/region: Start unmapped poison scan at the committed decoder boundary
-f939513848c4 cxl/region: Don't leak tolerated RAM -EFAULT from unmapped poison scan
-51caa582459e cxl/region: Scan all partitions for unmapped poison
