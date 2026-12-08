@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746476;
-	b=nUm3hjoXhJy1Qpuz0P4rA034xqtJjjuqBrKxRz+AF3bJTlLpMPXJAEa9biR8tSH2e4No
-	 +sG+ZmCAyTcMyYm1wyY30wg8Rm+eHYWMvEv0YhclWyd8AOm6DXUyT0Gh31rkxhgVKIzdO
-	 N34vyrsEqHT0sHwqXYBFp+9k1dNYFsfr5Zd6cfqL4VkdWC5jtVHKd14J7vxipKc9jSp4L
-	 wBuBE2ylkF/SVcSVXmfMTcv2LM03b8exMrOIXanS7BrubbQundnoj/qnxYskk4Nok6sit
-	 zk7p/ZexXAMnRCMEp64qMNYFnkZhWi13wWHnCP6ibGUKIIKK3m2NdaFTXgO0DEhoLlA==
+	t=1796747699;
+	b=EOFbyWhY5xYysJgWMNGpCx08r7pEkAAcfWOkmy/RemnsNxcFY74ZFwsbqtXnZU52u9lG
+	 VxtSoxU0eHRcj4b/CXL442JpfkMyQcgcS0ZXPSnVfPiFpsth0Hip0ZCBz8ds6p6rgiQzf
+	 RzH7+qvPKyffFMk7jQObS9F7qC0tMJlBSXzHUreEAjeWkbmEU19+CpYWhiqlmsjAlPSds
+	 bQBm8FOoPYcZUpwJsaka4Zs3PmzuleGXK5TUKQ0US28PqIlW6IVrAGm60tgFdV5M+ZwHT
+	 EfI+wiMug9+0vr261LH/jwi8p40t5eIjdgUXwt1ycvngtVKzZsTnSiDXo3td8z4rw0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747699;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=76wKDQj6lvwMDK+cqL9orhHf7NWxfLM4Xf9HJkk0vTk=;
-	b=nTGLFbPVYHUr4dk2HsYiCyUklLQ609tLvj0ZTNjy7nwyI1+a+3D7Ops5qeZRtEm56Yao
-	 i5PuzZXLrVZsy2RFENTqLiKVjuNKd7nW+NWH2QTWFlHhuPJ/rC9SAB4/HaATz9GJgIMD4
-	 zm/R21lx1OcW/DI2P8DH6M0Ct01onx+jv4xLjx227SwhWTEehfw8hjNTlbnzTdRAd2fAQ
-	 coB17AhQmCROGhtcwXMLRqDcoJSeY0ayJdTCww4WrIXb/1dut5mbUM568IQRiNO5TflhV
-	 ofC53FzKW1GhhZC40HX6I14oJZE4I8cBjzZ9Yl2lVfTp8oHh/pEw0gYyqBp6Ro3sc0g==
+	bh=u6Qp5+wXLDNsKxZNqlA0q5C85BFEujB/pk0sY6dPkKs=;
+	b=HSaqTwGWI1cbB+rAzzuV9KJbXxixTLOO5E69ArZzUx1dlPq9mTTEB2akJfLmCiJxjCJG
+	 VnwfeXeDuHr2QwZ1y3HZeTnV9OhsH8+Recbt1NBzrqqCRHuyTEuEzxw60aBuZa+WXpaPl
+	 bt15iUEckxFZYbjIICIT/XKyideF7Gn2DBRPM+uBfywiFoFSsusdZC9xuYa+F0/pGnaEV
+	 owtc6++X0PgHCmmtEhyTdKD81tk+U6cfIX4guBsZMjxRO0cUbrsI8jQhR1UzQb7LSkgs2
+	 QPNhFK07e6NAU3uzwwVv/FfCbtJbF5AopYw1XU382FH0DPj93jJKFQJ48sbXELGJPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGk6HQm3;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZUjN6m2I;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC23A606A32F;
-	Tue,  8 Dec 2026 16:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC23A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F28606A31D
+	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 16:34:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F28606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGk6HQm3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZUjN6m2I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796746476; x=1828282476;
+  t=1796747699; x=1828283699;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=76wKDQj6lvwMDK+cqL9orhHf7NWxfLM4Xf9HJkk0vTk=;
-  b=YGk6HQm3hUuYTvJ7dHiNSebKi1rSMlmMJFwhH0bjmxqoXqdhy0vEA53b
-   k0lQrSUM5D0ksczFZaZRKLr7hs5S7t5MzzADykmTeqpkgO9dOOzFyEjcK
-   kpiA1Ui/uQ3DKJ0PC4UawVMSYoaHpMQv8VN+KqkpJ2jKwjKR1fseQ0zVQ
-   jYy42IYEQyuOJrqR+UAlJUduczKo3Fn+KUQJGLTdTlt31QCAg4c7UcYKd
-   lE3xDt+xLhIuzqWIxOneIcGF3NwqXL+B5OThQKgItDCCmlrJptieKv7Ut
-   N5Llw2/lcifKP5qabzxY6AxFSlz7BQbMbL6G1Gn1QmKB9nD0BLwnFRHyV
-   g==;
-X-CSE-ConnectionGUID: iETk52edR6eqaX/HhPsa6A==
-X-CSE-MsgGUID: WvmxI9BUR66CeZbvQ+yydA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5704610"
+  bh=db0XA3zqN5WgTB6mfSif94ZZ+xmFoLpjrQzv/UnaKzI=;
+  b=ZUjN6m2I1AafkLhJ6ZfXEsqV9gQuFZoHuPKGo1mAvQJe7cZEo+RkZoyv
+   L5kFnjMOLUo0P7UxpAkw+KLuQykG3AwBeWWdeCoPLttKc8+ZMMwaRhLIs
+   lgrH8t4daAGhC3/aqw8caPEg4nS6mq2xd3xk2C07R5AtWdDrE5+r5pwm0
+   LZ4MY2sU+5OUgyJJ/40bgqKHStUKJTCkjtovRC6cwJaMzl9HczaxGi/8L
+   nzX0CVwsglAxRMxgKgnpwXR5XgC7NCGyH1IdYHDtpf+/4Cb4CPfSaR1HU
+   xFo0Rj0lA9+qgJ7PsK6Vf7ANCyZyDONdxl4soeB0/HTYJQNgitfp5aAQy
+   w==;
+X-CSE-ConnectionGUID: 243p2OibRY+nrCRl7++yGQ==
+X-CSE-MsgGUID: GthYANI6TQihrUzUS/zNqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="66204"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5704610"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:14:35 -0800
-X-CSE-ConnectionGUID: TaeLD4HpRU6kOG1Y/LEhLg==
-X-CSE-MsgGUID: Vl4BmG+USm2AlwXsmIr1Cw==
+   d="scan'208";a="66204"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:34:59 -0800
+X-CSE-ConnectionGUID: H8z90BMpRl+OpV30kTDzEQ==
+X-CSE-MsgGUID: 4SoBXiCwSXyKUQZjqC/k1w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15411974"
+   d="scan'208";a="14814533"
 Received: from rchatre-mobl4.amr.corp.intel.com (HELO [10.125.108.191]) ([10.125.108.191])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:14:34 -0800
-Message-ID: <63bdf0de-8424-49b5-8b0c-beb25980d544@intel.com>
-Date: Tue, 8 Dec 2026 09:14:30 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:34:54 -0800
+Message-ID: <16b6270c-d568-47b3-9646-b5ca0e096784@intel.com>
+Date: Tue, 8 Dec 2026 09:34:51 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -73,66 +73,78 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] cxl: Fail region creation for a root decoder
- without a CXL window
-To: Unsung Lee <unsung0317@gmail.com>, linux-cxl@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Davidlohr Bueso <dave@stgolabs.net>,
- Jonathan Cameron <jic23@kernel.org>,
- Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
- Richard Cheng <icheng@nvidia.com>, Ben Cheatham <benjamin.cheatham@amd.com>
-References: <20261204135754.639574-1-unsung0317@gmail.com>
+Subject: Re: [PATCH] cxl/hdm: Reject decoder mode changes while DPA is
+ allocated
+To: Alison Schofield <alison.schofield@intel.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
+ Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
+ Ben Cheatham <benjamin.cheatham@amd.com>
+Cc: linux-cxl@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261207221547.669415-1-alison.schofield@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261204135754.639574-1-unsung0317@gmail.com>
+In-Reply-To: <20261207221547.669415-1-alison.schofield@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/4/26 6:57 AM, Unsung Lee wrote:
-> When add_cxl_resources() trims or removes a CXL window, the window's
-> root decoder stays registered without a resource, and creating a region
-> under it oopses. Patch 1 rejects region creation for such a decoder and
-> logs the decoder when it is left unpaired. Patch 2 corrects the
-> add_cxl_resources() kernel-doc.
+On 12/7/26 3:15 PM, Alison Schofield wrote:
+> Changing the mode of an uncommitted endpoint decoder leaves any DPA
+> reservation in the original partition. This can leave a pmem region backed
+> by volatile capacity, so data written to it can be lost on power loss.
 > 
-> On the kernel-doc question: the trimmed tail is not usable, and has not
-> been since pair_cxl_resource() was added in 0f157c7fa1a0, because a
-> root decoder is only paired with a window that covers its whole HPA
-> range. Making the tail usable would need a different pairing and HPA
-> allocation, which is beyond this fix, so patch 2 changes the comment to
-> match the code.
+> Return -EBUSY when a mode write would change the partition while DPA is
+> reserved. To change modes, first release the reservation by writing 0 to
+> dpa_size. Clarify this in the ABI documentation.
 > 
-> Changes since v1:
-> - Shortened the commit message; setup details moved below --- (Alison)
-> - dev_dbg() for a root decoder left without a window (Alison)
-> - New patch 2 for the kernel-doc (Alison)
-> - Rebased on cxl/next 5ee57f66c2
+> Fixes: cf880423b6a0 ("cxl/hdm: Add support for allocating DPA to an endpoint decoder")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/linux-cxl/sashiko-outbox-253530@kernel.org/
+> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 
-Hi Unsung,
-Preferably I'd like patches based on Linus kernel tags and not cxl/next. But if you have specific functional dependencies, please call them out in your cover so the patch series can be handled accordingly. Thanks!
+Applied to cxl/next:
+a2979489e9c6
 
-DJ
+> ---
+>  Documentation/ABI/testing/sysfs-bus-cxl | 8 +++++---
+>  drivers/cxl/core/hdm.c                  | 3 +++
+>  2 files changed, 8 insertions(+), 3 deletions(-)
 > 
-> Test details are below the --- line in patch 1.
+> diff --git a/Documentation/ABI/testing/sysfs-bus-cxl b/Documentation/ABI/testing/sysfs-bus-cxl
+> index 7352dbd70bc7..f0520075d6e7 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-cxl
+> +++ b/Documentation/ABI/testing/sysfs-bus-cxl
+> @@ -352,9 +352,11 @@ Description:
+>  		not actively decoding, or no DPA allocation policy has been
+>  		set.
+>  
+> -		'mode' can be written, when the decoder is in the 'disabled'
+> -		state, with either 'ram' or 'pmem' to set the boundaries for the
+> -		next allocation.
+> +		When the decoder is disabled, write 'ram' or 'pmem' to 'mode'
+> +		to select the partition for the next DPA allocation. Changing
+> +		the mode while DPA is allocated fails with -EBUSY. To change
+> +		the mode, first release the allocation by writing 0 to
+> +		'dpa_size'.
+>  
+>  
+>  What:		/sys/bus/cxl/devices/decoderX.Y/dpa_resource
+> diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
+> index 6329eb3b9214..ba3cf2170ff8 100644
+> --- a/drivers/cxl/core/hdm.c
+> +++ b/drivers/cxl/core/hdm.c
+> @@ -645,6 +645,9 @@ int cxl_dpa_set_part(struct cxl_endpoint_decoder *cxled,
+>  		return -ENXIO;
+>  	}
+>  
+> +	if (cxled->dpa_res && part != cxled->part)
+> +		return -EBUSY;
+> +
+>  	cxled->part = part;
+>  	return 0;
+>  }
 > 
-> An AI coding assistant was used to analyze the bug, draft changelogs,
-> and automate the QEMU testing. I reviewed the text and the results.
-> 
-> v1: https://lore.kernel.org/linux-cxl/20261121105714.1542859-1-unsung0317@gmail.com/
-> 
-> Unsung Lee (2):
->   cxl/region: Fail region creation for a root decoder without a CXL
->     window
->   cxl/acpi: Correct the add_cxl_resources() kernel-doc on a trimmed
->     window
-> 
->  drivers/cxl/acpi.c        | 18 ++++++++++++++----
->  drivers/cxl/core/region.c |  2 +-
->  2 files changed, 15 insertions(+), 5 deletions(-)
-> 
-> 
-> base-commit: 5ee57f66c2cc4565b35967ef64a02de2df1fe0ab
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
