@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774274;
-	b=aksU1lhykuU3gZoDWittJYNMkYqIuDfjDtBN875PyAJmqzUxw0T8+ABRzxYgbwR/ibLW
-	 b3aZ3CqRo8vQYZXxQYoQ5KWgUyUGIzSpBYyuTlgt5t7Bm/+3gcb+UhZRolTpUqH3zwXab
-	 Mo9oLaR4iXV+DGWa8Wt3wI2aMu8HoskRbe7GM0AP7Ce7B09hcbEpQtbZPnydqZ/BJl+5c
-	 CkYhOpVnhZXdgCaGWwW1LfhTXVMnFYG42ZjVCB9qpOeAyo4t8V5Fdcv3cclNuixFCv/Fi
-	 yXYfsXHtvlRT8jrPGSfzLxCVdhP0iFwRrCPu9l4E4sHKNj6jEQZS7pKuzlBnCFPZbIg==
+	t=1796774336;
+	b=wLHfMzSMRyeUHr5hHq7FLG31Qx4VWpKo/UPXXYj19uI5h772xic0XoECnPwXvEpMiBoq
+	 6Dwib89CU3z5eqDjGp1fJLFF3ROvqLjrQi/DoE3F5VX4cgQ4YGEZc/ep3atPX/s4Pj3gC
+	 QmECM2fUlKDFboSc3V0X71DSWjkbipFh62Z5HtZzN6HnXUy3nMH066pdVAVkO4h727QBG
+	 GqR97W31SEmQFuz+6brfcFHyIH/6DJB/ZSVOYC/folpfZVt6v//dycDbH6RW1R4f/p9Cv
+	 emxVMWX3nKFf9NrEOtrP0Ga5I3U+xfb4mB8jfw5aSyZR8sTnh1TcS+QIKf5Hrifl/5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774336;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=khlIM/MefyN2hlF/irA9pfcYB30S3BgzmTzRZpkKWT0=;
-	b=UNb+iX0gxydjA0xLvgXiKJQSW8l32K2yUzUnSqHE1av0xWrcTlHRXay1ZbcoW9PI4quO
-	 Y17gYA99H5KKVi4KibpI0H3jss4HvWcMu+L7xEDpbPvxbyXPxv24vGoRE4l1OTzEcbI0W
-	 L9zvWErHRgDXqlr1vaPXZm98EZwDqLZvVP5enkc/exZ6WfZRx+Q+OpzBVS2dh30+9hJ6s
-	 vDHnd8SX/Rua7DyP5VbPnDlUrfHZQyPI/5S10vcmYZpRPS5jPPwvhuSpvlnepDJuTg8ex
-	 p9Sb4vBztDm2Nmixj/f2nPWZUj8zeAo6y3phPVkg2aqks/Tleiv0lLbwwVxRzq9IRNA==
+	bh=MxWOSkuthGtWJBud7TT5Eo3oYE2GyLJaZSxrHg/9UnE=;
+	b=Sk99xaHvr8T7nDDvSa3fX9bWf6QCvFH0IeVuXJlRWD2ktRPmmsVGXiw7yh6Xx/R4moAi
+	 v5wHY7BeGnFVR44FeIIeFqRgPFYX+0JSfNezjy8VJy13tgHU13ukRZyhii2CGpDWrJ3eL
+	 7SO55dbR0xox9sQSDK/vaZPAKDrJK1iFo1qWe+GX/imsbaVGtKfKuvennKpfd0PSDFq5M
+	 9LrcbBg6QuoqOXeFfMi0Gm6gXUoVSN9UjGb068zyahyMiaEu5DmBD/rIGiGB11adFZKk0
+	 wtRTaR2WcChdbU6HS3xK2Pm7oPV4G2gg3k4RckJKvMrsEWUgQRCIX5LUpgnXnuA4MjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClAskD4a;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W1K0MK18;
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F8F606A330
-	for <linux-cxl@vger.kernel.org>; Tue,  8 Dec 2026 23:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F8F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A32606A333;
+	Tue,  8 Dec 2026 23:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A32606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClAskD4a
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W1K0MK18
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796774276; x=1828310276;
+  t=1796774339; x=1828310339;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=khlIM/MefyN2hlF/irA9pfcYB30S3BgzmTzRZpkKWT0=;
-  b=ClAskD4a6QPE1YwAsbZFwyRQXqAv05Ki/PUVP8Jekmj9We1v/6KX69O5
-   P8utlFwDqTg8PZ1CKIumwPjlXThS9+fjhcb6Ka/rd2X7LVlmxNxyI2w8C
-   /QN37YQ0MnIAaLUncWkbvHhdAJQPMi5YvwIB+gzpjgonr4VMp7zPJCRQO
-   jhTayu5M2qrk2pDfXog09tvzLUdjRxAnV2NlmoeqdSulYq6OOyTz6UCob
-   hR0CZv06UbGLuSLu7Q6TSUEFYoHu0gplLmhoJZHrlwzTvOghoQBpTv/2v
-   1vQvVZ/VVHXkvv/ibPblHhDGyUQSmQkripgljFBmMnHfaKmYF1FL42GvK
+  bh=MxWOSkuthGtWJBud7TT5Eo3oYE2GyLJaZSxrHg/9UnE=;
+  b=W1K0MK183nftCy1XnDBOEnfTd3jES8+DVez0/ebg3SSsWl+OdyAn4Z1y
+   JZKj4E3KFIDneR+t22WLynjRkPbyCQccgMOGLtNnpX5jGBjiigF9eMhio
+   2Ie6NWC6U+Be5Y+8ew1Dv4tBaxdxnx5xmq5A6mGibJyWeldZqOdkvUXyH
+   E2JIYPRWmHIRvw42H6Drm5EfgCJ8Tv4xaw4jnFIPc859QdvTGtoLYoxfo
+   vCEkLCD/Gn5BWctRBfVL3+ADeaV3Q+hiMYtEg91RllgLxTeOUcYhaA9hI
+   hGyTFn9k7Hck1/IQNRWkDRmFhCNuG6UJl2sUdk/1Ur2OpKEMd35/5BqZe
    w==;
-X-CSE-ConnectionGUID: XzIkZUYGQhS+CWxhKeEt2g==
-X-CSE-MsgGUID: +jLJtZGLQ7O6F9Jqql6FWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5623035"
+X-CSE-ConnectionGUID: TJ2z+ivDQwKtrAU1otvV9A==
+X-CSE-MsgGUID: JEzUI1EYQgS1tG/WiG5GKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5623084"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5623035"
+   d="scan'208";a="5623084"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:57:55 -0800
-X-CSE-ConnectionGUID: f0A2Mj18SmyIwmzDsdgEjw==
-X-CSE-MsgGUID: KA/bigKgRCCTqYtoWx8aFg==
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:58:58 -0800
+X-CSE-ConnectionGUID: GBNgv13XTLmhJhFaCX6+SQ==
+X-CSE-MsgGUID: +sAkqA+AQBqolmND4KPgHQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15025920"
+   d="scan'208";a="15026411"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.108.214]) ([10.125.108.214])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:57:52 -0800
-Message-ID: <a0e929e8-8870-42d3-a1a4-be2c9ac49f5f@intel.com>
-Date: Tue, 8 Dec 2026 16:57:50 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:58:55 -0800
+Message-ID: <af6e7982-e4e6-4aa8-9f37-269741f586c0@intel.com>
+Date: Tue, 8 Dec 2026 16:58:53 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -73,70 +73,44 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cxl/memdev: Avoid divide-by-zero in cxl_fw_write()
-To: Alison Schofield <alison.schofield@intel.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
- Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
- Ben Cheatham <benjamin.cheatham@amd.com>
-Cc: linux-cxl@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261208232600.710265-1-alison.schofield@intel.com>
+Subject: Re: [PATCH 0/2] Update Vishal Verma's maintainer entries and email
+To: Vishal Verma <vishal.l.verma@intel.com>, nvdimm@lists.linux.dev
+Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal@kernel.org>
+References: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261208232600.710265-1-alison.schofield@intel.com>
+In-Reply-To: <20261208-b4-vishal_maint_update-v1-0-0ec55310424b@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/8/26 4:25 PM, Alison Schofield wrote:
-> Firmware upload uses the slot count from Get FW Info as the divisor when
-> selecting the next firmware slot. If the device reports zero slots,
-> cxl_fw_write() divides by zero in the upload worker, causing a kernel oops
-> or, if panic_on_oops is set, a panic.
+On 12/8/26 2:28 PM, Vishal Verma wrote:
+> My Intel email will stop working soon.
 > 
-> Reject a zero slot count in cxl_mem_get_fw_info() so the upload fails
-> during preparation with "preparing:hw-error" before any firmware data is
-> sent.
+> Update .mailmap to point at my kernel.org address. Move myself from M:
+> to R: roles for NVDIMM, DAX, and CXL.
 > 
-> Fixes: 9521875bbe00 ("cxl: add a firmware update mechanism using the sysfs firmware loader")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-12d8d0ce-1cfd-4890-a5da-6f902e768a83
-> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
-
-straight forward enough
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-
+> I expect this can go in via the NVDIMM tree with acks from CXL.
+> 
+> Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
 > ---
->  drivers/cxl/core/memdev.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+> Vishal Verma (2):
+>       mailmap: Update Vishal Verma's email address
+>       MAINTAINERS: Move Vishal Verma to reviewer for CXL, DAX and LIBNVDIMM
 > 
-> diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
-> index 787988e92965..b9947fcf3f45 100644
-> --- a/drivers/cxl/core/memdev.c
-> +++ b/drivers/cxl/core/memdev.c
-> @@ -901,7 +901,8 @@ static int cxl_memdev_release_file(struct inode *inode, struct file *file)
->   *
->   * Retrieve firmware info for the device specified.
->   *
-> - * Return: 0 if no error: or the result of the mailbox command.
-> + * Return: 0 if no error: or the result of the mailbox command, or -ENXIO if
-> + * the device reports no FW slots.
->   *
->   * See CXL-3.0 8.2.9.3.1 Get FW Info
->   */
-> @@ -922,6 +923,11 @@ static int cxl_mem_get_fw_info(struct cxl_memdev_state *mds)
->  	if (rc < 0)
->  		return rc;
->  
-> +	if (!info.num_slots) {
-> +		dev_err(&mds->cxlds.cxlmd->dev, "device reports no FW slots\n");
-> +		return -ENXIO;
-> +	}
-> +
->  	mds->fw.num_slots = info.num_slots;
->  	mds->fw.cur_slot = FIELD_GET(CXL_FW_INFO_SLOT_INFO_CUR_MASK,
->  				       info.slot_info);
-> 
+>  .mailmap    |  2 ++
+>  MAINTAINERS | 10 +++++-----
+>  2 files changed, 7 insertions(+), 5 deletions(-)
+> ---
 > base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261208-b4-vishal_maint_update-c08da63badbf
+> 
+> Best regards,
+> --  
+> Vishal Verma <vishal.l.verma@intel.com>
 
+For the series,
+Acked-by: Dave Jiang <dave.jiang@intel.com>
