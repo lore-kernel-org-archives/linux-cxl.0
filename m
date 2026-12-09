@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.33
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796845495;
-	b=EmmitOswNhJmoKPdcRgCkGrstnUka3McRLEk4UZHLmaqTrwTThk9zjZBKijKn0t+SfUY
-	 EZZNsZ6CrGViRh3jnwSjdrDlVO2zUQ04ngcoqAZ7sd25ZYvsct750ydwc4+Tdw31+aSqm
-	 jI81x7txMxVSz5bL7e5adCrzprV2qmQW0vpwMabb5IdlyhO+f/AuL42LGUZQNNRfiwKY/
-	 R4UJF8GX0xiWqHBMIRzkxRvxc37gIou7Zd8vTm1DSvVm+gR0geClIxj7wU8qRbMlInrdO
-	 rHzhnN/VJQ6gIJ8x+fZyYBshAaIHnBpK2JgrYe2lc3mAWGZGkflyyd8HJ+1XM+OURfA==
+	t=1796846352;
+	b=i4NPMB5z8aWY5Xn/JJRyqIHhL4c3pqHrNhEbYTcCjDOTSyiUB4KlQIgeSr9QfKkGW8S4
+	 JSmroCjw5LTh1kijg74mROmDYyPt5hEbHtcNneYg8oEamSTNZCvwfMNCrMIO0wJQ6f5WY
+	 UZzsDdWwGZTcQhrQx7LShDOyoNY2UcdC/XL4CdZkQ3ughfJetDPFC1oOlrLv2F5niyKg2
+	 jC24jyNz3t3fVSXng5Pxd7y5VE0AkGw6BJtn2+bXEmdGrzaY9D+TdPuGdUHcOtstct/gN
+	 dC/3lLzcgVBjvtRT3ni5xZOB47B0XcahHLNaMVyLDYcX7awlepmXWAwMV9FxPQmlGIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846352;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
@@ -27,53 +27,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wue0zH+sfvSca8WnK5cv8t3i36fBE7vqWnQLlxAnDlQ=;
-	b=hWjCyPq+D5SdS/jUnQltuT4ng84jrPcTYhosdcV4E0oZEt/ETSV1gcgJPaPiDUQqbouE
-	 q5W+abnjhM2sGWMelOKMKnHXsWUFTHcKkg2oW58VkVWJrUdvPufAamKxHp5nuM/aMd9cm
-	 /W09BIoII0gBLLAmluNEvvbgAPku18SvhJyFof4PEZnrlKB4/pVBYJh2LIxmY7hb9vuWN
-	 J3b8QQEJUEO2RiSK8ymCXXUfgJ6Y3QQ+VyOKaj/un0LTedN1dFDidxyc6C2egO13Ekw9z
-	 JT3q6IIs7Bgh2TnELUEJcWCC5VuF/xOF0tmFvutQSQjb5k4zyJFreO6GTC63LxbMfzQ==
+	bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+	b=A8PLRkwxymkYudI15ikElPbaon9gGXj8nOkHT7ZJwypUfAVux5GdHjDMWrMBHdPXJnnS
+	 BWDAsUGBOiCLov2bdiZ3HdTRTXFBI8r4vDsQcf0/2vXmHot5DAfUaOco3u9Yv9uYx8Xg4
+	 28SJCMxR6oyvW0V1RZcoe33tQqqj75OUCjLTJNQaR+4gsXPe/pIjxGfwmbJo4NO90eYao
+	 QZzbU1mQOSgjtD1QJt2YgPb2oW/WDWtgvFAJtPx6cw9DIPizHOMSFYXszz1gwBtpKEwDD
+	 epcTv9kbK94Lqxc/aa6gcfo3X3WnK07ljCrPPeUQskrqfvXKZWxrs0Q9GWmxPOXpguw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nQUYWd73;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.33
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011033.outbound.protection.outlook.com [52.101.52.33])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011011.outbound.protection.outlook.com [40.93.194.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FB6606A31D;
-	Wed,  9 Dec 2026 19:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FB6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F4606A31D;
+	Wed,  9 Dec 2026 19:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 993F4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nQUYWd73
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t/xSi+2D8e0Nbng+VMDm8XSrebZFFDlQAm9akYP7yHQ0SPQ4jKoTBdcAJ1VH2sYxXS/1sjlo4SPQrj+W0Q9bue154RlygQ/+Qdzfq3BBYDDmUtrsUNWWQ3iu+4i52QVRJ6oezCs1HKWxYRoYa88f8wqnb28OTeLLEwkIuypmQceSPDxqcFsJK0gIhryGozM0dkGcXaKSDrG5DycARmN0BciXWEs8LmKZ+Y/EW/wmlt65d2YKeUarm5tSNG+kuIFSl6EkWK1G27iSQt6PPM/hKSuzEw5XdQLBVDXb9tsjJUdPl4GbN8UOCz01Y4gJEJHxKnSMctT2IpuLIU5ONtvrSQ==
+ b=ZZgyE69e83nclLpM4WsalieqJvufr3P6y5x5mlmYS1Ud+XQLJn9URekd3ThvBA/QFL8jFeUQ1TalSwNoNX1tA6BT1LYO5krpDl3qyKC9XncHtWzhdTUD2Oj56ULEOzt5hOVPKoUGLUT0rKCBP+rnrWFLlBppBqMpp2G0mb7WrC6Z5Iy+DUYy6c0XkehcukVKRjqcsqcR+FcHW2w8F1JN0v3ZZb1XIdZy+wDOiS0HPSSIhm1W7kbmchdCZGpF5g5mecrWWbev4rwFBs73R2T6JwOk36f0amwyx+U7fr9+yYoc0gf+e2uZKrQNFoaaYGEcDogXrDoYms30IW/HUG15ag==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wue0zH+sfvSca8WnK5cv8t3i36fBE7vqWnQLlxAnDlQ=;
- b=ixY1tTfrm+TkeHS92AR545oWfmubcddyoAns4Rv0iz7b+8YTCLliD8Nrq7otWiZHcG6S7Om3gRHeej8lpuib7TPSGiMOfjkXy178yu0sX3RyvrKY/lPn8QpRHQQhIKI9uz1sd7gcUWSp3Kc9zMYKghXXRNGWjp9EpGGMG2zEakzmOR6fPeX+DZ4bzqengQkXcTM0CaiQMOe5TwEgMPBmSBL6vpov0NIKyVTG+hErvK8WkHyLFVq872vf6xPpONJlajaIZ9HI7ml5ESHl0bEjOxwfQLXe/QMfxWoSGXJimUqy9CFI2/PQXe8isM/ORw2/sAV+BxM2q1UVSPwGXdMz3Q==
+ bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+ b=qmJJ7HedVsRyMBzO8CfQ2FqKUdv8dUwkAWerw/g3T3o/HzDeW3QtV9k4uM4bgB/Lcdbn2L5v55layHapKClvf9wQrM7AhLLQHCyjeWOivfvZGdOFOrZkok92TE4VBhU8IxsC/wPHMpOs4z5h07ezVRyRPAUiblK5NBshsbE6p8cG1r02DqKFRZmMFE6FPnqoOQyS8kkCSCdvVl7jNWD0FYKYGNDVq41QFsyK4i20+bYEaFLUcDfvcnssTC9RGOyRKqDes82Ati5kfJPAKdQ0ud4VHlR0C+yUOfxbquSuRKRFn4sQ1WEjbAGxsIvv5m6AwCQ2AqeXJmEpBi0qYfbUpQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ 165.204.84.17) smtp.rcpttodomain=linux.beauty smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wue0zH+sfvSca8WnK5cv8t3i36fBE7vqWnQLlxAnDlQ=;
- b=nQUYWd73PgmV//sWL9/hlMaLhQX+rAno8O2+lRg/C/ZEFc/SMZwrZhuuCRahO75ciocKsFcCzAfH8ETqc53pBDqbnaW5eqNTzJxMD7W6Dvl3m462UB2C4+TCJdDkXBxPUafGqC75m1ICo+7h1ghE93U5ZMYz2gsLRNQMJBowzAw=
-Received: from PH0PR07CA0036.namprd07.prod.outlook.com (2603:10b6:510:e::11)
- by CY8PR12MB7660.namprd12.prod.outlook.com (2603:10b6:930:84::12) with
+ bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
+ b=AaE7q3rDkTtcdjs0xU4DI68mOIa1Mfx2rEa9uJFHwETJe7qBwgLDZQhTEc6Py52a6+0nZtYA0dc4IatJxS/BBXE1PUt5jHpw8vdYdKbWVIWVHIHQI+/SLQ92VMo8K0D073k5FNr6AO9GCAcI+w0Zg040IiNRrusfHIT2RqFmWCY=
+Received: from BL1PR13CA0265.namprd13.prod.outlook.com (2603:10b6:208:2ba::30)
+ by CY1PR12MB9603.namprd12.prod.outlook.com (2603:10b6:930:108::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 19:44:49 +0000
-Received: from SJ1PEPF000026C5.namprd04.prod.outlook.com
- (2603:10b6:510:e:cafe::a0) by PH0PR07CA0036.outlook.office365.com
- (2603:10b6:510:e::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 19:44:49 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 19:59:03 +0000
+Received: from BN6PEPF00000071.namprd03.prod.outlook.com
+ (2603:10b6:208:2ba:cafe::2) by BL1PR13CA0265.outlook.office365.com
+ (2603:10b6:208:2ba::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.1 via Frontend Transport; Wed, 9
+ Dec 2026 19:59:03 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -81,15 +81,15 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000026C5.mail.protection.outlook.com (10.167.244.102) with Microsoft
+ BN6PEPF00000071.mail.protection.outlook.com (10.167.248.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:44:48 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:59:03 +0000
 Received: from [10.236.184.29] (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:44:47 -0600
-Message-ID: <684b4d21-f354-41af-af7e-8b7cfc718fe9@amd.com>
-Date: Wed, 9 Dec 2026 13:44:46 -0600
+ 2026 13:59:01 -0600
+Message-ID: <26290177-052e-4765-be2d-26fc380781cd@amd.com>
+Date: Wed, 9 Dec 2026 13:59:00 -0600
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,131 +100,111 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] cxl/region: Fail region creation for a root
- decoder without a CXL window
-To: Alison Schofield <alison.schofield@intel.com>
-CC: Unsung Lee <unsung0317@gmail.com>, <linux-cxl@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
- Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Vishal Verma
-	<vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
-	<iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Richard Cheng
-	<icheng@nvidia.com>
-References: <20261204135754.639574-1-unsung0317@gmail.com>
- <20261204135754.639574-2-unsung0317@gmail.com>
- <1bcbf436-ba47-444c-998b-ba2ca11af7b1@amd.com>
- <axid1fBEmq_PlXGD@aschofie-mobl2.lan>
+Subject: Re: [PATCH] cxl/edac: Reject patrol scrub cycles above the device
+ maximum
+To: Li Chen <me@linux.beauty>, linux-cxl <linux-cxl@vger.kernel.org>
+CC: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield
+	<alison.schofield@intel.com>, Vishal Verma <vishal.l.verma@intel.com>, Dan
+ Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>, Li Ming
+	<ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>, Shiju Jose
+	<shiju.jose@huawei.com>, stable <stable@vger.kernel.org>
+References: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
 Content-Language: en-US
 From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-In-Reply-To: <axid1fBEmq_PlXGD@aschofie-mobl2.lan>
+In-Reply-To: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C5:EE_|CY8PR12MB7660:EE_
-X-MS-Office365-Filtering-Correlation-Id: aafc54a3-d43e-4e16-1275-08df562ce29c
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000071:EE_|CY1PR12MB9603:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|376014|7416014|18002099003|22082099003|261102123227099003|56012099006|261021135927099003|261021121427099003|261022075727099003|261026121527099003|10067099003|261009223027099003|11063799006|4143699003|6133799003;
+	BCL:0;ARA:13230040|23010399003|1800799024|7416014|36860700016|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	a/lnhOvPabMhm+EPpqs4PuoYnEq2TgowFXOWF+MfFTLlVJ2OviCiLOCY/oBGDm85WQc0VZX9KfP64shVxrKM+gknmwQQ3b9io/yQ07GOj0gvIb8FJ0f1TS54L8kINZCONDYegTi6kY8i+4iCLF5NPabqgWEBGKjSA/K/HoR0TRclufXe6s9iqudesCYZL1yvGBBxpmze7Daiklm0nMyq2CMQ3cG6NH2KRLKHdOYZ7RaY8aik5Az31sbVaD6hygtMeW5rcgCL7aqLwqMdApYllpMTG2KBHbYPS6U55hZE5rWhRDYHlL4eIP0NBczZgDYGcjEA+awORDMq5Ub0pYtBr6BoZprSulZ1hIrRnvR0wikH7WmTr7x454eGtMeu6CrVMNo+dgWiQbXp0pmhJiog2X9jww4x+gytuVN6ecWgmHfFPyyEZVNXdx3+e9AMVNd6ONE9XRzf7snuHppxFn3gv9CVomh4flimm7T/np+KPLWLh2Sd59oyydcxwvuaYi11nUs1nEbIOlqiT1GwX1CZVk5CHZmS/mljwpyfz826aFTU9Kx7/MHWphJqGrvh85K5WIlLpQOCD2N0TDAeqofgC+8c8xPhT7/eIZ47EItVlTFCGGV8Xh3yDc7A9cyFDzHxRt/yt+ef15ElZDpVYWP3IUSnVAZ5ltVXfW4P6yGN7qeBn5egDVOOhCBfyIFaNhE29AZ9ObfmeYAvb4/51Ug44g==
+	QL+VB5w7UaeRNITnZlWXGdlRX97E+P5zrxEa1Al+Z9lHLaH5xyqy5pfyaI7pwfdY2e+DTYu2P9o4/Zz5F0GSk0TKdofhcKNr6i1rAFBJ2aRCuBcBJ46m082iR0StUQ0RmKLEnl3F3b7RCNg1PnETYi2vHEG2iq0lww9NeL5mSe10MBYDJ//4d63vtvy9kgTG3YBi4ZbG6Dyl5XGZqcOF69Ywbhy765ZdmRNgJJLpxSF6FJ6W+JGgETPo6ktIOzFQtVYgL8avzhIZ9+dnXMD5onLP65wjvrhNbtrq+2+IvV5Ct0Z8WvIzdA5T329mF5BFrwDR8vO14fYA4iE6T7FwiSbfrvOt7epADe2AdmVcniolm+lqQY02OQLUfj9sYOCqy9173m+45+BBe+naRvhGohObmB21xH+KQ/JQafYLKo7Go3id/FpgdJ1KVApO3MWKR5NgfqDp3iMuMfIr2aCQuo+SaBulu7CjV7p9rnAN3MkKn2pkYSDT/qgkq2Iwc09KocSWJxkDUn+bzYDJ5aV6xO718CcVaGUgwqgXsF4vHIwTZShoD0OqU2RDDVBNgW7MLhclOcnndiE81VhQ+EDHGEGS3nLOnqVpXyOShwkAZhzKV8oONnLE/gR/lpGCYZRUYTILLubpTATeFMI+FL3jIvt0KDw+mTHiEPsCzCkCEeokFDlnDis5Js0J3zInlEuS682Bx8op20+6Rg401HX14g==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(376014)(7416014)(18002099003)(22082099003)(261102123227099003)(56012099006)(261021135927099003)(261021121427099003)(261022075727099003)(261026121527099003)(10067099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(36860700016)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	/5Q4S1hwCqdGzU+QDWzUuRQ7vurMxLw79ls/o1qwHK0YjzMK/R37iLl8RA7wJxGDV2ki6oiQz/xIlWjgAQ46wjGL84vPyoWl9ISBAoNPSPG4PimMT7XhdK6rChGXTgdK4vJ1f/w9xdWntsH+7TgchN08rEvfEYSGsbhSE4UufF+P/2sCybG5qjwrT9bf7w3LIjuO+mAHJpvkqyMRBnJcoyN6ZUbDCaaRBsRSt7mMnDtLiULiQD6DQNc99k+IwtEsMSsYyuBRAAnljB4qxwkXNr7llmJeIx6OXw+y4lK3+DXWYSsM3ElRuwbyCbZQ931ZVddByyQ2nGk9dP/gc3uaoYs+mg9qgbIRpy2xhl74rhCtNRDT5GMe6VBI6ifekrJ2u82e+dkIbWfVTsbwXmbt1Jp7aeUWsQ9HWw0iNDBwyI53f9Fb8DII0Xw/+YfcVegS
+	TG6FReIH3cTs4TNqkupfRr18Sf2fVApVhTr9fVLpVfba1tsEQVnJWnSJWnbYBJtsf3u3H7KET0nJQj71TVe9lBgn7c96HCXtc5q93cmIIl50MgD5E4yiHdgvA9CoA+KEbWv/L3cRtIQwwfAHfMbMFo2CpQuJZMlEPskksqu043a6zHCv0MR+G+LPCiOhCW5BOWU3nJFg+Xk6fahWQ7KqzJHPYaUI+x4PH2EEJ7LVsjArSzZTm/CY3kdusqCTqKZTdLXBUHQ1Sg+AJcts5ojXGyMGHzNF5/Zadd6FNrrYMFyaKG7NuIxqW71Ft6OAqToLGU/n7YTrovmmR9oRb/LVqm2c5HVsJq63hi5YpVdjALj48PIf/n53Q3YQmFtfbnixCInL6GOy6nRouGrIqAHCU8snUzMvzxPlRk3ycRFi7G9qiHS64BW0ZQlY+Apx9sT1
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:44:48.8368
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:59:03.5606
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: aafc54a3-d43e-4e16-1275-08df562ce29c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000026C5.namprd04.prod.outlook.com
+	BN6PEPF00000071.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7660
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9603
 
->> I've run into this bug with some broken firmware on our machines that caused the CXL windows to overlap with region programmed by
->> the firmware (decoder == AUTO). In my case, this wouldn't have prevented a panic. I saw the following call trace:
->>
->>   ...
->>      cxl_endpoint_port_probe()
->> 	discover_region()
->> 	   cxl_add_to_region()
->> 	      match_region_by_range() <--- panics here when HPA is de-referenced
->>
->> I think the check should be added to cxl_add_to_region() as well. I don't think cxl_add_to_region() is on the same call path as
->> the sysfs attributes, so it'll need to be duplicated if it isn't.
+On 12/9/2026 12:56 AM, Li Chen wrote:
+> The CXL patrol scrub feature encodes the cycle as an eight-bit number
+> of hours. Converting the sysfs value to u8 before validating it lets
+> an out-of-range write program a much shorter cycle. On a QEMU CXL
+> Type 3 device with a one-hour minimum, writing 925200 seconds (257
+> hours) succeeds and reads back as 3600 seconds. The advertised maximum
+> is 918000 seconds.
+
+This can get cleaned up to remove the part about the minimum, it doesn't have anything
+to do with the actual change.
+
 > 
-> Hi Ben,
-> 
-> I'm not seeing that path. What kernel was it on?
-
-It was internal kernel based on v7.2, but I checked the latest rc tag to make sure it was still there.
-
-> I am seeing both paths going through the new check...
-> 
-> create_region_store()  >  __create_region()
-> and
-> cxl_add_to_region() >  construct_region()  >  __create_region()''
-
-The call trace was right before that construct_region() call, this is what I have:
-
-drivers/cxl/core/region.c:3843:
-
-int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
-{
-
-	...
-
-	/*
-	 * Ensure that, if multiple threads race to construct_region()
-	 * for the HPA range, one does the construction and the others
-	 * add to that.
-	 */
-	guard(mutex)(&cxlrd->regions_lock);
-	struct cxl_region *cxlr __free(put_cxl_region) =
-		cxl_find_region_by_range(cxlrd, &ctx.hpa_range); <------ This call causes a crash
-	if (!cxlr)
-		cxlr = construct_region(cxlrd, &ctx);
-
-
-	...
-
-Looks like I skipped some functions in that trace above, so the actual path would be:
-	cxl_endpoint_port_probe()
-	  discover_region()
-	    cxl_add_to_region()
-	      cxl_find_region_by_range()
-	        match_region_by_range()
-		  spa_maps_hpa() // derefs @range (HPA resource) which is NULL
-> 
-> Probably need full oops and /proc/iomem from that machine.
+> Keep the hour count in u32 and validate the upper bound in seconds
+> before encoding it. This rejects even one second above the advertised
+> maximum and preserves whole-hour rounding for in-range requests.
 > 
 
-I don't have it on hand and it was a machine from a separate team, but I may be able to find logs
-if needed.
+First sentence isn't needed (see below), and second sentence can be shortened
+to "Validate scrub_cycle_seconds against the device advertised maximum".
+
+> The issue was found and the fix developed with OpenAI Codex while
+> testing patrol scrub controls. QEMU tests covered both cycle limits
+> and verified the stored value after a rejected request.
+> 
+> Fixes: 0c6e6f1357cb ("cxl/edac: Add CXL memory device patrol scrub control feature")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Chen <me@linux.beauty>
+> ---
+>  drivers/cxl/core/edac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/cxl/core/edac.c b/drivers/cxl/core/edac.c
+> index 2eceee68c..1f88a2adb 100644
+> --- a/drivers/cxl/core/edac.c
+> +++ b/drivers/cxl/core/edac.c
+> @@ -327,7 +327,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+>                          u32 scrub_cycle_secs)
+>  {
+>      struct cxl_patrol_scrub_context *ctx = drv_data;
+> -    u8 scrub_cycle_hours = scrub_cycle_secs / 3600;
+> +    u32 scrub_cycle_hours = scrub_cycle_secs / 3600;
+
+I don't see the point of this change. The change below uses scrub_cycle_secs directly, and the pre-existing
+check works with this as a u8 since min_cycle is also a u8.
 
 Thanks,
 Ben
-
-> This looked good to me, but I'll hold off on tagging til we understand
-> what you are seeing.
+>      u8 cap, wr_cycle, flags, min_cycle;
+>      u16 rd_cycle;
+>      int ret;
+> @@ -342,7 +342,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+>      if (!CXL_GET_SCRUB_CYCLE_CHANGEABLE(cap))
+>          return -EOPNOTSUPP;
+>  
+> -    if (scrub_cycle_hours < min_cycle) {
+> +    if (scrub_cycle_hours < min_cycle || scrub_cycle_secs > U8_MAX * 3600) {
+>          dev_dbg(dev, "Invalid CXL patrol scrub cycle(%d) to set\n",
+>              scrub_cycle_hours);
+>          dev_dbg(dev,
+> 
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
 > 
 > 
-> -- Alison
-> 
-> 
->>
->> Thanks,
->> Ben
->>
->>>  		return ERR_PTR(-ENXIO);
->>>  
->>>  	switch (mode) {
->>
->>
 
