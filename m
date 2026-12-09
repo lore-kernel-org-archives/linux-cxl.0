@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796784659;
-	b=I+1/rGgoHGjR+XBP53T34Lulm/OoWO4GgbMaHleMMwg429D9C4JgGgPm8Qo3oBtc5E/i
-	 KtaLSBYf83a5aqI0uSy3Y3/SaIAgLOnffWM8YcfsytsIMiTtXWrBk0ZCIzMxkjcaYyd+s
-	 3ksk6d2e+5j9EHLBfTdhQ5dEwQnjLUBcifJ/DDzGqTqJyIzArsWW0Is/ItG9BfynTqJ/J
-	 SLqD4+SdOjYxPkXqDg1RLAAmJga6HQbApqIK48zjrCBO0VSodJIBq939LMzS9obw1ug0K
-	 twErEsr0Q5WWwEHxKlKsMRHdKSRODf3EDy7l4xTEkjFZT1+aecNz8hoiM4J4InE2f/w==
+	t=1796785240;
+	b=XSCiPdVkzhPzbscsdYZYtkf8P3pZf+tMu8GS9Bl3AdZov/GDa/0w73ctW+YDM9pS44G3
+	 DD60Am7DsoqjSmfU25nLh+0zOIhU0zDG+YkR+86VBrgW50m1+/+AXjTFVLBd6B4vg/a/c
+	 YIX6taMHUynXfX+XG9oQ7FDIPGKIjYvyFM1AEZG7bL6dOtFfPAa5GaWxwRtzvc+dQHw5b
+	 Bm9Z0UWqmBQ9j6TIcbKDR5PttP0TmR30eHCv8wL5TsV9OjwlBwYofyXoeNusZ97Nh5hwu
+	 9hCggklO5bKQ2j+btF3Mk4b6vZia/DbJwqZt5WadFxm7jvxthbXc4hWO1IwP9UKA3Aw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784659;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
-	b=1eZQpyCObXYOZNqXBqyQolwyq4I/aTM2LKqU0sTQEdywX8VQ8UpqEIyzasvsQ052kpdn
-	 YTYpUtOvvNdtgKmPcKfuXKKjuOYbfTPjTyFiay/7L8tW9aOXuMvTFMzEdUYieSEiAiA0E
-	 Yaf1JuetbiKjd+F4TgrlBD/NHa5jb3XXwu2d5upTJEE1H2r7b45zMn7qDtA1h91jDu5Y9
-	 evwMog3/O4O7EQ9t13Q8BvLHv4lwJBf7K3zPKbV8X7WbVD98uE9RacdRHtPt330boteaj
-	 d9QwfnYU81pR5qdmz2UiA7bjYe4WsT/SSaVWRiBrX8zUDTPGxGDwtUbvKyE1n0kmb/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785240;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aQincZnmQU5WjapbfbMNot/DHhRFVw5UywwlpO7W4Ag=;
+	b=XwKlDKo32tOoRWJSGBuV62HYGxV3x/UUExnvKfEOACLsqdhuioltCKmTHQSz042nAcJy
+	 PZsvMIxXSICmkppMh1hQWSx7JL51tro1Ofuj7u1LK9hbEFXROqA2NT1Jk7+zOZ9Tvnic7
+	 A5+2wiNEHronGL4NPSBIHWTa2iUkjHIt2J6PhkMHaFmP7G2YXdDpIZdOmnf2zcIk/IuY9
+	 LEnMFnuByxoPXFzhGGM0jXQ8LhFLA+N0sD6pcb3/DNptSOeRqFFcpR202WR73ykprBK26
+	 B/spchwAQ8CnxVo6dSqjA0zdfi8WkCrj8BrjvdB8TTlIJYQZzWrExaDwEtNdkOQkNfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdWreXzc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fph+4QxN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.18
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010018.outbound.protection.outlook.com [52.101.46.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F10B606A31D;
-	Wed,  9 Dec 2026 02:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B6D606A31D
+	for <linux-cxl@vger.kernel.org>; Wed,  9 Dec 2026 03:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5B6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdWreXzc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796784658;
-	b=TWItdCHGLwkoRJI7edCMP06Xbfzy1Oe4IlFWBTbP6MVrt2FVoO4p9K9hcqObRUYyx/l+
-	 lHvoaeQUm/YUUByd4uJRH5vqU0Mm1BInsiW0M5sKlCRBvD42rpB2Qx4cKdFnKt4XAayXK
-	 3KUiacBcXns4KE1kPQTlLlyU/mR7hpBZFz9hGizhWSbTKrcVqQ8Hc5OxT8lss6GP6bTyj
-	 xaUu3LUo402i3q2lPS/0lPdFvSVvMJNniGNOuNWtbqi65BDnADaowimWSah7QTFLnO4kN
-	 B8zd4UEf/DqcckcGG2FBUWyBUld/Xhnq6saYC0eUvIUAmxIV5KFQUJ/dmItvKihLmxQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796784658;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
-	b=LA8xypgmAUsGoFpmaoArMmPJd5xRM4YsOd4pddKCcXdVcQ9O3bo5c9VQm5guzxBoPUME
-	 JxX8o4+GImoYvKCrEvt1QfoyEWo/Nvg24puvRniBOtV6D5otMjdWnihIyiLgvuY1sS1dx
-	 jFoFKqiAm43oS/Pd9GFz8HuXXANN+RTOFxs3X9Cqs144DcVrF4pzYy42udrWyumqLeBte
-	 PYvioMWr84kr7PnCcHm+2vJcVhRqsLizIcvSsG/StXHBxaPzSWC1LMocKaHRUZUkIH8ds
-	 TJOu1kYbqhVkXVywrNzk3A8GzluoyFXqXa5HJb8wuTuK0TDIMhycdcIjnEsB/2YTdDQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E6BC81F00936;
-	Wed,  9 Dec 2026 02:50:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784658;
-	bh=bUCKYc6NY7NoXgWs0bRT+3qtRL9l9OjZC/+Qy7o+Pmo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NdWreXzcyY9udXm/ZDbziBlb5DLd3DStrHtsaLT0gxSX2oh11aW6CP8afl/3glQd1
-	 sKnVNDv3V5R60LGOK5mfXCCIHE3OxKSJwO9Zbhntb/M88UWmnO83e/9RhtPemoocBE
-	 Z3+XxVB8zzxi7TKEytc77aRrpMZ75s2iXqV1qdtocFe4vuIz/6J6IZ2lXz1n2FnY41
-	 96E8ebq0IBaGLZcvsYOxs441Qr6MuNOqXxk1owMzaVIgjfrWelED9OYyGF01SIYweg
-	 bWhTVKmi3EZP3OQLdkBnLivcRo4gYqncd2a5Fh4ABiJqjD6AHXrQaOGkbiIALiUo/k
-	 jI6F3pmuMuBcQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 451A8516C2;
-	Wed,  9 Dec 2026 02:50:57 +0000 (UTC)
-From: Junho Cha via B4 Relay <devnull+junho.cha.xcena.com@kernel.org>
-Date: Wed, 09 Dec 2026 11:50:55 +0900
-Subject: [PATCH] dax/device: Fail open of a disabled device
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fph+4QxN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oJdpSgyVcOo6IqYslWHrSwawi0xGP6918jADG+uFIZp4ktNNtBmASpSySOyEyCABseBuYFmr2vzhQMX0JKISgv6yJwYDsczMlmHbZuGJTm+rC+r1i7KR40kJ3TNosPo6WSpZ4YO3B/egK9bUv5Xgn2sroJ0lhchDEI+486Ual2zVNBZPZxg8/2GWAwwlQP42AJF2qSLXpgJp7hmknIaKXEWYCg5X7PNsOLuTKwLjrDHEjyIKNYpgPCFhk9u5YUai9QmpzarWY44JvfttrtwSTkWaS215ApSYvM9iXL25WtDmH1U1fJq1qRyFDlBbIS9Adu5A1svSmuxHwR3Lgsepkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aQincZnmQU5WjapbfbMNot/DHhRFVw5UywwlpO7W4Ag=;
+ b=oC1S8xPheLBPdDAlrHmH1AKPjFkY1+Q/Aktnf0uK+2mCwHV38NmTp82aVTZ7EW0h7U/2LlvnVPCBcHgixwv1pnjdirFFG+uTTAV4ChIaHmblB7DZ6q7+Kc4Wnoc04JjD/M9cNjbsEOayRaV2mYJqsKw+SKsWH+bXqcmSAEajVSpgLTDNgf4p5JRm27XemU/j1NW+zghNH6PqdmduY+x2TSqB3/JDxLNtRCWRmLS53DXKhYAOoB49kq8SZfEpAzWbQjtrr5AZj1xadoBv+HO6kpV3e4fq3F6Q5Pr9gBYcSj3q1toPUHzqTR511vxhdnyCFo1pKpyEhE0Wj0Jb8oaH9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aQincZnmQU5WjapbfbMNot/DHhRFVw5UywwlpO7W4Ag=;
+ b=fph+4QxNPkMtxYBY+cF3NtSfhk0gcbizIyLuWSNy7EJOESph4kZXNmSlXC0GjgTefRXAnGCA/qBW3kSqpW2xzqVaDVlcmP/UsrV07SoLWbip0gi52dN5yO3yS4XdbGMzXlm9mc/HqjqZ/UFFRqN68VYCr4VTYW6FqQK+H2McB/zXnZ9iJNb1Hq9R23Nsw/et1aDPXi8Eqnxxeua9/S4zLo05wqB5u8fSZafpCkcADSefsCSyCT7MFl5R1nz1BjnX52mtHcJSi1hzH9Nh7RRk3/xlYsgDjyC9NzTk0fDf1EJufy3E57DAvJpWWuCHA+K5fdC+1N/zrvztkI2A1X5nCg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com (2603:10b6:408:201::12)
+ by SN7PR12MB7022.namprd12.prod.outlook.com (2603:10b6:806:261::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 9 Dec
+ 2026 03:00:32 +0000
+Received: from LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc]) by LV8PR12MB9358.namprd12.prod.outlook.com
+ ([fe80::64c:99ae:83fe:13bc%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 03:00:32 +0000
+From: Kevin Huang <kevinhuan@nvidia.com>
+To: junjie.cao@intel.com
+Cc: qemu-devel@nongnu.org,
+	jic23@kernel.org,
+	linux-cxl@vger.kernel.org,
+	qemu-stable@nongnu.org,
+	mochs@nvidia.com
+Subject: Re: [PATCH] hw/cxl: Fix heap buffer overflow in Set Feature cleanup path
+Date: Wed,  9 Dec 2026 10:57:25 +0800
+Message-ID: <20261209025725.71290-1-kevinhuan@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20260822080508.300921-1-junjie.cao@intel.com>
+References: <20260822080508.300921-1-junjie.cao@intel.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2PR02CA0146.apcprd02.prod.outlook.com
+ (2603:1096:4:c9::16) To LV8PR12MB9358.namprd12.prod.outlook.com
+ (2603:10b6:408:201::12)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -82,78 +99,67 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com>
-X-B4-Tracking: v=1; b=H4sIAA7CGGsC/yWNwQ6CMBBEf4Xs2Y1Qo6C/Yjxs2wWWSEu6YEgI/
- 27R0+RNJm82UE7CCo9ig8QfUYkhQ3UqwPUUOkbxmcGU5laZ8o7DEvo40oqtrOhzxokDelGyb/b
- os8Mx1nXZVNdLa6luILumxHn/+3m+/qyLHdjNh/xYWFJGmyi4/qhikk7CeSSdOcG+fwFs00c4q
- QAAAA==
-X-Change-ID: 20261209-junhomax-fix-dax-open-disabled-device-7708153fba78
-To: Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
- stable@vger.kernel.org, Junho Cha <junho.cha@xcena.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796784656; l=1661;
- i=junho.cha@xcena.com; s=20261113; h=from:subject:message-id;
- bh=IXGeCWQCikw4YZwFYL+jMAxjsWROOxxK4z4bFzfJbj4=;
- b=Xmu05akSZvWAcp0z+UeRSFHeWmOir5Yf+YUK0cWLO4C5DocufZkQTxUeCimXwRhLr9bNvzccc
- 6Ay6G4XOAlbC3BFfegFLgwSVZLtvuqvOjZJSt807mERDBN9EJmb/b+S
-X-Developer-Key: i=junho.cha@xcena.com; a=ed25519;
- pk=OkFm4PnuJSze1AVqDdvnpHO7nnDQIheH2qYwg2a6Dyc=
-X-Endpoint-Received: by B4 Relay for junho.cha@xcena.com/20261113 with
- auth_id=1507
-X-Original-From: Junho Cha <junho.cha@xcena.com>
-Reply-To: junho.cha@xcena.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9358:EE_|SN7PR12MB7022:EE_
+X-MS-Office365-Filtering-Correlation-Id: 852e9f03-3384-4075-22a6-08df55a096c3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|10067099003|56012099006|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	BHCu+DZ+Tdr+VQoapBN6PNog/gvhLvv7YAvXKPmQNTSjbSLFDgC+FjwQghphfOzU/5S2sZ5mo6zaCc6nHhEMaLX9LU3EjxXGE/EhK4eofV8r197p6abZB8WlS4YR0y+lG51snkQ6ZFxhquWLgiI1b2LvLk4o7hnBsdN2nrzveWqJsaFzqHvWeovdmnrbJLfeXloPJtsYsfTeA+pqIboT47v3WM4J0E/TfOGtNM89JY9lb1GEGJO/vcMP1qt71Zbq2aPH6TBqYn4GlWER++uoa0L10Pbxu00NBV+ORD0HDiDzla/Lj9IGNw5L8T5T0CkYtaMmzEPXEmFyt3zsIPITHhAoxKAjl3stlcIY3MAznWrRmCVenGlxP1Yy/3DrM3+X+qpns7f44FI8T2e62kSh3abhEYtUaobSHaL4lo8zbRGOvN5y2lMCox1/mektNhVkX1UIXQiGmZU3xLVSlMwFrJKk1UZ3pXT2DbT9qA65xzgPRXOjJc7si6iMp+/eQkQlN6he+2yL23xZlUZ0hekUUeXBHhLovkMnK6qSTiWdCyddsDK8X7qLgGvOJb+BflSHQ98yih2K/S4wVpTtkVnC8aTQmGcxv7KQTTPxWPuqp+GLrTZP/LMRUC043ykcFWvQh5ZlmDoLKkne6Y4/Nq02nzgJW44sBMx/sQbkTuc8DUE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9358.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(10067099003)(56012099006)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+c8jkGOFbsdMye0FZSxJNyY/CLKoteCcH51FiLRyxRzLnTr/YPoNfUMyklXM?=
+ =?us-ascii?Q?NSgoZRFVEexRCsb3mSMfKh2g61Xq1HDRPMH06SI1ok/e4/T7WJ4Bx07TMOuW?=
+ =?us-ascii?Q?U9orrEDpIIgw6Eb7Rm1VMtj9GRCP4d5NjFTWpngrHDRUKOw2+qFrq1cV94VW?=
+ =?us-ascii?Q?pcnzBJh4TrCCswgZD8ypBKx8pucWhqYpmSAWQ6PgTNHoyxlLfDFH0kE1LgsV?=
+ =?us-ascii?Q?snybc4lHBv7VxsarYwpsqqkMBXOJHtziBW8dridMdzlxhzRWMkAx3HEEUytG?=
+ =?us-ascii?Q?PJe/XO2VgLFLAzYFvX2lZOCOGbu+Y5Ty4lFrPV0x6PJiyfwQVS9v6i8YOfoy?=
+ =?us-ascii?Q?pP47KltdYKXdNBqSws+9WwczGWEgU18MfmaEjandfrfiJBpYl5phU1V/3Tky?=
+ =?us-ascii?Q?He5hWLFNgRal/45wfqEWABVloT0fK6sF0pro6yiUKa0IK+IxDRhgNqE4Jw5G?=
+ =?us-ascii?Q?M59akYomLfu8t/bTNKg/xO73S0bIZrLWrYXaleUikX0tNDgVzlH8ZJ1svVUe?=
+ =?us-ascii?Q?XFAC1t5/ym2fS1GdYYApAQsgfpWdWLXFuObATbW5XdVk9LmjzI6+LB//ZDsF?=
+ =?us-ascii?Q?DdBqT16188UnSITWFVXNwu7r/QAtkFtr6JyHFItZK883Ps9yCSZrhZDjnzPz?=
+ =?us-ascii?Q?Bi9QIxy1jrnWbLS7w+BtajJ399YJFe8huAyAbiD79rMm5v+iIAzAXcESNB06?=
+ =?us-ascii?Q?noBnGgThHvki1XT7dF3frVCTdGSz0vdKLmn+7g5tfYXVZkaik/ijvX8xDvYH?=
+ =?us-ascii?Q?hH/VNBhzSFP7h6QzjEY6HcCthi+kbP4R/M5FI/jM36TOZ9V//2/RMZapmOHN?=
+ =?us-ascii?Q?HlxHLkWEKoChAszs8LPTl8WYGGgpJ8yB+umCk54QphxT2B5memxItABTObnu?=
+ =?us-ascii?Q?xEkAAH2Nz+88OQeRDz7gLQeDW3QU5Z4eRkcl4M3ig/al1oi32op2ww16vaX5?=
+ =?us-ascii?Q?HEoZ/2o+qlfxEr98iXBwLqgrjKoHD+WVMw/KjtW/Ig+NocB09ijLAe23XWZV?=
+ =?us-ascii?Q?ScUSQ/cT0RUo56dzDevLPXGpRDP/d+RNVbyMm+Af8EKAsZ8n04XetUkSFBVh?=
+ =?us-ascii?Q?dyCTGnj4dRQhUxY+zl6ZJoL11ltx5oEdxE3jYA+SIpaSZ1bfdUVzU9dhYkfd?=
+ =?us-ascii?Q?uuN2sx1Puh+/xuxiQdtAE5Kr4JFF5hhe+IinQPFKLhJGcGJgpp39Azyut+4T?=
+ =?us-ascii?Q?hE5e98B1S3pu73/pFax6t+TVm5GtvzBZXegnwIz4LHogZOWUMdqR0A+zKr42?=
+ =?us-ascii?Q?FZWqdoDQlPY+VUSsTuuY1DFOAuhv31nmvF/ZEHiE0jspbggAjUPl4ZM2yCjH?=
+ =?us-ascii?Q?kMCG/XJMjMFLj0Ob0NofdoZD9XK0vqsyFJ4m4ViMlpPHTl1k39HZSXNdc2Qq?=
+ =?us-ascii?Q?LqIaDzmxOPwUK6H8sDZmTUZr89PYUNTsKb+z9mLZS1p2sQglpVV6gE4RFJkr?=
+ =?us-ascii?Q?+LetcHzotzqe+L66ak483yxYhkaPpsc+uM7jo8mxbs+AbM6nAIssIXBZavxW?=
+ =?us-ascii?Q?+kqiYnxsVHOQRWAFpqvHIHklALf93/tsGNuzrjElVt8TxVuWs3blGZVe3oxO?=
+ =?us-ascii?Q?O9JGEYGS4ho/1XatxxjIMEjToVCZpc2GIbqlBFcgq3SS+Gs59BjrjKdF2MsF?=
+ =?us-ascii?Q?hi7CDpaZUbyfUoyEa5k2BRpf0GkbtPzRtLKsow3TDcipEhzeRYnsJL0T8byq?=
+ =?us-ascii?Q?AsoTf4U+E+0aBFF5Y7sXiJbCo229uwdGDe9cYe1USv0oknAqP18h5526hhGG?=
+ =?us-ascii?Q?qoQmVoiXIQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 852e9f03-3384-4075-22a6-08df55a096c3
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9358.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 03:00:32.3917
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WOi8nOTmUMdpKE0ZZrNt2VQpibwoZkHULiWdk7xcVpOffUO/7U7cwsa4oFL824z+x2TKOPLuRTRWmpvXfmwsQw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7022
 
-From: Junho Cha <junho.cha@xcena.com>
+I tested this patch on top of QEMU master (commit 7223ad1c9ba3) with
+KVM on an AArch64 host. The Linux guest used 64 KiB pages.
 
-Mapping a device-dax file opened after the device is disabled can
-cause a NULL pointer dereference in __check_vma(). An existing open
-keeps the cdev reachable, allowing dax_open() to succeed with NULL
-private data from dax_get_private().
+On the unpatched build, retransmitting an in-bounds soft-PPR Continue
+fragment caused Finish to change the first byte of the hard-PPR
+readback from 0x05 to 0x00. With this patch applied, all 20 bytes were
+preserved. Normal multipart transfers also passed on both builds.
 
-Return -ENXIO from dax_open() when dax_get_private() returns NULL.
-
-Tested with cxl_test and dax0.0 held open across "daxctl
-disable-device dax0.0". Before this change, a new open succeeded but
-mmap() oopsed. With it, open fails with -ENXIO. Opening and mapping
-an enabled device still work.
-
-Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junho Cha <junho.cha@xcena.com>
----
-Also tested on CXL Type 3 hardware with a v7.0-based distro kernel
-(open only). With a holder across disable, the new open succeeded
-with the stock module and failed with -ENXIO with this change.
----
- drivers/dax/device.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/dax/device.c b/drivers/dax/device.c
-index e52f4886fbaa..e5e3cd30362f 100644
---- a/drivers/dax/device.c
-+++ b/drivers/dax/device.c
-@@ -336,6 +336,9 @@ static int dax_open(struct inode *inode, struct file *filp)
- 	struct inode *__dax_inode = dax_inode(dax_dev);
- 	struct dev_dax *dev_dax = dax_get_private(dax_dev);
- 
-+	if (!dev_dax)
-+		return -ENXIO;
-+
- 	dev_dbg(&dev_dax->dev, "trace\n");
- 	inode->i_mapping = __dax_inode->i_mapping;
- 	inode->i_mapping->host = __dax_inode;
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261209-junhomax-fix-dax-open-disabled-device-7708153fba78
-
-Best regards,
---  
-Junho Cha <junho.cha@xcena.com>
-
-
+Tested-by: Kevin Huang <kevinhuan@nvidia.com>
