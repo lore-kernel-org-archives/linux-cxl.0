@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796810068;
-	b=s9m+FHhiGoSDmkoqQZn4pwFvl3kg32pIybCoBA2NAkGUhpmghkS9uiPufqGwXKbotoj5
-	 /AaXR0qNBJW2Nnu+9QdNgXL7TRbkHvlD7SDjyJUSED/S5tqS+usTyLsZh1PwCIvBQyFfV
-	 DxD+szZeE8W7Qs4hET1N1x3dR8Bmaga3uEw2kH9T1o8HGB+EXJMP+SheJQbUr1CaCBS+L
-	 GK2x3X1XfpXPBvInp1fi8TzkrhXx2Mh8r7Bn/ShkCze1RtD4UNPxMRsVxMj+enF6Pl1a2
-	 ecrC4Msl17kYbbkI+Y2r4mrVQfw7HzlhSS2oXDCRyfbGauRw6E5V+R/J6srgO2v31Gg==
+	t=1796820940;
+	b=kQjZoRst76qnbFcouWgeMj/3DNfO5jEkNwFiMpN9UA81BDmg4kXlntbYb2PRlDRhYAi5
+	 PAM6yL9SsRlUnDtQUDBkkmnJ75VSqrU1K44Sta1j4hqF8jji+3U1rw3hF3W1NuQHTBzWR
+	 fkwUZ4ZO3qCm6qmnbruLOG4rjZmy6XuwMxVKYNZDCdrHyVdtzIVTuLOg2Jh7Qx034/k5y
+	 0JpevtbpScr2LFgscopKGn+XjTfnNwQyhAwduz5Soy+hyFxD0XCxwO48hJbl6lLrzWWUs
+	 yknKzTwsd/Je/ZJgUi3w5z1GQDJn7KnidM0uPsPydJEOY54u6MusNY2XLWxz6ckSGew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820940;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h106F2ek1VKr0pEOkTFaDe48HyTFKjhfmEJgLjNljgc=;
-	b=gkXBa4E3uIO8Gp6TkAGKjeg4Yn5mUnTMLXQfeXo1jIQFwHMAVr2s+4EtDE5GhGWPKl1i
-	 f7SOI+KcT8/mInQ621VfOefEPBIQuF5vuIweUMqlgIZIiHvtueJhJoZVv6byksGgc59LL
-	 UB/jl6SeL2HSNa92kQzkOBAq/Y9JeWMldN9yHeQOeqOh0io9l6jv5fz9bNDyb4BSTG64Y
-	 W1iT7Q4zxVLanVhrIFYHeXRYwJLq3wr69KAlHVOvvf5LiQLqRJm//fBIehUfElD5NJwTH
-	 l7IQq790KsrnFy7yo6I/7QIDKf/PdFf3DhChtP+1lkNjbjUsQ9FxAOzmX3vUbKAxN/g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=kIgtMfSk3goYUyGlg+8dT2ez1Gp0KLm8ChL+cgJKh/s=;
+	b=muH2fF+Dq7NrzRCp1GjAr9axSP5i3Kxl5lk0mbEtDXoU/ae0IeaZhKJyJlPr02YfqiL0
+	 U3Yz0KBCjAY8Hg0K37vccO1nFu5FO46Rt664J8//3sHAdMCMxrFaIGuHvDlBBmvnqQ0KF
+	 1dz2uGxrGciQD+lzV/r0M822ehVQCHQcycFZfWhBft5MXxIBYSKts5wf5pkUrtz11fnwC
+	 MAFq7ZKwL3nItwnrWOvOxLDpQm3vvQlXuxG5zWOmwb3z7wFhfm02OBAiAPUEGk7MK32zr
+	 mm7Z/CQyALsEUT9f6hU4bYsCy9AU0jU1DoD7EmAMCN6RgexQy9F0v3uZCfNzBQDeytA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2vHTbJk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A+rHBwkZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC416606A32F
-	for <linux-cxl@vger.kernel.org>; Wed,  9 Dec 2026 09:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC416606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F52606A31D
+	for <linux-cxl@vger.kernel.org>; Wed,  9 Dec 2026 12:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F52606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2vHTbJk
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-498f5fa5103so326630f8f.2
-        for <linux-cxl@vger.kernel.org>; Wed, 09 Dec 2026 01:54:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796810066; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A+rHBwkZ
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2382bf051so487288b3a.3
+        for <linux-cxl@vger.kernel.org>; Wed, 09 Dec 2026 04:55:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820939; cv=none;
         d=google.com; s=arc-20260327;
-        b=PVNRjhyzwdGICNpMHgpy7RbvrfqmH8XjW7JjDkcvcTaatEcaLXw87JPK27+U64Rfa7
-         WjBpq/DAlymaNeGW2UmuIdMqGn4TELImmNzkHelR9bYxzIAxwizAgClHI9e1JnhlnckT
-         +mWmmKiLEnrz8B1W5wgcghIp3xeb26KHH9kl/8aDW8gY0Zfnmw+S9r25Up7w1XtSeG8G
-         3M6214VsRBGxaY3JHsPe/EJ4InStOq+LHHfrmod0srrh2dvepCR26FwO14cYdJ6Oy/6O
-         3/ERogtN/OXGr19KvhKjOX+dgCh5KIkrwgPtR01RYzgj/k7zayLM/vCOtohlKilqAHxO
-         bT5A==
+        b=ESxa+Wgbgcjw2ykfEnxcPgUIf4rOM1ENpiQ0x7EDrwRQYIMI3ooa+PD2/QofHHbExw
+         jpfKn7cPomSdI2PTO/O2/WYAislMzcbnYc4ka3yT9RFdWszjhIc6NGXlPFha7Qj6iHN7
+         x8BBxMrlpme5meKDgnMvT/OV3AZ5trqT4Y757B7vtH5osWwHxfbhiW4WIJ/UPBdJjEC7
+         JK5HqMCTeJqqvKRvsVbA8fa56+DaShHZ9OmBC1xItdjOxqR1jpdxPDsR3kwSoR/tyJHf
+         gXBDeolfXUqTFSc4k0WT8Bk5wMlLxUzzajLW8g6alogVI5vEpacDC8m8WaDaU6+oJ2Xr
+         0bGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=h106F2ek1VKr0pEOkTFaDe48HyTFKjhfmEJgLjNljgc=;
-        fh=3hIz4dwlPikmTvFSpp3+6WarFNN33P7z1v4A3Z2Mnko=;
-        b=fk6UMjTUr8zjs7vh91OU3sZPOg10P/m/w3kHuLpMytdq+zqdh3ilVDzDRtrDuE7luT
-         ZKI6RGF0CRA3ggwselVsK4g6bxy4YyFTFi+GlA5EPw3AfDZkX9d2E1n3FYCu3V76FgEt
-         wXvVRJpQWdXdZzreFwQ/btnXFat714jpDgYKA6iLe7dKYq3lNmR4cVww0KgMhe61WSK7
-         soljt+mOiV5P9zjGS2g+Z78976fgwqrrTysqKOAIBmwlCVUkgzp1FV73f239jMDb54g2
-         H9sKsOAZ3xbT7rzuP0MGDGb848ZIYtVyYgV7q6y/8xBSRa2q4mfub2uPedhJ0vpzeff8
-         dfTw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=kIgtMfSk3goYUyGlg+8dT2ez1Gp0KLm8ChL+cgJKh/s=;
+        fh=PXCw45OXghhJ3AJC31MNn+Ve0x7euJ0zoL03wKkN/4E=;
+        b=VJEgqf4L4h1D4xRAANlS4hBAFlyX2D42UPQ5+HenqL0lWuyaAOD0g3JFd/4W8z8v+j
+         HF9UVFXK69twN30yZ+0bq8AzEniIhv7JDHhDCDFv5eSP139KQLGYazicCxz5Lqz+wuKl
+         LOlkgXfZoYF+5M0Rj/j0whoO5B2bReZq4Sp1QVvU+S8hRfK0bKx7i/XTisP4HBkcI43c
+         w1DprbL2c9llw0twOoj/bdmVjx7GO+8dmriUK6O7dDTDddgbkDNAKVFuQHGS9XmbJm4V
+         UPKJ0+vv30eDhVSU/zx4ov2dP0/6BwYr1Emsp4eYagHYX4udXhIeEDpCrpUfDwbztfmC
+         kH0Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796810066; x=1797414866; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h106F2ek1VKr0pEOkTFaDe48HyTFKjhfmEJgLjNljgc=;
-        b=V2vHTbJkSYumQFTufHRUwriadwIyx5zVkuI+TBdQV4UfZNHgsIW0udGanYP18JJGaR
-         mmp1BO5YBcfGUXzIs7v/eneXCehn1phoUzlToPv2H8p8vQvmqqGVcaaj9OtAYQvCqfes
-         /G71G2BC9D/FoH0RWdlpaUeAWJSfmXec+UXUjRfw4IKSWS4r/G1POygvNZkXqxR2KBSw
-         16lF1HPU7k6SFEzd3DcE/Xv6BtXpz3wT4WTSdWNXMAQ/OMB0fB5jTKuoOVazseIo/ns4
-         in9CSUHf7depTZ6EDrE8Yj+CuwynAp+ZqItgRK+TOClfWNUVw1bBBsQfaBfX5azmDNTs
-         46kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810066; x=1797414866;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796820939; x=1797425739; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h106F2ek1VKr0pEOkTFaDe48HyTFKjhfmEJgLjNljgc=;
-        b=c98IBLf6sIBchRi24MkjYuW29kOZLA+bnM0/y9BtXGw9Hj3kCLBwZHym6QzxNI/ES2
-         BP7i5Vn60hG7eeUZnfkQbyKkR2G0PD4M8r1SLKuGozxFzxTxaG60FmmkHMIWolRJ8r6L
-         JxP4nmYomsevLcDshAUqgZdkKqi6q8KwlXdyF5kDXdS7VdanhYFzwlpYi+8NFH1mZ6Ta
-         iezn57cpvD30zHpt8jHXJpCv5laC3LWr7f18vWgzPxj9qQgIjIGKLAXaNz7lyysJ9Vi7
-         pEhz+jWunKcqnfWptABLAOuaYM8ABwzC2DMk2sOfvpJX2jmyjiN21wJq4GA5p4fUgYJX
-         Z4hw==
-X-Forwarded-Encrypted: i=1; AL+hErGHBW0zo8vpfiiV6R6CVuBe/vSPERjuImMuWx0eUrWnD5IOjcwyYfh3f9LcpFM1uyMyjwhia4RxhNc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JUykbDrBTh8EKvmBCAi5nJzFEcps5B9XsbNjSBVZfy+WRG7uq
-	f0jKBABwlCvqW6wjRgWbKQrSElPLGCj+zUIcpDScQv+0DAPtJEKWxQLvJGANxc39PMyIRpGK5ju
-	GuCt+zDnkzDzmcdyePY42cE7quTUSatA=
-X-Gm-Gg: AZFdTZeia62oYSC5sapcSdFmFzpocjpIwbjmNldvKrqIl47CT20Zupc8kaz3aZHqcvk
-	B2KHLPQEbZvaVN+Pzw0I/xOFPjRwxALYw4TMmOGXICjk7nUx4ATKRdlZVgeWVK3eUm7HL4J6oin
-	qgXL21WHwMmFJUHroxpZ2591nZ6rU+1W2q9QE3O1iFvMz6BskiWnrzqu86oc3BOQoSoJtaJdpy6
-	eC7AKr6q4PhuRQbhBER35NUj7boHHLI7GX0C+U6oN8XV9vJTYUK5iHM8tPWbrJ+3uDAGhVblXmU
-	bY8ziCUk5PIoseYGMNjPjB1HIXCUE2G5pbBhQPJYE+7OU40VKLpAfQAtBj7u6O4OGeqhG7pJF7s
-	nPfi2bmfYgSndgmNcOn9ubv2Bnhd06Zs2ZXbeAboZy3k3lnh4POke0Il4mlcKnXLGeARhWMLPsc
-	Q4HrmfYjeJNGLHJIc/+LEghPzrkxsnvvg0JBiw/hPNBkjoJLPRWiz0HGs5Uai2qdcFJUiJ4RNqg
-	54=
-X-Received: by 2002:a05:600c:4f84:b0:4bb:e287:f4ca with SMTP id
- 5b1f17b1804b1-4bc0ed28f5dmr40162625e9.19.1796810064949; Wed, 09 Dec 2026
- 01:54:24 -0800 (PST)
+        bh=kIgtMfSk3goYUyGlg+8dT2ez1Gp0KLm8ChL+cgJKh/s=;
+        b=A+rHBwkZ3xpMEbbC6cWWQylk4tmLBRQg4k12AAVImKPBBNM2urcYtmJQ6d8QzqxwCA
+         UJ3jpr1+dm8U7eLRIlLyTGg9fcmOAgVFPcfBvZprXRZDX/LPtiKCBIFSGegMWX73E3Uo
+         yjAc8CAlKgqRRs5N8/hAg2hy9XWwmFQ7RhbFQk0p/ZgUgciYs4RKUo/QGAmzyghQFW0B
+         iO+DuX/BJA5aKx+B1NmMl9Fs2p2qkbapNrPB3C8nHKzw1nPqc7N7X4+L7ZOoGET00gbT
+         j5xdnsKNk6vpIJUMjyNE7SbgUjfVmUakuIcvY+CHFQ67FQKIUfJleDXhxf3iDKVivf2y
+         90xQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820939; x=1797425739;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kIgtMfSk3goYUyGlg+8dT2ez1Gp0KLm8ChL+cgJKh/s=;
+        b=Xln5fMJN2LSKU3IhQs8EX8LcUStkFzMUIWFX6r0BLDq/IhjYO1Wa9x2TwUpBpHBwwf
+         5QHSpb1jr0qigalBEy+cJWOpXGYZ6JYrBxhWHi8BdWzGMoGt1usRNwTL4MKRV1kIcEaw
+         P78NjBNXRjLYJT7utg5yZVdJ8jgz7TIN5LFZn5Jwp0Ty0uZNcvXBCvGGtki1fc3uT5H4
+         bphVU4tj2M7qQpDP7IrjJfOvPxCakots8I9t2ALtYn2PwdyPMy+xGVlLdDyUfSMfm544
+         pbWtDtIgg3dhZ83t0FtQJvD0lBE6L8POgAshensYqMD5GmlPSy5p70RgJQE3vr0x1Bdo
+         oIDw==
+X-Gm-Message-State: AB4q+uHDv4fGad/Li97eNEtWMj9b97QOOxjB0sy8fWJYIc7V0u/67Ak4
+	IaxvZsWupXNoL8t8ZVqhaBFT5b0pRJJxkWeI5zoaVtU6Q8X9NIHUT3xMl7U7bEEgnOIKNfy9X/T
+	1f1RyZpXdXc07wBBFu0tva4TM21z+msNEgSTe9ug=
+X-Gm-Gg: AZFdTZfWzQ7CUEXitO5Kb+F3xnwmkdhVJZGgU+me4f3rOhTnEjnRtxOCbvrQURl3OuS
+	bWUyGByHk+kaKPVNnXaJZa4Up+qhUWnlLOpeGIyU10pTUxvDnmF7b4oV+oZirwdmGPJnMRfOLOm
+	8O2KNdHi/1vX0XI+6RqFOeel5fVv/gnx47CjOO413D/nR27wrQPeLVTNiN4wkWNILx9OitrUSuc
+	TZbWnALV7ymJwrY/p6z9ZE54HRXVxyf24xExrX2fND3cWt4/ZQweYtMuRAWK/uE0qfrIYF8nAfU
+	NCdPHrxzFRWHst3m9WPF1XmX/s74HIcjxhDsG8A+ceCzlaVNCde6ZSaHCZtfiroTIR/W2vwije5
+	tGjXGFa7P4H+eQiJDxuLVb6P6/sbAu6j13Bgp5l/0GpkVSeZMoj/XoDJFeBVx
+X-Received: by 2002:a05:6a00:4b54:b0:8a0:1dab:fd50 with SMTP id
+ d2e1a72fcca58-8e4feffd747mr2944979b3a.20.1796820938903; Wed, 09 Dec 2026
+ 04:55:38 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -106,109 +102,37 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209054944.88433-1-ravis.opensrc@gmail.com> <20261209062805.92250-1-sj@kernel.org>
-In-Reply-To: <20261209062805.92250-1-sj@kernel.org>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Wed, 9 Dec 2026 17:54:13 +0800
-X-Gm-Features: Aa3M54qO1tKO1WJzFHv7by6ePqUpZ5NebZ5VdDwPv2Eq-i5FXFt6OXbBAsJo6eU
-Message-ID: <CAN_Opa9EU4tOSqZQU-d5RmCfgb1TgytvEXoVMNu9v2GHpW40tg@mail.gmail.com>
-Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
-To: SJ Park <sj@kernel.org>
-Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>, David Rientjes <rientjes@google.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>, Fan Ni <nifan.cxl@gmail.com>, 
-	Frank van der Linden <fvdl@google.com>, Gregory Price <gourry@gourry.net>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Raghavendra K T <rkodsara@amd.com>, 
-	Bharata B Rao <bharata@amd.com>, Wei Xu <weixugc@google.com>, 
-	Xuezheng Chu <xuezhengchu@huawei.com>, Yiannis Nikolakopoulos <yiannis@zptcorp.com>, Zi Yan <ziy@nvidia.com>, 
-	Lian Wang <lianux.mm@gmail.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, damon@lists.linux.dev
+References: <20261208081927.11259-1-unsung0317@gmail.com> <20261208191441.3c31196e@jic23-hlaptop>
+In-Reply-To: <20261208191441.3c31196e@jic23-hlaptop>
+From: us l <unsung0317@gmail.com>
+Date: Wed, 9 Dec 2026 21:55:27 +0900
+X-Gm-Features: Aa3M54pp2_YAodRrwKN02LRGJELTt9CILEko5ZRNVtOIyjedBXAEQM4uSoKrTTU
+Message-ID: <CAKKLb64Jd4y9yFETK3m9u2957QPk+Ur1nLNExNnkJ8WsZzer-w@mail.gmail.com>
+Subject: Re: [PATCH v2] cxl/memdev: Report a firmware upload timeout as such
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-cxl@vger.kernel.org, dave@stgolabs.net, dave.jiang@intel.com, 
+	alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, 
+	iweiny@kernel.org, ming.li@zohomail.com, icheng@nvidia.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 2:28=E2=80=AFPM SJ Park <sj@kernel.org> wrote:
+>> When Transfer FW times out, the device may still complete it, yet the
+>> upload reports read-write-error. Report timeout instead.
 >
-> Hi Ravi,
->
-> On Tue,  8 Dec 2026 21:49:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail=
-.com> wrote:
->
-> [...]
-> > - SJ: your plan leaves AMD IBS, Intel PEBS and ARM SPE to milestone
-> >   3 [5]. The user-report series [7] has now landed in mm-unstable.
-> >   Your guidance would help us plan: should the hardware sampler
-> >   work (CHMU, IBS, PEBS and SPE) wait for milestone 1 to land, or
-> >   continue in parallel?
->
-> Thank you for giving me a chance to clarify this, Ravi.
->
-> For people who might not familiar with the ongoing roadmap, let me briefl=
-y
-> summarize the roadmap plan and the status first.  We plan to extend DAMON=
- for
-> primitives other than page table Accessed-bits, such as AMD IBS, with thr=
-ee
-> milestones.
->
-> The first two milestones are for developing an infrastructure that we can
-> commonly use for non Accessed-bit features based extension.  In addition =
-to the
-> infrastructure, it will also provide an example of non-accessed bit based
-> extension.  I'm working on the implementation of the first two milestones=
-.  The
-> community is providing feedback and reviews of the patches.
->
-> We already completed the milestone 1, and I'm currently working on the
-> milestone 2 implementation.  User-report series that Ravi has mentioned a=
-bove
-> is a part of milestone 2.  I'd call it milestone 1.5.  As also Ravi menti=
-oned,
-> it is already in mm.git, so I consider milestone 1.5 is nearly done.  I'm
-> doing the remaining milestone 2 implementation.  Once it is done (ETA:
-> LSFMMBPF'27), we can start milestone 3.
->
-> Milestone 3 is for continued and parallel work for the extensions.  We pu=
-t it
-> after the milestone 2 because we believe the milestone 2 will deliver a c=
-ommon
-> infrastructure for the extensions, with an example of its usage.
->
-> So I'd suggest you to continue prototyping and RFC implementations of the
-> extensions for you, without waiting for milestone 2, as needed.  Nonethel=
-ess
-> I'd suggest to develope non-RFC versions after milestone 2, on top of the
-> infrastructure that will be delivered by the milestone 2.
->
-> Of course plans and schedules can always be adapted as needed.
->
-> Please feel free to ask questions and add comments.
->
+> Seems reasonable but is there anything we can add as to what the
+> tooling above this sees?   Are we dealing with an error print from
+> cxl tool or something more substantial?  Either way seems worth
+> improving this, just a question of whether it counts as a fix that
+> needs to move quick or a nice useability improvement.
 
-Thanks, Ravi, SJ, and everyone working on this.
+Nothing more substantial. cxl update-firmware does not read the
+fw_upload error attribute, so only memX/firmware/memX/error changes,
+from "transferring:read-write-error" to "transferring:timeout". So a
+usability improvement rather than an urgent fix.
 
-Lian and I are moving the perf AUX kernel-consumer API forward.
-I'm reworking the buffer ownership design based on the review
-feedback and preparing the next version.
-The DAMON ARM SPE backend is one consumer of that API.
+> I'm confused.  If the patch is changing activate FW it should be mentioned.
+
+Agreed, sorry. I'll follow Davidlohr's answer: either mention Activate
+FW in the changelog or drop that hunk.
 
 Thanks,
-Kunwu
-
-> >
-> > Thanks,
-> > Ravi
-> >
-> > [1] https://lore.kernel.org/linux-cxl/20241121101845.1815660-1-Jonathan=
-.Cameron@huawei.com/
-> > [2] https://lore.kernel.org/20261005-damon-perf-rfc-v3-send-2026-10-03-=
-v4-0-b03452e137f3@gmail.com/
-> > [3] https://lore.kernel.org/linux-perf-users/20261009160010.1829642-1-k=
-unwu.chan@gmail.com/
-> > [4] https://github.com/ravis-opensrc/CXL-CHMU
-> > [5] https://lore.kernel.org/20261115205305.99823-1-sj@kernel.org/
-> > [6] https://lore.kernel.org/damon/20260816142222.689624-1-kunwu.chan@li=
-nux.dev/
-> > [7] https://lore.kernel.org/20261124153636.91854-1-sj@kernel.org/
->
->
-> Thanks,
-> SJ
+Unsung
