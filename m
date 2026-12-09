@@ -1,134 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796775408;
-	b=oe4e5XiBNIp9ap1QlpXbzoJLq4zPPetH3iDvgC59LtHQDvdqC+0qwlQm0Q26DO2z5dlG
-	 WVthdWbSZYGpQUdzVRMOjGULbQVnNSWYSzL5yo9GXspVR2VC0lBGtlD05UGjeXEIPAXoA
-	 Ec2hfNsWz6oRrZjeHVJJN/MXMNBTNuhYR3bRY96sdiwQr4CsmMKqLflJJSrhiSz6rOffL
-	 5FqQuoMK9hW+0t6eOOzV7UnIZg1+sBDwgsX7L9zD/caBDYRhwUsqFo978eli5cA4JevBz
-	 Oe6iLF4oP/RtfvE6P7PQqZ3vcJUsPaQ/tmPh7U/S1I3jDL8jh6939bw1jPmt1OmaA+g==
+	t=1796782726;
+	b=tGN/TY6IzAIcH8LSCqrEbjzdkbyLzQ90TUmQXauxz8cD60ArjQJ9KHvu90h9kfkKyM5N
+	 WAV7zboKuGyz0s7iNlRrSiCEetarjUJtGiDnaknzM691Q7O6T8pgoZ5XTac74/kD4BJA5
+	 CZLXmVbCSuCNnfEK0yVG/4d+kk5YctmWasVvA6rkXPKs8VfU5iV5VDqAD2TLsTNg0rBBX
+	 BN8Rnoq5SIutZIB6/rFlj4GqoS8xY/bX/6HJ26VSgE+RCXCa2WLk+g/HlsKqejhxymPDA
+	 rGLEwblN6hJ52zK0+yVEUErVoZfCdkCgILSFnSoe9seue0lWVWKvI7agAukSveysS2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775408;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ivAN9VDACCoXwhcVJINcdvH8lEGBMYLdV4NxihDcXCE=;
-	b=CdDL7JKtfrKXb3AZSvVYtQmr3P4OawOkjXVmRosbhSs3mNM8qlJqRzGd4GOnm8bFGY/9
-	 VIuhvTQReuU32QrB0iCPUMuPbWtvBCa6z1R+G1cDO6T/5sijKi8t/t+jq4UHZ6CH6qhhC
-	 tOgDzrM0Ym8UXAJ8u33r/arTXFhSOlNEH2+aaIQAS1/Muo/+EibwXlvhQjH/Xu/QT0f3/
-	 MR5TKqp+Dopd+2RjPBflVQWsCApLDQzAZfTh9WYYEUp7d/HxkqC9T5FdXxGLjKvvqvsjJ
-	 rMaakAQPWfPBhFtiBWE68LgV47IKlGGFAlsGXtupf5k6TXp4tne5ZyeD/9C4O2baQ+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+	b=eVf6In9GiyA3uJ8e/P+vLC+YDxwduK8StxT+QfqU8FM0gzk6xKKEPv2BXrUQwscr3RFL
+	 OQnr7xpcOTfyHhb1H+ngu54b5vrbQ3q5GMoRwi3FJKC+jeuXhK3h9b/MZBbnwWqYROsoW
+	 vHQ61DrcvtBuC1LybFYy/0gggxp/XKbKGgod5NkGHKIzco8BjR0JktH/j7zq/wRTHX7jw
+	 VP9UsFC/m93SLcXUW/8ocSOG9zy9ckknSggI3qgWsCcJmxbRSZkHFrZrU9AuwhXnyI66Y
+	 vKSD27G6Dd3Ehbt2Hlv/Rtg0UtlgutmbME7T+fqz6uGYXGXeTh/CFTFW4KCsAp9PAoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=meHuUXc9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iBdVmz8n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4225606A31D;
-	Wed,  9 Dec 2026 00:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4225606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B066606A333
+	for <linux-cxl@vger.kernel.org>; Wed,  9 Dec 2026 02:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B066606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=meHuUXc9
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iBdVmz8n
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c35549daeaso4186e87.0
+        for <linux-cxl@vger.kernel.org>; Tue, 08 Dec 2026 18:18:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796782724; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oarkxx/ImoAOL5wGhzJsUYuHpzeTLVdeSlANt9sgwawz58SBwDByc+jZDMbrlz5fBT
+         fYPrjgjSghBR9u0NWC/XTxp96ujTZfy+aFPUf7L7zqckqr3z+WCLAgTxvDGe7vSSy1cp
+         CusDqDE3gmBryEWuu0VKnjsc5tr4mrr1+DnMRqkNYiS9OttaJZ96xkxqP0WapC1e19/v
+         3JPPfUFeAtJjzimEoT7KJZabECzAoXD45p5qSJQ+NLm/jbtX6CB89S6wrH73y/xQKfu2
+         AyT0tHShhfGo/t9ck29452e+u7ubMXXXO8qbZCqAec/94UjRdDuAoSWtmhb6cuZrncn6
+         3WmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        fh=PVXfPfX1hQZnjR9lvIRw4AUu9Vpmd+yKLCc5qlliI7M=;
+        b=OLKDkvkgVfMhxs1XR9xSE3gp2JIRgBTzEeLtJSpS6Gw5QALf0K6rtVsKdeSVwSz78W
+         YqwFg5nxabvZeovucFD7Vxlb1dst8tM05TAMJWSiLImzCJf9CPLmHByh+5uN948kNNHq
+         Hpd13tbHBRF9KlcRHwzce88WWOV9AT2RaKjlzR0rvESRFUbSCIOBEZDWEnzRhG/sTCTn
+         l2rOKxIdUiBJ5PDE8ocLpNraZpBGY6L2kpwAavnXsIPt1CB+Lcin20Wm5CYoJH6iYgmj
+         iQmHNeUfxwGowj10an6DsVX7JI+rlHapkw2/rZO2a7uyEEl4DtwLJBhZjIAjRaWK0FWn
+         ynSQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796775410; x=1828311410;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=ivAN9VDACCoXwhcVJINcdvH8lEGBMYLdV4NxihDcXCE=;
-  b=meHuUXc9+KjwvZNZQAe+DSxy7EI4P5n5PVQFilbeF2wd+dpeNiAKruJj
-   dOab5TUdeXq+q7L6hm7FmHklm4wjKSadh1tQjOj7Y9v5BQa3GMUl6VU8w
-   gq3MQn2D/KeGdr7IDlNqOksqf6QeOXubYflX1q9L+KxQ1G4j4rvxM890r
-   Jz/4Cb/nxAqqCILe2WSbj/BFiba7fJrXtMLj9LmQNra/tRoST/IbQR3Ry
-   RAdgFObQmeMie3xS2eZ2YUSoTkoB1RJ9+2ebvKmTgzFITu86+CiR54NrY
-   ScDmJfnvTpvNIbf/OHWatpkncQ9iAZL9pMfCQ3u1kujBMu4KWSs+Qriht
-   A==;
-X-CSE-ConnectionGUID: v3KjWG1JSAuZsZt1S/0BnA==
-X-CSE-MsgGUID: 49XQ0D9PRTqKDXnZOS7gDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5740936"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5740936"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:16:48 -0800
-X-CSE-ConnectionGUID: 8O2ot9NAR7C3nxmeRPlVMA==
-X-CSE-MsgGUID: ZO/nelBQS8icUZRWCDWB0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15132239"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:16:45 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 16:16:44 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 16:16:44 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.71) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 16:16:46 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EiT8OgA67+GOZCoqpMmjcF/7OKWyDK3NvaAw4sw7KQJtkGTEWwsM7v408OLaFOGotL4+svGqTna3k4Ob1Ol4A8T1zYF/LT1PuCohJ+VTCKW86BijbjRWoQplMWNg+D6pfl7rwHoLRioU4PuTR11d1cfF2AkRwh5opsWmdeZO8Z7Zmcix/Rtex43tFBImwtV/M/wycIngXQ/HDyghQUjN9R6wCBHRvzKah2hXhEmLIhXNNXoTxUIe2l158S6OeaxUvg1a82gC9yNa9oQJYXCumsZT38c+WcEUqbkGZwgt8ByQuqsvdEEuseSnoCBSvEx9+mZHkyu2YTv7ENYyZBJVGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ivAN9VDACCoXwhcVJINcdvH8lEGBMYLdV4NxihDcXCE=;
- b=Tns1JP2l+tAtr74crEXcaMWimuiej/XrB5gSkTfu4c17+nka/WqJkjPehSMRMQjxhJ9ivC8cMDgNac/nqf8t6wLvWdbMEtoBKFR/v1+6BXIHKPxODr10jibnvNQFzEQbJmg6ZkymQpRo55YNS2FZM4FejBy4M0rLaPkw2RiwDO1JlVO0s6Y6c5+elcrA+hGMWGFAPf1kem9Xt+SsgJaC9t9xBcEgCDtk/P3eJGCV4p1U9nh1x1gdVvBKlEEjTAOcDIq11hd7uri0kSg8neLcXDH3qYXY8cskqn47/bLAEjw7Hc+XWQIu5ChvtczoOANjMUxo/YNLZoQpM/BJ2u/Rbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by SA1PR11MB7697.namprd11.prod.outlook.com (2603:10b6:806:33a::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 00:16:35 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 00:16:35 +0000
-Date: Tue, 8 Dec 2026 16:16:21 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-CC: Unsung Lee <unsung0317@gmail.com>, <linux-cxl@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Davidlohr Bueso <dave@stgolabs.net>,
-	"Jonathan Cameron" <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira
- Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Richard Cheng
-	<icheng@nvidia.com>
-Subject: Re: [PATCH v2 1/2] cxl/region: Fail region creation for a root
- decoder without a CXL window
-Message-ID: <axid1fBEmq_PlXGD@aschofie-mobl2.lan>
-References: <20261204135754.639574-1-unsung0317@gmail.com>
- <20261204135754.639574-2-unsung0317@gmail.com>
- <1bcbf436-ba47-444c-998b-ba2ca11af7b1@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1bcbf436-ba47-444c-998b-ba2ca11af7b1@amd.com>
-X-ClientProxiedBy: MW4PR03CA0163.namprd03.prod.outlook.com
- (2603:10b6:303:8d::18) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+        d=google.com; s=20260707; t=1796782724; x=1797387524; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        b=iBdVmz8nmW/UkB2OyH20iwgC3Fh5vMpK2+3CPNQ9eITq0dZNgtQwSr7rzZ1Ki1Iy6b
+         hKFkk1pmA5ka00FHwynsxOq24hZCY4PUO7iTwMa+Jen7/2QqBnaHl7S2QeRT8uSBuFkj
+         UdFklZwmqMAdt6/sSjLi1/9oDNOLo/b0wRYLizvqpU1a2CshHlQWcbyCo7+QLl2Qfx/D
+         /FrdZePab2ovnUUS3DSlHg0UyENeUgModA5SNU5LOads4bbibKfhlg4GztDEm629Y4C/
+         BCVQzHBbI8tt7V4JG64HHwESrva54wN1o7+T2qtltDxudoBksd5vODuFw+6/tZEEbyXn
+         VJNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782724; x=1797387524;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        b=250p7bs/Fxmxd/64X46Zxz32d7l02s4SJ8Ql7R/YBsppoEcLNDB80s38Zqjk6GEO0h
+         xuMa91+bwRy4tb03InC0E+2Dy06ac11dByb0GzmT/g1L6zoxkwPjpdYPdSAbnGRQqoay
+         GyZ48W/emJj79p1FwPt9672BjpXviRR9RzbQovDQ4T5FEO6Oaa1sPSizSx+OpSZMlS2r
+         kgvzYcsLRSUJMgPUC39oIPcm0zkSdT02Ln0X/qv/+VBvfEjEDrsBEMSCgS0dAz8HttSe
+         4Kldyaf5XePyAHrhHZcuzWSqqJ3Xac0L6Hxajwb7cgc6Gog6XGhoR/JQY6b8mwfA882j
+         d8Hw==
+X-Forwarded-Encrypted: i=1; AL+hErGXlZwf4Hi4Je/fhcYH60O4GM8SHHHI0YE3avBXb/YYcm/wd2aU1wThv7ch19YC6VbgKddyXLMDaLk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkRoXKBdcTLjyu3gEoGl2LLN6UOmWdZoIpqEtgfXhGMjntj+h4
+	l4k82uStQ8nKmM9KQS3DnugLpZDHpEgfI6cGasB6Dms+wU4X9ZrtTB2MZN+H4ucL8wphV4nwTPh
+	b0Q3fV68ZP4+mTpkcAE1kOmHPDmuHMaelkOd3TA6+
+X-Gm-Gg: AZFdTZdZdp1AbR0JcFlMAJr+WKP0I9MdYUgVPfcarmwcoMbNrGLWGyYATRHBZIoWGBO
+	QBZVp98k6AkUhuGgDwaOSy1vZf5yO953rLEE7Ho61YlpYWjHmHrebyDOXOcHfjqrA8CNptMJWJU
+	e6hN3qpLZ5rtJqh90kyvu3ARiEzLMKFwShjwk1oJSpQKHbRdDGz0F63TQi95Qovb1ImwoMeZN2x
+	rNznVCDo1QF59gAOYUBcn5SqiwfokoBpDSUCy9OHvEio8/2qZYHbE2h60UIs+rsAOjuuLVtvbst
+	PNuAeEZ2joQwn60wCvHvlK34QyVTDMEW57TdCUzwTpFSiHjNF6QgYTRqcqugVcS3PTm4jggJhy1
+	jIWXGlinr4xX/w98KJzDfeiF7YMCvKBadxVCbY079McEh3aHqrlKfjwh03+5ECujfIV2qbHA/nS
+	2ZWkIcrKMsQt2jJqadWx6n+UrZ2GdyNBapSspWlznB7pq+
+X-Received: by 2002:a05:6512:6c3:b0:5c3:858a:ec53 with SMTP id
+ 2adb3069b0e04-5c3b69f7ce7mr20639e87.30.1796782723247; Tue, 08 Dec 2026
+ 18:18:43 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -138,147 +105,312 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|SA1PR11MB7697:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6228c879-845e-4912-35ce-08df5589af29
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|4143699003|11063799006|18002099003|22082099003|10067099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|261021135927099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 3Fnaht5dRZeMDHUq57XzWyH/ea6qkq3aErebDA6teje/RK9SkRsib1BRnivJVgXHKbJk2ky5neV0Ajv6FF/F0iPJ5OKDFy8AROYmmdaOjHTd8b53IuUKnTMVAliq/qPbipIQCpGmizfzWxqyPNoVD9VfIz/ZHXVdC0mvbrQKfqb1stmR2QXDeBeYjVgfoIpuxK46wme10isuunai3UbGi8frkEHqWTp2Ec910UM53q0fYA9Bmp5CRxKF59DQSCQR+CVluaRMsE94ApZIzrMpmulfXQtbXXcjZSnTmNSAQRGETIr1NztpPg24tpdWsdu3n8nmauqM5ITK6g3y6Uxs91azTf4qjqzdo9ZNhRAvRhPelW139fSNLAfb6jAedE+k3y1W1nIpoNTy6taORvfcqnUpanb/xtMQkVEl145AemV0IQ97zmcjdoWF1W0FlLNFF4+OGsrkkKsBXqFyflhmdV73DkwwMmKrIcQcrDyATmgfrh7YDHss7A7gobVHpWib3RCfeTdqlbGrqOZZMNAKLXgSQpB3OzHAbBAkHy8N3galazFsampzLfQNn58iUOtnYLv7FHxkaMsk49reOdYTr/Fvc9YrPTLCGpjYAnxq0sJHsRLCvw3ju1Apdlkbiwu4LptO3s2yXgL9ZMz7eEZzvgS5NotaB590Z9DoHralwSc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(261021135927099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KZVyLESliKy25HrFkv75cRyIveob6N5Ker/3AFZh2oeId1qdiWESDnA9VKea?=
- =?us-ascii?Q?LcUuYYNQBHGRXSZr5jdYlzWYb+BIj5GtkATW9JUuy0IY7OWdAT9RPdYTEgwD?=
- =?us-ascii?Q?rVX8DVwr2QR7X0Zet2g0GEsk+LcCcMDjFAv0VZW+NjRJMNv2ZSEOzGSC2Au0?=
- =?us-ascii?Q?t8/PkfoLfMpCC64CXayer1k03gv2muhPOCjU6JPRqD0eCe58Oc+hLDNjXGoH?=
- =?us-ascii?Q?mcEh9it9Ft1Iqk0y/w8wVKGxAokFCNfli0cZEcMu5kEMfqLEqsV2F611diVP?=
- =?us-ascii?Q?pXCi4R7/TowVcBYsXEHm0mtCMXP2+y3z6XbAEez7SFa3Y3qELpp2/pAg0Srw?=
- =?us-ascii?Q?x5Lp3SgyR0UHOM03qqoD5RfTV97UNH/sYjFusOZkZqVHy/BikEIgaN4ARENv?=
- =?us-ascii?Q?cXegdyX7Hn2rnyUM1idx8kc5iTVSsxPF/38tOMKKPFvCGxueGBAyLyOid9f+?=
- =?us-ascii?Q?/RJO0oQ/j3DE5ol1KEypCIvlyURxrKPgfE215hS7E9/ORKJJnVS7iFWeYZ25?=
- =?us-ascii?Q?tCv2R7NUXmNm/1RWkP3OFjLN8oLLQeduI1my6hmyj9DcjIHBgfV19h7DW1z1?=
- =?us-ascii?Q?D6jxMWLz4hp605hJqw+UM+yhxwrAGjhaDo2NnxanZH5mUwCwnGKzkcKyOGLO?=
- =?us-ascii?Q?i7mWuhV4mQFuZHb0WcADOBNwStHO6kINxzfzkLOkL4pzR2rNYUQeeYOAmj/8?=
- =?us-ascii?Q?xnklizIiK+LhlxH0m2kqOlkF70GtwvNKWmYg4Q2vZnLMW7QoReczBFv0Zk8e?=
- =?us-ascii?Q?spyKkWQi7Mvf+pfGu2R3bfqGNbJMVw6bcBj1IO/SRL57kt/athgZpIni6X1i?=
- =?us-ascii?Q?oftps5gZkW1FMpn5aHXPmiPktgAN2MUslVhcw01kkSbCPqFKZcqQdZSfukQg?=
- =?us-ascii?Q?Vv2eRuAjiMkIjNDV1hfhVn0CaCw2ak022OY56y6CdNFiliSbR5M+M9e8d4r8?=
- =?us-ascii?Q?CBK6gURVHqZdyhxcGeCxuq2k4ycQ24eucLliemykgXUn62eaXwreH2xqLJKZ?=
- =?us-ascii?Q?tTB+UalevTILgAJV/5/k+BhMQPlPMjQWPFJ4xpa1wtGu56W+U+kupuN6Y5Yw?=
- =?us-ascii?Q?KVt/MwXqnZKTl4bpuBIQ46OCZIXTcLpnFxhY6Ffb4Af2E2apu9riBtCbm7Ja?=
- =?us-ascii?Q?c8m5n54ehDnNO3IU1ltHN5rCjKntAUh9Mzq82eFa7D7QoLrTeVwfypcZmT8a?=
- =?us-ascii?Q?bqNQxQkDJvD8ZC8io1KdPzYc6N4mMdA/8MfqJJEdlGymxpKgRm/pp1Mr0F4X?=
- =?us-ascii?Q?4KDCxsCFbK8BiPH8go06uSA2Ht3BmU9Glahec89IfQ/18h4KD2d5RHPODPmD?=
- =?us-ascii?Q?fi5rquKzRJ051GBVfOnHpd9ZeFNX/9tF0L4tgi4kwtl5tfdAdCeAcbn+atHz?=
- =?us-ascii?Q?b2x1CzTGd5hfcPDtRHb6yCTrKi4IEidklp4PKiwUvCXBA3FtIoormn6RoqeV?=
- =?us-ascii?Q?+kfF86WSbgOP1DuiIgwHqzFbQS4EWIhwZIzsLKsFo2qq8wQNT9Cin3JrzKbc?=
- =?us-ascii?Q?Mo/6qrXJj/nlwNj8ciUwt8HBE8li4g43rx00zbKUMVRuSD5Bs0L16Uw2LnT8?=
- =?us-ascii?Q?uc3zCTL6uDKFf3Mrezi9funEFk23b89ht2eF1pijR72J1M6BS59WstyCQ75h?=
- =?us-ascii?Q?VhynBOdRYlyGShJkCcCG/hzg0+6Bp6ATnZ/JKJ1BCQVjp6a54jqtb4TsR7cL?=
- =?us-ascii?Q?D4Ia1wif7qDYzDdWogmdnZKImuHvqlCx1e6zQfWEiszRcGLNyz322F6y7gz1?=
- =?us-ascii?Q?qz1+ZQPk3hp7mw99L1QNQhWiIRMWs9c=3D?=
-X-Exchange-RoutingPolicyChecked: EJypZst1Vm1GnrV7+kI7IFMy1EBujIkHfPuSgdv5jUeQeyM5f6vm9y1q9zbIAON5ZdsKIstLAgiBKPq2I9G2F3N/K8abECokls+8epG+9BEi6F/4KW+YFZ319PFyn876/x5RaQWIv6cJEtEjDBqIAl5v9suFDvNNFwUk+CJbZyJ/dl2JomeXAjxbArcf4sK6S11NJN13api98ESIt1cBi0ME1if9pu7ODJ4YpO1oaBHEU24fdKTu4ugDWnl1OVU4hvA5Mbu2y2Jzga0tVBwFcGPLubEs5dDGHtMx7DqYPuPv1ct0BvAik5K2iThNm33xGPV9ftBhWiqCrhoqR6U2Ng==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6228c879-845e-4912-35ce-08df5589af29
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:16:34.9358
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RhEDZPgv+aG1TdkUq2f3PVkK89e5im11duSSxxeW/ouOIgiHJLrHn67Yf14tNvJ4LNI1PHql0ZYWTN0Ziok9xgyLM0P4vnMw3YdHvR4ipEU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB7697
-X-OriginatorOrg: intel.com
+References: <20261205100518.687948-1-arighi@nvidia.com> <20261205100518.687948-4-arighi@nvidia.com>
+In-Reply-To: <20261205100518.687948-4-arighi@nvidia.com>
+From: Josh Don <joshdon@google.com>
+Date: Tue, 8 Dec 2026 18:18:31 -0800
+X-Gm-Features: Aa3M54oCD97tY0j1SJ3Ve5AJZnzD0to83Y7kMwa_dbCCdO7rFS_BERkiGCaBn9E
+Message-ID: <CABk29Nsz0Kqq4xctseo5cYsFGEjwdU25J7-xOpRBM2wy8PxqMA@mail.gmail.com>
+Subject: Re: [PATCH 3/6] bpf: Let kernel code import pages into an arena
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, 
+	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, 
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>, NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, 
+	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 05:06:27PM -0600, Cheatham, Benjamin wrote:
-> On 12/4/2026 7:57 AM, Unsung Lee wrote:
-> > A resource overlap can leave a root decoder registered without a usable
-> > CXL window. Setting a region's size under that decoder then dereferences
-> > NULL with resource_lock held, which can stall other resource tree users.
-> > 
-> > Both the sysfs and the auto-assembly paths create regions through
-> > __create_region(). Reject region creation there with -ENXIO, before
-> > either path can use the missing resource, and log the unpaired root
-> > decoder with its HPA range in pair_cxl_resource().
-> > 
-> > The oops was reproduced with cxl_test in a QEMU guest whose 64-bit PCI
-> > MMIO window overlaps the cxl_test mock windows. The same state can
-> > arise when a firmware System RAM range starts inside one CXL window and
-> > extends into the next; that case and the auto-assembly path are from
-> > code inspection.
-> > 
-> > Fixes: 23a22cd1c98b ("cxl/region: Allocate HPA capacity to regions")
-> > Signed-off-by: Unsung Lee <unsung0317@gmail.com>
-> > ---
-> 
-> [snip]
-> 
-> > 
-> > diff --git a/drivers/cxl/acpi.c b/drivers/cxl/acpi.c
-> > index 666452c04c..13609e2e98 100644
-> > --- a/drivers/cxl/acpi.c
-> > +++ b/drivers/cxl/acpi.c
-> > @@ -898,6 +898,13 @@ static int pair_cxl_resource(struct device *dev, void *data)
-> >  		}
-> >  	}
-> >  
-> > +	if (!p) {
-> > +		struct cxl_decoder *cxld = &to_cxl_root_decoder(dev)->cxlsd.cxld;
-> > +
-> > +		dev_dbg(dev, "no CXL window covers HPA range %#llx-%#llx\n",
-> > +			cxld->hpa_range.start, cxld->hpa_range.end);
-> > +	}
-> > +
-> >  	return 0;
-> >  }
-> >  
-> > diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> > index 7573cd115e..4a1386ffa4 100644
-> > --- a/drivers/cxl/core/region.c
-> > +++ b/drivers/cxl/core/region.c
-> > @@ -3106,7 +3106,7 @@ static struct cxl_region *__create_region(struct cxl_root_decoder *cxlrd,
-> >  {
-> >  	int rc;
-> >  
-> > -	if (cxlrd->dead)
-> > +	if (cxlrd->dead || !cxlrd->res)
-> 
-> I've run into this bug with some broken firmware on our machines that caused the CXL windows to overlap with region programmed by
-> the firmware (decoder == AUTO). In my case, this wouldn't have prevented a panic. I saw the following call trace:
-> 
->   ...
->      cxl_endpoint_port_probe()
-> 	discover_region()
-> 	   cxl_add_to_region()
-> 	      match_region_by_range() <--- panics here when HPA is de-referenced
-> 
-> I think the check should be added to cxl_add_to_region() as well. I don't think cxl_add_to_region() is on the same call path as
-> the sysfs attributes, so it'll need to be duplicated if it isn't.
+Hey Andrea,
 
-Hi Ben,
+Thanks so much for this series, sorry it took a while to review.
 
-I'm not seeing that path. What kernel was it on?
-I am seeing both paths going through the new check...
+I think overall this looks like a really good direction, based on our
+previous discussion on v1. I only had two comments, inline below.
 
-create_region_store()  >  __create_region()
-and
-cxl_add_to_region() >  construct_region()  >  __create_region()
+On Sat, Dec 5, 2026 at 2:07=E2=80=AFAM Andrea Righi <arighi@nvidia.com> wro=
+te:
+>
+> A paravirt transport, such as pvsched, can share guest memory with the
+> host without a file: the guest registers ordinary pages with a device,
+> and the host driver pins them. Such a driver needs to map the pages into
+> an arena, and to revoke them synchronously when the guest detaches or
+> the VM goes away, without waiting for BPF programs to free them.
+>
+> Add a kernel API around the imports of the arena:
+>
+>   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
+>                               struct page **pages, u32 page_cnt,
+>                               void (*release)(struct page **pages,
+>                                               u32 page_cnt, void *priv),
+>                               void *priv);
+>   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr,
+>                                 void *priv);
+>
+> The pages are mapped like the ones of a memfd and stay the caller's:
+> the arena calls release once it no longer maps them, whether
+> bpf_arena_unmap_ext_pages() revoked them, a BPF program freed them or
+> the arena was destroyed. bpf_arena_unmap_ext_pages() returns after the
+> release, so the caller can free the pages then. BPF accesses to revoked
+> pages fault like the ones to free arena pages.
+>
+> Suggested-by: Vineeth Pillai <vineethrp@google.com>
+> Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> ---
+>  include/linux/bpf.h |  21 +++++++++
+>  kernel/bpf/arena.c  | 109 +++++++++++++++++++++++++++++++++++++++++++-
+>  2 files changed, 128 insertions(+), 2 deletions(-)
+>
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index 4f8d419fd824e..53521e65fc2f6 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -789,6 +789,27 @@ static inline void *bpf_arena_alloc_pages_sleepable(=
+void *p__map, void *addr__ig
+>  }
+>  #endif
+>
+> +#if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_MMU) && defined(CONFIG=
+_64BIT)
+> +int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr, struct page *=
+*pages, u32 page_cnt,
+> +                           void (*release)(struct page **pages, u32 page=
+_cnt, void *priv),
+> +                           void *priv);
+> +int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv)=
+;
+> +#else
+> +static inline int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,=
+ struct page **pages,
+> +                                         u32 page_cnt,
+> +                                         void (*release)(struct page **p=
+ages, u32 page_cnt,
+> +                                                         void *priv),
+> +                                         void *priv)
+> +{
+> +       return -EOPNOTSUPP;
+> +}
+> +
+> +static inline int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 add=
+r, void *priv)
+> +{
+> +       return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+>  extern const struct bpf_map_ops bpf_map_offload_ops;
+>
+>  /* bpf_type_flag contains a set of flags that are applicable to the valu=
+es of
+> diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+> index 2de13091750f3..35704ae12e69b 100644
+> --- a/kernel/bpf/arena.c
+> +++ b/kernel/bpf/arena.c
+> @@ -1101,7 +1101,7 @@ static void zap_pages(struct bpf_arena *arena, long=
+ uaddr, long page_cnt)
+>   * from vmalloc area and from all user space vma-s, so that nobody can
+>   * populate it while stale TLB entries or user ptes are still around.
+>   */
+> -static int arena_free_range(struct bpf_arena *arena, long uaddr, long pa=
+ge_cnt)
+> +static int __arena_free_range(struct bpf_arena *arena, long uaddr, long =
+page_cnt)
+>  {
+>         u64 full_uaddr =3D clear_lo32(arena->user_vm_start) + uaddr;
+>         long kaddr =3D bpf_arena_get_kern_vm_start(arena) + uaddr;
+> @@ -1117,7 +1117,7 @@ static int arena_free_range(struct bpf_arena *arena=
+, long uaddr, long page_cnt)
+>         int ret;
+>
+>         /* An overlapping free must not release the range before this one=
+ is done */
+> -       guard(mutex)(&arena->zap_mutex);
+> +       lockdep_assert_held(&arena->zap_mutex);
+>
+>         ret =3D raw_res_spin_lock_irqsave(&arena->spinlock, flags);
+>         if (ret)
+> @@ -1194,6 +1194,12 @@ static int arena_free_range(struct bpf_arena *aren=
+a, long uaddr, long page_cnt)
+>         return 0;
+>  }
+>
+> +static int arena_free_range(struct bpf_arena *arena, long uaddr, long pa=
+ge_cnt)
+> +{
+> +       guard(mutex)(&arena->zap_mutex);
+> +       return __arena_free_range(arena, uaddr, page_cnt);
+> +}
+> +
+>  static void arena_free_pages(struct bpf_arena *arena, long uaddr, long p=
+age_cnt, bool sleepable)
+>  {
+>         /* The first mmap() may be setting the user range right now */
+> @@ -1599,6 +1605,105 @@ static void arena_free_irq(struct irq_work *iw)
+>         schedule_work(&arena->free_work);
+>  }
+>
+> +/**
+> + * bpf_arena_map_ext_pages - map pages that a kernel supplier keeps into=
+ an arena
+> + * @map: the arena, which the caller holds a reference to
+> + * @addr: page-aligned arena address where the pages are mapped, as BPF
+> + *        programs see it
+> + * @pages: the pages, kept by the caller until @release
+> + * @page_cnt: number of pages
+> + * @release: called once the pages are no longer mapped
+> + * @priv: passed to @release, identifies the pages for bpf_arena_unmap_e=
+xt_pages()
+> + *
+> + * Map @pages at @addr, which must be free, for a supplier such as a
+> + * paravirt transport. They are imported like the pages of a memfd, see
+> + * bpf_arena_import_memfd(), until bpf_arena_unmap_ext_pages() revokes t=
+hem,
+> + * bpf_arena_free_pages() frees any of them or the arena is destroyed. T=
+hen
+> + * the arena unmaps them and calls @release, which may sleep: BPF progra=
+ms
+> + * no longer access them. They write the pages through a kernel mapping,
+> + * which doesn't mark them dirty.
+> + *
+> + * @release runs under a mutex of the arena: it must not take a lock tha=
+t is
+> + * held across bpf_arena_unmap_ext_pages().
+> + *
+> + * Context: process context, may sleep.
+> + * Return: 0 on success, negative error code otherwise.
+> + */
+> +int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr, struct page *=
+*pages, u32 page_cnt,
+> +                           void (*release)(struct page **pages, u32 page=
+_cnt, void *priv),
+> +                           void *priv)
+> +{
+> +       struct bpf_arena *arena =3D container_of(map, struct bpf_arena, m=
+ap);
+> +
+> +       if (map->map_type !=3D BPF_MAP_TYPE_ARENA || !page_cnt || !releas=
+e)
+> +               return -EINVAL;
+> +       return arena_map_ext_pages(arena, addr, pages, page_cnt, release,=
+ priv);
+> +}
+> +EXPORT_SYMBOL_GPL(bpf_arena_map_ext_pages);
 
-Probably need full oops and /proc/iomem from that machine.
+What do you think about making the addr arg optional, which would
+allow relying on the arena to tell us where it was able to find a slot
+to map the import? This could be nice if e.g. we have an arena both
+allocating normal arena pages as well as importing pages. Then we
+could also reuse the existing arena page-finding bin pack logic,
+rather than having downstream deal with the fragmentation.
 
-This looked good to me, but I'll hold off on tagging til we understand
-what you are seeing.
+> +
+> +/**
+> + * bpf_arena_unmap_ext_pages - revoke pages mapped by bpf_arena_map_ext_=
+pages()
+> + * @map: the arena, which the caller holds a reference to
+> + * @addr: the address the pages were mapped at
+> + * @priv: the @priv they were mapped with
+> + *
+> + * Unmap the pages and call their release callback before returning, unl=
+ess
+> + * the arena released them already. Either way, BPF programs no longer a=
+ccess
+> + * them when this returns: their accesses there fault like the ones to a=
+ free
+> + * page of the arena.
+> + *
+> + * A bpf_arena_free_pages() of the pages that a BPF program called befor=
+e this
+> + * is complete when this returns, also if the arena deferred it. One tha=
+t runs
+> + * concurrently or later may free whatever is allocated at @addr next: t=
+he
+> + * caller and the BPF programs have to agree on who releases the pages.
+> + *
+> + * Context: process context, may sleep.
+> + * Return: 0 if the pages were released here, -ENOENT if they were alrea=
+dy,
+> + * -EINVAL if @map is not an arena or @addr is not page-aligned.
+> + */
+> +int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv)
+> +{
+> +       struct bpf_arena *arena =3D container_of(map, struct bpf_arena, m=
+ap);
+> +       struct mem_cgroup *new_memcg, *old_memcg;
+> +       struct arena_import *imp;
+> +       long pgoff, page_cnt =3D 0;
+> +       unsigned long flags;
+> +
+> +       if (map->map_type !=3D BPF_MAP_TYPE_ARENA || (addr & ~PAGE_MASK))
+> +               return -EINVAL;
+> +       /* Pages were mapped: the user range is set */
+> +       if (!READ_ONCE(arena->user_vm_start))
+> +               return -ENOENT;
+> +       pgoff =3D compute_pgoff(arena, addr);
+> +
+> +       /*
+> +        * Complete the deferred frees: one of these pages would otherwis=
+e run
+> +        * after the range is free again, and free what is allocated ther=
+e next
+> +        */
+> +       irq_work_sync(&arena->free_irq);
+> +       flush_work(&arena->free_work);
+> +
+> +       /* A concurrent free releases the pages before this finds them go=
+ne */
+> +       guard(mutex)(&arena->zap_mutex);
+> +
+> +       /* No other rqspinlock is held, so this one can only time out */
+> +       while (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+> +               cond_resched();
+> +       imp =3D arena_find_import(arena, pgoff);
+> +       if (imp && IMPORT_START(imp) =3D=3D pgoff && imp->priv =3D=3D pri=
+v)
+> +               page_cnt =3D imp->page_cnt;
+> +       raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
+> +       if (!page_cnt)
+> +               return -ENOENT;
+> +
+> +       bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+> +       while (__arena_free_range(arena, (u32)addr, page_cnt))
+> +               cond_resched();
+> +       bpf_map_memcg_exit(old_memcg, new_memcg);
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(bpf_arena_unmap_ext_pages);
+> +
 
+I'm trying to conceptualize the handoff here as a vm tears down. I
+think in the basic example, each VCPU has a cached pointer to its
+arena area, which bpf programs can use to look up info about that
+VCPU; we can easily delete that pointer and wait for an RCU period to
+elapse for safety there. But this is arena memory, so it is
+conceptually possible for there to be other dangling pointers (managed
+by the scheduler, for example) to some per-VM arena imported pages.
+Those pointers wouldn't be automatically cleaned up here. Maybe the
+answer here is that we clearly document that programs shouldn't
+arbitrarily cache pointers into imported pages, and make sure the
+transport (pvshm) does all the necessary handoff.
 
--- Alison
+>  __bpf_kfunc_start_defs();
+>
+>  __bpf_kfunc void *bpf_arena_alloc_pages(void *p__map, void *addr__ign, u=
+32 page_cnt,
+> --
+> 2.56.1
+>
+>
 
-
-> 
-> Thanks,
-> Ben
-> 
-> >  		return ERR_PTR(-ENXIO);
-> >  
-> >  	switch (mode) {
-> 
-> 
+Best,
+Josh
