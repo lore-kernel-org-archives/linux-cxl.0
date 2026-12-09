@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.39
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796846352;
-	b=i4NPMB5z8aWY5Xn/JJRyqIHhL4c3pqHrNhEbYTcCjDOTSyiUB4KlQIgeSr9QfKkGW8S4
-	 JSmroCjw5LTh1kijg74mROmDYyPt5hEbHtcNneYg8oEamSTNZCvwfMNCrMIO0wJQ6f5WY
-	 UZzsDdWwGZTcQhrQx7LShDOyoNY2UcdC/XL4CdZkQ3ughfJetDPFC1oOlrLv2F5niyKg2
-	 jC24jyNz3t3fVSXng5Pxd7y5VE0AkGw6BJtn2+bXEmdGrzaY9D+TdPuGdUHcOtstct/gN
-	 dC/3lLzcgVBjvtRT3ni5xZOB47B0XcahHLNaMVyLDYcX7awlepmXWAwMV9FxPQmlGIw==
+	t=1796847018;
+	b=UH7e/GKaG410f1pQLa1Y9m7nwnbHKoah+YlQL2jYg2nHJJqXYVcIuicncJLKptfS/bKM
+	 jLSgrWy/B1F01xNrNbqwNpMxmR1z9bpsT/O5WBHR0IusVWpLa3KsvEOaYhH9fXfhbgqcA
+	 GpzCFocCRfihDlZ1cZ7SzXPDhR2Ca6pBMcjhdb7VKFPMFB5c+MvVmqV5B5FY7UMwMvZJk
+	 oZzlb3vFOa1u/qeHN7B92F+FgnfkFu0ygGmlmk1GC1s+osdvbLLuZky+10ENWdxMiF/A4
+	 ysY6Bg6466sUvbsycCir6NV4lZCnBjAN86X2bP1W2Zo1MmyxMoEt0feljgFjho/kUKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847018;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
@@ -27,53 +27,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
-	b=A8PLRkwxymkYudI15ikElPbaon9gGXj8nOkHT7ZJwypUfAVux5GdHjDMWrMBHdPXJnnS
-	 BWDAsUGBOiCLov2bdiZ3HdTRTXFBI8r4vDsQcf0/2vXmHot5DAfUaOco3u9Yv9uYx8Xg4
-	 28SJCMxR6oyvW0V1RZcoe33tQqqj75OUCjLTJNQaR+4gsXPe/pIjxGfwmbJo4NO90eYao
-	 QZzbU1mQOSgjtD1QJt2YgPb2oW/WDWtgvFAJtPx6cw9DIPizHOMSFYXszz1gwBtpKEwDD
-	 epcTv9kbK94Lqxc/aa6gcfo3X3WnK07ljCrPPeUQskrqfvXKZWxrs0Q9GWmxPOXpguw==
+	bh=pMx5KE1RfeVp6qBoWY2dvC8R8sKjAnu3zj9pfJ0w6hg=;
+	b=lfeXBaqzl9kVzoEC1z+IMA1ycvu/xhAnp65vGGdvxX8ky9iAax9X+MwueZ0B2C6QMCdF
+	 P7gNKHwAIEBC6DxHdnB4AjiZTOmDUGDdu8wAio3jVUFtOUdvVmQFvThvcTTSkhYOe42Uf
+	 MAMUP3P23i8vwF5MQT6wiZ5N60WW+02bwOu9ZEDilQ4Ng/fgMPBHZotgYLfF+juN1Qmtb
+	 NsKkgfBcgL1xP3cMuo0RqkHgE2V2+kkfSeemtxYZt8P52Z78YCh/niQ5ywizS8kWt7AoB
+	 1bM0/Aaj/+o+JjbnHqgUZcjsaqVSLYgB3ssPO+EoDAuVHq0Y1hotDl7DbN8E3N4UdhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.11
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011011.outbound.protection.outlook.com [40.93.194.11])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=weriqVvo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.39
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013039.outbound.protection.outlook.com [40.93.201.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F4606A31D;
-	Wed,  9 Dec 2026 19:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 993F4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E83606A31A;
+	Wed,  9 Dec 2026 20:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E83606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AaE7q3rD
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=weriqVvo
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZZgyE69e83nclLpM4WsalieqJvufr3P6y5x5mlmYS1Ud+XQLJn9URekd3ThvBA/QFL8jFeUQ1TalSwNoNX1tA6BT1LYO5krpDl3qyKC9XncHtWzhdTUD2Oj56ULEOzt5hOVPKoUGLUT0rKCBP+rnrWFLlBppBqMpp2G0mb7WrC6Z5Iy+DUYy6c0XkehcukVKRjqcsqcR+FcHW2w8F1JN0v3ZZb1XIdZy+wDOiS0HPSSIhm1W7kbmchdCZGpF5g5mecrWWbev4rwFBs73R2T6JwOk36f0amwyx+U7fr9+yYoc0gf+e2uZKrQNFoaaYGEcDogXrDoYms30IW/HUG15ag==
+ b=VD2Kd3pwqFixMMtMPg9Ul6F/PPkb1by+wibkjrwVAqMNaLtzuNqVkIyeOK/lvGZ4bbpaPpnDoYXui/KVz1jtY/af7ORuqbtfPAc10EwU8X+2JZJcI1G/iELfszuW+SaJaWFLsI8tkpYrh3+ele0n69CT8IASiUdJ4JR2qa/MZz3H/D4H9TU8tDRQT2lymIUunykaHhlQKbg+SRaJKZtvXdlH2ekqBNJf7gRIejKxgIYaqFK30h73+tn3AXn6/4iVYHsyUEApinIPGVNjORhj2WT0qtjrMlQz6W5R8CyMfdRWoIibCRfNRIbIcEFgVOHvb6z98FjfPd9T4hMpRGMOfQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
- b=qmJJ7HedVsRyMBzO8CfQ2FqKUdv8dUwkAWerw/g3T3o/HzDeW3QtV9k4uM4bgB/Lcdbn2L5v55layHapKClvf9wQrM7AhLLQHCyjeWOivfvZGdOFOrZkok92TE4VBhU8IxsC/wPHMpOs4z5h07ezVRyRPAUiblK5NBshsbE6p8cG1r02DqKFRZmMFE6FPnqoOQyS8kkCSCdvVl7jNWD0FYKYGNDVq41QFsyK4i20+bYEaFLUcDfvcnssTC9RGOyRKqDes82Ati5kfJPAKdQ0ud4VHlR0C+yUOfxbquSuRKRFn4sQ1WEjbAGxsIvv5m6AwCQ2AqeXJmEpBi0qYfbUpQ==
+ bh=pMx5KE1RfeVp6qBoWY2dvC8R8sKjAnu3zj9pfJ0w6hg=;
+ b=Hduy3ULEduCKtdjlsUkuLRKa+OfYlavaZfBYHI1H1+6hryhb42hT/ue3gqhg9vcqPrlNoYwfd7NRBdeZNnprFzRJFt7f7ss1E3JPk1nZFcjVNwnP84LEM22yd028892nwCl/evljzIjAwFm1S6IhhVSUWEMXiZn0tkAGo5LBWP7tLA4MyyExL5n7sb10OWdeyuPstDZDEGqs0sWPBonhq93vOnAPoyfp5IVfr2bA55k576gM6j7Z7+cdosHVuNT76xZckrhV88S6CSnbaW8LwCRzibi7SqvwIPxPyvqDi0GSuWactIvQSLEKFpqwUAdd8v8lQwewAehkpG8bh0NnXQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.beauty smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ 165.204.84.17) smtp.rcpttodomain=xcena.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BMkNhuhI0QKgIOvoBTW/BzguwHClvtuw6Se/V9cku1k=;
- b=AaE7q3rDkTtcdjs0xU4DI68mOIa1Mfx2rEa9uJFHwETJe7qBwgLDZQhTEc6Py52a6+0nZtYA0dc4IatJxS/BBXE1PUt5jHpw8vdYdKbWVIWVHIHQI+/SLQ92VMo8K0D073k5FNr6AO9GCAcI+w0Zg040IiNRrusfHIT2RqFmWCY=
-Received: from BL1PR13CA0265.namprd13.prod.outlook.com (2603:10b6:208:2ba::30)
- by CY1PR12MB9603.namprd12.prod.outlook.com (2603:10b6:930:108::8) with
+ bh=pMx5KE1RfeVp6qBoWY2dvC8R8sKjAnu3zj9pfJ0w6hg=;
+ b=weriqVvoJF1nsDyj7ExfnImqfBdm881FLNt+LjRi5n/SQ+u4iO564KkM3HRdImNtxfDw0MzjOhTzThViSMZse/UvhY0GmVZGzfmU/58jFHwHCnjhhiesn6zBKSyENUjFXHl/lxA+VhUVxyAso3YqK7WxuvW2/GdWl+jM2AMs2LI=
+Received: from MN2PR20CA0043.namprd20.prod.outlook.com (2603:10b6:208:235::12)
+ by MW4PR12MB6802.namprd12.prod.outlook.com (2603:10b6:303:20f::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:59:03 +0000
-Received: from BN6PEPF00000071.namprd03.prod.outlook.com
- (2603:10b6:208:2ba:cafe::2) by BL1PR13CA0265.outlook.office365.com
- (2603:10b6:208:2ba::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.1 via Frontend Transport; Wed, 9
- Dec 2026 19:59:03 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 20:10:13 +0000
+Received: from BN1PEPF0001854C.namprd05.prod.outlook.com
+ (2603:10b6:208:235:cafe::40) by MN2PR20CA0043.outlook.office365.com
+ (2603:10b6:208:235::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 20:10:11 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -81,15 +81,15 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- BN6PEPF00000071.mail.protection.outlook.com (10.167.248.198) with Microsoft
+ BN1PEPF0001854C.mail.protection.outlook.com (10.167.248.11) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:59:03 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 20:10:11 +0000
 Received: from [10.236.184.29] (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:59:01 -0600
-Message-ID: <26290177-052e-4765-be2d-26fc380781cd@amd.com>
-Date: Wed, 9 Dec 2026 13:59:00 -0600
+ 2026 14:10:10 -0600
+Message-ID: <4b107243-06bc-4173-875c-65d3d6387fbc@amd.com>
+Date: Wed, 9 Dec 2026 14:10:09 -0600
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,111 +100,105 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cxl/edac: Reject patrol scrub cycles above the device
- maximum
-To: Li Chen <me@linux.beauty>, linux-cxl <linux-cxl@vger.kernel.org>
-CC: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield
-	<alison.schofield@intel.com>, Vishal Verma <vishal.l.verma@intel.com>, Dan
- Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>, Li Ming
-	<ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>, Shiju Jose
-	<shiju.jose@huawei.com>, stable <stable@vger.kernel.org>
-References: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
+Subject: Re: [PATCH] dax/device: Fail open of a disabled device
+To: <junho.cha@xcena.com>, Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang
+	<dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>
+CC: <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com>
 Content-Language: en-US
 From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-In-Reply-To: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
+In-Reply-To: <20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
 X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000071:EE_|CY1PR12MB9603:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
+X-MS-TrafficTypeDiagnostic: BN1PEPF0001854C:EE_|MW4PR12MB6802:EE_
+X-MS-Office365-Filtering-Correlation-Id: f48e126e-20b9-4c32-55f0-08df56306dd0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|7416014|36860700016|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|22082099003|10067099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|18002099003|56012099006|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	QL+VB5w7UaeRNITnZlWXGdlRX97E+P5zrxEa1Al+Z9lHLaH5xyqy5pfyaI7pwfdY2e+DTYu2P9o4/Zz5F0GSk0TKdofhcKNr6i1rAFBJ2aRCuBcBJ46m082iR0StUQ0RmKLEnl3F3b7RCNg1PnETYi2vHEG2iq0lww9NeL5mSe10MBYDJ//4d63vtvy9kgTG3YBi4ZbG6Dyl5XGZqcOF69Ywbhy765ZdmRNgJJLpxSF6FJ6W+JGgETPo6ktIOzFQtVYgL8avzhIZ9+dnXMD5onLP65wjvrhNbtrq+2+IvV5Ct0Z8WvIzdA5T329mF5BFrwDR8vO14fYA4iE6T7FwiSbfrvOt7epADe2AdmVcniolm+lqQY02OQLUfj9sYOCqy9173m+45+BBe+naRvhGohObmB21xH+KQ/JQafYLKo7Go3id/FpgdJ1KVApO3MWKR5NgfqDp3iMuMfIr2aCQuo+SaBulu7CjV7p9rnAN3MkKn2pkYSDT/qgkq2Iwc09KocSWJxkDUn+bzYDJ5aV6xO718CcVaGUgwqgXsF4vHIwTZShoD0OqU2RDDVBNgW7MLhclOcnndiE81VhQ+EDHGEGS3nLOnqVpXyOShwkAZhzKV8oONnLE/gR/lpGCYZRUYTILLubpTATeFMI+FL3jIvt0KDw+mTHiEPsCzCkCEeokFDlnDis5Js0J3zInlEuS682Bx8op20+6Rg401HX14g==
+	NG9St1KqUqPC+CBlSTdOdp3fOKvJGmMvMklLe0rpk1BGyDm8u8i+OnkEfXxm6h+G0xBe32kWj1zJ6gwPf5GsSJ6jQ8xJDZ8MRt3OYRm9AIBnS95GR+njRJjNDbO2DeArOz6vCcL5fNfwB4wrU5PhOX0IrSgFJ1Vvi7LvmONy7mwSjZO/+RBnG3Kq7NXy4d5QFHkLSc/EaqYH7UXdfVFqmj06fx/5mNOD7ETN4hlHgTplcZ/w9ofDeoOgQ1y/J2IXpTf7Ceh4qOn08LOAKRr/FREVBW2I0tNE2bH7rRjJr11/aOPNI1RWFJyux7W6Cy6EvgFjgXbaLlrjhL5wbN3zmAGzgtMqACm3N8ihqdWdMSDRb8Ogl8pZaCRXtw9b+fyxL7yae/xCDkJgteA7LMkMwMsicMFoBb5+waDA0RLFP6Ki+yQ3sau5gQT3GeWLD/Qb9gUYdF13EHi4VhIScNVqUbBNv8YVw5zatTDiULEf+toXZhzy3pXMNGYr7YPunl+y4r7yGPpkD3qQFRp25RxQDDSLSME6qqZEuR/SpdeHNhC9eaA4aSEaIJYGylo5QSnECD+NJgKliVVVWA8oru+lzgzEMxQWXs57nlNjvb387A5W8Mw+CdbwkkrY2NszWLMOhv8JEWZwd9U4cJm0XUez3J6jGsSm4BONHY7HNC9aaeJcXhDUSRTFEP4XpHIL+rD8xu9VLV+cW+Bvj693Xf8w9A==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(36860700016)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(22082099003)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(18002099003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	TG6FReIH3cTs4TNqkupfRr18Sf2fVApVhTr9fVLpVfba1tsEQVnJWnSJWnbYBJtsf3u3H7KET0nJQj71TVe9lBgn7c96HCXtc5q93cmIIl50MgD5E4yiHdgvA9CoA+KEbWv/L3cRtIQwwfAHfMbMFo2CpQuJZMlEPskksqu043a6zHCv0MR+G+LPCiOhCW5BOWU3nJFg+Xk6fahWQ7KqzJHPYaUI+x4PH2EEJ7LVsjArSzZTm/CY3kdusqCTqKZTdLXBUHQ1Sg+AJcts5ojXGyMGHzNF5/Zadd6FNrrYMFyaKG7NuIxqW71Ft6OAqToLGU/n7YTrovmmR9oRb/LVqm2c5HVsJq63hi5YpVdjALj48PIf/n53Q3YQmFtfbnixCInL6GOy6nRouGrIqAHCU8snUzMvzxPlRk3ycRFi7G9qiHS64BW0ZQlY+Apx9sT1
+	i69I7yWvlYGaD2gUDqkb5AWV+d6pIMQuOLwcWYpIYU0EWkVFNLrLVtWZFgTy063rdEepK4F2vNAdGlJW3uvqIT3dzLA2qqo4XuzP3ix/zvrC3i0X2k78gQgunRAnjlSTMBJkUuS8zu5Zla+JHW8EWFRgDBOZYG0t3JdRr/JpQlc7xe/zhAgodQoUFy28kYYsQZtBjg2Ojjbq32tFUxARcy+H47U7/TscftJ9Qf6dTSJ9YV6pOJbhOeaY5eSFzAaDNOp58HNmkRacVb5F45cn7UoV7MJ1DJHaHNrTcvPXlAuS/z1B/umzAh7BUADGwGTuVlYthilzrB5nSONm6GblL+fNbbDb1lkJl0hvV4MUG6PgAXhZA2L/VOlAR1bPNb5qqc90V5wrMBV6JJn1/jpBQInjLg+Ebdqel0jqAIT1MmwUlxMOtGJBPAb/yE3FffVZ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:59:03.5606
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:10:11.0263
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4d2c2418-f1f0-437d-2fbb-08df562edff9
+X-MS-Exchange-CrossTenant-Network-Message-Id: f48e126e-20b9-4c32-55f0-08df56306dd0
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN6PEPF00000071.namprd03.prod.outlook.com
+	BN1PEPF0001854C.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9603
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6802
 
-On 12/9/2026 12:56 AM, Li Chen wrote:
-> The CXL patrol scrub feature encodes the cycle as an eight-bit number
-> of hours. Converting the sysfs value to u8 before validating it lets
-> an out-of-range write program a much shorter cycle. On a QEMU CXL
-> Type 3 device with a one-hour minimum, writing 925200 seconds (257
-> hours) succeeds and reads back as 3600 seconds. The advertised maximum
-> is 918000 seconds.
-
-This can get cleaned up to remove the part about the minimum, it doesn't have anything
-to do with the actual change.
-
+On 12/8/2026 8:50 PM, Junho Cha via B4 Relay wrote:
+> From: Junho Cha <junho.cha@xcena.com>
 > 
-> Keep the hour count in u32 and validate the upper bound in seconds
-> before encoding it. This rejects even one second above the advertised
-> maximum and preserves whole-hour rounding for in-range requests.
+> Mapping a device-dax file opened after the device is disabled can
+> cause a NULL pointer dereference in __check_vma(). An existing open
+> keeps the cdev reachable, allowing dax_open() to succeed with NULL
+> private data from dax_get_private().
 > 
 
-First sentence isn't needed (see below), and second sentence can be shortened
-to "Validate scrub_cycle_seconds against the device advertised maximum".
+Why can you disable the device while there's still an open fd?
 
-> The issue was found and the fix developed with OpenAI Codex while
-> testing patrol scrub controls. QEMU tests covered both cycle limits
-> and verified the stored value after a rejected request.
-> 
-> Fixes: 0c6e6f1357cb ("cxl/edac: Add CXL memory device patrol scrub control feature")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Chen <me@linux.beauty>
-> ---
->  drivers/cxl/core/edac.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cxl/core/edac.c b/drivers/cxl/core/edac.c
-> index 2eceee68c..1f88a2adb 100644
-> --- a/drivers/cxl/core/edac.c
-> +++ b/drivers/cxl/core/edac.c
-> @@ -327,7 +327,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
->                          u32 scrub_cycle_secs)
->  {
->      struct cxl_patrol_scrub_context *ctx = drv_data;
-> -    u8 scrub_cycle_hours = scrub_cycle_secs / 3600;
-> +    u32 scrub_cycle_hours = scrub_cycle_secs / 3600;
-
-I don't see the point of this change. The change below uses scrub_cycle_secs directly, and the pre-existing
-check works with this as a u8 since min_cycle is also a u8.
+I think that's probably not the intended behavior, but someone else
+with more DAX knowledge can probably weigh in here. Assuming it isn't,
+I'd like to see a fix to prevent an in-use device from being disabled
+instead.
 
 Thanks,
 Ben
->      u8 cap, wr_cycle, flags, min_cycle;
->      u16 rd_cycle;
->      int ret;
-> @@ -342,7 +342,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
->      if (!CXL_GET_SCRUB_CYCLE_CHANGEABLE(cap))
->          return -EOPNOTSUPP;
->  
-> -    if (scrub_cycle_hours < min_cycle) {
-> +    if (scrub_cycle_hours < min_cycle || scrub_cycle_secs > U8_MAX * 3600) {
->          dev_dbg(dev, "Invalid CXL patrol scrub cycle(%d) to set\n",
->              scrub_cycle_hours);
->          dev_dbg(dev,
+
+> Return -ENXIO from dax_open() when dax_get_private() returns NULL.
 > 
-> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> Tested with cxl_test and dax0.0 held open across "daxctl
+> disable-device dax0.0". Before this change, a new open succeeded but
+> mmap() oopsed. With it, open fails with -ENXIO. Opening and mapping
+> an enabled device still work.
+> 
+> Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junho Cha <junho.cha@xcena.com>
+> ---
+> Also tested on CXL Type 3 hardware with a v7.0-based distro kernel
+> (open only). With a holder across disable, the new open succeeded
+> with the stock module and failed with -ENXIO with this change.
+> ---
+>  drivers/dax/device.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+> index e52f4886fbaa..e5e3cd30362f 100644
+> --- a/drivers/dax/device.c
+> +++ b/drivers/dax/device.c
+> @@ -336,6 +336,9 @@ static int dax_open(struct inode *inode, struct file *filp)
+>  	struct inode *__dax_inode = dax_inode(dax_dev);
+>  	struct dev_dax *dev_dax = dax_get_private(dax_dev);
+>  
+> +	if (!dev_dax)
+> +		return -ENXIO;
+> +
+>  	dev_dbg(&dev_dax->dev, "trace\n");
+>  	inode->i_mapping = __dax_inode->i_mapping;
+>  	inode->i_mapping->host = __dax_inode;
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261209-junhomax-fix-dax-open-disabled-device-7708153fba78
+> 
+> Best regards,
+> --  
+> Junho Cha <junho.cha@xcena.com>
 > 
 > 
 
