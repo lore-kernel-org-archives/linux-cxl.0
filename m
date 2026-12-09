@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847640;
-	b=pyol3jBGkatrMD7NchgMg1zxGZwGyKiWxgpwrvo4+2ISsqgw7mi5sxGtqBCz3QiXPhHZ
-	 h83RQhVPBqw/+th07EIpwDcAYcEUfpajgWl5u019Nwi5tc9mUI8dgcUkHA6VTxtl2UfLW
-	 nX/GDhjzDkC5f8Cf2gZ0Et6OUDhdoTeIDeJ0NBbKzbu0OgqruM5ly9Rd7B+ENvMeeMtF1
-	 RkuFGotr549YWGYA8TFD4wfcR9EpnHPp1a3tAJVUjsVeVoyFrXNZOLHmOtd6qQ+T9TtY0
-	 2anJULRgWq6Hl0mFJD7jaVFGoHRcJNz6EWT+2d+rfKG9LEfaaMoPfB4BpcoMx6dHU8A==
+	t=1796847649;
+	b=Avyv8JgpGCK2ymC+vLlkJL5mzq2tSmY8qByJ0VDZf0fZ1Do/rf8p8kfYEQvqOs4KPIhn
+	 ATG7qQTYryfBMc7KK3vpzGHHDtNBdb/9dKl/hXLsWzLkiWVHMf/OSPnMoMI+wGeRMbCnF
+	 jYgVNSxsCXw09UFk/rJZ5Rc0t92TVqdcVl/Vs4JUbJFM05/dXlnqrHxFK7PvqtR+3MHXa
+	 FKUnufGZocW0YalOwyDGTX8+N39fnjX6+ZEHx5kGY96t+bV8hWvB4AXRYLn59HCe3Zyxb
+	 fe6hr3XsvoB8/K2enuF8mdYc2zLpR4dPY3IE1xFrD+zatdqXe/dmlmapuvpkmHDsTuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847649;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BDMZgOgHe0A0HAvRv01Y9K12Xd/K/aAFVws3U5J3VNE=;
-	b=x3vle7gC0mfIeOsZMFy4QWLC1la60RD7pzkHfMCqMb291FNIjwabVzQzvWVjnyGpX3Ju
-	 Q77nT6N1zyhPUKYMLUmDv6CvXcE2075M13o/iBgHRah58NfSA+ik8SMmMohAPuH8LO0WJ
-	 Nh1AtbTAUw5tjh7mAgGE/zzZ7hfZtzwXVU67zpoNTyGhTZvW7ksESWIrX98vFtR8alsOB
-	 GL1p7n4PN/wC+7HxLHMLNW5Gkl09AjwByeZfrjnDoudkM+tGf0iZK5Kg0yyHhDiwfChjR
-	 BlU/BkSeUr/EWahxjch3eQs5m+79xhnC4nxe+mL+yu4zugnvLYKgJVB4hcLqLbNlfDg==
+	bh=Jq9do0muuvKFUGgsoo/q78CBvtMuo31nugQrfqCs228=;
+	b=3JGsexy4JZ/qiraQRYAickH835u/Ys168CTfUvAXf80am1KVLWDcJ0MirtzSTxFQz6EN
+	 dgkvg28TbP8V9GVGUwFll2bo9qpkG8uIiWC4XVfRub26XONqLRa3raoTFCCgSJnt4b+dx
+	 zS6K+AtRkdaf2n/vojlhoauMic+7+HQsK4GwEpjHMQHJdmYz8b7IzzEF+g/Wo2sIWML/B
+	 +iFlXbT5OUgpHwbBJoTW4rux0eQMJOc67PETzF912w5qkSBhdZSE187HD8L5BKVcscZv9
+	 zTxPElTcNae7t2+mpIPHaAO5tE4/d5guvZac5A37K+gXmP9LGW0mffWwYAGFNOI8iDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvzrvFM9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk4yndQc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C647D606A31D;
-	Wed,  9 Dec 2026 20:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2CF606A31A
+	for <linux-cxl@vger.kernel.org>; Wed,  9 Dec 2026 20:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvzrvFM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477B71F0092B;
-	Wed,  9 Dec 2026 20:20:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk4yndQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1AE1F0092B;
+	Wed,  9 Dec 2026 20:20:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796847640;
-	bh=BDMZgOgHe0A0HAvRv01Y9K12Xd/K/aAFVws3U5J3VNE=;
+	s=k20260515; t=1796847648;
+	bh=Jq9do0muuvKFUGgsoo/q78CBvtMuo31nugQrfqCs228=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VvzrvFM9db76ItubG8JOWsRb3xYMjF7W6LjAdiICanGEgqH0t+b3wrstOukVZXg08
-	 4Gru4aqTC4hrMO0bCOjCoQyH4gqOnExTfqfLO8HgZjC+1dFfa/sj/XWHHjyIlU7Yvm
-	 gGIyemgpYS57vicxdOQkekY/zA2kZoL0E9HEApZvyspzRbAQTl5bd9/OtHh+Azz8ZC
-	 /mXFxw6tA7DoA5LvR0KF1F8jQwFVd7IQm33ulIm+RvXzrOcrDWo2c31pPer6nQdsxp
-	 YNMKeaukT56fcHR7wuw8x28iORMi//4VlaVaLVO4bTu/dSCoIJ114ZRKlxln4Y1SfH
-	 KTXFKB4XI0KTg==
+	b=Lk4yndQcNaMqOcRx2ps/paU5oj5cDUtzZFdItajzS2WTaMy+OlRTv/jptz9MHeNVw
+	 tgCQc/PEpRxpYxmLQET55k//1YBC7srw1c36epCVHccywyLqqV4EO6CQNoJ6oOsAuD
+	 RT5H9B2aNS5AYYGmFCHU5q9JVyi4QwAE/wqRW+jqMd6JrWB9Exqv47wgpL20SxGxDu
+	 CeOH+Cwo/g7W6FN2ZJfB+lirYP/wF9Iul09/UyZ+3LdJde0KdgoygG4Z2Ka/7w2VcY
+	 EoTo9xNoyERflocvGmGPJP2ftlUwk7ZHnyS4iM9+Z+vuYE/gBYNLm8iiS0kzh85Jz5
+	 ZUjsDY+sRBgHA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 09 Dec 2026 21:20:09 +0100
-Subject: [PATCH 2/4] mm/compaction: call set_page_refcounted() after
- preparing the new page
+Date: Wed, 09 Dec 2026 21:20:10 +0100
+Subject: [PATCH 3/4] mm/page_alloc: call set_page_refcounted() after
+ preparing the split pages
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-set_page_refcounted-v1-2-9608eebc4f7d@kernel.org>
+Message-Id: <20261209-set_page_refcounted-v1-3-9608eebc4f7d@kernel.org>
 References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
 In-Reply-To: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
 To: Lorenzo Stoakes <ljs@kernel.org>, 
@@ -68,60 +68,42 @@ To: Lorenzo Stoakes <ljs@kernel.org>,
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
  Oscar Salvador <osalvador@suse.de>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1628; i=david@kernel.org;
- h=from:subject:message-id; bh=a8PhFcaQ+218YEvvs+cEnnz8TMeGbGTOphIPXEAJWcI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIldzCb3PqsYbcnz8LBP2xTTZJihJFIzFRX/dpUmSXMi
- 5Y5pdR2lLIwiHEwyIopsgQF3zd4+XJdbbUbHzPMHFYmkCEMXJwCMJEjagz/Pa8u2fQ9XPzSrtwl
- /EpHH1b6PuqpNzuz5Z1rpTeLVr7kTEaG577bfO+Zpnxj7L+QszVB4Irkgvzqkl2GfEd/lb1p69z
- PAAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=775; i=david@kernel.org;
+ h=from:subject:message-id; bh=JXIiS0ZMSWElp1awpu7tbUADde5EiU18H2R5wAWEWws=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIldzCvkblsYpd347RkyBK9vW8/rdz8i+vvC8NX9jm3L
+ bvvVF1I7ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiurUM/x0myLzsUPY5Mue8
+ 6acvS1+9qfH/eCHzxL4HG7TOGfzmmRzCyLDUeE5/d9fqtTYBNuX3b+hs6lXkuP377S+7O5e0Wlb
+ smcILAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+Let's just be consistent and prepare the pages before exposing them
+to speculative refcount users like GUP-fast. Nothing should be
+broken right now, so this is not a fix.
 
-Speculative references, such as GUP-fast through a stale PTE, must not
-succeed on a page that is not fully prepared yet. For this reason,
-we changed the buddy to set the refcount to 1 (unfreeze) after
-prep_compound_page().
-
-compaction_alloc_noprof() still sets the refcount before
-prep_compound_page(). Consequently, GUP-fast can pin a large folio while
-compaction is still preparing it, which can corrupt the _pincount and
-leak folio references.
-
-Let's fix it by similarly unfreezing the folio through
-set_page_refcounted() after prep_compound_page().
-
-This has low urgency, as the race window is tiny. Still CC stable, as it
-is rather unpleasant if hit.
-
-Fixes: 733aea0b3a7b ("mm/compaction: add support for >0 order folio memory compaction.")
-Cc: stable@vger.kernel.org # v6.14+
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/compaction.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/page_alloc.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/mm/compaction.c b/mm/compaction.c
-index 0c068579e6db7..b4031348a7e61 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -1888,9 +1888,9 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
- 	dst = (struct folio *)freepage;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 34cac2b63d0de..f0f2c53b97fff 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -3152,10 +3152,9 @@ void split_page(struct page *page, unsigned int order)
  
- 	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
--	set_page_refcounted(&dst->page);
- 	if (order)
- 		prep_compound_page(&dst->page, order);
-+	set_page_refcounted(&dst->page);
- 	cc->nr_freepages -= 1 << order;
- 	cc->nr_migratepages -= 1 << order;
- 	return page_rmappable_folio(&dst->page);
+ 	VM_WARN_ON_PAGE(!page_count(page), page);
+ 
++	__split_page(page, order);
+ 	for (i = 1; i < (1 << order); i++)
+ 		set_page_refcounted(page + i);
+-
+-	__split_page(page, order);
+ }
+ EXPORT_SYMBOL_GPL(split_page);
+ 
 
 -- 
 2.56.1
