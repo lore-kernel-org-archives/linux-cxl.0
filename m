@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797698;
-	b=DDxfOKegJY7Lzdu599wwSsyFL3t0puW/r5NcI8ArWz9Ua+PCUumyoRENL27bJf8mB7ao
-	 EX41ehyi2wKnLGW7mHCyZU7ykngluCXwTtWYDcAkYTTAe1v2h2iLYq7N1ti2JaWGTUwnI
-	 SZD6pJp6AahleYPt83OYOCVJzc0bfQ6VQlvxUfwwfsW/8lS1ggT99Sl4b6lUSBm+oNBrU
-	 Gg9iyMrvV9GzjqEtfskkwO0RQcOcvu8qqPUId6q8mUjbtUpedYHf/kq9qB/KFGkQG15t9
-	 9x5uC/dCLKhvzoltRqkdaj22h5exIXDXTpqLGiU7jbQhIaAqetzQug5c2uWlFcaIs5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797698;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6W7GIvT4YPw6fTa3YYh90lURv3teONnLKUPcMkaJrxo=;
-	b=l1h2rtTN8WDm2nabOFobE6QR7JK1yjP+bWX20VvPjJGpFinD/2gEJanxf66OvrPaAxEL
-	 SkTVfxQASgpi3arSqtI7Qf8lYBTLUox+X4JXKx6mg1Bx5y18VZP/m1CcM35XGQp5zB9vv
-	 q1gV7I9q7aUmYvUzHyQp4z1NAe6WVxscfJiAffUQQXxJeVwGatmEETEHCCc3dV9ut34Tw
-	 ECcQ5e1HDdkPJmEB3sXbTtYSqEaLLCBdHmPguIbNefLPRigFc4G8s924Tcf8uQDK7PKRn
-	 rTQ4xqXqTOYCfKSpcT6JjJIUGSNBl0Mw1SkD80epvdZJgwRTEuJDsvrs/dqhBmfZPGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnkRAnH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796799410;
+	b=4k61aA7Wun4FsEapEhud0MW4SSJoNcRUTK4QOZMah4fuHv1TLEPm3E8MRPUmiUD7Vwzr
+	 qlndnxPUwcYfa2Se5v2nYKdQSUiOUzY92gJpUllcNSFy+qzGujKn7/gqzD38I4Jv0aiP2
+	 fp3mr8GD2Cgj6gdDqDJhsW/Z4guZdUVIwru9cOo+mO/MdK2IRs1+i0lJjg5l3/LbwpvJc
+	 Y9MkCg/GkQ7giXsHdyKp8sqY22/wysBNE2R6aGHiBhYQxeU94+j8SSCZerdE51pUDtqLo
+	 yC8uYap5A32VIuBe30VTo7pZgzBknTMdgy5v69zICPe+m8CSzl2HZGNl0/W5vL7LGrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799410;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=JfmC6pcseXi4vCkVAVfWj9as1fiRnDDYzYRVWeHazRo=;
+	b=O6jVCyrtxa+7qX7bxfmXUN10CIEbfyrWkHL94PxVod7vGqSBKcApe+XEWM+um2h5Zngs
+	 hkNWC8Oj9lFW/8YLzBr8b9scAiZjCxqqXwO/Nm8PVnj/QPdnD4sPs7X8lg0JNp82giWTe
+	 jLrjbv6/hGPIxJ75/vgFOyeaOFxkASuQxl0z0SNR+tyxcce/WTTh6DVSGsIHHPfXAfTf2
+	 CM/pNaCcJgBzq2VTfku2sCxWZmfTvNw+HIELu6NpxEY61cah7Tt4JSqQm8e1YE9quK7Hr
+	 vYRMm8h5sdPl8uBm7Ghq9Q6ASFeqR0O8HZCJjAhx3vneGv+wex5Zv1t+3Yi0aixboAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.beauty;
+	spf=pass smtp.mailfrom=linux.beauty;
+	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=dAFImFHy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2B2606A31D;
-	Wed,  9 Dec 2026 06:28:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44360606A330;
+	Wed,  9 Dec 2026 06:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44360606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.beauty
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.beauty
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnkRAnH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AED1F00936;
-	Wed,  9 Dec 2026 06:28:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796797698;
-	bh=6W7GIvT4YPw6fTa3YYh90lURv3teONnLKUPcMkaJrxo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRnkRAnHtpd1kZfgs2xcFDVBQqgnBdRHKEf/qDmuuLuKgnpCpqIlJEDa6yak9vIgJ
-	 PDod6YwWd24CBiEv7VZZvPX4Yt26XQh7sNMXznbSKOiMFcCkjIwUdOON1DYSgnfwro
-	 jXZPtNgtiVVnvDeZntveT60Tzrg09J2121F05oy1p0/jfXmdPMnFB6duO+RxbbJEfm
-	 fMaYbWrMfcj9Gc6WEUyfyftEE7WtcWWhikxydlz12QSahoSHTe3TWJuUCH8huI/0MM
-	 czQ9kbf5BVF96njJSSA67zW8Zk45fP5JkZZ2nB2uh2FlburykIgG15AquBf6p2CoaV
-	 4UNJ9wbWJsU2w==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	Fan Ni <nifan.cxl@gmail.com>,
-	Frank van der Linden <fvdl@google.com>,
-	Gregory Price <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Raghavendra K T <rkodsara@amd.com>,
-	Bharata B Rao <bharata@amd.com>,
-	Wei Xu <weixugc@google.com>,
-	Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Lian Wang <lianux.mm@gmail.com>,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	damon@lists.linux.dev
-Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
-Date: Tue,  8 Dec 2026 22:28:04 -0800
-Message-ID: <20261209062805.92250-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209054944.88433-1-ravis.opensrc@gmail.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=dAFImFHy
+ARC-Seal: i=1; a=rsa-sha256; t=1796799396; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=MP/3yFbcfb/Ff3pGCD2Nco16j2/IqGHbWhrVhHiS5NEXsm+9zjNhuuUWAg5wlnR6ekgE0NPks0+Mkw4tCeRfdROIM5SiNL/ETdfptbPoHumClJ6FVRj5iTTBfcm4bh8pu7AyFPjWBCyq3qAgp0qqySzOOOrgRj0sttQ9JHWI860=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796799396; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=JfmC6pcseXi4vCkVAVfWj9as1fiRnDDYzYRVWeHazRo=; 
+	b=Dxgg7Zlnrc3GWMtpP3C3c4u4AdcnlkI9ZNGxkMoW7ZlkjNMoG61HYtoF66Yetd8YrRJxv7sqCMf9KNbmouQYJ88f5hcXy9tiWw0hu4EM8MkrBWb7zuCf52I/d1kF42tXwipVcVjTq21ifJ1Mgti1hsdkl3TbZCGJlmUDCZ/Ypw0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=linux.beauty;
+	spf=pass  smtp.mailfrom=me@linux.beauty;
+	dmarc=pass header.from=<me@linux.beauty>
+DKIM-Signature: a=rsa-sha256; b=dAFImFHyNtv8NihgE/1CCNEmUIwlrZGgAkbFjph3z6NMoq8wZlmyc9zxPaP/a+Yvm7LmZnzKJ4BUFF5NU7haxIw55Ymu/yoaPpB9RYLoDD8WnsrNlZQRw71qmjurcNM/f9dEhoH5MGfGm5yuDubooWavOJqZzKAYgmKSCdZaqZI=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=JfmC6pcseXi4vCkVAVfWj9as1fiRnDDYzYRVWeHazRo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.com by mx.zohomail.com
+	with SMTP id 1796799394148740.9479476520446; Tue, 8 Dec 2026 22:56:34 -0800 (PST)
+Date: Wed, 09 Dec 2026 14:56:34 +0800
+From: Li Chen <me@linux.beauty>
+To: "linux-cxl" <linux-cxl@vger.kernel.org>
+Cc: "Davidlohr Bueso" <dave@stgolabs.net>,
+	"Jonathan Cameron" <jic23@kernel.org>,
+	"Dave Jiang" <dave.jiang@intel.com>,
+	"Alison Schofield" <alison.schofield@intel.com>,
+	"Vishal Verma" <vishal.l.verma@intel.com>,
+	"Dan Williams" <djbw@kernel.org>, "Ira Weiny" <iweiny@kernel.org>,
+	"Li Ming" <ming.li@zohomail.com>,
+	"Richard Cheng" <icheng@nvidia.com>,
+	"Shiju Jose" <shiju.jose@huawei.com>,
+	"stable" <stable@vger.kernel.org>
+Message-ID: <1a25996f0f2.251cce27595568.2377007315698467094@linux.beauty>
+In-Reply-To: 
+Subject: [PATCH] cxl/edac: Reject patrol scrub cycles above the device
+ maximum
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -76,64 +73,57 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-Hi Ravi,
+The CXL patrol scrub feature encodes the cycle as an eight-bit number
+of hours. Converting the sysfs value to u8 before validating it lets
+an out-of-range write program a much shorter cycle. On a QEMU CXL
+Type 3 device with a one-hour minimum, writing 925200 seconds (257
+hours) succeeds and reads back as 3600 seconds. The advertised maximum
+is 918000 seconds.
 
-On Tue,  8 Dec 2026 21:49:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+Keep the hour count in u32 and validate the upper bound in seconds
+before encoding it. This rejects even one second above the advertised
+maximum and preserves whole-hour rounding for in-range requests.
 
-[...]
-> - SJ: your plan leaves AMD IBS, Intel PEBS and ARM SPE to milestone
->   3 [5]. The user-report series [7] has now landed in mm-unstable.
->   Your guidance would help us plan: should the hardware sampler
->   work (CHMU, IBS, PEBS and SPE) wait for milestone 1 to land, or
->   continue in parallel?
+The issue was found and the fix developed with OpenAI Codex while
+testing patrol scrub controls. QEMU tests covered both cycle limits
+and verified the stored value after a rejected request.
 
-Thank you for giving me a chance to clarify this, Ravi.
+Fixes: 0c6e6f1357cb ("cxl/edac: Add CXL memory device patrol scrub control feature")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Chen <me@linux.beauty>
+---
+ drivers/cxl/core/edac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-For people who might not familiar with the ongoing roadmap, let me briefly
-summarize the roadmap plan and the status first.  We plan to extend DAMON for
-primitives other than page table Accessed-bits, such as AMD IBS, with three
-milestones.
+diff --git a/drivers/cxl/core/edac.c b/drivers/cxl/core/edac.c
+index 2eceee68c..1f88a2adb 100644
+--- a/drivers/cxl/core/edac.c
++++ b/drivers/cxl/core/edac.c
+@@ -327,7 +327,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+                         u32 scrub_cycle_secs)
+ {
+     struct cxl_patrol_scrub_context *ctx = drv_data;
+-    u8 scrub_cycle_hours = scrub_cycle_secs / 3600;
++    u32 scrub_cycle_hours = scrub_cycle_secs / 3600;
+     u8 cap, wr_cycle, flags, min_cycle;
+     u16 rd_cycle;
+     int ret;
+@@ -342,7 +342,7 @@ static int cxl_patrol_scrub_set_scrub_cycle(struct device *dev, void *drv_data,
+     if (!CXL_GET_SCRUB_CYCLE_CHANGEABLE(cap))
+         return -EOPNOTSUPP;
+ 
+-    if (scrub_cycle_hours < min_cycle) {
++    if (scrub_cycle_hours < min_cycle || scrub_cycle_secs > U8_MAX * 3600) {
+         dev_dbg(dev, "Invalid CXL patrol scrub cycle(%d) to set\n",
+             scrub_cycle_hours);
+         dev_dbg(dev,
 
-The first two milestones are for developing an infrastructure that we can
-commonly use for non Accessed-bit features based extension.  In addition to the
-infrastructure, it will also provide an example of non-accessed bit based
-extension.  I'm working on the implementation of the first two milestones.  The
-community is providing feedback and reviews of the patches.
-
-We already completed the milestone 1, and I'm currently working on the
-milestone 2 implementation.  User-report series that Ravi has mentioned above
-is a part of milestone 2.  I'd call it milestone 1.5.  As also Ravi mentioned,
-it is already in mm.git, so I consider milestone 1.5 is nearly done.  I'm
-doing the remaining milestone 2 implementation.  Once it is done (ETA:
-LSFMMBPF'27), we can start milestone 3.
-
-Milestone 3 is for continued and parallel work for the extensions.  We put it
-after the milestone 2 because we believe the milestone 2 will deliver a common
-infrastructure for the extensions, with an example of its usage.
-
-So I'd suggest you to continue prototyping and RFC implementations of the
-extensions for you, without waiting for milestone 2, as needed.  Nonetheless
-I'd suggest to develope non-RFC versions after milestone 2, on top of the
-infrastructure that will be delivered by the milestone 2.
-
-Of course plans and schedules can always be adapted as needed.
-
-Please feel free to ask questions and add comments.
-
-> 
-> Thanks,
-> Ravi
-> 
-> [1] https://lore.kernel.org/linux-cxl/20241121101845.1815660-1-Jonathan.Cameron@huawei.com/
-> [2] https://lore.kernel.org/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
-> [3] https://lore.kernel.org/linux-perf-users/20261009160010.1829642-1-kunwu.chan@gmail.com/
-> [4] https://github.com/ravis-opensrc/CXL-CHMU
-> [5] https://lore.kernel.org/20261115205305.99823-1-sj@kernel.org/
-> [6] https://lore.kernel.org/damon/20260816142222.689624-1-kunwu.chan@linux.dev/
-> [7] https://lore.kernel.org/20261124153636.91854-1-sj@kernel.org/
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
 
 
-Thanks,
-SJ
