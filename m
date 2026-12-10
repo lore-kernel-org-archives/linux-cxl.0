@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892841;
-	b=vcWrlQPiVAYzdmohaIp/KdBKtJ9Kf/HtPrpRQsJdyr7hatgD+AdEcWJwzcRp4LyBzcax
-	 xYYCLyxHgGLPbmD1DG92My5zBI3i5eyWqy+KVoyjWrP+BrdUxmK9VHI4J04bwInohdLZi
-	 oETTDCEVM31F89X7KlsDJ20WuvuYeOTkFhO8FSs5hIstgS/BiOcNuS1xXpInfXRdn3jR4
-	 VmTuU9cYNAj2Eu2Edg7L4cIgKYBxaDjJS8vu7cCoR/8bkAh/0NwDYqzgG0MygOR/g4Xt8
-	 oDUjkVJW8hvnolbH39pEbudQ5EraWs0ZA5N46HeiwT9i4IcE5FzQR+O1Y5ewnPNOT5w==
+	t=1796892897;
+	b=B8X1/tvirKqNMVnJNKpIj8kdgckM1IcjqT+tLHOblK8Qq3c4SSukbmf9IYs8NOsglAFF
+	 dowucdozRF07MfTjL7GVJ/m0NgPsYow4Y9AhSsm4U3fyliXF21MjXRgx0xdekEoAEMEon
+	 3foZ931umbpt2snKKNtDZTU9LZvp7+zA6N6kIbSP6z/fTe/COE1ERklOdjiWmiLKa/cWV
+	 Ks6B/TS6VR6qpoCt5L4GaAB77GahLMwc0mj0S9+efVQU5AatSMEfb84o5B6vsCVW0pHNT
+	 vbYkpXmK8WAHxPUWGtjQogPW5OC80FXFk27049XUnBe1g0fgez7NqnIm+4RznReYZlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892897;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
-	b=yaTOmX7U9xwNhcxtFsqoMFpTpFLrmcRvcXGf0P/Ji9FzyKAnzkA3kvh0YGufWOE73gIN
-	 OVA7tR1ZLdf4lxbsOUagk1NZhXGp6sky6vJMDDFOqmFex0+yphx9fPpp2klbpGFpsZ0TE
-	 vSCy9Jfy1ZEPJUdTUJgw9NJTCHWx26ZtMxYW9STelZggBSH91po/hUh8a+q/JXH5rGNQj
-	 k4v9vCaTIajoJb3cGdz0RbrLVraEVw1pqZGrxcKR3Msx6DxMDwECGHGQ8uXbPcDXajtEr
-	 pME1V5FdNYN/zXaE5c6yGTaMD8ZgNDkK0ow9FJ/+3/bfb5BsrAqXHbnHSRMZ7MHnbJg==
+	bh=4DtCYEcJBQxHplDdqhsB8VR73n2GkkuJAuOm1cC8vTA=;
+	b=hwjJBKqyliRqpLubf23qjxPGpKtD8M/P0HGnGqObSBg+6gUE440uggvuYGuNIpaszT6P
+	 IantL/jQMbpluRT829s8lUG0rU+m8/4tyTtu29nTHruv1vtD3bZVwfbXIZciyPPDExdL3
+	 SAud6Y7fImXFplHlu/YHJwADbJSwIeZH+o+lpOCqpxd8wioBCDLt4T0toVELPV2la7J+l
+	 j9W0Fo3KR4zQ1W0s6edhC/hB2qf3UPmMa12hcbX+tYRXu1adTOCI0DvbdrDjehThWedAJ
+	 edL2INrGd5RvCAhZfcQY3ogowhN44UWAQpV4ynZmaEog5DjkeFoQQjzTJ7CPqmU7bIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfCzqBXk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lba96qlV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1A0606A327;
-	Thu, 10 Dec 2026 08:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CB6606C1CE;
+	Thu, 10 Dec 2026 08:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfCzqBXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4D51F00936;
-	Thu, 10 Dec 2026 08:53:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lba96qlV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDB11F00A04;
+	Thu, 10 Dec 2026 08:54:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892841;
-	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
+	s=k20260515; t=1796892896;
+	bh=4DtCYEcJBQxHplDdqhsB8VR73n2GkkuJAuOm1cC8vTA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XfCzqBXkcroyrsfTAamXEAJwHBTd7O7kb1HKpumDdayhpH7mUyNVN3XaIM/EoUkrw
-	 0WNbXfGNfj0br7vZpaDCPi6fC8vM20M0GYoCoIH2dIR92oZ7BKzzaqBlhpgMAMYaVn
-	 IsB0pTmFNGLu7oDKAkoxpthIqhTOpN2ARxVvwmGZuab7DkHqdMTEpVjrH+CxNpnFxw
-	 eDPwRnKkJX3q0m+Xh23k6bBk9C9xZz7ga+1CbklM8j5wvM/zCe4nEXLVnNr5L/o+5o
-	 VLE/DSUkngRFfzm2X0ZFWdJxhsHyrFC0K0Q9yMPFuWjshl23oew58Hjd+FrFXH5xzt
-	 CVI00DT8VS6zQ==
-Message-ID: <7b9129ff-cadd-4399-a3f3-031da4529599@kernel.org>
-Date: Thu, 10 Dec 2026 09:53:53 +0100
+	b=lba96qlVDIpwHvD2xndL5SX0zVQvnqwkM6EQ/DPvNRYXEosTLmRUNGYv64fmRI2Rt
+	 2R2kKRSYLRHJrBXRESivabzfhHjENx923Gk3m/G2blxUum6axW7OYg5cLHGmyFWDQc
+	 67c/Z/n0Ib48ZQLop2hKD85OV9vGD8VYoV0Uugttr62ebrSgtYZE2ZAM/QiasJP+tQ
+	 Q5rku5R/Ji/CZTEwGBffpvmCDMBqEO0DRXtPI+4TpUpkh+mhp+5Hg0JeZ12fzIH2EM
+	 Cbl+VaAMzWaiNr94gmuWhQ3cFMZttF6SvKKm1kt1JcAD4qUEHvxWBXhi9hB/EkReYI
+	 MnKEBzeNHn7lg==
+Message-ID: <e8883468-f548-4b70-9927-d398ccb8ad91@kernel.org>
+Date: Thu, 10 Dec 2026 09:54:48 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,7 +52,7 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+Subject: Re: [PATCH 0/4] mm: only set the refcount after fully preparing pages
 To: Zi Yan <ziy@nvidia.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
@@ -63,10 +63,10 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Brendan Jackman <brendan.jackman@linux.dev>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, stable@vger.kernel.org
+ linux-cxl@vger.kernel.org, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
- <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
+ <EE9A725A-2C06-4872-BFE8-0BA7D905A616@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -113,35 +113,27 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
+In-Reply-To: <EE9A725A-2C06-4872-BFE8-0BA7D905A616@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 22:16, Zi Yan wrote:
+On 12/9/26 22:25, Zi Yan wrote:
 > On 9 Dec 2026, at 15:20, David Hildenbrand (Arm) wrote:
 > 
->> When we hand out a refcounted page from the page allocator, we can get
->> speculative references as soon as we set the refcount to 1
->> ("unfrozen").
+>> Hi,
 >>
->> Users like GUP-fast expect the page to be fully initialized at that
->> point. For example, they assume that a compound page is fully
->> set up (especially _pincount initialized and can be modified).
+>> the issue in #2 was reported by AI, but I concluded that we should do
+>> this properly and always initialize the (compound) page / folio before
+>> setting the refcount to 1 and allowing for speculative references.
 >>
->> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
->> on weakly-ordered architectures, we can get a speculative reference on
->> a page before initialization finished; for example, GUP-fast can then
->> corrupt the _pincount, or leak references on large folios.
+>> Patches #3 and #4 are consistency cleanups, not fixes.
+>>
+>> This should likely go through page_alloc.git.
 > 
-> Good to know this. After discussing with LLMs, I will add one more
-> preparation patch to my PG_folio series to change folio allocation code
-> to allocate a frozen page, page_rmappable_folio(), then unfreeze the
-> folio to make the folio public. Otherwise, PG_folio, set in
-> page_rmappable_folio(), will change a refcounted page to a refcounted folio.
-> That is probably also good for moving folio field initialization from
-> prep_compound_page() to page_rmappable_folio() in the future.
+> Is this going to be landed in 7.5-rc1? I think my PG_folio series should
+> build on top of them.
 
-Yes, I think so.
+I guess we can still get this into 7.5-rc1. @Vlasta?
 
 -- 
 Cheers,
