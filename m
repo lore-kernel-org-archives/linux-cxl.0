@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905420;
-	b=HpInh6PvD787VeF6cotG1mabxoJSFHedGclZoGnJSAWbKMuv0uKmfuR2lBPqSlq8nl8M
-	 dPB2wYih0W/OJNjcAVGkNRoGifP5mN0kjYFu0FbWqMwbmCFZ3+DOOpeS1qvPnzcTNrGpf
-	 kwT11Dr/M2hKp0jy+7tK2VdjZZywmC8Hceuzhc9rBieE4r0cn7Vr2LMxBkLs/KU86zBSu
-	 tqn5yh1Y+cuW380bAtBUDV4yS6ENccGv9EKyF1m9DBWQLx1GFAjxg2JAa/YnFqOrAYx4O
-	 24a3gKnN5QAiWFquXPBJTcisdhRE3146Xwg9rCnH5AlkjwYz0Qe4KjIi6cYgJ12+9Iw==
+	t=1796905463;
+	b=5pPS+HPUk9ZPEOO/kQOXduSSJ5MHVR2DYOitrWwMl0CesSE+rkL9QdnUiXC+cdATl2FY
+	 kXbQaisQCDXxn/zI6c2jiF5evNZgka6wPLPY5jpzh6m6FMKoqD0CbrofM+CYZnWXA28Cr
+	 lZtP7bWyFQbn1Kkt3UHiBQuoNSW4+ZWlRdeN/fW4xqPwi/YanjYV6ZIFRht4G/WDucxiJ
+	 JWhqSZhM/Va6oSieGOyLYXJxiisyXqeqmEZupwu+6bqDVZMbgk0MTBuL6GBApoV5UO95k
+	 VsVjKWSDTeRh9A/mNiJelCah447KyzUQ7E4cx4OqKCWU0nX/+lR/sDTEtjJVmNpx7kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905463;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=7g6W/h+k89qrK8sI05MKGXQgL9UW/1HFKgKhWTfe8QQ=;
-	b=CRQgvB8FrWEtaF1jEVScziI/OkLfHMjy/K+/uTs46hlkHhzqoPxCMSNFrq13MaTJul6L
-	 aI559/u8HN2cFTO0A/dusUKjq9LIkTkmSvWwBcdJfW0Y+vQ/kxeg7RGYD2ejgjKJpHMmh
-	 SpcMTiPpdLAbk3LQ1zUKnk7crY71Ymfv/ppEvkPcmDbdY2Q5NURi6KTyGgxUq5VZUUshB
-	 Z2s1MmbbEEeFKhIHj15uLjXxyBC4RFi2uqeX80YzGL5VYjxjT+SPXUGQCPxLSnp9eWsyM
-	 ZuEbD20WUGVIBrEev96zSxn1xVnNXXQ0t4+PK7Y/tLBGjK4f0h17FJRdMCrljYz8vMg==
+	bh=AvSMIWuUTmhVeQKn46f6+EP9+KfIHqaz87DVtfkLZRE=;
+	b=sSkgB/p5F9Iyz06YhHmnsOPCZOZ/+vanSZMH4KR8Ha0KcKBvh8Uh7ff7GRAEKSSt354L
+	 wvnv3Vltj8CuxUTwlfJYErL78GidiqZ7izeXMEyO+pafDxoYUiKUdvxrIwFF0NKzmesX1
+	 xC7ScbIdv+iXzkkUO1p7u/Qu6G2dtROdkKkWqfhSLZP6aUqI1+mnLqiFLE6q/uZskJUR8
+	 nCt0BeCiT1NwMZlIwYYLjCZInM5OShee9M28tVZm6lh30I1DPCqCjLnNXLHhU/7guHEqF
+	 vRtV2EsI9kIYr2Hq2seBiTQiDr78HoJsdvKwtVWRG8q+I+ORcctzz5pz2+MKXKaZbOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnFHJExS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOsduwgm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADC4606A331;
-	Thu, 10 Dec 2026 12:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811BC606A31A;
+	Thu, 10 Dec 2026 12:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnFHJExS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061961F00A11;
-	Thu, 10 Dec 2026 12:23:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOsduwgm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E4C1F00936;
+	Thu, 10 Dec 2026 12:24:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905420;
-	bh=7g6W/h+k89qrK8sI05MKGXQgL9UW/1HFKgKhWTfe8QQ=;
+	s=k20260515; t=1796905463;
+	bh=AvSMIWuUTmhVeQKn46f6+EP9+KfIHqaz87DVtfkLZRE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mnFHJExSNrougJBHBkhoFWcyOl6GZK5h/DweprPDbtzkAxAvAQ6gL2qjIRk7i666p
-	 aPLOYWmv9Ry+vATkLy/Qky7YV9B24zDgWM6HK/8CHqc/w5IheXYS2HU2FJMHFin4/V
-	 +/UBgk8IxFyFXUihqmymZQWwe82Qfuiuzp4hlCwXzk6TdbG/SP8hTKfLvGo1twfQvb
-	 wYagqo5t4l7nLopS6uubA2hzhV+BQGBo+BQh2BYMwLo94KGGUCpEdvzsDsLyvW4lAC
-	 uf+2PBrqG8AiW4dik+UG4VmgrySyhM/hBmnzgJa4Y9tGldTDCn8oZyUmOJdxJ9Izjp
-	 j5XsMuPY5rSDQ==
-Message-ID: <5ef17d52-72b3-4f5b-958b-22ddbade88ed@kernel.org>
-Date: Thu, 10 Dec 2026 13:23:30 +0100
+	b=QOsduwgmIBeJOG0OiZ1vNDCKIWFDW6Oo9KdmXdUiunWvmeeHddG4YhVaHYpK6z1xs
+	 SVEsMXl5+HdjwEwX8BJdhOWX1qea+3yxl7qz9v9o0K919r+Hv3vTV+aDf3IVYp1j8N
+	 81/qMDB9T1+74hRsciPQer3czykL8sgL+oFQm4U6e+NuXWRZIYfzl7rODEQUuDFHG9
+	 Pz3+XNDl9yakgO73wS67gTTU+FZNtRmjCcAv0E7HFEAhhdKtyCNmn0Mf1k0MihhYWj
+	 BCY2pVFXH7c0oQmn5M2A9O8/FKmi5n01Ad+9zCBXM9pR+g3rc0vsEnbifxLSaP8IKB
+	 GVEAcFTK2DomQ==
+Message-ID: <8eb84698-1b67-4dba-86e4-e253aed8682f@kernel.org>
+Date: Thu, 10 Dec 2026 13:24:13 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,22 +52,21 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
-To: Avi Kivity <avi@scylladb.com>
-Cc: linux-mm@kvack.org, kexec@lists.infradead.org,
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>,
+Subject: Re: [PATCH v4 0/2] (no cover subject)
+To: Avi Kivity <avi@lists.scylladb.com>, linux-mm@kvack.org,
+ kexec@lists.infradead.org, Alexander Graf <graf@amazon.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
  Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
  Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
  Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
- <157a85c7-0742-4ac8-94aa-4d2ce64f4db1@kernel.org>
- <CAF950WJ0BtwTFJxqKpz04Y+TxNGp8SormHiHzitntjN7TNfP5w@mail.gmail.com>
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Avi Kivity <avi@scylladb.com>
+References: <20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -114,31 +113,37 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAF950WJ0BtwTFJxqKpz04Y+TxNGp8SormHiHzitntjN7TNfP5w@mail.gmail.com>
+In-Reply-To: <20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/10/26 13:00, Avi Kivity wrote:
-> On Thu, Dec 10, 2026 at 1:35 PM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
->>
->> On 12/10/26 11:33, Avi Kivity wrote:
->>> KHO requires a bunch of memory to be migrateable. This conflicts with
->>> applications that preallocate and mlock the majority of system memory;
->>> they may start, but any reserve they leave for the kernel will be
->>> shared with this reserved movable memory, and OOM will not be far away.
->>>
->>> Since distributions are moving to default KHO to enabled, add a way
->>> to back off without resorting to a lengthy system restart.
->>
->> Find a simple way that does not require any core-mm changes.
->>
->> Like using a cmdline parameter. I know it's nasty, but so is having kho as
->> default in distributions.
+On 12/10/26 13:22, Avi Kivity wrote:
+> Changes in v4:
+> - replace release_cma_pageblocks(), which took an arbitrary pfn range, with
+>   struct cma_pageblocks handles: the page allocator sets up the bootmem
+>   areas (cma_pageblocks_init_reserved(), or cma_pageblocks_claim() after a
+>   KHO boot), decides then which MAX_PAGE_ORDER chunks can be released, and
+>   undoes exactly that in cma_pageblocks_release() (David Hildenbrand)
+> - KHO no longer touches zone->cma_pages and totalcma_pages, nor looks for
+>   CMA areas inside bootmem
+> - retested in a VM with the same scenarios as v3
+> - Link to v3: https://lore.kernel.org/r/20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com
 > 
-> A command line parameter exists, I'm trying to avoid the associated reboot.
+> kho: allow disabling at runtime
+> 
+> KHO requires a bunch of memory to be migrateable. This conflicts with
+> applications that preallocate and mlock the majority of system memory;
+> they may start, but any reserve they leave for the kernel will be
+> shared with this reserved movable memory, and OOM will not be far away.
+> 
+> Since distributions are moving to default KHO to enabled, add a way
+> to back off without resorting to a lengthy system restart.
+> 
+> This series was developed with the help of an LLM coding assistant
+> (Claude Opus 5.5), which drafted code and changelogs, addressed the v2
+> review comments, and ran the VM tests described below.
 
-IMHO, on ordinary distro kernels kho should default to off, not on.
+yeah, it was schlopped out too fast. Please stop :(
 
 -- 
 Cheers,
