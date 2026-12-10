@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864545;
-	b=iO8JehkOSrN6drH1TXs7iTmz2/H/Q5gSqUhkv0Gh6o5iDkmOp+Ssayj0OQicRIm6t9Iz
-	 6rbKcIVCdlhHqAdxNQpERR2xgGPr5xT15/jh320pT7XADpyVU9SaOu5he4dpWNYpo0Xw8
-	 qLAxU4nm6QJwHi6+POzd3TaQPX5auloqZOAcz+ACHX9VG/zWk/FR+1bzX9cbzU8U33DAO
-	 0PKI/3fMeqXLC2HO1wIo7BGjEjUtX4f5fSi2VNd6z9m41kzunwq3uRiUl/t7hYoCwn+Lf
-	 QlXsONjjcVkGdVzRBsVMib0LoNvf7A+q1tmQdXU4ezlBlDgOluDurAlif4H8JUVvp2w==
+	t=1796869301;
+	b=cC2ypE5MYIt2o/4G66gzDlD9fm/zK9A5XvPlwqtTjgnt8GtcC/PCrGIuluhHS07ihGOd
+	 FwD6Pw3AV5nTJGRhm/hIbZ1sEHqk/+fjGP+0IFmT6801VXkrKJ/9s4xJLS5dIncvJQzIy
+	 f4DB16uu3eTAuBpvGVgIkKUcPPGzxV0XpYpCALF27X8wUG6ci6mKa5y/pLKj2pv9ysHeS
+	 1a6wyh10vgqpaJ5aPAMU4gY5Y3b4e1Ly1SExPaWcYPQIDgvKnHby0k8pG/5UGuLaNYXip
+	 DIbxgt3jBZ/fkVwDItTKL7HrkloHQ4oSaC8w19+Vwa+f6niI8MWDFfyv29a37iKQ/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864545;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
-	b=Rb6wA1LMciKG11DpT6wx+rVnci487/RidIQRiPSEj/kBbnH21hkDgzSmzSdDhpjZtfGt
-	 4Q7xMt8ibWVsHKCx35HvMo83tB+mlsyIoC6hWqNYSiF/BMzf/ubjrkV7Q3Ig+f+910oM+
-	 tlEfK/XCijGip28KpM+eFgLhbw5mObowopyM300RpSUQaRBoKk9xMSIfb+hy/6uMjJ+uG
-	 Gak0WHX+2cUCZgQXXuPlURNJn52abyEIkWkYslhMXuMwGw3mHLVBN4LV8RTHQc8Ny3SdN
-	 IdbzWEOCeFn9N1fPScc/2NXaVj8QvSjEibo8ygxQnzVFnU9i6sayByrPGCnHSivX0eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869301;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kJONEELbspXwGOpMd/mq3GHh7cH2DfboX3YwLRGA8RQ=;
+	b=dHLTbdpKP1V4vCkiiLPOAHAw1tOQDUi6OKCrgDfAOFODZQjk9oXKwTuK5VAITgjwZSxE
+	 xKRiK0TcU1cDmFJRk1QcIY97gOlay/QT71SReTZwTNwjOqE3fI5O29Wb3EGJ8ZUf17D6g
+	 6Jdtl43R6vUl6h0sFY30BV6Q7vWily8G3Rut7TldXGMUrAuNpTZsJQg9s3kgfRJiYfv14
+	 WvPQFbwj/EWpyVrEv9LEVJ1FIqbM7THyOQCnAjHyC3ypCfkyX/ZlBMIu0tqTY2PnCh6dH
+	 cn3alcwdXUiRCkjbFT9p2PfYRJwp4/Ws5wI0qsjzvGfjpXsXOfLKtI0QaDseHlWaOAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OJ7lAu2T;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D01606A31D;
-	Thu, 10 Dec 2026 01:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A59C2606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 10 Dec 2026 02:21:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A59C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56521F0092B;
-	Thu, 10 Dec 2026 01:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864545;
-	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dFbf53Bm37CvS4EIY21ElMXiVXaVtVZraVdHMSYp0prgCt3COG2119TOkgCPX4UXu
-	 7iq1rfbtzuOrgr2OUhrcBm4eRo5XUWyNS7g3EubaPD92fDpvS9hiHN3ZHO/fCEmxL3
-	 MMDpoM0V0wAkWI2Hi7Nnf1iNzf4fz3I4opCvGT/CQsYNxSyhrZ8mbApkDf4/3knbTq
-	 eox0C2LxXjZfuU3OVKd+aHZpRQZ0BLzGPeqYNu0Xa+2l+ztS5gyZdvgg8L4TP9EOrc
-	 A/RuCcAwNPBsDA1FSFS3xdSkAqG03rSFDJDwXw5PTn8Kij7yHXgg3qhGMlFD9xKsxT
-	 jM5d22Uh/XD5Q==
-Date: Thu, 10 Dec 2026 01:02:11 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/22] ACPI: APEI: GHES: keep task work valid through
- error reporting
-Message-ID: <20261210010211.192a8272@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OJ7lAu2T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796869301; x=1828405301;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=kJONEELbspXwGOpMd/mq3GHh7cH2DfboX3YwLRGA8RQ=;
+  b=OJ7lAu2Tm2tzHf+TZ5HPoBHia1kV7DmQj8pPtn50co4WFz+8X603wFOw
+   bsLZkPGZ4QagtKK369zAAoQrF+49zXsb8Eu+HcB0EBdB3Wjtg6i8FvCm7
+   yFWm+YbKMN1rcY7CFO2axu1cyuMz0pyddUK+DDRHbkoDM1A0H6v1v86Tx
+   8IGaKEszAX3BOo7ZtCq37GB75JMCTuL1esuCe3TeHBqtjEwjj90P7BtXO
+   R+pBKHMQRAXarvJB7SeBgO7Zi/rBfjnm5zhtqbmv8s95WsA+li5AaDPJX
+   vVItGN96heb8Gm1cLh/e2YoB9jd6vYg2eDizDxZkoiEcRl2U/MvOEuWsu
+   Q==;
+X-CSE-ConnectionGUID: nPvBDQ1mQmyPbglaQXQVKQ==
+X-CSE-MsgGUID: 3Utym9MGStCHg3p6WnVrcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5762655"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5762655"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:21:40 -0800
+X-CSE-ConnectionGUID: SnC+cxIORz2nh6pWK/KfaA==
+X-CSE-MsgGUID: OAPXSUsUQKe8Cnj0dAfiXA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17204203"
+Received: from aschofie-mobl2.amr.corp.intel.com (HELO localhost) ([10.125.109.12])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:21:39 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	Ben Cheatham <benjamin.cheatham@amd.com>
+Cc: linux-cxl@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] cxl/memdev: Reject firmware slot counts below the spec minimum
+Date: Wed,  9 Dec 2026 18:21:33 -0800
+Message-ID: <20261210022135.742357-1-alison.schofield@intel.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -80,27 +85,61 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 13:40:15 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+The CXL 4.0 specification (section 8.2.10.3) requires at least two firmware
+slots. A slot count of zero causes a divide-by-zero in cxl_fw_write(). A
+slot count of one causes the driver to send the entire image before the
+device rejects the transfer because the target slot is active.
 
-> memory_failure_cb() returns its task-work allocation to
-> ghes_estatus_pool before handling the result from memory_failure(). When
-> memory_failure() returns an unhandled error, the diagnostic path reads
-> twcb->pfn after the allocation has been returned to the pool and may have
-> been reused.
-> 
-> Keep the task-work allocation valid until result handling and diagnostic
-> reporting have completed. Return it to the pool through a common cleanup
-> path after its final use.
-> 
-> Fixes: c1f1fda14137 ("ACPI: APEI: handle synchronous exceptions in task work")
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-Fixes at start of series.
+Reject slot counts below two so that the upload fails during preparation,
+before sending any firmware data.
 
-Otherwise LGTM
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-12d8d0ce-1cfd-4890-a5da-6f902e768a83
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+---
+
+Previous related patch:
+https://lore.kernel.org/linux-cxl/20261208232600.710265-1-alison.schofield@intel.com/
+
+Based on cxl/next as this is aiming for 7.6 merge.
+
+
+ drivers/cxl/core/memdev.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+index 787988e92965..2b4cb53dcd05 100644
+--- a/drivers/cxl/core/memdev.c
++++ b/drivers/cxl/core/memdev.c
+@@ -901,7 +901,8 @@ static int cxl_memdev_release_file(struct inode *inode, struct file *file)
+  *
+  * Retrieve firmware info for the device specified.
+  *
+- * Return: 0 if no error: or the result of the mailbox command.
++ * Return: 0 on success, -ENXIO if the device reports fewer than two FW slots,
++ * or a negative error code from the mailbox command.
+  *
+  * See CXL-3.0 8.2.9.3.1 Get FW Info
+  */
+@@ -922,6 +923,14 @@ static int cxl_mem_get_fw_info(struct cxl_memdev_state *mds)
+ 	if (rc < 0)
+ 		return rc;
+ 
++	/* The spec requires an active slot plus one to stage an update */
++	if (info.num_slots < 2) {
++		dev_err(&mds->cxlds.cxlmd->dev,
++			"device reports %u FW slots, minimum is 2\n",
++			info.num_slots);
++		return -ENXIO;
++	}
++
+ 	mds->fw.num_slots = info.num_slots;
+ 	mds->fw.cur_slot = FIELD_GET(CXL_FW_INFO_SLOT_INFO_CUR_MASK,
+ 				       info.slot_info);
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.37.3
+
