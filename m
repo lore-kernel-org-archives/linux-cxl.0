@@ -1,65 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029161;
-	b=mOI2rcFyjsg+ck7QcO6rS1IgVDr/vWTZ6uL8h5HSNDtBuLHgtpeydD6B5LUOhQh5QQ7x
-	 yliI+CGrgq2dzyaD2xdbnmNqfkpWkB26//7Rczxv7N5f6rE2B8SmHCPXhu4mtUQeqYSJ2
-	 K3mOjI86GL7f5vPM4k6fAhW2YY7zinM+93/6yVRv9nE2O1+MWLday7x6o27dKScycTSu6
-	 aDwIZErstRR7kF3+jw8p5I3+Hwdv4xMFRE+66SlpkHGmw9rRZtPqOE0coyXbZbA4YkOHS
-	 jiF3QzZxNQ3b0nv01ezQmzqpHYpHdA92VOTAUGQWw4fInTE0AIGsyg0/4mwMedXG5qA==
+	t=1797029402;
+	b=s1Ontp4iDsKAPHOZB61/ZdSs4c+fxrFoXActGh4z5UPoIEAOFOPjpSEfH6n++NXYT5Zg
+	 kPgTGC3gC7jwsn4kF62wBypuYILQJr3tx01l6vptS3Xbv7i0O8anR48dovg4CYokG004E
+	 UYgA+3h6IAPr/SISuURQ6LimtBqdeHNaEQz7cGDHh5OvSZ1e84JFI22ZGI9Fu+reg32VW
+	 Zm9xyhp0/Cxc5VN4ym59joc8YquB/wD6slaEOYCTPvb56fl0b8kWPEM+GSC9ErT/UDzZ+
+	 hKpKfQjzm1FLqeYFgj50Snlcw1NrEwzoEBbOTd3d5VAEOW4PQpuPKgYTPOdKE9Hoj4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029402;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
-	b=JO1WXvsp35Vams36BmdkW4hqTlYPr4aGwiOVjIATHeYt6dW6IrkaD/YtzNr+7cer5GFH
-	 Q3CtkBbsdI2TIT00YznQ9oazViY3U4ouazPoQF1O16goBEIO01RRmT1sUiuuxm3iHkSo7
-	 EMNGuvJb0GzW62C0Zh0hmuV97wsS7DRdUmyFXf8qY8HtlfkpduxAGTskfHUAyd4yCi5la
-	 6YHx1Q1iBJS8eYunaaUfw5n6SAVWQAgRu3qOudd4Spldjdh7bzz5kUbeMxumimHRt5l8c
-	 wr9T9kHjYXTVLwzle+wHRTFpDp6IHOzc+/61MUUw4F5gU+TY8IZw2NzmGlOGZhe83iw==
+	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
+	b=VuzVTCncMHHX5WXW5q1FZSx4pBeou+Spzur/lj83FygkefzXs5Yp1bzQxApSsz0f8v5p
+	 xX4pR03GBFyaGGLmDIQmHoDoHsfyLv69lIGxGzjrk+JjRHcbdRl91vnzop+/NfaRggkaL
+	 ouflqTcQq75NvTFMh95GtRGONJZkggsU+yG4fH2Nq4nTsC3eXyTYaY4SL+dh3SbZ79uVC
+	 R63Ykz0xSEmRjjEnEtTnqS+t0+Pz9xe8K/elxfTW1al3+OdBtjLQnuI0iKrodu5Qzh+eu
+	 m5ZdmwkG06jjm7o1U5B4vLbE2cjtmwafUjtwLlbf0mX+mdiXEH33tacW9tbbYuWh8vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VqPPb8/+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA20606A31A;
-	Fri, 11 Dec 2026 22:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F811606A329;
+	Fri, 11 Dec 2026 22:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EE51F01563;
-	Fri, 11 Dec 2026 22:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7A41F01568;
+	Fri, 11 Dec 2026 22:49:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029160;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
+	s=k20260515; t=1797029402;
+	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UyU4cQ0T1po6PMp+IA6XVfFDM5HgXBVvdt0svdW46daXFBUU03pOwQumJz1/QEXna
-	 dAsnhwXlWjL2fDyiFhFvAjWpsy3y/M2SoxH48yZdJq3lCsV8ofta2oNtpY9oa+0lr1
-	 F/ku+SugfHhOdWf1ft4ygC2uTC9p9CJEigWH0aTlik7KDUC1rPLoyOK/93UUEo5xJI
-	 O/307WmEYLPRmW4qnnEbWOZHavUgc9r2sCPy42bwTSP3YQ2JhO8hTAsFfxAKQX1az6
-	 bQmNzw3K9CHS7xEOlVDa3qVhVwe/lBooCPXemwd50a1MSg2cr0CoG1QG4Rv4Xp0CRV
-	 YDqTK+rLaqusg==
-Date: Fri, 11 Dec 2026 22:45:54 +0000
+	b=VqPPb8/+GJhvloQxwsY/UDV4JSZFrb37uO6KM+PH/hcHmHtvW+cBnFCU4k3Zar1Qx
+	 kDd8rwFZ51IRO7mp/bTnkMlSA7EiVcyiNnMNKaPP1HVCh3APGu9EmWlknQg6YD3m/f
+	 yYC2fnEC+9QpOkQxbLS6KBIKsxww6h3w/fQviK4SdZjQskjc8sceMitbJeJeO7w/3N
+	 hRtdMAGrM4G70J2b+w7fYEDXwXXFrTQp/gmxpV2KEnr+SaKAIKXW6a52lEK48Z95e1
+	 ZehJF3GM2IlVo95JJZMw1I8onvD+SHYUMk4jgsN7fRh3HNKCani97YEILibuwV3yZD
+	 dJ2iqSGDb+Mog==
+Date: Fri, 11 Dec 2026 22:49:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Manish Honap <mhonap@nvidia.com>
-Cc: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
- "sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
- <virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
- <linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
- <linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
- <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
- vfio_pci_core_init_dev() fails
-Message-ID: <20261211224554.6819bee6@jic23-hlaptop>
-In-Reply-To: <20261211215921.6187b0d6@jic23-hlaptop>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-3-mhonap@nvidia.com>
-	<20261208192825.443ecdb4@jic23-hlaptop>
-	<IA1PR12MB90307B8187FF0C9372400F9ABD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-	<20261211215921.6187b0d6@jic23-hlaptop>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
+ CPER section
+Message-ID: <20261211224948.46986fab@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -73,66 +83,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 21:59:21 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Thu, 03 Dec 2026 13:40:16 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> On Fri, 11 Dec 2026 09:30:34 +0000
-> Manish Honap <mhonap@nvidia.com> wrote:
-> 
-> > > -----Original Message-----
-> > > From: Jonathan Cameron <jic23@kernel.org>
-> > > Sent: Wednesday, December 9, 2026 12:58 AM
-> > > To: Manish Honap <mhonap@nvidia.com>
-> > > Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> > > sumit.semwal@linaro.org; kvm@vger.kernel.org; virtualization@lists.linux.dev;
-> > > linux-media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
-> > > sig@lists.linaro.org; linux-cxl@vger.kernel.org
-> > > Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
-> > > vfio_pci_core_init_dev() fails
-> > > 
-> > > External email: Use caution opening links or attachments
-> > > 
-> > > 
-> > > On Sun, 6 Dec 2026 18:08:36 +0530
-> > > <mhonap@nvidia.com> wrote:
-> > >     
-> > > > From: Manish Honap <mhonap@nvidia.com>
-> > > >
-> > > > vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
-> > > > it has initialized igate and ioeventfds_lock. vfio_init_device() does
-> > > > not call .release when .init fails, so the two mutexes are never
-> > > > destroyed.
-> > > >
-> > > > Destroy them before returning the error.
-> > > >
-> > > > Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions
-> > > > by default")    
-> > > 
-> > > As with previous, to me not a fix given only helps with very specific type of
-> > > debugging.
-> > > 
-> > > With the tag dropped,
-> > > 
-> > > Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>    
-> > 
-> > Thanks,
-> > I will drop the tag in v3.
-> >   
-> Hi Manish, small process thing.
-> 
-> Generally don't reply to say you'll adopt a suggested change.
-> It's nice and polite, but it adds noise to already busy inboxes.
-> Keep that info for the change log of v3.
-> 
-> (I send this message about once a week on average!)
-> 
-Ah. From another thread where Alison specifically asked the
-opposite, seems we have differing views on linux-cxl at least.
-So feel free to go on replying.
+> ghes_do_proc() initializes the FRU ID and text only once before walking
+> all sections in an error status block. A section without FRU validation
+> bits therefore inherits metadata from an earlier section and reports the
+> wrong FRU through the non-standard event tracepoint.
 
-I'll just scroll through a few more emails.  At least this list
-isn't particularly high volume!
+Not ideal but anything using the tracepoint 'should' be checking the
+validation bits.
 
-> Jonathan
+None the less, nice to cleanup.  However, there are neater ways to do it.
+
+
+> 
+> Reset both values at the start of every section before applying the
+> validation bits from the current section.
+> 
+> Fixes: 297b64c74385 ("ras: acpi / apei: generate trace event for unrecognized CPER section")
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> ---
+>  drivers/acpi/apei/ghes.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index 94f539f5d676..84a8b7ee911f 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
+>  	apei_estatus_for_each_section(estatus, gdata) {
+>  		sec_type = (guid_t *)gdata->section_type;
+>  		sec_sev = ghes_severity(gdata->error_severity);
+> +		fru_id = &guid_null;
+> +		fru_text = "";
+Move the declarations in here so the scoping is obvious.
+
+Ah. I see sashiko got this one.  Anyhow, seconded!
+
+
+> +
+>  		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
+>  			fru_id = (guid_t *)gdata->fru_id;
+>  
 > 
 
