@@ -1,48 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010939;
-	b=LdVeVqa0KUwDRFAtdFDfEAs2VLVII365apt9tJLf82C+0VLnxhk80Do9Pq6CGihj/uwk
-	 F3nV+upb1K7UL7hbx7JNrBH+cqXc38D9EC+trj4wJCptTlgrcxM61BuZ0UsE5854Pzbwt
-	 rsgO2IrEBrhi9jV4B4dpq+Hnf/7wJfxeCyggElu+54PI2u5Rt2VHyowZVZ42vJVx5X8gO
-	 nJehRYFbDdxVYI4Y9Z+n4I38rgv17t28nwM8HVsTsT1MPdGnVmywnlte6UnTJcxMxOmDu
-	 ioaaSxpJFTwtLHUoShv+i++8RuJT1oTwaI32jcOK1+UVk/hLpfulGHJ33q4YxzYJTVA==
+	t=1797011093;
+	b=0koAklMKSz4FzkUiHaX8vhTfg6J/oKuElmh05Q3aBR1jCgHSwwJ90DwzUyCszUTxBeMP
+	 cYLPjd72RtnYipHIobCHLIps2xLv2v1DEVS249EPM4sJT7BslQc2wnAcCvQoyc8xfWqCt
+	 tK0w/vdzEtEuH6NHjyboqnUKAmc/3JIP8LbHGKj5yxpkex7QJlbrTFq2QBmyFqxMtoG4k
+	 NhbhHdHVs95nPtvCXszlEnrzFPPOOhYRS3rH3397Sr3tyWFHQMIwZhLPBdGCJQsMRlX+h
+	 5Y4hbiAbrGCNX6DyaKRKHXTl8k6tE8b5GM2fTkT70U9MR6aBN364d+dOHSYaVPPcr8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010939;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
-	b=YhtI1si8buxEjkZkixAFQ05qApN1kQCVeEUjfSWMK/sS8NtC8GzEZBu76oRA6UwpTEHb
-	 X9lB5RqmjvzYqFAe7wkuMBXq3hIHsfDO74Qi3m8d+mMOLa+Z0nTJhZsitOZNgjquWw2BH
-	 hMKq6wdQ5Oiu384r/nVSBMLFs8kwMtsT+DQBeWdPKqAQ1622hcnkbyRp47sdY+arX54HC
-	 WTBz9DvHlIEWFfVspRWNWznl+uOqTFUSFRMvB97hB1cewyaLjjXIGGlaQl4OqycryXl+H
-	 NTOIzAFghX7nWJyUhpeZNwSmppo5/fauki9U2BY365BA3JAJPLsM+ozCA2kDXOs9J9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011093;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
+	b=Ms+yyFtf8TzUY0BgDQb6ksa7CMJ+6c5oOoSAuo3KHEIQsTlyZ2/2LhKy2Xj9NILSlo4K
+	 G+4qkYE4NKAWzgxRELehAfWwxqxiTmBTf0icbj0zjO8gkzEjnv4OI237TWnuOvPCBoRuk
+	 pA3WfmFJpkgkwpIEcH16HB04xUeGW+VqMUX1s6VVHNYZwvhxqgk4NNMZLkvDvW2NaCEV5
+	 M+fOxDZaFaisVktsMJvsb05TKz4W7SI7GaxhE0Lz0CqZZ2IVDxZbWbQR6RwQkUfoQ9t/F
+	 GZBeP1W/wZngOLOSFc0eH9P7buDMl2nwSJblW8jBR7iozsPy2mzfIMbebGcXZyj2eCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A60606A31A;
-	Fri, 11 Dec 2026 17:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C68606A681;
+	Fri, 11 Dec 2026 17:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11791F01565;
-	Fri, 11 Dec 2026 17:42:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D451F01564;
+	Fri, 11 Dec 2026 17:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010938;
-	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Nh93cUa4rSklqGAsLi3cAjhQ8yvoDfSPJooWG7Eg4P2wSyp9+NOkxw7XnM0yqGhkc
-	 xisI64w4pkJL+2tXNyre/oMeRqZEUyI6igUIgypI35gAiNPx2IFMqvXXoOi9HivYWn
-	 cYAhDYAuj5+f4CBKADkUW+DHVpMFcsj2FWfOUIB28TQd6kv47704352cRO/Z/4IwJ/
-	 wUXru8VVcdDshg3kTuzYrMKThkXZ9koaZkyM8knpWMbpHYoRNNiG9cFqUSrR+i4KGa
-	 D8x6VmIW6X96LWtLTB6mCnIpSp2gafjg8qROmSrnM6T+trcpxFXli06bxIyhhzYN3a
-	 wQL/wb1Fg8zSQ==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Fri, 11 Dec 2026 18:42:03 +0100
-Subject: [PATCH 2/2] mm/page_alloc: handle zone pageset allocation failure
+	s=k20260515; t=1797011093;
+	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jaxdwI9JlgM6RlzwTHJ3NQaV2FJ860TpNacME/9zeKen6v0PVrNyqKbcZMtiIY2SU
+	 Jye6Vk44YNr38qDwAkzoIyC7FA1uedroIY/woX6VaZefD2Jg6U3vMUiNoS/ZbCvr9o
+	 U/JkqlBdGj1xsFKkCh40hkbcUWWkTpRu3f38k8QXY+VN41KPHwqtmplKf7Z9VsSqN+
+	 Aw4ecb1x/T8a9dzX/xZ/wtE9BrNkiWdGAnpfPyMDdbk6Ksgt8XZYlYx8c7MwFW9ped
+	 YqRIobZYa7bsRRlZy+64iZWkg5s3NytkuOju+Q1YCX2ulYXEjPgnBgnw5MQ3lqhFz5
+	 NFJtsamDgGR1A==
+Message-ID: <sashiko-outbox-264162@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 53/65] mm/vmscan: allow explicit reclaim of
+ N_MEMORY_RECLAIM nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,175 +98,69 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-pgalloc-ai-hotfixes-pt2-v1-2-37c5a6be380c@kernel.org>
-References: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-In-Reply-To: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>, Harry Yoo <harry@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
- Wu Fengguang <fengguang.wu@intel.com>, 
- Haicheng Li <haicheng.li@linux.intel.com>, 
- Andi Kleen <andi.kleen@intel.com>, 
- Christoph Lameter <cl@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, linux-cxl@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Date: Fri, 11 Dec 2026 17:44:47 +0000
 
-From: Chris Mason <mason@kernel.org>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/vmscan: lockless node_state() check in reclaim_store() races
+  with hotplug
+--
 
-Onlining the first memory of a zone can dereference a NULL percpu
-pointer if the onlining task gets a fatal signal.
+commit 9a5952e8b4eef032d6216340595c7b3a584a22de
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-setup_zone_pageset() stores the results of its two alloc_percpu() calls
-in the zone and initializes both for each possible CPU without checking
-either. They can be NULL: pcpu_alloc_noprof() gives up when a fatal
-signal interrupts its wait for pcpu_alloc_mutex. And
-setup_zone_pageset() returns void, so online_pages() has no way to fail
-the online.
+mm/vmscan: allow explicit reclaim of N_MEMORY_RECLAIM nodes
 
-The fix used here is to fail the online if either allocation fails. The
-zone stays on the boot pagesets, so a later online tries again. At boot
-the failure is a panic.
+This commit switches MGLRU's debugfs interface from N_MEMORY_COMMON to
+N_MEMORY_RECLAIM and updates nodeN/reclaim to reject nodes that have
+N_MEMORY set without N_MEMORY_RECLAIM.
 
-Auto-onlining ignores the error, so the block stays offline.
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 857d6a66a5d10..d244e51e4fdd2 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
 
-Fixes: 1f522509c77a ("mem-hotplug: avoid multiple zones sharing same boot strapping boot_pageset")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
----
- mm/internal.h       |  2 +-
- mm/memory_hotplug.c | 20 +++++++++++---------
- mm/page_alloc.c     | 32 +++++++++++++++++++++++++-------
- 3 files changed, 37 insertions(+), 17 deletions(-)
+[ ... ]
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 85cf7becf858..a99a26cf0f69 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1262,7 +1262,7 @@ extern const struct trace_print_flags pageflag_names[];
- extern const struct trace_print_flags vmaflag_names[];
- extern const struct trace_print_flags gfpflag_names[];
- 
--void setup_zone_pageset(struct zone *zone);
-+int setup_zone_pageset(struct zone *zone);
- 
- struct migration_target_control {
- 	int nid;		/* preferred node id */
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b9f02bc6ed0d..53cc88ee9159 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1176,14 +1176,6 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 	if (ret)
- 		goto failed_addition;
- 
--	/*
--	 * Fixup the number of isolated pageblocks before marking the sections
--	 * onlining, such that undo_isolate_page_range() works correctly.
--	 */
--	spin_lock_irqsave(&zone->lock, flags);
--	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
--	spin_unlock_irqrestore(&zone->lock, flags);
--
- 	/*
- 	 * If this zone is not populated, then it is not in zonelist.
- 	 * This means the page allocator ignores this zone.
-@@ -1191,9 +1183,19 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 	 */
- 	if (!populated_zone(zone)) {
- 		need_zonelists_rebuild = 1;
--		setup_zone_pageset(zone);
-+		ret = setup_zone_pageset(zone);
-+		if (ret)
-+			goto failed_addition;
- 	}
- 
-+	/*
-+	 * Fixup the number of isolated pageblocks before marking the sections
-+	 * onlining, such that undo_isolate_page_range() works correctly.
-+	 */
-+	spin_lock_irqsave(&zone->lock, flags);
-+	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
-+	spin_unlock_irqrestore(&zone->lock, flags);
-+
- 	online_pages_range(pfn, nr_pages);
- 	adjust_present_page_count(pfn_to_page(pfn), group, nr_pages);
- 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 01d3b0eb76b9..942362930f11 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6373,19 +6373,33 @@ static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
- 					  new_batch);
- }
- 
--void __meminit setup_zone_pageset(struct zone *zone)
-+int __meminit setup_zone_pageset(struct zone *zone)
- {
-+	struct per_cpu_zonestat __percpu *zonestats = NULL;
-+	struct per_cpu_pages __percpu *pageset;
- 	int cpu;
- 
- 	/* The zone has been populated before, see zone_pcp_reset(). */
- 	if (zone->per_cpu_pageset != &boot_pageset)
--		return;
-+		return 0;
- 
- 	/* Size may be 0 on !SMP && !NUMA */
--	if (sizeof(struct per_cpu_zonestat) > 0)
--		zone->per_cpu_zonestats = alloc_percpu(struct per_cpu_zonestat);
-+	if (sizeof(struct per_cpu_zonestat) > 0) {
-+		zonestats = alloc_percpu(struct per_cpu_zonestat);
-+		if (!zonestats)
-+			return -ENOMEM;
-+	}
-+
-+	pageset = alloc_percpu(struct per_cpu_pages);
-+	if (!pageset) {
-+		free_percpu(zonestats);
-+		return -ENOMEM;
-+	}
-+
-+	if (zonestats)
-+		zone->per_cpu_zonestats = zonestats;
-+	zone->per_cpu_pageset = pageset;
- 
--	zone->per_cpu_pageset = alloc_percpu(struct per_cpu_pages);
- 	for_each_possible_cpu(cpu) {
- 		struct per_cpu_pages *pcp;
- 		struct per_cpu_zonestat *pzstats;
-@@ -6396,6 +6410,7 @@ void __meminit setup_zone_pageset(struct zone *zone)
- 	}
- 
- 	zone_set_pageset_high_and_batch(zone, 0);
-+	return 0;
- }
- 
- /*
-@@ -6449,8 +6464,11 @@ void __init setup_per_cpu_pageset(void)
- 	struct zone *zone;
- 	int __maybe_unused cpu;
- 
--	for_each_populated_zone(zone)
--		setup_zone_pageset(zone);
-+	for_each_populated_zone(zone) {
-+		if (setup_zone_pageset(zone))
-+			panic("Failed to allocate pagesets for zone %s on node %d\n",
-+			      zone->name, zone_to_nid(zone));
-+	}
- 
- #ifdef CONFIG_NUMA
- 	/*
+> @@ -8643,7 +8643,7 @@ static ssize_t reclaim_store(struct device *dev,
+>  {
+>  	int ret, nid =3D dev->id;
+> =20
+> -	if (node_state(nid, N_MEMORY_PRIVATE))
+> +	if (node_state(nid, N_MEMORY) && !node_state(nid, N_MEMORY_RECLAIM))
+>  		return -EOPNOTSUPP;
+> =20
+>  	ret =3D user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
 
--- 
-2.56.1
+[Severity: Low]
+Can this two-bit node_state() check race with memory hotplug and spuriously
+return -EOPNOTSUPP?
 
+reclaim_store() reads N_MEMORY and N_MEMORY_RECLAIM without holding
+mem_hotplug_lock.  During first-memory online, node_set_memory_state() sets
+N_MEMORY before N_MEMORY_RECLAIM, leaving a window where both conditions
+hold on a common or reclaim-capable private node:
+
+CPU0                                 CPU1
+online_pages()
+  node_set_memory_state()
+    node_set_state(nid, N_MEMORY)
+                                     reclaim_store()
+                                       node_state(nid, N_MEMORY) =3D=3D 1
+                                       !node_state(nid, N_MEMORY_RECLAIM)
+                                         <-- returns -EOPNOTSUPP
+    node_set_state(nid,
+                   N_MEMORY_RECLAIM)
+
+The same window occurs during last-memory offline, because
+node_clear_memory_state() clears N_MEMORY_RECLAIM before N_MEMORY.  A
+concurrent write to nodeN/reclaim can then fail with -EOPNOTSUPP and cause
+userspace tooling to treat a reclaim-capable node as unsupported.
+
+Checking !(READ_ONCE(NODE_DATA(nid)->memory_features) &
+NODE_MEMORY_FEAT_RECLAIM), as node_memory_is_private() does, would avoid
+this multi-bit race without taking get_online_mems().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D53
