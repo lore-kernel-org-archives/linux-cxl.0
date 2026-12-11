@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010934;
-	b=HLM7AC9vONastRabc1pYhdaM7AgiIu2shqnhSHIzU9f08qeCrbqlKGtc0nmVKhEuDWHF
-	 NPdYId8BLUiU+nzPAIRcG8hiOKtn81mfiqxBcY9Ki7ZALOh80EuliZnAw4xfgfw1w3T+J
-	 1qrLC3ZLU+8x5Wf0ocQ5lVSBA2qqF02KBCGJ2NONJ4tLzdejki6s065005Xic4WKj3r/3
-	 xV+/Y6yX4vk9cb0vgJRP2ZwdmdYXgM0fAFYhw7xi3RtUnLfuiVZyzopXijVtDLkY/tzYz
-	 2z0gTYCMIkAS3HBHQbxJrnv/qqSRx/PIWdlcBYDZMcDpTwhXMHtcPhUuLVpRxdGguzg==
+	t=1797010939;
+	b=LdVeVqa0KUwDRFAtdFDfEAs2VLVII365apt9tJLf82C+0VLnxhk80Do9Pq6CGihj/uwk
+	 F3nV+upb1K7UL7hbx7JNrBH+cqXc38D9EC+trj4wJCptTlgrcxM61BuZ0UsE5854Pzbwt
+	 rsgO2IrEBrhi9jV4B4dpq+Hnf/7wJfxeCyggElu+54PI2u5Rt2VHyowZVZ42vJVx5X8gO
+	 nJehRYFbDdxVYI4Y9Z+n4I38rgv17t28nwM8HVsTsT1MPdGnVmywnlte6UnTJcxMxOmDu
+	 ioaaSxpJFTwtLHUoShv+i++8RuJT1oTwaI32jcOK1+UVk/hLpfulGHJ33q4YxzYJTVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010939;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=g9XS8U+bVQ4z08jbTDmYB2qM8Qpk5ARQHBsx0iGlcXg=;
-	b=Y6DgpDxbbag8SVwTdAf7aSmBXBmCu1DsS/9CUrsnfb1+euWnVzpryld0eLZp3fhVQb4p
-	 VWgeuEocDa7a4jehoskks6vZql4ntHN6ODyS5atsPfQ+wSHP6MNA8ENDqj6gPedaHQ9FO
-	 sVAId/3SsVLQ0idj6GZ2UxA4niZj9SjEh8SBH1BHAaL2Ckqa3vzd0kCgky358rY6CeJld
-	 83e8mWEHX+UT2OWQQgtH/qiTgIEnNL/KIbMxo+p4jM6J2dXVyodxOSFs7AAiH8JBORhda
-	 WiCAjfhOz856+BhVPlS2i2X5hJ3KQoEUEVssIVEg75snveG5hLrRuq3FhnFrifHobbg==
+	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
+	b=YhtI1si8buxEjkZkixAFQ05qApN1kQCVeEUjfSWMK/sS8NtC8GzEZBu76oRA6UwpTEHb
+	 X9lB5RqmjvzYqFAe7wkuMBXq3hIHsfDO74Qi3m8d+mMOLa+Z0nTJhZsitOZNgjquWw2BH
+	 hMKq6wdQ5Oiu384r/nVSBMLFs8kwMtsT+DQBeWdPKqAQ1622hcnkbyRp47sdY+arX54HC
+	 WTBz9DvHlIEWFfVspRWNWznl+uOqTFUSFRMvB97hB1cewyaLjjXIGGlaQl4OqycryXl+H
+	 NTOIzAFghX7nWJyUhpeZNwSmppo5/fauki9U2BY365BA3JAJPLsM+ozCA2kDXOs9J9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HL+b/lYf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E5A606A32D;
-	Fri, 11 Dec 2026 17:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A60606A31A;
+	Fri, 11 Dec 2026 17:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL+b/lYf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855A81F01564;
-	Fri, 11 Dec 2026 17:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh93cUa4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11791F01565;
+	Fri, 11 Dec 2026 17:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010934;
-	bh=g9XS8U+bVQ4z08jbTDmYB2qM8Qpk5ARQHBsx0iGlcXg=;
+	s=k20260515; t=1797010938;
+	bh=LTih1C6Wv7YxoYQa2LvhC4pI2nGZLREK9fXoxpWTcSQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=HL+b/lYfcKppilVLmnEkz29PQJDZg6I4NQDU98gmxGrPGLu8vv4rRe16ebQfDUoQR
-	 NEC9ymRuOyMdI9EfPgBv5xoPbbVF5GKG3sW1ttaBkzY42L5Dc5rJOViKQPuHoWUbrz
-	 DHrM8sbJj4ux5fST5uL41O4d5UB7UiD+4rAJWFjD8kNu2SEfMiwsOmPbCRxi/LEvBF
-	 6TGgRJsRBbLzaTNc9VyLfzwZN9g+pwMgs319uvNU2WOhYa4VAptKJ389DD732yoLGL
-	 nG2SWYRcj1jKTnwO2bx8KTycZfabB7GR8rgAB1zU/h62CGWh0Nj4r2mkOKIndORlQa
-	 x983GVc8z6XVg==
+	b=Nh93cUa4rSklqGAsLi3cAjhQ8yvoDfSPJooWG7Eg4P2wSyp9+NOkxw7XnM0yqGhkc
+	 xisI64w4pkJL+2tXNyre/oMeRqZEUyI6igUIgypI35gAiNPx2IFMqvXXoOi9HivYWn
+	 cYAhDYAuj5+f4CBKADkUW+DHVpMFcsj2FWfOUIB28TQd6kv47704352cRO/Z/4IwJ/
+	 wUXru8VVcdDshg3kTuzYrMKThkXZ9koaZkyM8knpWMbpHYoRNNiG9cFqUSrR+i4KGa
+	 D8x6VmIW6X96LWtLTB6mCnIpSp2gafjg8qROmSrnM6T+trcpxFXli06bxIyhhzYN3a
+	 wQL/wb1Fg8zSQ==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Fri, 11 Dec 2026 18:42:02 +0100
-Subject: [PATCH 1/2] mm/page_alloc: uncharge non-compound pages before put
+Date: Fri, 11 Dec 2026 18:42:03 +0100
+Subject: [PATCH 2/2] mm/page_alloc: handle zone pageset allocation failure
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-pgalloc-ai-hotfixes-pt2-v1-1-37c5a6be380c@kernel.org>
+Message-Id: <20261211-pgalloc-ai-hotfixes-pt2-v1-2-37c5a6be380c@kernel.org>
 References: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
 In-Reply-To: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>, Harry Yoo <harry@kernel.org>, 
@@ -75,56 +75,151 @@ X-Mailer: b4 0.16.0
 
 From: Chris Mason <mason@kernel.org>
 
-__free_pages() leaks the memcg charge for all but the first page of a
-non-compound high-order page if it doesn't drop the last reference.
+Onlining the first memory of a zone can dereference a NULL percpu
+pointer if the onlining task gets a fatal signal.
 
-A __GFP_ACCOUNT allocation charges 1 << order pages but sets memcg_data on
-the first page only. If a speculative reference makes put_page_testzero()
-fail, ___free_pages() frees the remaining pages without uncharging them,
-and the last put uncharges the first page as an order-0 page:
+setup_zone_pageset() stores the results of its two alloc_percpu() calls
+in the zone and initializes both for each possible CPU without checking
+either. They can be NULL: pcpu_alloc_noprof() gives up when a fatal
+signal interrupts its wait for pcpu_alloc_mutex. And
+setup_zone_pageset() returns void, so online_pages() has no way to fail
+the online.
 
-    __free_pages(page, order)          speculative reference
-    =========================          =====================
-                                       folio_try_get()
-    ___free_pages()
-      put_page_testzero()  /* false */
-      __free_frozen_pages(page + (1 << order), order)
-        __free_pages_prepare()
-          PageMemcgKmem()  /* false */
-                                       folio_put()
-                                         __folio_put()
-                                           mem_cgroup_uncharge()
-                                             uncharge_folio()
-                                               nr_pages = 1
-                                               memcg_data = 0
+The fix used here is to fail the online if either allocation fails. The
+zone stays on the boot pagesets, so a later online tries again. At boot
+the failure is a panic.
 
-The fix used here is to uncharge the whole allocation in ___free_pages()
-before dropping the reference.
+Auto-onlining ignores the error, so the block stays offline.
 
-Fixes: e320d3012d25 ("mm/page_alloc.c: fix freeing non-compound pages")
+Fixes: 1f522509c77a ("mem-hotplug: avoid multiple zones sharing same boot strapping boot_pageset")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
- mm/page_alloc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ mm/internal.h       |  2 +-
+ mm/memory_hotplug.c | 20 +++++++++++---------
+ mm/page_alloc.c     | 32 +++++++++++++++++++++++++-------
+ 3 files changed, 37 insertions(+), 17 deletions(-)
 
+diff --git a/mm/internal.h b/mm/internal.h
+index 85cf7becf858..a99a26cf0f69 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1262,7 +1262,7 @@ extern const struct trace_print_flags pageflag_names[];
+ extern const struct trace_print_flags vmaflag_names[];
+ extern const struct trace_print_flags gfpflag_names[];
+ 
+-void setup_zone_pageset(struct zone *zone);
++int setup_zone_pageset(struct zone *zone);
+ 
+ struct migration_target_control {
+ 	int nid;		/* preferred node id */
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index b9f02bc6ed0d..53cc88ee9159 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -1176,14 +1176,6 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
+ 	if (ret)
+ 		goto failed_addition;
+ 
+-	/*
+-	 * Fixup the number of isolated pageblocks before marking the sections
+-	 * onlining, such that undo_isolate_page_range() works correctly.
+-	 */
+-	spin_lock_irqsave(&zone->lock, flags);
+-	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
+-	spin_unlock_irqrestore(&zone->lock, flags);
+-
+ 	/*
+ 	 * If this zone is not populated, then it is not in zonelist.
+ 	 * This means the page allocator ignores this zone.
+@@ -1191,9 +1183,19 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
+ 	 */
+ 	if (!populated_zone(zone)) {
+ 		need_zonelists_rebuild = 1;
+-		setup_zone_pageset(zone);
++		ret = setup_zone_pageset(zone);
++		if (ret)
++			goto failed_addition;
+ 	}
+ 
++	/*
++	 * Fixup the number of isolated pageblocks before marking the sections
++	 * onlining, such that undo_isolate_page_range() works correctly.
++	 */
++	spin_lock_irqsave(&zone->lock, flags);
++	zone->nr_isolate_pageblock += nr_pages / pageblock_nr_pages;
++	spin_unlock_irqrestore(&zone->lock, flags);
++
+ 	online_pages_range(pfn, nr_pages);
+ 	adjust_present_page_count(pfn_to_page(pfn), group, nr_pages);
+ 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913..01d3b0eb76b9 100644
+index 01d3b0eb76b9..942362930f11 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5599,6 +5599,10 @@ static void ___free_pages(struct page *page, unsigned int order,
- 	/* get alloc tag in case the page is released by others */
- 	struct alloc_tag *tag = pgalloc_tag_get(page);
+@@ -6373,19 +6373,33 @@ static void zone_set_pageset_high_and_batch(struct zone *zone, int cpu_online)
+ 					  new_batch);
+ }
  
-+	/* uncharge before we drop reference, put_page() assumes order 0 */
-+	if (order && !head && memcg_kmem_online() && PageMemcgKmem(page))
-+		__memcg_kmem_uncharge_page(page, order);
+-void __meminit setup_zone_pageset(struct zone *zone)
++int __meminit setup_zone_pageset(struct zone *zone)
+ {
++	struct per_cpu_zonestat __percpu *zonestats = NULL;
++	struct per_cpu_pages __percpu *pageset;
+ 	int cpu;
+ 
+ 	/* The zone has been populated before, see zone_pcp_reset(). */
+ 	if (zone->per_cpu_pageset != &boot_pageset)
+-		return;
++		return 0;
+ 
+ 	/* Size may be 0 on !SMP && !NUMA */
+-	if (sizeof(struct per_cpu_zonestat) > 0)
+-		zone->per_cpu_zonestats = alloc_percpu(struct per_cpu_zonestat);
++	if (sizeof(struct per_cpu_zonestat) > 0) {
++		zonestats = alloc_percpu(struct per_cpu_zonestat);
++		if (!zonestats)
++			return -ENOMEM;
++	}
 +
- 	if (put_page_testzero(page))
- 		__free_frozen_pages(page, order, fpi_flags);
- 	else if (!head) {
++	pageset = alloc_percpu(struct per_cpu_pages);
++	if (!pageset) {
++		free_percpu(zonestats);
++		return -ENOMEM;
++	}
++
++	if (zonestats)
++		zone->per_cpu_zonestats = zonestats;
++	zone->per_cpu_pageset = pageset;
+ 
+-	zone->per_cpu_pageset = alloc_percpu(struct per_cpu_pages);
+ 	for_each_possible_cpu(cpu) {
+ 		struct per_cpu_pages *pcp;
+ 		struct per_cpu_zonestat *pzstats;
+@@ -6396,6 +6410,7 @@ void __meminit setup_zone_pageset(struct zone *zone)
+ 	}
+ 
+ 	zone_set_pageset_high_and_batch(zone, 0);
++	return 0;
+ }
+ 
+ /*
+@@ -6449,8 +6464,11 @@ void __init setup_per_cpu_pageset(void)
+ 	struct zone *zone;
+ 	int __maybe_unused cpu;
+ 
+-	for_each_populated_zone(zone)
+-		setup_zone_pageset(zone);
++	for_each_populated_zone(zone) {
++		if (setup_zone_pageset(zone))
++			panic("Failed to allocate pagesets for zone %s on node %d\n",
++			      zone->name, zone_to_nid(zone));
++	}
+ 
+ #ifdef CONFIG_NUMA
+ 	/*
 
 -- 
 2.56.1
