@@ -1,146 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796983429;
-	b=12trXV9oUWvpLltjswf05L8zEsQvWn7eBFeA1TWo+KveRMTf8jKXhR3vCzuDTtAIYWW9
-	 zkYO/pR+nuZxh6erSHxOmDEmCYDDeaD8iGKTShhj+d/IuCBIIDGvpnQy8UVIjWgKYhLgB
-	 ciuTOe52u9IEZml/NZZKjYoroRIa9dGVDlje/GdUlpJ97BbY9gH3Bqdv0+19EzyzaTfEN
-	 vMcndiNAhDdKDq0d/4n6y/QBPkA6MNyvlk9BRnLLuRNcv9j6Lo1y0uC3XMtwrK9MuAMjY
-	 /07nyyrHcy5fX6dR5GWQpE7FYXzO4/Pk6vK1RM63jpkFvSDtbVP9niugWv1LsYO9PGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983429;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1gwQ5oYBaWPSi0dDL/OlGkyyOZ5K70VbWsrmyF6jusQ=;
-	b=io6EtRV5VuWtR/vjyMhEnJ6H94vyz6hXF11bVjfKZja3hl9B9bDoYByz5bOv4mUd+7ny
-	 ldJx4I3GJBsKWj/0/UjZBniaR7mK/LlhtpVeervcMmuVTW5OWLlRbSU7x3WFxyHNUMl9H
-	 cVBpmFDinV5SyTgAMZ1LQ3x4z6md1a4o4s+B8EAKk/ASY+GV7oC5u3/vUsfspkzouZ9F1
-	 sRIBb8isuRFLNRvrAybl6x+DfXjZQuBUy5sKLXh5RrJMYMYeBrhncQdfcJXF4PghVbnxZ
-	 bM1sSA/GfJlIn44D+DSCg/HTWnpV+hJmkxBjxTlNJ+GO3BQBgSOyOfNeNRlq4LURBLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GvaayU6S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.14
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010014.outbound.protection.outlook.com [40.93.198.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796984216;
+	b=I5a+BEBqcDuAFAQrh9kydIRJRhbjajVgN5cbJHajsKEThcOCSqaZbdRglXPmpobjtWnb
+	 X5tfSCxwkPcLd2LtZMODWS4Cn2SVNH3nnczYdynurupr+ed+VRQurgmU5x/Vczdw+FPhs
+	 iMnDGqUBN6NycQXBNYHP3U25hoS/R0IntzR2si1COmoF0u5qTZ0hwURZ8agr+7EyLwVyZ
+	 WyyviK6GMijOCR/xOm53DYEP3NGNae6e/58o/MvKVCfsnAoBhqWZO95iBM0E5BWuiqSfl
+	 u0SLb+YR0nPdNW6VqaLU7evlKwVFj4MLFGwKfh1uzJh7G3d2enQlaV66vEX2BunZ0rw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984216;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cuXMKG/2F5wtRsw+zm3V7NOuLYIeHNNH0T+2CiLRuKg=;
+	b=HJ2kpSM8CnA7f0vJxiWisg8jZHn1VkHzOPsg5QPuUflAITBmvuIXpyaoiOLK8Nn7oMDV
+	 W0m8rBnp/qCfc8lYjd60AYJOFBfpAXP3q5CfT0XN3I41lW2BhHNtfk19YWHCDcbOm7R2z
+	 qA3w/DWfiRRBahrC2fvBKu+qq3twRVLjuKnd9iry2KAJuWnS3nWwEBZtFc46crgFK+hTR
+	 nAKE7OTh8m/o5/lwGMJvoDp4xPqEQZpKrIZ3eHd6jTyAtq/zwTtIs3ynUX11MTm0u/qgE
+	 xF6emH9pvbD9b7XvUUrBbJobP7zFXXrRVn5V3x3qoYLdhBClAN0gYXoNUX0DTXFO3pA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUTfIx9m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA190606A69C;
-	Fri, 11 Dec 2026 10:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA190606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D21606A33F;
+	Fri, 11 Dec 2026 10:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GvaayU6S
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G5EFIRAKbtq46vkf0fCkTb31Dppmkeas2/8Lm6YrludxUi6lBPp2rtZiUMAOz6e/vOeT/gsCEbg88zOfWiysnNFQzDvoiQOL5onxOguNIXZvbfUFDlgRo+PxRaM2Qn3gcakRprob0xEV0cl+YK3mE1l1fGbviyW3N2rvUw9V6KP/sHSEzJUnG7j4EODBQlPXGKLSQFaNcKgFzM41YO/j+Pzt3K6RliIx9BPMUJ3TmYwSmMeI+ncVHcBLGqBZ8iC4aQNz55uB/YcvyYi98nigl3PU1lt91BCWnwVzuCmCMP9Sxq8qGYisOoA7kX/O+zk/2+6atLsgn5SizHRRoLwjaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1gwQ5oYBaWPSi0dDL/OlGkyyOZ5K70VbWsrmyF6jusQ=;
- b=B8sxPO7DS74xs5Zwd2Y/pBazR0bsfQ/F4yRxBDw5lHItwQdftJZQ3Xsb2UFFBSWkHtdUXgYid0TBkvZNVMbp0V72ndnRWSq2evEcQolPiQx27DSGm1VJVIT+anTNA0Bz5Gz76shnOOBJZvb9K9NOq6C49gI7tcUiFBm+HfBBZ+QycTc9ApqLI1frRFYCJn/eg2Bs63eoXFZ87tjonD9wLAvGzwZVEAswWr3rvA27iheNFs8uNAyLER1iBENYNQ+VjEsCtjXHFWX6GechtNByaH77mwiV0VfbmsdWcwb5ZzTjB2DlRuITMsFP2WblCrGoHRoKnjHPXMIlMGK3++7UCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1gwQ5oYBaWPSi0dDL/OlGkyyOZ5K70VbWsrmyF6jusQ=;
- b=GvaayU6STaEIpaPmnCrdPua3rCUBuKCubfnzO4zoIRgscx7qKZ/8mM+HD8bNDSnc7NJMfXu62LQLo0qmYThKV/3t7F3JkKaYZqqWKIr+U3GG1muH3ir+1lY0rwnZgpJSD8YWWOpUEiZyABwGtW5RGzyIgRJ1zw7TdruwiPznWLZw9Eirfp6GaYeskiLi//uhMuF0B0quqno3gY89z8hyTHoHjlvr8VPgEmikhVxl4jylp72YdP8mOLg+T8DDXaZKzfK1FSDZKZd5FvxANWWGRaSVDkHclEdPJxOEG1qPDkC7WyGCd+juffzf8927WqDmfpngLmE4EnzvoqU9W6wgww==
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
- by SA1PR12MB7245.namprd12.prod.outlook.com (2603:10b6:806:2bf::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 10:03:44 +0000
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 10:03:44 +0000
-From: Manish Honap <mhonap@nvidia.com>
-To: Richard Cheng <icheng@nvidia.com>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
-	"sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
-	<virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
-	<linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
-	<linux-cxl@vger.kernel.org>, Manish Honap <mhonap@nvidia.com>
-Subject: RE: [PATCH v2 8/9] vfio/pci: Add per-BAR excluded ranges and put the
- MSI-X table on them
-Thread-Topic: [PATCH v2 8/9] vfio/pci: Add per-BAR excluded ranges and put the
- MSI-X table on them
-Thread-Index: AQHdhX7jDSnXCYaR+Uy0yJThh+LFvbdUTYUAgANTO2A=
-Date: Fri, 11 Dec 2026 10:03:44 +0000
-Message-ID:
- <IA1PR12MB90301A6EE6A8D4A2F15CF6BBBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
- <20261206123843.1727988-9-mhonap@nvidia.com> <axj1yZ7hhinkxnZu@MWDK4CY14F>
-In-Reply-To: <axj1yZ7hhinkxnZu@MWDK4CY14F>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|SA1PR12MB7245:EE_
-x-ms-office365-filtering-correlation-id: 2bde42fd-cdf2-47a6-329b-08df576e0aa8
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|4143699003|11063799006|18002099003|22082099003|38070700021|10067099003|261026140227099003|261022105027099003|56012099006|261026121527099003|261021123027099003|261028144727099003|261022075727099003|261009223027099003|261102123227099003|261021121427099003;
-x-microsoft-antispam-message-info:
- jn7umAsr3k8EI4qZ4rSqfP/xSwdWjIsp/gcnBPVPHx554S8WBhQ57meM97vwC1a5Qrj+6+8idWC2B0NXojVi7etwZzgLLOutt9cRTK2f4Hk6qfe0DAQuDJEOIxrhJdpn+/VSSwnLYvIx2ayEMvlh3SFy4vEyAfryI6dSYkFQN21+SbGgTQX+TNgEZiXds39sl2y+Y6OJAWUW5k+sK9S93dQm3RsmvJl0dHeV06sBsYa02hIhFW5Y7Pdxcoqv1LajBgfjYhy/hSmq3RnjJALRRNxqcco3B8ND1pkoeWkCCGaOIOT25f0nqJJ/GsqV3PDGZwpW5JuMcnwQiZkh9/h2dOfu+V1O05mU2DzsjcxGZU6A3tAaAQ2K7JE28r73KUdLQSq80yHmPYZhKa9nefyuEJdPDJ6mXJ4ybOh53FySdDJUm4uY6MPYeJolkWtBpkwrXb1g7ziJRwt/N5YdICew7VJsX4hH3mPSK8TTWsnHYQ5NQQ9w8NcKy22kt3V9b5b8RYQVg9hdnm/CVJp1bcpVVtI+KJyRRh1cLygyLYJ/TGsUZaqjueXUu0tNzqGl7XH31FDkx5ZlvYQgs3O1/liXf+3eDPh02UCx1HZYCLsc273/wDnD3iMZtf+KmHP/tU3f06HNdTiLVtK1NVvXOQq8IKhmDlgUku70gK6vWCxXmAlUvBs01/3qcNeKe90H2y6rmfnYTaLRZ9TTwXJKVMYV3Io+fBSOsGtzAB/I8vdrxG4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(38070700021)(10067099003)(261026140227099003)(261022105027099003)(56012099006)(261026121527099003)(261021123027099003)(261028144727099003)(261022075727099003)(261009223027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?3KtXarbfcSPActjhULbxmkAfc43DavTpY7eiJt4qphvlVQO/5Bv2z2lzdupP?=
- =?us-ascii?Q?9Ufr8neos79urO3XKHuqr1p2nMwupADXnf8qDCDEcxz0SLtnlQ3kn+2R/eIJ?=
- =?us-ascii?Q?dx01CRKYnnU3oSisxxbawQe+NNmQJTq3lwLcEopqgu4f7vr8nZx6Ie1vGP4f?=
- =?us-ascii?Q?I0IMMp3xr+ffGF3gIRVjBpJuu2OjxyFCy1SIi8RIWUNR3qfLluUApbi2h1rw?=
- =?us-ascii?Q?cQTs2L6VjkCBDYUGf+rZQnZM43HEqOJ6cVpR4+BbkEz7WWN/ngLdc/4M3NUA?=
- =?us-ascii?Q?U+NT2Tj5sKChjnidhuFFjSTyTQlwxnKCJHMmggKHRWwCYH+VoJvenEjrOWvU?=
- =?us-ascii?Q?ffwDzhqr5cEhGxlRsn9TDB5NXkX9yiyKd41FkFkzCiZqRtPKV2FiKgYIbuCO?=
- =?us-ascii?Q?ILWI8uo4Ay//q4xVl/MyYDu1sQF2Dr1PuXEYRWYScdCMyGqgmRr5U9+acrur?=
- =?us-ascii?Q?LPp8VnCX3knlOAjEqaIZM/Ye8U2RZqkbDR1xDJCcYaS5BTFyoSBwZfHkZkMB?=
- =?us-ascii?Q?jbdr76F0SA+2VNF1VG+0Mu+lnNZYO5dvd0W15H4PLjFgN6qYGkRyBx/v7c4K?=
- =?us-ascii?Q?HTc+j4KyL2W0H3k2oORw94XbZPGhxqKfa6fNyFq/NtdGZk3tMwj5XD7jxuvd?=
- =?us-ascii?Q?hxhL/GOGcI/8zetpgL7XOVFWgAcRhu5b1l/NyZCBa9YIOcgQXQEU/U5n6hPf?=
- =?us-ascii?Q?BpoPkrcPzGqFWkJuZc3IAqRd134C7pTATfdi7yJ40Q2ZgalxmBHO2ncHB41E?=
- =?us-ascii?Q?zdU6Ieggvqjdr9e2Zonu5L7ud0zx4y5iEPEke7Tc2Cpa+Sr9dkhlIxOtqPOr?=
- =?us-ascii?Q?9RQNgvSA8NpDzR4+c+AR6VlN6PAcTVQDVIrSRdbrY4nOnD0YxPMM/YMYr+Nh?=
- =?us-ascii?Q?C5ehOH5dMT9+HVlPPOnM+bvi0D1i3sT91fDNWwyz6ke5SqAfXu7hapihOdxZ?=
- =?us-ascii?Q?7pSbPFukbLgiHuIQa+AfB0XVp8XGAo2YPwQJLJEsZ1jw66tlu1AQcL9oVgrJ?=
- =?us-ascii?Q?KzoO4IJOCIY2wPpb6eX2HppTBlo8YoNDdKlXNltpy7hQP1TkkeNMEy3fhKEH?=
- =?us-ascii?Q?3e3iMLr/bS8a2vYuPkoSChlgXAfOjiLQ1y3n4ZbZNCT7Y1PrYFDPxlEe5r68?=
- =?us-ascii?Q?9z8Oc2SoUee+iOhgl7Hzy5T+Cx3dRon02z1AnyW0akuqkWUNPbH7GpvRgD2d?=
- =?us-ascii?Q?7OsCpgV9flfXemB9GfVyvaZ+993t85FjLspO3OMuEWy0iPl4vpZmGYPYcmj+?=
- =?us-ascii?Q?ug/uCjAZT8Y+lV+0H9ZytY6r9SaBiSuTSP2T1euTOo7xhiyjH87cUcsCAhvd?=
- =?us-ascii?Q?Nc1MMe3BqZaSb1IlS/+TQ+GbArKaGp4w/GPOIoOPryX268BfirBGEn6Tt1Dj?=
- =?us-ascii?Q?/hCGH1Nm3Ij4i9vrMGoeDGAGlxtEw3SDM6pKm0+myEYFVRJjLtdS3upk/e1f?=
- =?us-ascii?Q?OKsh/PQcHZ8vjO90+HxCMO355h17NuuMpW2oFyDulHZSZ9XYVzlykHVjOs4w?=
- =?us-ascii?Q?1AODpyaCu/ZI6LedYyIrjRpfVtY5TjowTdDcov5o1t5V/5Z/BhTN4EulmpRe?=
- =?us-ascii?Q?8SksJVuEpQHWYB+MR2NQa/loQEbBAHvPT4zrgu1x8kNIKfbx7bPzng9FCxHD?=
- =?us-ascii?Q?E1g0JdkyRUBzuB6KWK9CLp2yq2qSxB3vfoK73dCxnKHsXewrL9bd+24ltlav?=
- =?us-ascii?Q?kPZLtQQ0qHogFDJyNtoQ3As+//Lz4URLGSkLcp4OtMCOY9iU?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUTfIx9m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2148A1F0092B;
+	Fri, 11 Dec 2026 10:16:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984216;
+	bh=cuXMKG/2F5wtRsw+zm3V7NOuLYIeHNNH0T+2CiLRuKg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jUTfIx9mSDs/BH5cqleyU8IifNjQw21auH8lsqaPRTjexxf0ui76SHQ6EoN8Dh1DQ
+	 0e4T4cqmxUWbRiUIVuZ+ubj1ynjnyecWOKO5WDR5FXYjdHuoX7fHhoQBd1lyVVYI6p
+	 LRZ64IvjQR0pwxwNvsNR3zWH11zVAgJl9LJre9yAechPKfsXqTkSRb5VrC5GagU73f
+	 je5+XQax7I5GsBMQLxCvrOsWTz3XN2lqMML0MBjPQPkLlsna7L2o9ndATjXoqUN7I1
+	 jzAbtHqh3IKfM0I6cjUybj+vAgSz47GTJKA03OicFoyG1qPAAegXK5+K4QiJfuttNb
+	 3bCY8jw/KFZqg==
+Message-ID: <sashiko-outbox-263071@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 17/65] PM: hibernate: size the image from common
+ memory
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-17-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-17-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -151,380 +98,60 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2bde42fd-cdf2-47a6-329b-08df576e0aa8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 10:03:44.6382
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /6Y88v9rOoaEm0+qqHEdzx3nBXkkRVjFRejnEsY449e8bjcbtTFSpzP/iMmDoaS42GefHVJd3ZrHDqDuUp2uwQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7245
+Date: Fri, 11 Dec 2026 10:16:52 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PM: hibernate: minimum_image_size() counts unreclaimable
+  non-common LRU pages
+--
 
+commit 5ffaa8f69c2f3da78df08b0add0659def51e5a41
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-> -----Original Message-----
-> From: Richard Cheng <icheng@nvidia.com>
-> Sent: Wednesday, December 9, 2026 12:40 PM
-> To: Manish Honap <mhonap@nvidia.com>
-> Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> sumit.semwal@linaro.org; kvm@vger.kernel.org;
-> virtualization@lists.linux.dev; linux-media@vger.kernel.org; dri-
-> devel@lists.freedesktop.org; linaro-mm-sig@lists.linaro.org; linux-
-> cxl@vger.kernel.org
-> Subject: Re: [PATCH v2 8/9] vfio/pci: Add per-BAR excluded ranges and put
-> the MSI-X table on them
->=20
-> On Sun, Dec 06, 2026 at 06:08:42PM +0800, mhonap@nvidia.com wrote:
-> > From: Manish Honap <mhonap@nvidia.com>
-> >
-> > vfio-cxl will add the HDM decoder registers of a CXL device as a
-> > second excluded range of a BAR.
-> >
-> > Keep a sorted list of excluded ranges for each standard BAR, built in
-> > vfio_pci_core_init_dev() and freed in vfio_pci_core_release_dev(). The
-> > lists do not change while the device is registered, so readers take no
-> > lock; a range added after registration gets -EBUSY and a warning. An
-> > empty or overlapping range, or one past the end of the BAR, gets
-> > -EINVAL.
-> >
-> > Decode the MSI-X table location once, in vfio_pci_core_init_dev(),
-> > instead of at each open, and put the table on the list of its BAR,
-> > clipped to the BAR. A config read error fails the init with -EIO. A
-> > table whose BIR or offset is outside the standard BARs gets a warning
-> > and no range. The ROM BAR keeps its list on the stack.
-> >
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> > ---
-> >  drivers/vfio/pci/vfio_pci_core.c | 136
-> > +++++++++++++++++++++++++++----  drivers/vfio/pci/vfio_pci_rdwr.c |
-> 16 ++--
-> >  include/linux/vfio_pci_core.h    |   2 +
-> >  3 files changed, 127 insertions(+), 27 deletions(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_core.c
-> > b/drivers/vfio/pci/vfio_pci_core.c
-> > index 92887de0c83c..84d178d72bcf 100644
-> > --- a/drivers/vfio/pci/vfio_pci_core.c
-> > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> > @@ -580,7 +580,6 @@ int vfio_pci_core_enable(struct
-> vfio_pci_core_device *vdev)
-> >  	struct pci_dev *pdev =3D vdev->pdev;
-> >  	int ret;
-> >  	u16 cmd;
-> > -	u8 msix_pos;
-> >
-> >  	if (!vdev->disable_idle_d3) {
-> >  		ret =3D pm_runtime_resume_and_get(&pdev->dev);
-> > @@ -629,22 +628,7 @@ int vfio_pci_core_enable(struct
-> vfio_pci_core_device *vdev)
-> >  	if (ret)
-> >  		goto out_free_zdev;
-> >
-> > -	msix_pos =3D pdev->msix_cap;
-> > -	if (msix_pos) {
-> > -		u16 flags;
-> > -		u32 table;
-> > -
-> > -		pci_read_config_word(pdev, msix_pos + PCI_MSIX_FLAGS,
-> &flags);
-> > -		pci_read_config_dword(pdev, msix_pos + PCI_MSIX_TABLE,
-> &table);
-> > -
-> > -		vdev->msix_bar =3D table & PCI_MSIX_TABLE_BIR;
-> > -		vdev->msix_offset =3D table & PCI_MSIX_TABLE_OFFSET;
-> > -		vdev->msix_size =3D ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
->=20
-> MSI-X table location and size used to be re-read at each open.
-> With this change they're read once at bind and never updated, while
-> vfio_pci_get_irq_count() still reads PCI_MSIX_FLAGS on every call.
->=20
-> How can you guarantee the table size/location won't change during vfio-pc=
-i
-> stays bound ?
+PM: hibernate: size the image from common memory
 
-As per PCIe spec, Table Size, Table BIR and Table Offset are read-only (PCI=
-e r7.0
-sec 7.7.2.2 and 7.7.2.3); also kernel interface in drivers/pci/iov.c refuse=
-s the change
-in this with -EBUSY. So it cannot change while vfio-pci holds the device.
+This commit restricts free page counting in count_free_highmem_pages(),
+hibernate_preallocate_memory(), and enough_free_mem() to zones on
+N_MEMORY_COMMON nodes while still summing metadata pages across all
+populated zones.
 
-In QEMU code also I see MSI-X registers are read during device realization =
-and sparse
-Mmap areas in region info come from the same ranges. QEMU will also fail in=
- that=20
-case for devices which change the table location and size.
+> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+> index d5dba0e50b2eb..912804bee361c 100644
+> --- a/kernel/power/snapshot.c
+> +++ b/kernel/power/snapshot.c
 
->=20
-> > -		vdev->has_dyn_msix =3D pci_msix_can_alloc_dyn(pdev);
-> > -	} else {
-> > -		vdev->msix_bar =3D 0xFF;
-> > -		vdev->has_dyn_msix =3D false;
-> > -	}
-> > +	vdev->has_dyn_msix =3D pdev->msix_cap &&
-> pci_msix_can_alloc_dyn(pdev);
-> >
-> >  	if (!vfio_vga_disabled(vdev) && vfio_pci_is_vga(pdev))
-> >  		vdev->has_vga =3D true;
-> > @@ -2165,6 +2149,117 @@ static void vfio_pci_vga_uninit(struct
-> vfio_pci_core_device *vdev)
-> >  					      VGA_RSRC_LEGACY_MEM);
-> >  }
-> >
-> > +/**
-> > + * vfio_pci_core_add_excluded_range() - Exclude a BAR sub-range from
-> > +read and write
-> > + * @vdev: vfio PCI device
-> > + * @bar: BAR index, below PCI_STD_NUM_BARS
-> > + * @start: offset of the range in @bar
-> > + * @size: length of the range in bytes
-> > + * @flags: VFIO_PCI_EXCLUDE_* accesses the range is excluded from
-> > + *
-> > + * Ranges on one BAR do not overlap and lie inside the BAR.
-> > + *
-> > + * Return: 0, -EINVAL for an invalid or overlapping range, -EBUSY
-> > +once the
-> > + * device is registered with vfio, or -ENOMEM.
-> > + */
-> > +static int vfio_pci_core_add_excluded_range(struct vfio_pci_core_devic=
-e
-> *vdev,
-> > +					    int bar, u64 start, u64 size,
-> > +					    u32 flags)
-> > +{
-> > +	const u32 valid =3D VFIO_PCI_EXCLUDE_READ |
-> VFIO_PCI_EXCLUDE_WRITE;
-> > +	struct vfio_pci_excluded_range *x, *pos;
-> > +	struct range r, bar_range;
-> > +	u64 bar_len, end;
-> > +
-> > +	if (WARN_ON_ONCE(refcount_read(&vdev->vdev.refcount)))
-> > +		return -EBUSY;
-> > +
-> > +	if (bar < 0 || bar >=3D PCI_STD_NUM_BARS || !flags || (flags & ~valid=
-))
-> > +		return -EINVAL;
-> > +
-> > +	bar_len =3D pci_resource_len(vdev->pdev, bar);
-> > +	if (!bar_len)
-> > +		return -EINVAL;
-> > +
-> > +	bar_range =3D DEFINE_RANGE(0, bar_len - 1);
-> > +
-> > +	if (!size || check_add_overflow(start, size - 1, &end))
-> > +		return -EINVAL;
-> > +	r =3D DEFINE_RANGE(start, end);
-> > +
-> > +	if (!range_contains(&bar_range, &r))
-> > +		return -EINVAL;
-> > +
-> > +	list_for_each_entry(pos, &vdev->excluded_ranges[bar], entry) {
-> > +		if (range_overlaps(&pos->range, &r))
-> > +			return -EINVAL;
-> > +		if (pos->range.start > start)
-> > +			break;
-> > +	}
-> > +
-> > +	x =3D kmalloc_obj(*x);
-> > +	if (!x)
-> > +		return -ENOMEM;
-> > +
-> > +	x->range =3D r;
-> > +	x->flags =3D flags;
-> > +	list_add_tail(&x->entry, &pos->entry);
-> > +
->=20
-> Hmm can we keep "pos" just inside the loop instead of using it outside ?
-> if you want a var that can live throughout the function lifetime you shou=
-ld
-> explicitly name it.
+[ ... ]
 
-Ack.
+> @@ -1868,6 +1871,9 @@ int hibernate_preallocate_memory(void)
+>  	size =3D 0;
+>  	for_each_populated_zone(zone) {
+>  		size +=3D snapshot_additional_pages(zone);
+> +		/* Image pages come from ordinary allocations. */
+> +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+> +			continue;
+>  		if (is_highmem(zone))
+>  			highmem +=3D zone_page_state(zone, NR_FREE_PAGES);
+>  		else
 
->=20
->=20
-> > +	return 0;
-> > +}
-> > +
-> > +static void vfio_pci_free_excluded_ranges(struct vfio_pci_core_device
-> > +*vdev) {
-> > +	struct vfio_pci_excluded_range *x, *tmp;
-> > +
-> > +	for (int bar =3D 0; bar < PCI_STD_NUM_BARS; bar++) {
-> > +		list_for_each_entry_safe(x, tmp, &vdev-
-> >excluded_ranges[bar],
-> > +					 entry) {
-> > +			list_del(&x->entry);
-> > +			kfree(x);
-> > +		}
-> > +	}
-> > +}
-> > +
-> > +static int vfio_pci_exclude_msix_table(struct vfio_pci_core_device
-> > +*vdev) {
-> > +	struct pci_dev *pdev =3D vdev->pdev;
-> > +	u64 offset, size, bar_len;
-> > +	u32 table;
-> > +	u16 flags;
-> > +	u8 bir;
-> > +
-> > +	vdev->msix_bar =3D 0xFF;
-> > +	if (!pdev->msix_cap)
-> > +		return 0;
-> > +
-> > +	if (pci_read_config_word(pdev, pdev->msix_cap + PCI_MSIX_FLAGS,
-> &flags) ||
-> > +	    pci_read_config_dword(pdev, pdev->msix_cap + PCI_MSIX_TABLE,
-> &table) ||
-> > +	    PCI_POSSIBLE_ERROR(flags) || PCI_POSSIBLE_ERROR(table))
-> > +		return -EIO;
-> > +
->=20
-> Originally, the read happen after pci_enable_device() and the function re=
-set,
-> and its result wasn't checked, now it happens at bind, and it can fails w=
-here it
-> used to succeed, I think the change is correct, but have a problem here, =
-if the
-> device is inaccessible, e.g. return all-ones, can the bind fail cleanly ?=
- read an
-> inaccessible device doesn't seem a safe choice.
+[Severity: Medium]
+Should minimum_image_size() also restrict its reclaimable page counts to
+N_MEMORY_COMMON nodes?
 
-Hmm, before this series the all-ones values at open will give a BIR value w=
-hich
-will not match with any BAR, so the table was not excluded at all. Failing =
-the bind
-seemed safer here rather than binding without the MSI-X protection.
+Later in hibernate_preallocate_memory(), minimum_image_size() subtracts
+global reclaimable slab and anon/file LRU counts from saveable.  However,
+shrink_all_memory() only scans ZONELIST_FALLBACK (built from
+N_MEMORY_COMMON), so pages on non-common nodes cannot be reclaimed.
 
-Thanks,
-Manish
+When non-common nodes hold LRU or reclaimable slab pages and saveable
+exceeds the target size, minimum_image_size() underestimates the floor.
+That drives shrink_all_memory() to over-reclaim common memory and leaves
+avail_normal inflated above actual common normal capacity.
 
->=20
->=20
-> > +	bir =3D table & PCI_MSIX_TABLE_BIR;
-> > +	offset =3D table & PCI_MSIX_TABLE_OFFSET;
-> > +	size =3D ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
-> > +	vdev->msix_bar =3D bir;
-> > +	vdev->msix_offset =3D offset;
-> > +	vdev->msix_size =3D size;
-> > +
-> > +	if (bir >=3D PCI_STD_NUM_BARS ||
-> > +	    offset >=3D pci_resource_len(pdev, bir)) {
-> > +		pci_warn(pdev, "Invalid MSI-X table location (BIR %u, offset
-> %#llx)\n",
-> > +			 bir, offset);
-> > +		return 0;
-> > +	}
-> > +
-> > +	bar_len =3D pci_resource_len(pdev, bir);
-> > +	size =3D min(size, bar_len - offset);
-> > +
-> > +	return vfio_pci_core_add_excluded_range(vdev, bir, offset, size,
-> > +						VFIO_PCI_EXCLUDE_READ |
-> > +						VFIO_PCI_EXCLUDE_WRITE);
-> > +}
-> > +
-> >  int vfio_pci_core_init_dev(struct vfio_device *core_vdev)  {
-> >  	struct vfio_pci_core_device *vdev =3D
-> > @@ -2185,6 +2280,12 @@ int vfio_pci_core_init_dev(struct vfio_device
-> *core_vdev)
-> >  	INIT_LIST_HEAD(&vdev->dmabufs);
-> >  	init_rwsem(&vdev->memory_lock);
-> >  	xa_init(&vdev->ctx);
-> > +	for (int bar =3D 0; bar < PCI_STD_NUM_BARS; bar++)
-> > +		INIT_LIST_HEAD(&vdev->excluded_ranges[bar]);
-> > +
-> > +	ret =3D vfio_pci_exclude_msix_table(vdev);
-> > +	if (ret)
-> > +		goto err_destroy;
-> >
-> >  	return 0;
-> >
-> > @@ -2200,6 +2301,7 @@ void vfio_pci_core_release_dev(struct
-> vfio_device *core_vdev)
-> >  	struct vfio_pci_core_device *vdev =3D
-> >  		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> >
-> > +	vfio_pci_free_excluded_ranges(vdev);
-> >  	mutex_destroy(&vdev->igate);
-> >  	mutex_destroy(&vdev->ioeventfds_lock);
-> >  	kfree(vdev->region);
-> > diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > index 66616dfbe63e..f4654b565da8 100644
-> > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > @@ -251,7 +251,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device
-> *vdev, char __user *buf,
-> >  	struct vfio_pci_excluded_range x =3D {
-> >  		.flags =3D VFIO_PCI_EXCLUDE_READ |
-> VFIO_PCI_EXCLUDE_WRITE,
-> >  	};
-> > -	LIST_HEAD(excluded);
-> > +	LIST_HEAD(rom_excluded);
-> > +	struct list_head *excluded;
-> >  	resource_size_t end;
-> >  	void __iomem *io;
-> >  	struct resource *res =3D &vdev->pdev->resource[bar]; @@ -288,7
-> +289,7
-> > @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __us=
-er
-> *buf,
-> >  			return -ENOMEM;
-> >  		if (rom_start < end) {
-> >  			x.range =3D DEFINE_RANGE(rom_start, end - 1);
-> > -			list_add(&x.entry, &excluded);
-> > +			list_add(&x.entry, &rom_excluded);
-> >  		}
-> >
-> >  		/*
-> > @@ -300,23 +301,18 @@ ssize_t vfio_pci_bar_rw(struct
-> vfio_pci_core_device *vdev, char __user *buf,
-> >  		 * worked reliably for years before qword access is enabled.
-> >  		 */
-> >  		max_width =3D VFIO_PCI_IO_WIDTH_4;
-> > +		excluded =3D &rom_excluded;
-> >  	} else {
-> >  		io =3D vfio_pci_core_get_iomap(vdev, bar);
-> >  		if (IS_ERR(io)) {
-> >  			done =3D PTR_ERR(io);
-> >  			goto out;
-> >  		}
-> > -	}
-> > -
-> > -	if (bar =3D=3D vdev->msix_bar) {
-> > -		x.range =3D DEFINE_RANGE(vdev->msix_offset,
-> > -				       vdev->msix_offset + vdev->msix_size - 1);
-> > -		if (list_empty(&excluded))
-> > -			list_add(&x.entry, &excluded);
-> > +		excluded =3D &vdev->excluded_ranges[bar];
-> >  	}
-> >
-> >  	done =3D vfio_pci_core_do_io_rw(vdev, res->flags &
-> IORESOURCE_MEM, io, buf, pos,
-> > -				      count, &excluded, iswrite, max_width);
-> > +				      count, excluded, iswrite, max_width);
-> >
-> >  	if (done >=3D 0)
-> >  		*ppos +=3D done;
-> > diff --git a/include/linux/vfio_pci_core.h
-> > b/include/linux/vfio_pci_core.h index c13d3e5ef6b1..d8e6dd6c6a2c
-> > 100644
-> > --- a/include/linux/vfio_pci_core.h
-> > +++ b/include/linux/vfio_pci_core.h
-> > @@ -152,6 +152,8 @@ struct vfio_pci_core_device {
-> >  	struct notifier_block	nb;
-> >  	struct rw_semaphore	memory_lock;
-> >  	struct list_head	dmabufs;
-> > +	/* Set before registration and freed at release: readers take no lock=
- */
-> > +	struct list_head	excluded_ranges[PCI_STD_NUM_BARS];
-> >  };
-> >
-> >  #define VFIO_PCI_EXCLUDE_READ	BIT(0)
-> > --
-> > 2.53.0
-> >
-> >
+Summing node_page_state_pages() and node_page_state() over
+for_each_node_state(nid, N_MEMORY_COMMON) would match the nodes
+shrink_all_memory() can reclaim.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D17
