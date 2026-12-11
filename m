@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972765;
-	b=F9Yre9MVXWfBw4wciYLjYUJu6F/bvwofZn5PbTwCxeEi+uNNx1oOWN/I4TJo3hu/2BOw
-	 pFpdfoOFMnDBZdnJTkTtgtEeD68ryILFp3QpeOhOUKeWH/yiOoI8g+4HhfzlQbJUJOzDs
-	 rh/S43Z2YW92JFeU+5NkQHDNx+z7CQN2EVKkDeLfxAws2oQMR/YKxSY990k6yybwYLvbO
-	 2MPE0OYu0LB0LslmrLK8Dj/briBU0qT7EIrS/ZG34h7alo+sjShbKUrSxUsHbo91sO/nj
-	 czau1tH9C6tqnWEmtgl4BFPcCqqllwtV4BzANLPh/O7MvYn7OVi0T+74v+eTFEkvNAw==
+	t=1796972773;
+	b=DGJz0uPZu0THt1E4Of0l0J0ZLncMv8trMaosvwPhnMnMwBMoQnpr3Ywax0nJQy+skzCd
+	 QGzs9s/BN7YvhdpqNQ14gKO2t6aIlBFs1dQ22NN30jBsXYHAGUQ3NvmcCtWYaWnQAnEX3
+	 huqK7XWcKocV959/V52NuFEYwuQsoTE48nxQk9yqzMrXdnMX3vSS1kGCwhWlxIaO2+MWI
+	 nay0T58eQAf+milNB3Wsg3l6tsMVBO5GkIwP6pTeawKlqUDdc4IA7X81V5FRFMe2i5M4g
+	 hqiG6qLUsabRIqJ5NFbcMuN7l0PS1pvBWIBxjyT496UnRi4Pq7Zu8xUxnM0kA72QRBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972773;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=KzUzovYFHnt0v7OI/kmz2ORXpATCMYvB/ZsG3oAQfvcQj+a4lkmDg013edzkfyq2iGUH
-	 2a+TpowgHrhMdHIlHOXhf5siUtrdbKFqQ3IVfFQFQuPBRU6bT6u7w3a4gnhjjHEzy9Ehb
-	 OB2I+gzc0VPIMTPhdKoF0KfIsOPi3NGVPRvmwfhQnlIiqx99P1j4aeUwrChNjm/wPLGpN
-	 GCFa2mUYkxCNQnervDqYSvS9v0PPdbQtYEY+bC7dTa8rx92wfQ3qNYrYnYE3AN0AT5FTP
-	 NO/+OYUDqOsmx8IvitD4SCQ7qAu6og6k7SLIwhRXioEY47A/fOKrtMPGGuMgmPft38w==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
+	b=TKGlMwNOfbouHGojp+Z9GwvvL2zdr7OIJ6HDrOvxN/xkJnXChXBYN3+H4pRFA1KwhPhY
+	 +fCRyLSUj6fmrPzWK/0umDyLgIeyqRKq9giCmn07zTyrPyrL+DlCg73czsGmTr0FaxuBL
+	 u9hDy2Db0r9GhXBxuiEq2PwbwYjPjwcQr1VaI45hIWf5dMQ0Y8QqMBI1w5kwC9Glhx28U
+	 UwQmAnAVOaOkx640EYUgEilA3l/0a4KBhLVBnRGU85IAOFDt+mtpDsiUI2R6JB7OasreS
+	 iOn31EngZBbERScJFEdZ/h/AZlM5nvmxnNyWrIAc0hulG4JBF25RmqZo90LrUgBoGjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvzt0cRh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29106071291;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6696075747;
+	Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvzt0cRh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=Bht2ILYHLtn5JCvzanYZ5mFhSZQFMqVqDuo+CFamtTLOi1WN4p23jNw00q5f1C4gCt9U
-	 BQqkSsOZnzAnCL0gELyaw3zi3dVRfpoFvXu9EoOi5UyI1b4rVekCbnVgWdU3PTvVjXQIQ
-	 maGW9Gi9s+4hS9FWsVwkVXRGgDbNcf/nyDW1VOw0mYuPGeyFmPD6JQa3OYfpfg1BiYzj1
-	 K1AVLhRGEe4UllYlkxFQviIaA2Mo2/lH+rzZezRI07mr11DoP8M5JtdpQVDOb92yOIMGa
-	 UmDuACBxvWlZ0jBdqw51d4CHEPfd4ODGmYfnZ3USrThvsP9HjdVYik6OSTV6q4Ep3rg==
+	t=1796972772;
+	b=i4NshCBUK/DX65go+e1A8pEa7Q/4MqNfzXOsSRoPU5FqpNfVWyfsRpe1gycFFS3mha4Y
+	 1DcDULrrBzYhZ0T5inIEHTzVhiVQxAHv2ochKH/5Cr89QJl3QwYFKvuJ01m0qIok6jIlz
+	 paE+tcnUt058s4hNfiXQMWEvGUWIZVihmOU7zs/TyeA+petRPRtoafiyyGuunhqyzgZ4O
+	 S55Njr6Mio26mJHBemWDyf762Uyxte/iGkCQ2iBaS14ZvvtW3AKjXkALHAd5122Gx//nD
+	 j2ojl1vyq0PbgCAhbV/EjrFXy9PBzNCpu0qDl25mdZgngVcHLcFESaUxj554TwZM9Ew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972772;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=D8aTwCgVzP94CIA5CUHZcb6Il+QWqjyfzCebyuAfFMOcDzZPLH4zuNvXQntXTMZ89njX
-	 Dxg/m6+G7XFXj7LacADUpdg4WrYwoCo8UZ0RmcpLbGPiR1flX/eq9lHIchSMQPnTIUabr
-	 NjNid4sB8Qr74ZvvmwZx5QFhXwCUmVss4Scb2t0XEJ3XnH9mXEeh4mazBmoB5AbxGNQSN
-	 kkzs5JHAgiNxNlqH7q2nB58+dy1Nybo9BeKeGAJ7oQ05cUBf0wv9YjGrdjT+HeBNIiZsI
-	 QkDPsyF3r/eMh7x6kusIq7yok5CtfORAKF+r/qgb3rOZ6Oj5w43vnsN3hxuKSjPD+Qw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
+	b=YhLuTY30Scm1IMltOXSJPpgGk/Wj5yYQeGSh2BU96dMIYY7a9YeL7kopK2OTB0ezT+Em
+	 NftEUTyYjYht1GlnZtWtUh/VzKuLDWKx2gcMsNzhV3iTtBSIAmqj3qlN0/YcrMJQmyQxE
+	 +udjlxwLABf1IYLwwO5E7KvehuQz5xq8KNPrS3JIcRzd6BNRL6wYlQYa3mv3Wkdns3QdS
+	 RDHmfohQfTEaRtw13Meu4BB8zT4jFInR/7YPeUfykiY83zwkzx+E2H115F7/JIUN+TJB6
+	 ZH4TDa/qomgw+0mYtx+0oVpcuACvPlo13ifX99SFbHGkE0Jlqr1GvGQ6pw1gAmoi36g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 27B541F00A13;
-	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 226721F00A13;
+	Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
+	s=k20260515; t=1796972772;
+	bh=o7IS09P4/lsyU048Pv+m2Cf71Df3h21OiwGRPPA0qrc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=POTKDhAfERYaJWhISd39IS/9jwvznnw54o1xpBakzV771d2N81131kHYii1/GKBTg
-	 gRAdrgGzMdy2bkUS5VMAPIyajsE0dYXDO+IcrUrZllzGzNWTTG3+ImmtVmTSKUdKyr
-	 tphfeOjy+CK9o7kyEA2sUUOQdcHkhrMUEuQN22NTP02mNJ6H3j9PaF0QQZbVhfU6AS
-	 nu/wjuIPLTOHho84uX4PaUfSvzLCuuq46PBifJaxweSYzMdsl9ATJugJOuZ1PQGAeY
-	 AN4abCeWvkT7+Z7+oS0Kc8T7bm02viK0DY+TanXuEJ+3FY2dOmQfUqXWKcX4j0sm4h
-	 YNvlqubtzrzlw==
+	b=Mvzt0cRhUH79KjV+LaEKSEsVIs67QJxMhc2adQ2MMFSVVSj1CAS92/DNkbO4cg//a
+	 jPs7gK8JIKPJaMuWvdwm9lJdPX4KN2YYNsUhjTOWPSHfL/ljld2n+afiwUvvOGO9Nc
+	 yK98e8ZX4CjQoBWLxvW+Id1eqROXKhVYyZIRj0f++TDhYO6ab4MZc1WvNKqXb5hy6i
+	 9mLHUJsDat1U0W+1PF8RZ8t5s8K01ZJhYnB4U47sf4MTOlxUzY8hG0vZTazr5EyFqd
+	 //zHuQQNl3Re8yxUx2iJt+8Pip4JmmWPiDdu4OqywdxKJUIpJN281nO/WtMwux+vYD
+	 dTRXAbaaWs+WA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5111A52681;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 709E6526A7;
+	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:30 -0500
-Subject: [PATCH v7 44/65] mm/page_alloc: add an alloc_flags-aware folio
- allocator
+Date: Fri, 11 Dec 2026 02:05:40 -0500
+Subject: [PATCH v7 54/65] mm/madvise: restrict reclaim advice to
+ reclaim-capable memory
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -84,8 +84,7 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-private-numa-nodes-v7-44-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-54-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,84 +143,102 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  driver-core@lists.linux.dev, damon@lists.linux.dev, 
  linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- Brendan Jackman <brendan.jackman@google.com>
+ linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2353;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2521;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=BaCTAMqzNZpBActCglRN9bRwKA+E6RTKET2NkMMYyYE=;
- b=0VaHmVaQDZfIsF0A8ikGQA2eAo2t4+1QwUeGrmHvPxqEAryiJB28JEa0pW4yWWJWVQELDgmPg
- F4ZBCOh5YecAtzYo3ebQrXOlCEhFpireKf2p0364zh73704lWMRL7AY
+ bh=Ng0xekhCJ0imRLuyF8zlZiX9fpnHQNBdb+o2dEYInu0=;
+ b=F3H/ZFnnhymadkXURsO7EXIKMIHy66nmj2I74Idawzwwbapao5giEU7kGoTYf/ClyWD1EvP/R
+ lVlTax3E9ykBaP7vXLR/97Lz474k6Yk5SJ24Hh5h71hHJ8ByL8MmT5A
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
  auth_id=1586
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-From: Brendan Jackman <brendan.jackman@google.com>
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-The low-level page allocator accepts explicit allocator behavior flags,
-but the folio helper hard-codes ALLOC_DEFAULT.
+MADV_COLD, MADV_PAGEOUT and MADV_FREE reclaim or age folios directly,
+bypassing the node filter reclaim uses, so they act only on common
+memory.
 
-Add an MM-internal folio allocator that accepts alloc_flags. Keep the
-exported __folio_alloc_noprof() interface as an ALLOC_DEFAULT wrapper.
+Add folio_allows_reclaim(), which requires the folio's node to permit
+reclaim, and use it instead for those advices, including their
+huge-page paths.
 
-No functional change intended.
+No behavior change to common nodes.
 
-Signed-off-by: Brendan Jackman <brendan.jackman@google.com>
-Signed-off-by: Gregory Price <gourry@gourry.net>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 14 +++++++++++---
- mm/page_alloc.h |  6 ++++++
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ mm/huge_memory.c | 2 +-
+ mm/internal.h    | 7 +++++++
+ mm/madvise.c     | 6 +++---
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 927059cdcffc..7d8ece0132ed 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5642,13 +5642,21 @@ struct page *alloc_pages_node_noprof(int nid, gfp_t gfp_mask, unsigned int order
- }
- EXPORT_SYMBOL(alloc_pages_node_noprof);
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 6f58bd00de16..fbbe0543dbdb 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2455,7 +2455,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
  
--struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_nid,
--		nodemask_t *nodemask)
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags)
- {
- 	struct page *page = __alloc_pages_noprof(gfp | __GFP_COMP, order,
--					preferred_nid, nodemask, ALLOC_DEFAULT);
-+					preferred_nid, nodemask, alloc_flags);
- 	return page_rmappable_folio(page);
+ 	folio = pmd_folio(orig_pmd);
+ 
+-	if (!folio_is_common_memory(folio))
++	if (!folio_allows_reclaim(folio))
+ 		goto out;
+ 
+ 	/*
+diff --git a/mm/internal.h b/mm/internal.h
+index ac7bc0873ff4..4904aa1e4f98 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -103,6 +103,13 @@ static inline bool page_is_common_memory(struct page *page)
+ 	return folio_is_common_memory(page_folio(page));
  }
-+
-+struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask)
+ 
++/* May reclaim act on this folio's memory? */
++static inline bool folio_allows_reclaim(struct folio *folio)
 +{
-+	return __folio_alloc_flags_noprof(gfp, order, preferred_nid, nodemask,
-+					 ALLOC_DEFAULT);
++	return !folio_is_zone_device(folio) &&
++	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
 +}
- EXPORT_SYMBOL(__folio_alloc_noprof);
- 
- /*
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 3dd73ce641b5..dd031f5f4b41 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -279,6 +279,12 @@ struct page *__alloc_pages_noprof(gfp_t gfp, unsigned int order, int preferred_n
- 		nodemask_t *nodemask, unsigned int alloc_flags);
- #define __alloc_pages(...)			alloc_hooks(__alloc_pages_noprof(__VA_ARGS__))
- 
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags);
-+#define __folio_alloc_flags(...) \
-+	alloc_hooks(__folio_alloc_flags_noprof(__VA_ARGS__))
 +
- extern void zone_pcp_reset(struct zone *zone);
- extern void zone_pcp_disable(struct zone *zone);
- extern void zone_pcp_enable(struct zone *zone);
+ /* mm/vmscan.c */
+ unsigned long zone_reclaimable_pages(struct zone *zone);
+ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+diff --git a/mm/madvise.c b/mm/madvise.c
+index fca470f8467b..1d7f5f87eb2b 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -444,7 +444,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 		if (!folio)
+ 			goto huge_unlock;
+ 
+-		if (!folio_is_common_memory(folio))
++		if (!folio_allows_reclaim(folio))
+ 			goto huge_unlock;
+ 
+ 		/* Do not interfere with other mappings of this folio */
+@@ -523,7 +523,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			continue;
+ 
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_reclaim(folio))
+ 			continue;
+ 
+ 		/*
+@@ -778,7 +778,7 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
+ 		}
+ 
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_reclaim(folio))
+ 			continue;
+ 
+ 		/*
 
 -- 
 2.56.1
