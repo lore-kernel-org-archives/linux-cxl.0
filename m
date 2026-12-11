@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028845;
-	b=Accq8X0bhgIzEe46MapAetdpVks4aLBBghFTuxjc/bUUdGbTuJZL9gpvR2/dRzU/qG/T
-	 VJOs/bTyHeDiRHjdpKayOs8PzIihDCwq6KfNc+mItarOz/tvnvFWTkH1bKL9SjDQV3Klz
-	 oOoZzcHQ2yY482ObosV+McS2+6sjammmzx6iEgQg5Y6b4YvkeWarfCIl2ekRbFi5Yl5VO
-	 kIrvPLzMyq3OWeCvZDLuJXeAYKIjf14PQWFDLJ6z/wTCbpkvtKyzsTZEp3GULiLC1uvvj
-	 AR5wDURjmJmzM/xVcbZ3H3j8YqK/kmTCeWVDxg4bw33VZtLwWLqlFKBVTNVvRgkt+9w==
+	t=1797029161;
+	b=mOI2rcFyjsg+ck7QcO6rS1IgVDr/vWTZ6uL8h5HSNDtBuLHgtpeydD6B5LUOhQh5QQ7x
+	 yliI+CGrgq2dzyaD2xdbnmNqfkpWkB26//7Rczxv7N5f6rE2B8SmHCPXhu4mtUQeqYSJ2
+	 K3mOjI86GL7f5vPM4k6fAhW2YY7zinM+93/6yVRv9nE2O1+MWLday7x6o27dKScycTSu6
+	 aDwIZErstRR7kF3+jw8p5I3+Hwdv4xMFRE+66SlpkHGmw9rRZtPqOE0coyXbZbA4YkOHS
+	 jiF3QzZxNQ3b0nv01ezQmzqpHYpHdA92VOTAUGQWw4fInTE0AIGsyg0/4mwMedXG5qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029161;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
-	b=g9TpBsLFkJnBfSvpjywoMRB9rPIKw8lDBPYQCU49c6OZhpcnsc0VwPgToibtFEU71FUe
-	 eTEqX/ct7LX1FkGZkgUfQvzM3IUNoYb0LOY5JJdq/GB1w7Z4A84jQmPY0yGC8pBgxRg3y
-	 4/6x1+xVrmxKfl6PkaMDYUQxdiXRWOJv3W5OFJosDhtfNukscrbNDqGxpl8w+srp4eqpS
-	 5c3P02w+8TwzWpoVdm7nMVTW+5dttNdwqIbZLuiOxsevq30AyQ8mnkRs87qRslMWFEGHA
-	 e0QCZaE9fvUsYJ5g4ATR7kXCdAhQVi/841YM5KTj4vCUG4XAevoKJMYGE1yGuTmQKKA==
+	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
+	b=JO1WXvsp35Vams36BmdkW4hqTlYPr4aGwiOVjIATHeYt6dW6IrkaD/YtzNr+7cer5GFH
+	 Q3CtkBbsdI2TIT00YznQ9oazViY3U4ouazPoQF1O16goBEIO01RRmT1sUiuuxm3iHkSo7
+	 EMNGuvJb0GzW62C0Zh0hmuV97wsS7DRdUmyFXf8qY8HtlfkpduxAGTskfHUAyd4yCi5la
+	 6YHx1Q1iBJS8eYunaaUfw5n6SAVWQAgRu3qOudd4Spldjdh7bzz5kUbeMxumimHRt5l8c
+	 wr9T9kHjYXTVLwzle+wHRTFpDp6IHOzc+/61MUUw4F5gU+TY8IZw2NzmGlOGZhe83iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B66606A31D;
-	Fri, 11 Dec 2026 22:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA20606A31A;
+	Fri, 11 Dec 2026 22:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ACD71F01563;
-	Fri, 11 Dec 2026 22:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EE51F01563;
+	Fri, 11 Dec 2026 22:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028845;
-	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
+	s=k20260515; t=1797029160;
+	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hgd7JmYMDNYWmbXbMpaaFHGy2qasUtmPpbT7fG0pPK7FeupRB+XhxsLFzIzVVQN+j
-	 esPKuQKDmnogj3HNbIS1w3FoIl3ODl+XlavMXoLMpv8yk8lEQPb30zwo/EG/rQcdha
-	 XZ9+uQ/nPRl6pwb23gaPC6+TttJCFmLGNfK8c7lb4FcaAdvfgWzDGkDP+PmVJwayEJ
-	 YQP4HvYbEjxWllBNV7TuJwCjw5WofBPI97lEU3D7HVfRW5MZDPljled4HYkxmbC+QA
-	 WKNVAUHLQ/6ZNokuv+jCwK7wUKPJSsNZ5RSZoELf0X1IEjbSfLdSKIt4MiuBYgz6wg
-	 hKmXqBBa+NPWA==
-Date: Fri, 11 Dec 2026 22:40:36 +0000
+	b=UyU4cQ0T1po6PMp+IA6XVfFDM5HgXBVvdt0svdW46daXFBUU03pOwQumJz1/QEXna
+	 dAsnhwXlWjL2fDyiFhFvAjWpsy3y/M2SoxH48yZdJq3lCsV8ofta2oNtpY9oa+0lr1
+	 F/ku+SugfHhOdWf1ft4ygC2uTC9p9CJEigWH0aTlik7KDUC1rPLoyOK/93UUEo5xJI
+	 O/307WmEYLPRmW4qnnEbWOZHavUgc9r2sCPy42bwTSP3YQ2JhO8hTAsFfxAKQX1az6
+	 bQmNzw3K9CHS7xEOlVDa3qVhVwe/lBooCPXemwd50a1MSg2cr0CoG1QG4Rv4Xp0CRV
+	 YDqTK+rLaqusg==
+Date: Fri, 11 Dec 2026 22:45:54 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: <junho.cha@xcena.com>, Dave Jiang <dave.jiang@intel.com>,
- <linux-cxl@vger.kernel.org>, "Davidlohr Bueso" <dave@stgolabs.net>, Vishal
- Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
- <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
- "Alejandro Lucero" <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
- <linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
- cxl_memdev_attach_region() fails
-Message-ID: <20261211224036.3ce7a354@jic23-hlaptop>
-In-Reply-To: <axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
-References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
-	<axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
+To: Manish Honap <mhonap@nvidia.com>
+Cc: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
+ "sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
+ <kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
+ <virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
+ <linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
+ <dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
+ <linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
+ <linux-cxl@vger.kernel.org>
+Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
+ vfio_pci_core_init_dev() fails
+Message-ID: <20261211224554.6819bee6@jic23-hlaptop>
+In-Reply-To: <20261211215921.6187b0d6@jic23-hlaptop>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+	<20261206123843.1727988-3-mhonap@nvidia.com>
+	<20261208192825.443ecdb4@jic23-hlaptop>
+	<IA1PR12MB90307B8187FF0C9372400F9ABD532@IA1PR12MB9030.namprd12.prod.outlook.com>
+	<20261211215921.6187b0d6@jic23-hlaptop>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -68,171 +73,66 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 19:15:38 -0800
-Alison Schofield <alison.schofield@intel.com> wrote:
+On Fri, 11 Dec 2026 21:59:21 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-> On Fri, Dec 04, 2026 at 10:53:26AM +0900, Junho Cha via B4 Relay wrote:
-> > From: Junho Cha <junho.cha@xcena.com>
-> > 
-> > A devres allocation failure during cxl_mem probe can deadlock the
-> > probing task. devm_add_action_or_reset() then runs
-> > endpoint_unregister_region(), which waits for cxl_rwsem.region for
-> > write while the task holds it for read. The wait is killable, but a
-> > fatal signal can interrupt the detach and leave the decoder attached
-> > to an unregistered region. Lockdep also reports an inversion: the
-> > cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
-> > cxl_add_to_region() takes it before both rwsems.
-> > 
-> > Register the action with devm_add_action() while holding both rwsems,
-> > so the region cannot be detached between validation and registration.
-> > If registration fails, release both rwsems before unregistering the
-> > region to avoid the self-deadlock and the lock order inversion. Keep
-> > the endpoint device lock held throughout.
-> > 
-> > Tested with cxl_test (type2_test=1), failing the devres allocation
-> > through failslab with the stack filter limited to
-> > cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
-> > unregistered, and lockdep reported no inversion.  
+> On Fri, 11 Dec 2026 09:30:34 +0000
+> Manish Honap <mhonap@nvidia.com> wrote:
 > 
-> Thanks for the updates!
-> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-> 
-> In the future, be aware that folks will expect you to reply to the
-> review feedback in the prior revisions email thread. In this case,
-> you did add my name in the changelog and this was very fresh in my
-> mind, so I didn't gripe. However, replies are proper ettiquite, and
-> others (including me) might no be so forgiving next time, so best
-> to set a pattern of doing so.
-> 
-> Documentation/process/submitting-patches.rst, line 313. The key passage:
-> "Your patch will almost certainly get comments from reviewers on ways in
-> which the patch can be improved, in the form of a reply to your email.
-> You must respond to those comments; ignoring reviewers is a good way to
-> get ignored in return. You can simply reply to their emails to answer
-> their comments.
-
-Hi Alison,
-
-I guess different people see that in different ways.
-
-If the author simply accepted your suggested changes and put it in
-the change log that they had, then I'd normally take that as the ideal
-as it's one less email that a bunch of people end up scrolling through to
-see if there is any discussion.  I just emailed someone else on the list
-to stop them saying 'yes' in replies to reviewers as the only form of reply.
-
-I'll find that that other thread and say maybe not full agreement on this
-for CXL!
-
-Not responding at all and ignoring feedback is a whole different thing
-of course.
-
-Jonathan
-
-
-> 
+> > > -----Original Message-----
+> > > From: Jonathan Cameron <jic23@kernel.org>
+> > > Sent: Wednesday, December 9, 2026 12:58 AM
+> > > To: Manish Honap <mhonap@nvidia.com>
+> > > Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
+> > > sumit.semwal@linaro.org; kvm@vger.kernel.org; virtualization@lists.linux.dev;
+> > > linux-media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
+> > > sig@lists.linaro.org; linux-cxl@vger.kernel.org
+> > > Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
+> > > vfio_pci_core_init_dev() fails
+> > > 
+> > > External email: Use caution opening links or attachments
+> > > 
+> > > 
+> > > On Sun, 6 Dec 2026 18:08:36 +0530
+> > > <mhonap@nvidia.com> wrote:
+> > >     
+> > > > From: Manish Honap <mhonap@nvidia.com>
+> > > >
+> > > > vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
+> > > > it has initialized igate and ioeventfds_lock. vfio_init_device() does
+> > > > not call .release when .init fails, so the two mutexes are never
+> > > > destroyed.
+> > > >
+> > > > Destroy them before returning the error.
+> > > >
+> > > > Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions
+> > > > by default")    
+> > > 
+> > > As with previous, to me not a fix given only helps with very specific type of
+> > > debugging.
+> > > 
+> > > With the tag dropped,
+> > > 
+> > > Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>    
 > > 
-> > Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
-> > Signed-off-by: Junho Cha <junho.cha@xcena.com>
-> > ---
-> > Dave pointed at this reset path while reviewing the Type2 multipf
-> > series [1]. This is a standalone fix for the existing code that keeps
-> > the region teardown when registering the action fails.
-> > 
-> > [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
-> > ---
-> > Changes in v3:
-> > - Rewrite the commit log as a short summary (Alison).
-> > - Rename the out-parameter to region_out and the caller's variable to
-> >   cxlr, and drop the comment before the call (Alison).
-> > - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
-> > 
-> > Changes in v2:
-> > - Register the action under both rwsems as before and only run the
-> >   unwind after dropping them. v1 left a window where the region could
-> >   be detached before the action was registered (Ben).
-> > - Add Reported-by/Link for Sashiko.
-> > - Drop Alejandro's Reviewed-by, since the fix changed.
-> > - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
-> > ---
-> >  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
-> >  1 file changed, 23 insertions(+), 8 deletions(-)
-> > 
-> > diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> > index 237172b33f55..e22a0e3a4590 100644
-> > --- a/drivers/cxl/core/region.c
-> > +++ b/drivers/cxl/core/region.c
-> > @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
-> >   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
-> >   * simple case of single mapped decoder per memdev.
-> >   */
-> > -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> > +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
-> > +				      struct cxl_region **region_out)
-> >  {
-> >  	struct cxl_attach_region *attach =
-> >  		container_of(cxlmd->attach, typeof(*attach), attach);
-> > @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  	struct cxl_region *cxlr;
-> >  	int rc;
-> >  
-> > -	/* hold endpoint lock to setup autoremove of the region */
-> > -	guard(device)(&endpoint->dev);
-> > -	if (!endpoint->dev.driver)
-> > -		return -ENXIO;
-> >  	guard(rwsem_read)(&cxl_rwsem.region);
-> >  	guard(rwsem_read)(&cxl_rwsem.dpa);
-> >  
-> > @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  
-> >  	/* Only teardown regions that pass validation, ignore the rest */
-> >  	get_device(&cxlr->dev);
-> > -	rc = devm_add_action_or_reset(&endpoint->dev,
-> > -				      endpoint_unregister_region, cxlr);
-> > -	if (rc)
-> > +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
-> > +	if (rc) {
-> > +		*region_out = cxlr;
-> >  		return rc;
-> > +	}
-> >  
-> >  	attach->hpa_range = (struct range) {
-> >  		.start = cxlr->params.res->start,
-> > @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  	};
-> >  	return 0;
-> >  }
-> > +
-> > +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> > +{
-> > +	struct cxl_port *endpoint = cxlmd->endpoint;
-> > +	struct cxl_region *cxlr = NULL;
-> > +	int rc;
-> > +
-> > +	/* hold endpoint lock to setup autoremove of the region */
-> > +	guard(device)(&endpoint->dev);
-> > +	if (!endpoint->dev.driver)
-> > +		return -ENXIO;
-> > +
-> > +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
-> > +	if (cxlr)
-> > +		endpoint_unregister_region(cxlr);
-> > +	return rc;
-> > +}
-> >  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
-> >  
-> >  /*
-> > 
-> > ---
-> > base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-> > change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-> > 
-> > Best regards,
-> > --  
-> > Junho Cha <junho.cha@xcena.com>
-> > 
+> > Thanks,
+> > I will drop the tag in v3.
 > >   
+> Hi Manish, small process thing.
+> 
+> Generally don't reply to say you'll adopt a suggested change.
+> It's nice and polite, but it adds noise to already busy inboxes.
+> Keep that info for the change log of v3.
+> 
+> (I send this message about once a week on average!)
+> 
+Ah. From another thread where Alison specifically asked the
+opposite, seems we have differing views on linux-cxl at least.
+So feel free to go on replying.
+
+I'll just scroll through a few more emails.  At least this list
+isn't particularly high volume!
+
+> Jonathan
 > 
 
