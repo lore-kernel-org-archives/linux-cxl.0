@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037120;
-	b=uakVY5lUAfgP4kezqoMp8yNgzQ+VsKDRYMtUeFVrXin+FzQZTdUN0uLa9ZvdEO0rjKIF
-	 92bH26gaDaW1An/VGZbtnm2tl0V5OuX/VPBguHmtsVQXzTPyr5eIpL/NA8CncCpCDUKkn
-	 cjKrKXmoOoj/akInZXfkagqaHD/OavMaH+zs5ODYXdfgJ/ABqBfECBfHoQoLB9xcH6Hkz
-	 Qpx18reSUCToPhaV2KAeZKw8zaJOFd6yapX10qcae2tZLsCSbJGxR0EBLObGQni7AkkET
-	 XKHfoSnWnrj2WGBO9qiBFoWsRYLrbPMEQLakfwM7fmVRKqVkL0NAqDwQRts+SAx3aOg==
+	t=1797037578;
+	b=yIyJ9aF/tAeUR9AdPSomRC6jYu4NmrT3efXPXEwdXj44Uu2RPfu37Kpv8wQzOdcHBOB5
+	 epW1Wocx7xHYAgX7gpO4E4FzbtpWM3uqYjc5+MVlwhKMGy/j41muepJvaO3qU1XTXZS7A
+	 icjo3aT/bu8++QG3Mjeo2kBhgAREfDUE5O2c33ok0BFdLqWFBMhu/nkEWuQFcW14XcAzL
+	 jHTKyPoRLwDHq2EXmngmwOv4rBrhOb/4xFW/6PaGDLgWAAPmH1aJNv0rq+paDB9L4dqos
+	 e7qdlyKShGGOX70zv/MjfFcs76XlGSTz+OJ8JzZjmE/19lRdJdsZ9HoQpItaxPikUUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IOawts4u2kYJaAfjMRa9XYl1/A16wwFQt2V8E09vHOM=;
-	b=eK4ITENRUB9HGNbmmXrh82i/aVbP+cEYduJe75o4+7Yu0MvyXRaYoi0HSDCFXPHDQvuJ
-	 0UJgLcPbp33eCKlE+r09/tNs/FpG8Emjz/jbcQGq/pG6TNU38FWZRmyI3brYl0hzzVyKO
-	 mtDc7UO9qsIfwwrpiMdXvhW98K8Rg/SzLNeZtpWOGBqUWCODsXt80IJNb3G0usbtTQfC9
-	 b0tnmC99oqCZvfxm5SPZagwQHP3T/COJNVA+7DzvkWOcqsXL8y9Uv/ssmCiX0lwVQxj10
-	 C4o2fOGeOizFlbkt1HZsK1gArCQpmcagMy8LdzW19tAoZ1EkoK6MibpidwG45SNXVTQ==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3mxVZ1vw8wdKH/Y5fNbrDIK1m7FSO/esP3dcPczPusw=;
+	b=RburUvi/A0su15mwV9asfBiWDg4EpWJU0Hyeks1CnO4dzrhWeLCX80lbqfqHCsvq7oAh
+	 ZN9jxFuwLi53GpntPneVmQTDTnSHjjeS26cG+TUyAFlXu8qB8/x9nHxHZLsqyJR+lEERl
+	 EHT1YPMQklCMRAABNH+5gN5OkeuBBP5M4U1lBGYmMhT2oZrjci4MJNbl8WnlPw59IIifI
+	 WEzWk9QJRihLHcIOE2g8hoEM+FQU6TfwYk2nhLFbJlTXQGFcfbt84RsNmYne97iDDtRIs
+	 2PI3B3NEG+Yq4pcdCVgiP8dK/lSU/FVXzhnIUiLMzBnjUUJQ4paL3F4B8UGsV/WOOmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcTijBzG;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQfjvGbD;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BC2606A32E
-	for <linux-cxl@vger.kernel.org>; Sat, 12 Dec 2026 00:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BC2606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A0A606A31D
+	for <linux-cxl@vger.kernel.org>; Sat, 12 Dec 2026 01:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A0A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcTijBzG
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3464521eec.0
-        for <linux-cxl@vger.kernel.org>; Fri, 11 Dec 2026 16:58:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQfjvGbD
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so3221689eec.0
+        for <linux-cxl@vger.kernel.org>; Fri, 11 Dec 2026 17:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037119; x=1797641919; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IOawts4u2kYJaAfjMRa9XYl1/A16wwFQt2V8E09vHOM=;
-        b=vcTijBzG1koteAN4X6HU5QKQgB2Qt620vVr+X6XXh97tACu6a2PEtUjug2UyNt9n/W
-         GWi/xnmIkztMH4UT0xzVrHdLh5Nc8KxJgqBeaxoWeA19sQS0XpEk0F6YWEDp2O2QYJui
-         fh0obz2McalhKs6Xr9q+55SGVXJ/SpC+5NgnCCgPGrVhg16gZar7vTmb/Iub1JCLBoVi
-         cxZXgGuNMOi1l84Y66vECmYamSb8yjHOlNYtc2iOpCZKBsPBhj1sMqfsCaIv/NmJT8cD
-         U5gp2ytmeYrshxMMgU61iDla9L8pY5bjqWpyQe0zj04W9A1Ov635SLyDa7KOZIZxMngc
-         8kHQ==
+        d=gmail.com; s=20260707; t=1797037577; x=1797642377; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3mxVZ1vw8wdKH/Y5fNbrDIK1m7FSO/esP3dcPczPusw=;
+        b=VQfjvGbDqppEd9KMTC+z3+cVWB49dPOE1HL3HQBxfDCRrA+1a+bzEVvQLTeKSQSvpd
+         Bt6OPiMj8cgoQ/mrp5nKhPUl7F9BEIlaJ/rURV7+nptoohbB0ZVfxvCQJhlsPW+iOMwC
+         0mgiRDmMgybcBOGNJCJ5rLPzmZAy35vm5VG9gFhyg1i8hDSMDF3zLXOje7oAaaXBIPuh
+         8gpbbE0ZhJLvA5sOVlMN0TGDHWINrPqJAMtaZOWwE2xG+XFLH9EHZGIMpCG71fSl2Uhe
+         9kKX2ZJJNHiQdJc5hFJF4mpe2LN5FB7VejvpW31f1HKwZdHT7D+0hyLTm5ynnyatH119
+         G7Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037119; x=1797641919;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IOawts4u2kYJaAfjMRa9XYl1/A16wwFQt2V8E09vHOM=;
-        b=vRt41ORhdbYock/4XSneSBZerXJFEsLYzNf8tOIRvBzghXx0t9/EASQR8YLXAa4Deb
-         kOmeDfAQxDjhiVIqHciPM+OPrVHS2kjIWLcqEer2zhCACVWoWDVOLgh0A02LWWlz5I15
-         Ag5q4NC7+6ojvQ9Fw3GrpBnIHozdEN2w/C/QoQ/vgIPMg35aHkawWQmBZ6bo/ZaClXVs
-         ipmzBK4vgAMPAncYJLJn7n+P/HRgNk2SdsQCdrrwdyOw4lVqqTFy8qhKHfJLs6lMAW9q
-         4vWLZY+vvcOgfFv2Ya6g77WIc+TgJTVbY1xeWvh247dH+G7asE4vuWoX2mZxTZ6K9wdr
-         jYaQ==
-X-Forwarded-Encrypted: i=1; AL+hErH70uzwzWph8BqBD2dF5mkIE65gtj0n+f7h3BCtCRslhRP6FpAbHl8o44iYp9W7KzVn7DXTHafpvA4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcBPY9EYWV3yQo8ioUt7iZskY2Hakpx111PHRLBTLI6uTBQrIB
-	gz9Sq53cHs84xN0FS24bzpyesIxeDzjXBEaf9qJPJln+aSQohhFhQw3u
-X-Gm-Gg: AZFdTZdd3MoZPzmeTniP9WXAn79CGZbU/jZLDDBZoQrPu99NGtRN1lciGfmhJl2XYRk
-	lpQKZXiGBo9/bZDZ8EeL+8FH86VpZbib71yrZ+/x+n8ZQeAhRGI0Jifn/XyhE9Z9v7s39SWuVPT
-	Jd/YRrtKb+dq45Uxo1CTFl0U08nv55yVEkmj1RvVR8sqRQbQYLbcyyVMJLFI9R1DSsNsbYCK+g7
-	N+9steMaS6ef4sG1MJ1ikToGMClFytO1cEXXjhCR+L3jQxyPmquF+W7B+1dnpVPNzXU8xA3WM47
-	jJkIVdZMsTp3w1QdaYeQxkTmWcSVY3iKZBTFpYWqhOx9o2Eft74afHQqPA4zQDTnqx3//coyiN6
-	/13queJR+dR/6GvUSdynUtXXgqQehOGPM6TnfY4VmuwRxTrOTrJd5I4kfrP6xbXAF4gofrG8SsH
-	Od5OsBAObxz6I1gDpulun+9+9nDhz8ijOYVh6On6Sr3oVtot1v7epaZTLfp6Q7AZcIwAzfA9Z0C
-	Mf/FEC8xYBLj2ORXvkXp4hufnQsgvL3uoY3EhJvfGgfXNjWwLyl2lAyYA3lqMux861n5/GaZ5mV
-	xC64L1fuOysSlOuz/FepvyyAHtt3Jj86CoOg/0Y69lLTTBghbsmVoMiA1DOPHPrLOKQvUClV+PC
-	IETk9
-X-Received: by 2002:a05:7300:72cf:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-389e344f8bfmr4892574eec.1.1797037118542;
-        Fri, 11 Dec 2026 16:58:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797037577; x=1797642377;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3mxVZ1vw8wdKH/Y5fNbrDIK1m7FSO/esP3dcPczPusw=;
+        b=h3275oOdDH8eYio0zRepS5jaQTrU8CP7I3m2tWvGYtKGTqG8lhkSPHx28MqlwY6Trd
+         vKsY7BWWpBhOYXC1AkuV9x+E8R+eX8lC3gN/VQS/9GJDuEroaKFyOZzVJYED7pa7otir
+         R8vLPV+/DVsjY/JCO1ozZC9AiUp6BF2gBj1kKvpZ/SkSkJVQozmZ4fsQwEFwA8UmqWPC
+         KdGq2nu2Hbkz5Iirfffidl/5eu3sQOiQw8Ze326lLXL9ci/TZQE4MU+GOUVC7I5cn8kF
+         qvfcJgVxz5v0OuY//0f6thRie65NIWmTaOjc5vNoBjMYpF1mYiAjKMPhxoaUV0xMeKvW
+         1LKA==
+X-Forwarded-Encrypted: i=1; AL+hErHtEiE8PU7glsN4oV1k+sxARDk42OgqQojQx51KqCBgGFp9rTtP1zmisgb23KaukqDuAvxS9ePDttU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMp5KUgydMheCKBbOqBI2bKyVyK74BrcpPegHuCb/Pbn93RGrX
+	Wlqi9GBysXT+1aEQ289L2jRA/65+TdeMQvsxDZpUgEirkn+6igbn5ZJ7
+X-Gm-Gg: AZFdTZceJDV748vDDefh4bXa6TteB8rMjSupBuSpE3qwwF4Z2GjS7VkLctH2vTt6yOX
+	/EF4R67EmFyB0XaQjemC81LD7M+cxW2+tnG6Z0dPLw2Ekt8G3hInq5dDYE3CUu9U2y/DusX81TN
+	Yuof6V+GndrTRKnjZe7ZjVaf1UE9H5BO9q5cixo2hW9hJ/VmH55NtuAse6eVyPqVBx26FSkYB8Y
+	A9iO3UpgVBAzxNWvZZFH+ilMIaoQUqZejaSmiTsk/eqg9NdFNFFIfNsHnwHi6uRuROWORewsNbA
+	MEOIY8TD1bT8oGT6gURkXNt3aTLHVV93MZ1f6ELcfH1XhJUN9Q1UscK+pZGRF0kfBnToWyVvJyk
+	FMi7gEI1P/UmgWYEpaii+AhqN6S+hMiahANgZWb+uozZkJDQ8FgPywS3zO+gCMVXsrwWlUHdc2h
+	Qz8UrvRoo27GkFK0qorYSHGtTlbuKXp8rGNhG7daxeHc659ejEntqQOL2KkBhHHr/gedyhEidF8
+	66aGgufr9Ez5T0wdKJrjI7I4zdDI7ZInnL2gx5jkWvm9gnx4U/OpUezmB/xkVsrQhUIJtAWNIDe
+	CU46rOmNwIxDfx4bhpT2yUOPdo9RuRCA4gwsLASGtonWR/a9kU1xQJFGoSs=
+X-Received: by 2002:a05:7300:3b28:b0:377:678:2309 with SMTP id 5a478bee46e88-389e35ee342mr4616155eec.15.1797037576576;
+        Fri, 11 Dec 2026 17:06:16 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm1097151eec.19.2026.12.11.16.58.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm1794023eec.14.2026.12.11.17.06.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:58:38 -0800 (PST)
+        Fri, 11 Dec 2026 17:06:16 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 12 Dec 2026 10:00:18 +0900
+Date: Sat, 12 Dec 2026 10:07:56 +0900
 To: Alison Schofield <alison.schofield@intel.com>
 Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
@@ -95,11 +93,11 @@ Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	Benjamin Cheatham <benjamin.cheatham@amd.com>,
 	Gregory Price <gourry@gourry.net>,
 	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 06/14] cxl/extent: Handle DC Add Capacity events
-Message-ID: <axycopUbSgi03QsY@cxlqual>
+Subject: Re: [PATCH v1 07/14] cxl/mem: Drop misaligned DCD extent groups
+Message-ID: <axyebG7JRqs6bqk-@cxlqual>
 References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-7-anisa.su@samsung.com>
- <aw3UgdnTGgHXHpQ-@aschofie-mobl2.lan>
+ <20261104230445.66625-8-anisa.su@samsung.com>
+ <aw3VbRx9lB6kHsNA@aschofie-mobl2.lan>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -109,98 +107,35 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw3UgdnTGgHXHpQ-@aschofie-mobl2.lan>
+In-Reply-To: <aw3VbRx9lB6kHsNA@aschofie-mobl2.lan>
 
-On Mon, Nov 30, 2026 at 11:54:41AM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:30AM +0900, Anisa Su wrote:
+On Mon, Nov 30, 2026 at 11:58:37AM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:31AM +0900, Anisa Su wrote:
 > > From: Ira Weiny <iweiny@kernel.org>
 > > 
-> > Replace the refuse-all stub for Add Capacity chains in
-> > handle_dcd_chain_event() with the real add pipeline.
+> > Add an alignment gate, cxl_validate_group(), that cxl_add_pending() runs
+> > before realizing a tag group: every extent in the group must have its
+> > start_dpa and length aligned to the dax region's mapping granularity.
+> > A misaligned extent makes the resulting dax device unusable, so drop
+> > the whole group rather than accept a partial allocation that would
+> > surface a broken dax_resource.
 > > 
-> > DC Event Records can be grouped together with the 'More' flag. The
-> > previous commit completed the set up for holding onto extents in
-> > the pending list until receiving the last event record of the group,
-> > marked by 'More'=0.
-> > 
-> > This commit fills in the logic for processing the pending list and
-> > adds basic validation for extents before they are added to the
-> > device model as a child of the cxlr_dax region. More complete
-> > checks for tags/sequence numbers/alignment are added in subsequent
-> > commits.
+> > Based on patches by John Groves.
 > 
-> "The previous commit", "This commit" and "subsequent commits" depend on
-> the series order. How about-
+> With one tiny cleanup below,
 > 
->   DC Event Records can be grouped together with the 'More' flag, and
->   extents are held in the pending list until the last record of the
->   group (More=0) arrives.
+> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
 > 
->   Process the pending list, with basic validation of each extent before
->   it is added to the device model as a child of the cxlr_dax region.
-> 
-Reworded to ^
+Sorry, dropped your rb because v2 uses HPA to check alignment with the
+dax region. The check is moved into cxl_validate_extent(), where the
+endpoint decoder for the extent is resolved, so we can get the HPA.
 
-> The tag, sequence number and alignment checks can then be described in
-> their own changelogs.
-> 
-> > 
-> > For each tag that appears in the pending list:
-> > 1. Extract all extents in the pending list with that tag to a
-> > local list.
-> > 
-> > 2. The spec requires that shareable extents are ordered by
-> > shared extent sequence number, which "instructs each host
-> > on the relative order these extents must be placed in adjacent
-> > virtual address space" (r4.0 Section 9.13.3 Figure 9-23
-> > Shared Extent List Example). Otherwise, retain arrival order.
-> > 
-> > Thus the tag group is stable-sorted by shared_extn_seq; for non-sharable
-> > extents every key is 0 and the stable sort preserves arrival
-> > order.
-> > 
-> > Individual extents are checked for the following:
-> > 1. The extent's DPA range fully resolves to an endpoint decoder.
-> > 
-> > 2. Doesn't overlap or repeat a previously accepted extent; the device
-> > rejects a DPA range reported twice in an Add response (r4.0 Section
-> > 8.2.10.9.9.3, Invalid Physical Address).
-> > 
-> > A tag group is one allocation, and for sharable capacity the host
-> > must accept all of it or none (r4.0 Section 8.2.10.9.9.3, otherwise
-> > the device returns Invalid Extent List). So an extent failing any of
-> > these checks drops its whole group.
-> > 
-> > Upon passing these checks, extents are "onlined" together as a
-> > tag group:
-> > 
-> > online_tag_group() registers a tagged group as a tag_groupX.Y device
-> > under cxlr_dax->dev and a struct device per dc_extent under it.
-> > 
-> > A single "untagged" device is registered under cxlr_dax when
-> > accepting the first untagged extent. All future untagged extents
-> > will be registered under it.
-> > 
-> > A group that fails to online is dropped from the Add response.
-> > 
-> > Once the pending list has been fully processed, send the
-> > DC_ADD_RESPONSE.
-> 
-> 
-> There's no DC_ADD_RESPONSE. Code uses CXL_MBOX_OP_ADD_DC_RESPONSE
-> which spec alls Add Dynamic Capacity Response.
-> 
-Reworded to "Add Dynamic Capacity Response"
+Thanks,
 
+Anisa
 > 
-> > 
-> > Region teardown invalidates the region's cached lines and releases all
-> > extents under it.
-> > 
-> > Based on an original patch by Navneet Singh.
 > > 
 > > Signed-off-by: Ira Weiny <iweiny@kernel.org>
 > > Co-developed-by: John Groves <John@Groves.net>
@@ -211,574 +146,17 @@ Reworded to "Add Dynamic Capacity Response"
 > > Tested-by: Junhee Park <jh9934.park@samsung.com>
 > > Tested-by: Heesoo Kim <habil.kim@samsung.com>
 > > ---
-> >  drivers/cxl/core/Makefile     |   2 +-
-> >  drivers/cxl/core/core.h       |  33 +++
-> >  drivers/cxl/core/extent.c     | 513 ++++++++++++++++++++++++++++++++++
-> >  drivers/cxl/core/mbox.c       | 248 +++++++++++++++-
-> >  drivers/cxl/core/region.c     |   2 +-
-> >  drivers/cxl/core/region_dax.c |  78 +++++-
-> >  drivers/cxl/cxl.h             |  87 ++++++
-> >  drivers/cxl/cxlmem.h          |   2 +
-> >  drivers/dax/bus.c             |  13 +
-> >  tools/testing/cxl/Kbuild      |   5 +-
-> >  10 files changed, 974 insertions(+), 9 deletions(-)
-> >  create mode 100644 drivers/cxl/core/extent.c
-> > 
-> > diff --git a/drivers/cxl/core/Makefile b/drivers/cxl/core/Makefile
-> > index ce7213818d3c..208917ad8aac 100644
-> > --- a/drivers/cxl/core/Makefile
-> > +++ b/drivers/cxl/core/Makefile
-> > @@ -15,7 +15,7 @@ cxl_core-y += hdm.o
-> >  cxl_core-y += pmu.o
-> >  cxl_core-y += cdat.o
-> >  cxl_core-$(CONFIG_TRACING) += trace.o
-> > -cxl_core-$(CONFIG_CXL_REGION) += region.o region_pmem.o region_dax.o
-> > +cxl_core-$(CONFIG_CXL_REGION) += region.o region_pmem.o region_dax.o extent.o
-> >  cxl_core-$(CONFIG_CXL_MCE) += mce.o
-> >  cxl_core-$(CONFIG_CXL_FEATURES) += features.o
-> >  cxl_core-$(CONFIG_CXL_EDAC_MEM_FEATURES) += edac.o
-> > diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
-> > index 24fbb5718abc..759f2c47d765 100644
-> > --- a/drivers/cxl/core/core.h
-> > +++ b/drivers/cxl/core/core.h
-> > @@ -40,6 +40,8 @@ int cxl_dc_mode_parse(const char *buf, bool *shareable, bool *read_only);
-> >  
-> >  #ifdef CONFIG_CXL_REGION
-> >  
-> > +int cxl_region_invalidate_memregion(struct cxl_region *cxlr);
-> > +
-> >  struct cxl_region_context {
-> >  	struct cxl_endpoint_decoder *cxled;
-> >  	struct range hpa_range;
-> > @@ -75,12 +77,42 @@ int devm_cxl_add_dax_region(struct cxl_region *cxlr);
-> >  int devm_cxl_add_pmem_region(struct cxl_region *cxlr);
-> >  void kill_regions(struct cxl_root_decoder *cxlrd);
-> >  
-> > +int cxl_add_extent(struct cxl_memdev_state *mds, struct cxl_extent *extent,
-> > +		   u16 seq_num);
-> > +int online_tag_group(struct cxl_dc_tag_group *group);
-> > +bool rm_tag_group(struct cxl_dc_tag_group *group);
-> > +void discard_tag_group(struct cxl_dc_tag_group *group);
-> > +int cxl_dax_untagged_add(struct cxl_dax_region *cxlr_dax);
-> >  #else
-> >  static inline u64 cxl_dpa_to_hpa(struct cxl_region *cxlr,
-> >  				 const struct cxl_memdev *cxlmd, u64 dpa)
-> >  {
-> >  	return ULLONG_MAX;
+> >  drivers/cxl/core/mbox.c | 46 +++++++++++++++++++++++++++++++++++++++++
+> 
+> snip
+> 
+> > @@ -1395,6 +1397,19 @@ static int stage_pending_extent(struct list_head *pending,
+> >  	return 0;
 > >  }
-> > +
-> > +static inline int cxl_add_extent(struct cxl_memdev_state *mds,
-> > +				 struct cxl_extent *extent, u16 seq_num)
-> > +{
-> > +	return -ENXIO;
-> > +}
-> > +
-> > +static inline int online_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	return 0;
-> > +}
-> > +
-> > +static inline bool rm_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	return true;
-> > +}
-> > +
-> > +static inline void discard_tag_group(struct cxl_dc_tag_group *group) { }
-> > +
-> > +static inline int cxl_dax_untagged_add(struct cxl_dax_region *cxlr_dax)
-> > +{
-> > +	return 0;
-> > +}
-> > +
-> >  static inline
-> >  struct cxl_region *cxl_dpa_to_region(const struct cxl_memdev *cxlmd, u64 dpa,
-> >  				     struct cxl_endpoint_decoder **cxled)
-> > @@ -182,6 +214,7 @@ long cxl_pci_get_latency(struct pci_dev *pdev);
-> >  int cxl_pci_get_bandwidth(struct pci_dev *pdev, struct access_coordinate *c);
-> >  int cxl_port_get_switch_dport_bandwidth(struct cxl_port *port,
-> >  					struct access_coordinate *c);
-> > +void memdev_release_group(struct cxl_dc_tag_group *group);
-> 
-> 
-> These global in cxl_core should carry cxl_ prefix.
-> Referring to:
-> online_tag_group()
-> rm_tag_group()
-> discard_tag_group()
-> memdev_release_group()
-> 
-> Same for the exported is_dc_extent() and for struct dc_extent, which is
-> next to struct cxl_dc_tag_group.
-> 
-Oops, cxl_ prefix added to all the above. discard_tag_group() was
-dropped. It originally handled cleanup of tag groups that were built but
-failed to online, but that's covered by cxl_rm_tag_group() in v2.
-
 > >  
-> >  static inline struct device *port_to_host(struct cxl_port *port)
-> >  {
-> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> 
-> snip
-> 
-> 
-> > +static void dc_extent_release(struct device *dev)
-> > +{
-> > +	struct dc_extent *dc_extent = to_dc_extent(dev);
-> > +	struct cxl_dc_tag_group *group;
-> > +
-> > +	if (!dc_extent)
-> > +		return;
-> > +
-> > +	group = dc_extent->group;
-> > +	xa_erase(&group->cxlr_dax->dc_extents, dc_extent->dev.id);
-> > +	xa_erase(&group->dc_extents, dc_extent->seq_num);
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +	kfree_rcu(dc_extent, rcu);
-> > +}
-> 
-> 
-> Same comment as Sashiko here wrt the deferred release of an extent device.
-> 
-Yes, made teardown synchronous in v2.
-
-> 
 > > +/*
-> > + * Stage 1 of the add pipeline: pure, no allocation.  Resolve the extent
-> > + * to its region/endpoint decoder and ext_range, and verify the range
-> > + * fits in the resolved endpoint decoder's DPA resource.
-> > + *
-> > + * Caller must hold cxl_rwsem.region and cxl_rwsem.dpa for read:
-> > + * cxl_dpa_to_region() walks every decoder's dpa_res.
-> > + * On success, @out_cxled / @out_cxlr_dax / @out_ext_range carry the
-> > + * resolved handles consumed by the rest of the pipeline.
-> > + */
-> > +static int cxl_validate_extent(struct cxl_memdev_state *mds,
-> > +			       struct cxl_extent *extent,
-> > +			       struct cxl_endpoint_decoder **out_cxled,
-> > +			       struct cxl_dax_region **out_cxlr_dax,
-> > +			       struct range *out_ext_range)
-> > +{
-> > +	u64 start_dpa = le64_to_cpu(extent->start_dpa);
-> > +	struct cxl_memdev *cxlmd = mds->cxlds.cxlmd;
-> > +	struct cxl_endpoint_decoder *cxled;
-> > +	struct cxl_region *cxlr;
-> > +	struct range ext_range = (struct range) {
-> > +		.start = start_dpa,
-> > +		.end = start_dpa + le64_to_cpu(extent->length) - 1,
-> > +	};
-> > +	struct range ed_range;
-> > +
-> > +	cxlr = cxl_dpa_to_region(cxlmd, start_dpa, &cxled);
-> > +	if (!cxlr || !cxlr->cxlr_dax)
-> > +		return -ENXIO;
-> > +
-> > +	ed_range = (struct range) {
-> > +		.start = cxled->dpa_res->start,
-> > +		.end = cxled->dpa_res->end,
-> > +	};
-> > +	if (!range_contains(&ed_range, &ext_range)) {
+> > + * Extents need to be aligned to dax region's mapping granularity.
+> > + * Use PMD_SIZE, since cxl_dax_region_probe() calls alloc_dax_region with
 > 
+> s/alloc_dax_region with/alloc_dax_region()
 > 
-> This lets an extent with a length of 0 through, and it shouldn't.
-> A start_dpa + length that wraps gets through the same way.
-> 
-> Patch 8 fixes it in cxl_extent_dc_partition(). Should that check
-> be done now, in this patch?
-> 
-Yes, v2 checks that here.
-
-> snip
-> 
-> > +static enum cxl_extent_class
-> > +cxlr_dax_classify_extent(struct cxl_dax_region *cxlr_dax,
-> > +			 struct cxl_endpoint_decoder *cxled,
-> > +			 const struct range *ext_range)
-> > +{
-> > +	struct dc_extent *entry;
-> > +	unsigned long i;
-> > +
-> > +	/* kfree_rcu() defers the free; hold RCU so entries stay live while walked */
-> > +	guard(rcu)();
-> > +	xa_for_each(&cxlr_dax->dc_extents, i, entry) {
-> 
-> 
-> Same as Sashiko here wrt duplicate or overlapping extents inside one
-> group. There is a check later, shared_extn_seq, but it doesn't catch
-> repeeated DPA ranges and is skipped for groups not shareable.
-> 
-Fixed in v2. cxlr_dax_classify_extent() now checks against everything
-else that is pending, not just what's already been accepted and onlined.
-
-> 
-> > +		if (entry->cxled != cxled)
-> > +			continue;
-> > +		if (range_contains(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_DUPLICATE;
-> > +		if (range_overlaps(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_OVERLAP;
-> > +	}
-> > +	return CXL_EXT_NEW;
-> > +}
-> 
-> snip
-> 
-> > +/*
-> > + * Stage 4: insert @dc_extent into the pending tag group.  All extents in
-> > + * one More-chain group share a UUID — enforced here as the group is
-> > + * either being created (first extent) or appended to.  On any failure
-> > + * the dc_extent is freed.
-> > + *
-> > + * Returns 0 on success, <0 on error.
-> > + */
-> 
-> cxlr_add_extent() and cxl_add_extent() differ by one letter but do
-> different things. This one inserts an already-built dc_extent into the
-> pending tag group. Maybe tag_group_insert_extent() ?
-> 
-Renamed!
-
-> 
-> > +static int cxlr_add_extent(struct cxl_memdev_state *mds,
-> > +			   struct cxl_dax_region *cxlr_dax,
-> > +			   struct dc_extent *dc_extent)
-> > +{
-> > +	struct cxl_dc_tag_group **group = &mds->dc_chain.group;
-> > +	int rc;
-> > +
-> > +	if (*group && !uuid_equal(&(*group)->uuid, &dc_extent->uuid)) {
-> > +		kfree(dc_extent);
-> > +		return -EINVAL;
-> > +	}
-> > +
-> > +	if (!*group) {
-> > +		dev_dbg(&cxlr_dax->dev, "Alloc new tag group\n");
-> > +		*group = alloc_tag_group(cxlr_dax, &dc_extent->uuid);
-> > +		if (IS_ERR(*group)) {
-> > +			rc = PTR_ERR(*group);
-> > +			*group = NULL;
-> > +			kfree(dc_extent);
-> > +			return rc;
-> > +		}
-> > +	} else {
-> > +		dev_dbg(&cxlr_dax->dev, "Append dc_extent to tag group\n");
-> > +	}
-> > +
-> > +	dc_extent->group = *group;
-> 
-> 
-> Same as Sashiko here wrt a tag group spanning two regions.
-> 
-v2 refuses the tag group if its extents span multiple regions.
-
-> snip
-> 
-> > +/*
-> > + * Region teardown, a devres action on the dax_region device: the host gives
-> > + * the group's capacity back to the device.  Flush the region's cached lines
-> > + * first; once the Release DC goes out the device may reassign the range.
-> > + * devres order puts the DAX devices created after the group ahead of it.
-> > + */
-> > +static void dc_tag_group_teardown(void *_group)
-> > +{
-> > +	struct cxl_dc_tag_group *group = _group;
-> > +
-> > +	/* Exclude a release flush, which holds the lock for read */
-> > +	guard(rwsem_write)(&cxl_rwsem.region);
-> 
-> 'Release flush' here means processing a staged release chain, right?
-> That arrives in Patch 11. The next time flushes CPU caches. I think
-> this comment may fit better in patch 11 and also use a word other
-> that 'flush' for processing a chain.
-> 
-Yeah whoops, this comment didn't make much sense here. In v2, this
-function os collapsed into cxl_rm_tag_group() and
-cxl_release_tag_group() renamed to cxl_flush_rm_tag_group() per ur
-suggestion in patch 11.
-
-> 
-> > +	cxl_region_invalidate_memregion(group->cxlr_dax->cxlr);
-> > +	memdev_release_group(group);
-> 
-> 
-> The function comment block says flush must happen before Release DC
-> but the return value of cxl_region_invalidate_memregion() is ignored.
-> 
-v2 still ignores the value of invalidate since region teardown can't be
-blocked. cxl-driver.rst now documents this.
-
-On the flip side, in v2 cxl_dax_region_probe refuses a DC region if
-!cpu_cache_has_invalidate_memregion() except for
-CXL_REGION_INVALIDATION_TEST for cxl_test
-
-> 
-> > +	unregister_tag_group(group);
-> > +}
-> 
-> 
-> snip
-> > +
-> > +	/*
-> > +	 * Seed nr_extents with the full group size plus a +1 pin held by
-> > +	 * this function.  The size counts every dc_extent that might
-> > +	 * decrement nr_extents on cleanup; the pin keeps @group alive
-> > +	 * across the body even if every dc_extent release fires in the
-> > +	 * unwind (e.g. a devm_add_action() failure with a single extent).
-> > +	 * The pin is dropped at the end of the function.
-> > +	 */
-> > +	xa_for_each(&group->dc_extents, index, dc_extent)
-> > +		group->nr_extents++;
-> > +	group->nr_extents++;
-> 
-> 
-> The nr_extents seeding here and in discard_tag_group(), and the
-> "nr_extents--; if (!nr_extents) free_tag_group()" sequence used in all
-> five release and unwind paths, could be small tag_group_get() /
-> tag_group_put() style helpers.
-> 
-Rather than all the mess from that, v2 has a synchronous teardown, so
-there aren't multiple places decrementing nr_extents
-
-> snip
-> 
-> 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> 
-> snip
-> 
-> > +/*
-> > + * Realize a tag @group: assign each extent its dax-side @seq_num and add it
-> > + * via cxl_add_extent(), then online the resulting tag group.  Returns the
-> > + * number of accepted extents (>= 0) with @group left holding them for the
-> > + * caller to splice, or a negative errno on failure with @group untouched for
-> > + * the caller to drop.
-> > + */
-> > +static int cxl_realize_group(struct cxl_memdev_state *mds, const uuid_t *tag,
-> > +			     struct list_head *group)
-> > +{
-> > +	struct device *dev = mds->cxlds.dev;
-> > +	struct cxl_extent_list_node *pos;
-> > +	struct cxl_dc_tag_group *tag_group;
-> > +	int group_cnt = 0;
-> > +	u16 seq_num;
-> > +	int rc;
-> > +
-> > +	lockdep_assert_held(&cxl_rwsem.region);
-> > +	lockdep_assert_held(&cxl_rwsem.dpa);
-> > +
-> > +	/* Each extent gets a dense dax-side seq_num, 0..n-1 */
-> > +	seq_num = -1;
-> > +	list_for_each_entry(pos, group, list) {
-> > +		seq_num++;
-> > +		rc = cxl_add_extent(mds, pos->extent, seq_num);
-> > +		if (rc < 0) {
-> > +			dev_dbg(dev,
-> > +				"Tag %pUb: dropping group, failed to add extent DPA:%#llx LEN:%#llx\n",
-> > +				tag,
-> > +				le64_to_cpu(pos->extent->start_dpa),
-> > +				le64_to_cpu(pos->extent->length));
-> > +			goto err_discard;
-> > +		}
-> > +		group_cnt++;
-> > +	}
-> 
-> 
-> Not clear separate seq_num is needed, and the set of a u16 to -1 is odd.
-> At the cxl_add_extent() call seq_num always equals group_cnt. Can this
-> just pass group_cnt instead?
-> 
-yes, v2 passes group_cnt directly to cxl_add_extent(). Since seq_num is
-defined as u16 in the spec, a check is added to see if the list length >
-U16_MAX (which it really should not be)
-
-> snip
-> 
-> > +/*
-> > + * Drive the pending Add-Capacity records through cxl_realize_group() one
-> > + * tag group at a time, moving each group that realizes onto the accepted
-> > + * list.
-> > + */
-> > +static int cxl_add_pending(struct cxl_memdev_state *mds,
-> > +			   struct list_head *pending)
-> > +{
-> > +	LIST_HEAD(accepted);
-> > +	int total_accepted = 0;
-> > +
-> > +	/*
-> > +	 * Held across validation, add and online so that cxlr_dax_unpublish()
-> > +	 * excludes a whole flush; cxl_dpa_to_region() also walks every dpa_res.
-> > +	 */
-> > +	guard(rwsem_read)(&cxl_rwsem.region);
-> > +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> > +
-> > +	while (!list_empty(pending)) {
-> > +		struct cxl_extent_list_node *first;
-> > +		LIST_HEAD(group);
-> > +		uuid_t tag;
-> > +		int cnt;
-> > +
-> > +		first = list_first_entry(pending, struct cxl_extent_list_node,
-> > +					 list);
-> > +		import_uuid(&tag, first->extent->uuid);
-> > +		/*
-> > +		 * A null tag carries no allocation identity: surface each
-> > +		 * untagged extent as its own single-extent group rather than
-> > +		 * coalescing all untagged extents together.
-> > +		 */
-> > +		if (uuid_is_null(&tag))
-> > +			list_move_tail(&first->list, &group);
-> > +		else
-> > +			extract_tag_group(pending, &tag, &group);
-> > +
-> > +		/*
-> > +		 * Only a sharable allocation carries a meaningful per-extent
-> > +		 * shared_extn_seq; order those by it.  For non-sharable groups,
-> > +		 * the stable sort maintains arrival order.
-> > +		 */
-> > +		list_sort(NULL, &group, extent_seq_compare);
-> > +
-> > +		cnt = cxl_realize_group(mds, &tag, &group);
-> > +		if (cnt < 0) {
-> > +			drop_extent_group(&group);
-> > +			continue;
-> > +		}
-> > +
-> > +		list_splice_tail_init(&group, &accepted);
-> > +		total_accepted += cnt;
-> > +	}
-> > +
-> > +	list_splice(&accepted, pending);
-> > +
-> > +	return cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
-> > +				    pending, total_accepted);
-> > +}
-> 
-> 
-> Same as Sashiko and Richard here. Until it changes, a later offer of the
-> same range is dropped as "already accepted", and once host-wide tag
-> tracking is added later in the series, a re-offer of the same tag is
-> refused as "tag already committed".
-> 
-v2 fixes this and sends the AAdd rsp before anything is onlined. A group
-that fails to online is then given back via Release DC.
-
-> snip
-> 
-> > diff --git a/drivers/cxl/core/region_dax.c b/drivers/cxl/core/region_dax.c
-> 
-> snip
-> 
-> > @@ -57,11 +74,14 @@ static struct cxl_dax_region *cxl_dax_region_alloc(struct cxl_region *cxlr)
-> >  	if (!cxlr_dax)
-> >  		return ERR_PTR(-ENOMEM);
-> >  
-> > +	xa_init_flags(&cxlr_dax->dc_extents, XA_FLAGS_ALLOC1);
-> > +	ida_init(&cxlr_dax->tag_group_ida);
-> >  	cxlr_dax->hpa_range.start = p->res->start;
-> >  	cxlr_dax->hpa_range.end = p->res->end;
-> >  
-> >  	dev = &cxlr_dax->dev;
-> >  	cxlr_dax->cxlr = cxlr;
-> > +	cxlr->cxlr_dax = cxlr_dax;
-> 
-> 
-> I think this will let an Add event online a group on a cxl_dax_region
-> w no driver bound, ie before the dax_cxl probe or after an unbind.
-> It looks like that is gated in patch 12 for recovery. Could the gate
-> be in this patch?
-> 
-That gate represents "has the dax driver scanned for existing extents",
-so I would have to bump that patch in front of this one, but that patch
-re-uses the functions to stage/process extents and send the add
-response established in this patch. I could add a placeholder gate here?
-
-> snip
-> 
-> 
-> > +/*
-> > + * The dax_region's driver may probe, and its extent scan run, before
-> > + * devm_cxl_add_dax_region() returns, so the untagged device is registered
-> > + * on first use instead.  Callers are serialized by the memdev's
-> > + * dc_chain.lock; a DC region has a single memdev behind it.
-> > + */
-> 
-> 
-> Comment seems ahead of code. extent scan is in patch 12.
-
-Whoops, moved to the extent scan patch.
-> 
-> snip
-> 
-> > +/**
-> > + * struct dc_extent - A single dynamic-capacity extent surfaced to the host.
-> > + *
-> > + * One per device-stamped extent.  Multiple dc_extents that share a tag
-> > + * (see &struct cxl_dc_tag_group) form a single logical allocation, but
-> > + * each dc_extent has its own HPA range.
-> > + *
-> > + * @dev: device representing this extent; child of its tag_groupX.Y
-> > + *	device, or of the dax_region's untagged device for a null tag.
-> > + * @group: tag group that this extent belongs to; shared across siblings.
-> > + * @cxled: endpoint decoder backing the DPA range.
-> > + * @dpa_range: DPA range this extent covers within @cxled.
-> > + * @hpa_range: HPA range that @dpa_range decodes to, relative to
-> > + *	       cxlr_dax->hpa_range.start.
-> > + * @uuid: tag uuid (matches @group->uuid).
-> > + * @seq_num: 0..n-1 assembly-order index within the tag group.  For a
-> > + *	     sharable partition the order follows the shared_extn_seq given
-> > + *	     by the device; for a non-sharable partition, where
-> > + *	     shared_extn_seq is reserved, the order is the order in which
-> > + *	     extents arrive.  Either way @seq_num forms a dense range 0..n-1.
-> > + * @rcu: rcu_head for the kfree_rcu() deferred free in dc_extent_release(),
-> > + *	 so RCU readers walking the tag group's extents finish safely.
-> > + */
-> 
-> 
-> From Documentation/doc-guide/kernel-doc.rst
-> It asks for the members right after the brief description, with the longer
-> description after the members, like this:
-> 
->   /**
->    * struct struct_name - Brief description.
->    * @member1: Description of member1.
->    * @member2: Description of member2.
->    *
->    * Description of the structure.
->    */
-> 
-Re-written to follow the right format 
-
-> snip
-> 
-> > + * struct cxl_dc_tag_group - A tagged dynamic-capacity allocation.
-> > + *
-> > + * Container for the &struct dc_extent siblings that share a tag.  A
-> > + * tagged group is a tag_groupX.Y device under the dax_region and the
-> > + * parent of its extentX.Y devices; untagged extents, each a group of
-> > + * one, sit under the region's untagged device instead.  The group
-> > + * exists to keep tag-scoped invariants (atomic add, atomic release,
-> > + * ordered carve by seq_num) in one place.
-> > + *
-> > + * @dev: device representing a tagged group; child of cxlr_dax->dev.
-> > + *	Holds the group's memory: the last dc_extent release drops the
-> > + *	final reference.  Never registered for an untagged group.
-> > + * @cxlr_dax: back reference to parent region device.
-> > + * @uuid: tag identifying this allocation; same across all member dc_extents.
-> > + * @dc_extents: xarray of &struct dc_extent in this group, indexed by the
-> > + *		dc_extent's @seq_num (0..n-1, dense).  See &struct dc_extent
-> > + *		for how seq_num is sourced for sharable vs non-sharable
-> > + *		allocations.
-> > + * @nr_extents: live count of dc_extents in the group; the group is freed
-> > + *		when the last dc_extent device is released.
-> > + */
-> 
-> Same as the struct dc_extent comment above. Put members first, then the
-> description.
-> 
-Also re-written to follow the right format.
-
-Thanks,
-Anisa
-
