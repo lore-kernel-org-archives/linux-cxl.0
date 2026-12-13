@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174449;
-	b=3k63Jn8a3phiuNjQDse4tuHkvNDAWuJrK1D/dEZdeYE3rdGhAMvCWWgLPzRXZyrGbpaN
-	 kFPkmiaOKJkQFnDKZUfUQ2tbUPjBb6tuGRSObo0X8rWKOBUC/FWLaSkx2htwnSlix6keX
-	 asFvIJ6VF9f4Il5WuBCx7FQghYyYjCNXNmT1XSoWQ6Cz24A9wkfYU9Ag1vPejwL0/6kLS
-	 cZP+puzNM4V7X5AAN9meMokIpXKL+BgJl/sCMwzAxzNH7qqKTzAtCirhELdyR08SJmaf+
-	 hFlET0lMirXoQaxaIttAlXnVE7ZbD9OLUQ0yYA2M7oZw07CmPD9apELwGu11uTTLFqA==
+	t=1797174453;
+	b=No89W0VMuCSzAnjnQU60Eh2GBNPdHKZmk5IERr7k3CxJVrF2VYgIJyHMjwIam1JNKn65
+	 avq/9GYF7r2CkkKI2e6VV7RlIlroiS+wG9JH1sMEvQti8CZual23b79+mehnPtJ3+9KNt
+	 ts5tgtIxnx8dZdTTCCfVdkuJKo8RnIYJ29zhBWpDemxWa1bq7AGfpqpyyH1FTapGw9z8n
+	 017/nlqngfJzfeKAfWZaQFBIyVs6izBmJBQH3/eU8FIfbocifa3SwV01TGHDa4WMYDU46
+	 rht1IukNJBi2/DQKa15b6eYch7WYf8CoE9jZuJHfN4tf89eFx4XRiQDyrVmdfd4G7NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kA2tFjpuz5beMmgrG+gp16+Kai7QYFy/AfiXebNauE0=;
-	b=qe6F8l8rnAiLgV7gPiM8jloa/7ekHGWQBhATX5eoEIGS0gtwpCPCzwvfPrEoXcuUO+sL
-	 +ITJ0feL2BV3xOk0bQrequa7eRAnIlkOg++TJqnLan6ohWtUIBDP+vQ9fCK0QrbaDLNYd
-	 +U/3TZ+d/QQeFVSx3WVGpvJeLiCMqAkSWhPXzO0DHJw7sZ0zNzF76s68efugibQplQ6B4
-	 BqV57Vpzd97qXCkNbb7HBje3x9h/shHEtxxPl4Hh6Wtn5y9BKhGK8lP/TqxHzPLp9aIV5
-	 hZFAfSKIRxCchEZbkbtOGgMkEsZHfxZq/XWcvXt+xh8lYlR8saua+4iC4avXCUavJmg==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
+	b=QhoEM8ETf6VGqbfYvHCDgKegDFfhIpfLjKgofqB6+QIa3udpvExgcpA4nJtJ+Icidw7f
+	 qf4wpR3FmUJTLfgFvLq/7r8Ub5iAgCeSJXjaUyGN1PciKdKFgmeefK3yB9rn4G6dtf070
+	 CvqejQVlJcZzMIM9hnUuFORpJPLuzZfpONegy3MsFlyCJqsa43+S2WZzH+xAzULqtfT49
+	 XLBrKchlZ1OSrEuxbzaABTeEVaAuG95Zssg7VboP05AJSrMy9z6SxmYENIQo6RyXQ26fz
+	 Ycsf/llRhuZr907u6Ga8XlhUVhhQHLVyIfjmDPLhKq3rjiCgZmKYnU1iMhOeik69fQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSUf+ztx;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wp/tgdVF";
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD84606A32F
-	for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 15:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD84606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3853606A32C
+	for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 15:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3853606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSUf+ztx
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c336eab8so2282545eec.0
-        for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 07:07:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wp/tgdVF
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so3221008c88.0
+        for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 07:07:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174447; x=1797779247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kA2tFjpuz5beMmgrG+gp16+Kai7QYFy/AfiXebNauE0=;
-        b=jSUf+ztx2q9DKMQQVrAMmjV8K1Mco33mqgbrnKQDhg4i6izFxaQo+vdB9c+QD5YooT
-         FZ9+dVseXpRF1+6cJNijEgC5yasD0b7OMT3wjCwtybnAD+5UPJ4udJstgwvq1Isgwonn
-         g8Kasw2RaqYaw9z7n3qsMSKsp/lNLVu/VL+YldGs4gsVAP8qp4EodjzwKwlfp0hQCmQv
-         RZ1I+MeK86YHlJZ7i9lnM8Bv082cj16wJfGQEpfypBLuVEoBktvMdeFLkE/kYkA0jkCR
-         dM4DQIBKlh6iekyQgndpv181vDlVcgIwH8QeCEWKm13nTszg89UFZgI2HASLk/ydN0gh
-         I6IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174447; x=1797779247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797174452; x=1797779252; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kA2tFjpuz5beMmgrG+gp16+Kai7QYFy/AfiXebNauE0=;
-        b=Z36o2yTg7dVvJg+Yg++J0B38Co4No3SulwwejIMRnUZhxWe+OJeSQcZ2HShzq4pGiG
-         4vkUde7QXf2Cvm+paPL9yLVZZ/41ihcrHunZZ8cANEo4Ym7H6yJJZjxrsIuT130+XYLY
-         JclefsuUN/eAUMMtBxAkUROmx2u+fKj94GR5B6Lm2R2yuoUjLYLCblk0wWv+I+HTWup2
-         Y7HeBObwRHw+fihsr9sMK1uiBKcG2c13c/ZaHgK/hFcnx41cnJ+3p/eWVWGZ4HSnAJ31
-         HWW6ugd8orOj6s5JNtqm/XPdntw4UC8HdcpF5P8iN6f1E5IuH3CJVqNQqeqTgEpy+qrv
-         LKfA==
-X-Gm-Message-State: AB4q+uE2lUxp/Gfhx+SJgHw7YbsZ4UgkBfF5HYXgCrsfsROIE/2/9u6t
-	ruiGw9oVn7TUh7s0uj6jBabhWDudI0dnhtsQoL3M5xg6G0x1uUQmj44B
-X-Gm-Gg: AZFdTZeBQIMBwuw+IMi3PFfCE2viBGWAmqM4iSOJ/peftl/u3+59oRPnlyw6hfKPI3E
-	9PBsCgOOTaW3M8zydccRSF6Sc1Lazj817fSRzcCPgTVmZGUhVwKV0RaG4JG48unjD+tmltHAJzT
-	A06VF3BK8dAEpoeydHoDy6fCN4Tm7Cg6BB3DN0erSO6b8bE4IrhrCbZe3NptmvdFsbiROETF1Pd
-	0ux5cEFryMv4gnSAsD0PlpJv7h1XkadgA2uC04RaHIvYvT0IHo7TqD/pugDaNnjDc9K/jI7O6iY
-	oRTFAJrkibiRB2x5hh4zHJtufxdmcarEzQJQJMtKAn7eCIX74M07tY5H3FhzCYhuG5gBOM/Su86
-	X8qIW5hMW15Dfc9rCY0uhqXKupmuMSfCVHX00mes9a6xPtjzwiMrY0jcJrnEKKQdpyFnFMinBjl
-	37I5xCWeZP/JYq247QQRpn2DjfEwV2CJOCblaPGyVd5TthmmFS/5n4M1kTzBNNc6SwilCnCcDdK
-	MyEqpLq2MkCfbLapGgdWtQnpzKBA9aO/lmp3qWOVfgBSdWnAt5Dz6bzHrD4CVvctfruOoHDUyrJ
-	m+DBuZL2Ilb0b+2+aDYG6+mhIE/wfkWCRP73WAWQxQUpgsY+Ctk6nMA=
-X-Received: by 2002:a05:7300:1486:b0:381:761b:f335 with SMTP id 5a478bee46e88-389f4c1b4bamr6581295eec.6.1797174447055;
-        Sun, 13 Dec 2026 07:07:27 -0800 (PST)
+        bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
+        b=wp/tgdVF1Mebh1Nqh9HvPoP0TGShrvp+hDo+JqMFHuJryhTvEjfPLxha60K9Ez7j7u
+         I1bGsXt3hi8/RbGQbzO+cfIq6YGWcUpQlf1ezIimQExXbYhd3CLK0TmAOg+ruhv/1nIa
+         4k73X9YUMj33EWyj+1v0ehghfMdg46iVl82ZhikZQGKLOy0uZmiv0Npc+o90qzqJKNPs
+         WxcHJr5uBZS5khxODu604LjhsPfA3p3WWXmti57TWnsN/eSTNAqD2ox2XtnpRQ5++R9C
+         prwU9IMVKRS2gyg+o+XTM1kVpm3Fp8vL+E4Ovr2AfRBiEOQfbH5iI6nu0Ho2Kmwzfhiu
+         lJRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797174452; x=1797779252;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xnz/xYyI+g/oLtgWN7D2jiDa32vvu49KBb7hrej9O04=;
+        b=TMd8hgxsUkGy5o2hYgmQx6NJydlvfW9Sn6eIncP6kgUyaYD40J2U+6YpUWhpVN+85/
+         HLftZF6U53nvVp5tl6grPwFClGwcAkQng1k7qEs5SPNt+RUx+YHNXXrxM0Jlmm1QCFc2
+         FoxX35175hZSjOzPFsU7G/4gpHYGqt4pTDEDY04j8lM5YX87IZlg1ugCpGga57tuNXTJ
+         Y3GFpUGuDKLAlJG6Du0yRBMJibtcklODJw+MLnnTYQlX7swX5wEX6WqPkfi1STTmpcVo
+         4h2ELniArnA2yUl5WJgP95Zt9pEuefQfEzT4aiKE72/nUz3aZoBgGdVFYhcvQd5fbCPa
+         7GCg==
+X-Gm-Message-State: AB4q+uFN7ff13rVFYbNR+8G+P4NV95yU/Mt+yylo1b2MGF3VSJ/JWATi
+	BkAX73lwPvr/yYrJrLEpNkS6xONW4qNJWivdoEC4AskFaSBWoq5Ecm7L
+X-Gm-Gg: AZFdTZezUaF+njytdQrjsUVcQ3zFDTrr+3UbWWMaeCpVl26aPlCSw/JFXVwCVNcgbB7
+	ruo2ikYWXBeHupx7LXWdTzwgDKKD3oMm2QO8xUjAgS4wlK+AYBaVkufrHdWs9slAQ2XWwv6o8GS
+	3Bx9qOt9s4u/bf2O/NQucf2ce/OOMWQcUpSam2Gfg1HRfAK8Az1XHtXOXt+2+1f0aYkoV+3X+2X
+	fLLVNdMEIw6Hi1RHtFKsV7BK4vS3emdrt7g7qVMx7WrrCJQUy9jRFHh+3bSlzff8juBYSYH0a21
+	anK6MpAci5/EbovOvjQbglLgg++0jADvpktufuDeV+mAmau1/+hZMJxDUY3pe9K68cl7CfE3jaI
+	vqXUGehgAshUOmqbb+9e6ZXEoRloKsnL+tJm8dc3Qedzp58MpHr6Wsm/uOdo/6Bd51j3nPyCiN6
+	DFSNAXx5KkUjs8ULhkhQJ6+VqcEZIIpOcbuOOSwqU8IZRU1TBmFeF4uxukimu1mpYabpHUZ+a0f
+	DT89Hteqd770aHr6RFZtkLwycA+qgRN5uP9JwIhVboiRLZXkVPzkNIWcMUSk00ukdUBq0ZQc/3t
+	lFsdRti43cJRDtsduUuwUf2R1U8pgp+dJQ==
+X-Received: by 2002:a05:7301:688a:b0:372:32a1:b384 with SMTP id 5a478bee46e88-389f642580bmr6021028eec.33.1797174451666;
+        Sun, 13 Dec 2026 07:07:31 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:07:26 -0800 (PST)
+        Sun, 13 Dec 2026 07:07:31 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: nvdimm@lists.linux.dev
 Cc: linux-cxl@vger.kernel.org,
@@ -87,10 +89,12 @@ Cc: linux-cxl@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-mm@kvack.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [PATCH 0/3] dax/bus: fix error handling in __devm_create_dev_dax()
-Date: Sun, 13 Dec 2026 20:37:14 +0530
-Message-Id: <cover.1797170921.git.ritesh.list@gmail.com>
+Subject: [PATCH 1/3] dax/bus: Fix dev_dax range leak when device_add fails
+Date: Sun, 13 Dec 2026 20:37:15 +0530
+Message-Id: <fddbf8459a1a0fe30522b478c008cbebad979624.1797170921.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <cover.1797170921.git.ritesh.list@gmail.com>
+References: <cover.1797170921.git.ritesh.list@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -102,21 +106,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While testing DAX paths on powerpc as part of HVO generalization series [1], we
-came across these issues in the error handling path of __devm_create_dev_dax().
-These fixes addresses memory leaks in it's error handling path (which are
-unrelated to that other HVO series).
+When device_add fails, we never release the ranges which are allocated
+by alloc_dev_dax_range(). dev_dax_release() frees the id, the pgmap and
+dev_dax, but not the ranges.
 
-[1]: https://lore.kernel.org/linuxppc-dev/qzfluc4f.ritesh.list@gmail.com/
+So let's explicitly call free_dev_dax_ranges() when device_add() fails.
 
-Ritesh Harjani (IBM) (3):
-  dax/bus: Fix dev_dax range leak when device_add fails
-  dax/bus: fix device name leak in __devm_create_dev_dax() error paths
-  dax/bus: fix self-deadlock when devm_add_action_or_reset() fails
+Fixes: 6268d7da4d19 ("device-dax: Fix range release")
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+---
+ drivers/dax/bus.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/dax/bus.c | 29 +++++++++++++++--------------
- 1 file changed, 15 insertions(+), 14 deletions(-)
-
---
+diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
+index b809e1a264af..83442430dc01 100644
+--- a/drivers/dax/bus.c
++++ b/drivers/dax/bus.c
+@@ -1536,6 +1536,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ 	rc = device_add(dev);
+ 	if (rc) {
+ 		kill_dev_dax(dev_dax);
++		free_dev_dax_ranges(dev_dax);
+ 		put_device(dev);
+ 		return ERR_PTR(rc);
+ 	}
+-- 
 2.39.5
 
