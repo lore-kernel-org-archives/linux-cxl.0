@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174462;
-	b=T/J4RcDuSba6tEnnCcARrdifjRAc2WHolC56mfW3WxEf/JU0ILzmhqDde4nxhF0E9DiF
-	 tkAClMYRlJl4VxISfpAyV5NjLj6/CGxoS8anBrXFUWMFmZPUTNOKtdQA7PxMci6QTA9vh
-	 q0aCtIqYHUQ8E15eVtL0cnIy7QgjwkwXXuh41U1StBVfeEjv9EkeKoJ3d5zvxecD9VbYm
-	 y1MhovZcEJrLq22fdr1ZJ4Zq4UErLzTldi34shOXAPH8YwkYMhSb2EXxftSyCc24ZqRXO
-	 dJ13fZobR4rgQPcOUlYzD6xATV9MG+dvBtmGHaAe1MKF8KIwH3dY6omn6Wc333//3zA==
+	t=1797181743;
+	b=PHB0UYWVEd25p582Lp/GD/2g7WpkQWcWjgAAXmyTugIoj4qfk0lzmVOIXBvgNP9ks/di
+	 bQD/HqrPwheZwNt0b72HfFamTmkUOtjv33L+uvlkfIROcd6btuILbyUgRr0J+HvqMSQUS
+	 RKFStxI+2Me/qkB+MyQZc2yI1g37vhfhGLb2H3aV40e5phExcgN2TYzUI7OIosndnKRww
+	 3PieCPz7QegbuvyMOifK5auXuZ9AuRdnBel5tUfC1y0Pyvmqwvi8LqDAb3chXmyZXZR4Z
+	 tmrFli8ama/ufH5Ch0GahRUxF/NcwhkvdmCK9a6NU/pU9f1uvUzB2Rnn4MRKyyw2yJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-	b=1OPZFaTmJaI8sw5i3KAFpsGbtTIwk6A2iOAeop1+DtfvZc3uOaKjPDKZo1b0v7WueeA4
-	 d7qzdqfVQJQy58eRBBUMw9zW5TfIZp2K/2hi8xBtRhZDDWlnVyPvQUzvYPXrkGv8fBdrX
-	 d+EG1OtnuaqadB4uWAj0NX8zxoreJMLnJZcMnjaYDEGfSebcPZfX+3sCzF1www7tH3wFl
-	 bCPzRgRGkl4DMidtMDoIM/tzFV/ZLIebM6nVe0GKUzOGPmIq3cU+r0C+LHkhaDyOLzBC4
-	 8qzTKHOGIQtCoz5uttTQnivbS+1kfMMuNNEf/4WgDkCDwkDVHmgwmOVPj0XHvNE3lUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181743;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zgGBl3EodjUPuqb5hkfFchIutwvkDnDjpIAIKSBibBI=;
+	b=bKvyHmpaog5hjRzfkMheGHc9ElNDDe/0n79sXW3Fpn7W7E0EYL9rkb0xD38a1FtfUPEj
+	 bsUenaPjNfq44wC3gMTT9VMPdY46HbaQHDMApuC7nh9G9b5u2gVMyr8Geyfm4FxiBv9XN
+	 tCE+qXutyed6WLCmW2jOSym/9k99C60aBn8mEXAmEbhnPQWvJ1O35/pAfcoeOQIr19oOD
+	 Ro6dzGykmhBYEHk2bjn2UCHVRqgWP2NPl9xqkQ3Sj1ZceZJl5fdFnj1YSQc/ABcKQnGcP
+	 ljnWqQzL6F/Lyf3owDiL77GaQhM8ay3y++gdjxA9A659S2uy658mMOFIQv9ItJwE7oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMnIKKRL;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N67vyDFM;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F0F606A331
-	for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 15:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F0F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C75D606A31D
+	for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 17:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C75D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMnIKKRL
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso40325eec.1
-        for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 07:07:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N67vyDFM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174461; x=1797779261; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-        b=hMnIKKRLPUJdc+S09CSxmFPfuHnBzdFeCvKks/o6qxs6LoBsyX/BbKAyCp3PK84alC
-         y3vANUoA8VFOpPvmdzMjl1nGMg6vOpReWYH84/mtHgGG9Ec9Cc14/63WSdrsOE0eaDTe
-         UbiRS7LsDN+10CUDdjy9M4/SYd7RNnAtQDQHi1kkSVdMiFCGjZdlMXzH3sdB9nktOq/S
-         LKFiwodX2aJSQdWNTVajkM5TLD8XhtMeZ9RwMwiqUBRI3w/hRajQ4x//IivQZyg/b8nH
-         Bp24h5ehes2150xA4Y5LvrBRFofjJFmoLYbFYVTNssyg0kEYTZbk494jEdry/ylu+FGV
-         6nIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174461; x=1797779261;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bgYHz6i58Qef3K+yPFCAy+ZXZcw3kYCd8W/xe7PJv4E=;
-        b=UGcXKX/DTYlRMj3veJ9JBJ8O7vOUFXl78rhBZ1R2qaZh3v25/OvjmsINq4x/mDBcbL
-         MA7K+z1hSCa2RjuidRls/EE0HR+lhvZiKgtVZq3cs+fnvByHc9hWVE/IA/Eg7lC5ADi/
-         ryvlmgLytm+qqHWZ7IN7E/up3jGVGnhY7LWVa4SP/EEXHb9jW5o0ziGIPDDJmLTt98UY
-         T2YvyT/BHbs69DiglfOFs/hfGheWJQh8/ZTusgOQu0OtlmljzlX9SgT2MVi2vLww/rwF
-         jvrSTd0zCB+Q2INnNGn34wnmRsIkyjuUs6t5L6pDHGCy38lQDDsZsIbluAvmYwZQLRh1
-         Dsew==
-X-Gm-Message-State: AB4q+uFnbxmnhZIxiw0eTx0zRAHVZLhp3n2zhHN38dvVzHMrKS4BSVIq
-	RaMJ20kr4WH7MUncFp8GxvECJlrXIFeBL5TDkdbXnoFSFdvngVTaZOqC
-X-Gm-Gg: AZFdTZfySn5p2Pj1DYGUz2VLF77dw3GcO618kXH7W1Gv5kjGQkToJmo4byEkcsZbPPS
-	qT0zQAz5/TNNHU9vohFqE3y+CT3U6WmcJ/MqEFVYC5ziRW9QJ8QGT4wg6ymzUKMg7n+DhTLxw4L
-	WqB7vHZXgckSXrewxqta+V7q3rtljsghAERn2L/1OuBdb/XQBTgjqThyKgSQMIwPd3iC8AOldp+
-	niqf8Ig9nMbYTCqLEUMEmpujKSX3rpDaeUgSD9tyMIctu/8c40+Zq3P9ei+ctUn3j+CxIh8Ev4a
-	K3JhYSG6XlE3yTChKSlqZMesjGl6/OrNB9vJ6Wo2XMUzHWtHssAyy6RJ1KEDPyBRiDZ3PFUiR6v
-	A+0E1TM7kNje7D6J3XvINJYaGICg81ospoIPxefo/ggvwhdoFyE1XX54QalR6b8clLHrNCTVUn4
-	IJ+ar3FYuJUXcUYBeyKuYmseMPBS0OGxz+U9ucchRsN2RML4y076wzB2v95x1f4Mo4M+O0YY4im
-	yookLabzUcqllJj5HrFm3kpJJGQb49ULCH9Lhzd6qVj4VLIOgEbkulI0753/TgjexEk+1Gfw05m
-	vq4GlsF7TW1OQs92durxTLXQvdKEPF6BLNE=
-X-Received: by 2002:a05:7300:2145:b0:388:1c1c:1daa with SMTP id 5a478bee46e88-389fc98da4dmr4930799eec.35.1797174460789;
-        Sun, 13 Dec 2026 07:07:40 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm18536129eec.22.2026.12.13.07.07.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:07:40 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-mm@kvack.org,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [PATCH 3/3] dax/bus: fix self-deadlock when devm_add_action_or_reset() fails
-Date: Sun, 13 Dec 2026 20:37:17 +0530
-Message-Id: <2eb7b4c2051bce0d1e97903eee938e013cbdd4b3.1797170921.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <cover.1797170921.git.ritesh.list@gmail.com>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797181743; x=1828717743;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=zgGBl3EodjUPuqb5hkfFchIutwvkDnDjpIAIKSBibBI=;
+  b=N67vyDFMucGPUB7r/ynlOZGO9BG6qCSOwluugihUZN0aCunOVhBKVE1m
+   3rltp7Y4OmiKBoD/pxfNpkxWtJhUHcZOP9kPHXlOluYKp3C8FuF1jPyAN
+   NH0HUDRsvMW+8urgYDt1uJ/Zwo5iKJJpWzZmYy7sS6QvZ5+NdUtBKV2nn
+   ftKXrMxy1lmR+qpyQ2za9KAtGIw5xWvdG/zgmjt+5txbT2fY4IUaI5kUm
+   x8GmYhPo+WL/hE7I5Dlo3IHuxfzP7VVzAnZXm91W2fi8NrklQsYH4Xyxx
+   NmbTOb1RiUundSfrGraltMXFoP+tSJmgLXQlTd0SIa85rQTJmlJcqYhPG
+   Q==;
+X-CSE-ConnectionGUID: agnPgdLeRuSWVoSADBmpPg==
+X-CSE-MsgGUID: QgO8Gio2QMKZ9gOZB4E6fA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6326785"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6326785"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 09:09:02 -0800
+X-CSE-ConnectionGUID: 4thn+aiTQkGvpFgQJgiUTQ==
+X-CSE-MsgGUID: kmqCK18lQDmfG7eArpLDHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18124050"
+Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.109.198]) ([10.125.109.198])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 09:09:00 -0800
+Message-ID: <61f2c724-807f-4bde-a500-0c5bd65c25f7@intel.com>
+Date: Sun, 13 Dec 2026 10:08:59 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -104,46 +72,119 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cxl/region: Remove the AUTO_STAGED endpoint decoder state
+To: Alison Schofield <alison.schofield@intel.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
+ Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
+ Ben Cheatham <benjamin.cheatham@amd.com>
+Cc: linux-cxl@vger.kernel.org
+References: <20261201201413.505714-1-alison.schofield@intel.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261201201413.505714-1-alison.schofield@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-__devm_create_dev_dax() runs with dax_region_rwsem held for write and
-registers unregister_dev_dax() with devm_add_action_or_reset(). When the
-devres allocation fails, devm_add_action_or_reset() calls the action
-right away and since commit 6f6544f27e41 ("dax/bus.c: fix locking for
-unregister_dax_dev / unregister_dax_mapping paths") unregister_dev_dax()
-takes dax_region_rwsem for write unconditionally. The task then waits
-for a lock it owns and the bind never returns.
 
-Use devm_add_action() and undo the registration by hand with the lock
-held. Basically the same steps as unregister_dev_dax() and the rest like
-the ranges and the last reference released by the common error exit.
 
-Fixes: 6f6544f27e41 ("dax/bus.c: fix locking for unregister_dax_dev / unregister_dax_mapping paths")
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
----
- drivers/dax/bus.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+On 12/1/26 1:14 PM, Alison Schofield wrote:
+> Dan added a new decoder state, AUTO_STAGED, to trigger cleanup when
+> an endpoint decoder was unregistered while waiting for its peers.
+> The cleanup used cxled->pos to find the target entry.
+> 
+> Since commit cbda6a2c2bec ("cxl/region: Fix out-of-bounds access in
+> cxl_cancel_auto_attach()"), the cleanup scans for the decoder pointer
+> and no longer depends on cxled->pos.
+> 
+> Dave Jiang [1] reported a use-after-free during region teardown
+> because AUTO_STAGED is lost when an upstream attach fails and unwinds.
+> That prompted another look at the state. The scan already determines
+> whether there is a target entry to remove, so AUTO_STAGED is redundant.
+> 
+> Drop the state and run the lookup when an AUTO decoder is unregistered
+> with no cxld->region. This covers both decoders waiting for peers
+> (Dan's case) and decoders left in the array after unwind (Dave's case).
+> 
+> [1] https://patch.msgid.link/20261120181228.1466310-1-dave.jiang@intel.com
+> 
+> Fixes: 87805c32e6ad ("cxl/region: Fix use-after-free from auto assembly failure")
+> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 
-diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
-index 7c750665ae74..be0f2bf23302 100644
---- a/drivers/dax/bus.c
-+++ b/drivers/dax/bus.c
-@@ -1539,9 +1539,12 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
- 		goto err_put;
- 	}
+Applied to cxl/next:
+c5659019a06f
 
--	rc = devm_add_action_or_reset(dax_region->dev, unregister_dev_dax, dev);
--	if (rc)
--		return ERR_PTR(rc);
-+	rc = devm_add_action(dax_region->dev, unregister_dev_dax, dev);
-+	if (rc) {
-+		kill_dev_dax(dev_dax);
-+		device_del(dev);
-+		goto err_put;
-+	}
-
- 	/* register mapping device for the initial allocation range */
- 	if (dev_dax->nr_range && range_len(&dev_dax->ranges[0].range)) {
---
-2.39.5
+> ---
+>  drivers/cxl/core/region.c | 12 +-----------
+>  drivers/cxl/cxl.h         |  6 ++----
+>  2 files changed, 3 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index f8c88113de35..b30d9705fb00 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -1105,14 +1105,6 @@ static int cxl_rr_ep_add(struct cxl_region_ref *cxl_rr,
+>  
+>  	if (!cxld->region) {
+>  		cxld->region = cxlr;
+> -
+> -		/*
+> -		 * Now that cxld->region is set the intermediate staging state
+> -		 * can be cleared.
+> -		 */
+> -		if (cxld == &cxled->cxld &&
+> -		    cxled->state == CXL_DECODER_STATE_AUTO_STAGED)
+> -			cxled->state = CXL_DECODER_STATE_AUTO;
+>  		get_device(&cxlr->dev);
+>  	}
+>  
+> @@ -1876,7 +1868,6 @@ static int cxl_region_attach_auto(struct cxl_region *cxlr,
+>  
+>  	p->targets[pos] = cxled;
+>  	cxled->pos = pos;
+> -	cxled->state = CXL_DECODER_STATE_AUTO_STAGED;
+>  	p->nr_targets++;
+>  
+>  	return 0;
+> @@ -2247,7 +2238,6 @@ static int cxl_region_remove_target(struct device *dev, void *data)
+>  	for (i = 0; i < p->interleave_ways; i++) {
+>  		if (p->targets[i] == cxled) {
+>  			p->nr_targets--;
+> -			cxled->state = CXL_DECODER_STATE_AUTO;
+>  			cxled->pos = -1;
+>  			p->targets[i] = NULL;
+>  
+> @@ -2264,7 +2254,7 @@ static int cxl_region_remove_target(struct device *dev, void *data)
+>   */
+>  static void cxl_cancel_auto_attach(struct cxl_endpoint_decoder *cxled)
+>  {
+> -	if (cxled->state != CXL_DECODER_STATE_AUTO_STAGED)
+> +	if (cxled->state != CXL_DECODER_STATE_AUTO)
+>  		return;
+>  
+>  	bus_for_each_dev(&cxl_bus_type, NULL, cxled, cxl_region_remove_target);
+> diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
+> index baa6df2d362a..ceabc9dfba47 100644
+> --- a/drivers/cxl/cxl.h
+> +++ b/drivers/cxl/cxl.h
+> @@ -314,14 +314,12 @@ struct cxl_decoder {
+>  };
+>  
+>  /*
+> - * Track whether this decoder is free for userspace provisioning, reserved for
+> - * region autodiscovery, whether it is started connecting (awaiting other
+> - * peers), or has completed auto assembly.
+> + * Track whether this decoder is reserved for region autodiscovery, or
+> + * free for userspace provisioning.
+>   */
+>  enum cxl_decoder_state {
+>  	CXL_DECODER_STATE_MANUAL,
+>  	CXL_DECODER_STATE_AUTO,
+> -	CXL_DECODER_STATE_AUTO_STAGED,
+>  };
+>  
+>  /**
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
