@@ -1,68 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181743;
-	b=PHB0UYWVEd25p582Lp/GD/2g7WpkQWcWjgAAXmyTugIoj4qfk0lzmVOIXBvgNP9ks/di
-	 bQD/HqrPwheZwNt0b72HfFamTmkUOtjv33L+uvlkfIROcd6btuILbyUgRr0J+HvqMSQUS
-	 RKFStxI+2Me/qkB+MyQZc2yI1g37vhfhGLb2H3aV40e5phExcgN2TYzUI7OIosndnKRww
-	 3PieCPz7QegbuvyMOifK5auXuZ9AuRdnBel5tUfC1y0Pyvmqwvi8LqDAb3chXmyZXZR4Z
-	 tmrFli8ama/ufH5Ch0GahRUxF/NcwhkvdmCK9a6NU/pU9f1uvUzB2Rnn4MRKyyw2yJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181743;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zgGBl3EodjUPuqb5hkfFchIutwvkDnDjpIAIKSBibBI=;
-	b=bKvyHmpaog5hjRzfkMheGHc9ElNDDe/0n79sXW3Fpn7W7E0EYL9rkb0xD38a1FtfUPEj
-	 bsUenaPjNfq44wC3gMTT9VMPdY46HbaQHDMApuC7nh9G9b5u2gVMyr8Geyfm4FxiBv9XN
-	 tCE+qXutyed6WLCmW2jOSym/9k99C60aBn8mEXAmEbhnPQWvJ1O35/pAfcoeOQIr19oOD
-	 Ro6dzGykmhBYEHk2bjn2UCHVRqgWP2NPl9xqkQ3Sj1ZceZJl5fdFnj1YSQc/ABcKQnGcP
-	 ljnWqQzL6F/Lyf3owDiL77GaQhM8ay3y++gdjxA9A659S2uy658mMOFIQv9ItJwE7oQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N67vyDFM;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797188193;
+	b=A3qDpYqnEUIqEnikw2FOZrgzhgxzMFX6Q8Xtf7OmA9DPFZJfdC3xb9MY7RRKd5z0OW+Y
+	 3gbry2Ntr83klCUJYjbPutm4ugc8MVMtVxdNjG1RfRDIGHCcGv1YnFICkodotS24XJi5W
+	 36vO6QEEDA6zB5rbsNncTtgcwQT9wtVIwWjXstFzKyf+r06cRZYGeNIj+B2ELIXF3EMhY
+	 6mjGfT3aXCqx/f/WhCyHXU+dj+T+3GXA/9laaDAXTaWnj1/3vu7exFqfbBjF6p4H9mLxw
+	 Zz+wSQDPoNnIE0DvuPAyCmcdsDWvDR7mAWfLKYHCaj8d0SiXnO6knee5iGyg4oGLi8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188193;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VRy3FB+TVrACHVo8C+8G3gmtPK7R/1tpwUf8MnsQdbs=;
+	b=EC+rY4vvpOBzePY+bR2jX0EB0YpP+M2+NAG1hvkbTkzk82rOOOzyaTOIo8jc/UMw4zLu
+	 4r/ZrWAUOWEoroTAGSoLzsNYcNIrviI70smVNTRdwTe2s5TUEYcJi6lmXf1Z+BVP/aZGC
+	 nM3npMGEuXETGzjydew5EVdx0yIZDeBJle1F9sCJbNP7cdq7WL6db3Xt9R4kv2c+qjoL0
+	 0u3kafchu5RLvuFShy5cORTMcvucEXNs55h/uLk+R7hGsgJAdiAuswlA/jJKGXzWJZS0J
+	 wztrRGXoSldaCGvlCKlygLKqcEZDF0nWA6AvZogqTEgFIMcPmE+5yGnHTV9vQSt67kg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CVK0V8zg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.44
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010044.outbound.protection.outlook.com [52.101.201.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C75D606A31D
-	for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 17:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C75D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD49606A327;
+	Sun, 13 Dec 2026 18:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD49606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N67vyDFM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797181743; x=1828717743;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=zgGBl3EodjUPuqb5hkfFchIutwvkDnDjpIAIKSBibBI=;
-  b=N67vyDFMucGPUB7r/ynlOZGO9BG6qCSOwluugihUZN0aCunOVhBKVE1m
-   3rltp7Y4OmiKBoD/pxfNpkxWtJhUHcZOP9kPHXlOluYKp3C8FuF1jPyAN
-   NH0HUDRsvMW+8urgYDt1uJ/Zwo5iKJJpWzZmYy7sS6QvZ5+NdUtBKV2nn
-   ftKXrMxy1lmR+qpyQ2za9KAtGIw5xWvdG/zgmjt+5txbT2fY4IUaI5kUm
-   x8GmYhPo+WL/hE7I5Dlo3IHuxfzP7VVzAnZXm91W2fi8NrklQsYH4Xyxx
-   NmbTOb1RiUundSfrGraltMXFoP+tSJmgLXQlTd0SIa85rQTJmlJcqYhPG
-   Q==;
-X-CSE-ConnectionGUID: agnPgdLeRuSWVoSADBmpPg==
-X-CSE-MsgGUID: QgO8Gio2QMKZ9gOZB4E6fA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6326785"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6326785"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 09:09:02 -0800
-X-CSE-ConnectionGUID: 4thn+aiTQkGvpFgQJgiUTQ==
-X-CSE-MsgGUID: kmqCK18lQDmfG7eArpLDHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18124050"
-Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.109.198]) ([10.125.109.198])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 09:09:00 -0800
-Message-ID: <61f2c724-807f-4bde-a500-0c5bd65c25f7@intel.com>
-Date: Sun, 13 Dec 2026 10:08:59 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CVK0V8zg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Fwd3R5eGS2Q7v11rWGDbHdf9UMhBCYeFKKU659nU7RNU/XppQt4ia0SHfMwg2uF+2ZSXRonnwJ+7UUSUd0QnNoWVUE+p3AB0ZU9SFmJcdavmaIhDcXlXnyE8FoeOhFTxhLXUesL4DmPv/LYmUIRgFl8/VeazB7/adAhwXtTpb3a0tYK+rNZFWz2KRIJ2+AQ/EwCVUAxJIL+ZehJIyxaF/MF+KspJ3ARN8ItaKSLE8uirrYTACiFwZj/o0F+AacXFMVEZilyCSBBKjTQ8cTjq1xdhau6udXILYh607PXLGE+G+KGTgIT8+SYIM206bif3bmufazPqhxheNosmVj8Hjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VRy3FB+TVrACHVo8C+8G3gmtPK7R/1tpwUf8MnsQdbs=;
+ b=EtUWwS0+nBzhB4IO8kVM7pWzeS97TxJKEOXBXo24ZTJqiw4AxLAPz04n4NipiBicn5Oj4rU5Ggtp3xDbIs8lbHcLbw17EaVqzcqrv4VWzIpE6bZYmJBh7dnlFjkd0gxvOzpLpXrutZNCS5o35ijD52kPcdpLuNf+QeJMT3bbdOzVzH17EFv8sy94W5gRPpNvfAxK/usgeSW/MDK5eIAsrmP1N8C8D5P4gSOJm0gqlR7QjeNbX8B8w2pYux3c3muoHIJmUDTFRb0P3w5rcsO5Y7QEkqENqZD0WZ0minF9XevhDjGfab/pTarbnv24/fBkh0oZUHp4WlecjQfiebWiVA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VRy3FB+TVrACHVo8C+8G3gmtPK7R/1tpwUf8MnsQdbs=;
+ b=CVK0V8zgsjwaaWPcvlc1RdVlaJ1BR+eTFUL2fKC4vJAQYYL9Z6nvCajRrX4c+EMIIBJaIvekSC2xKi0sSuQgzuJlTBFHmYkr9i5wPbc/BcCuoMCD80U8+zQ58t2C73DoBmuEMXxbDQBqY9h4KBa+jqV+2uNtPmF1LkXwVg/I/fW6nhpJRJWOFtQdEwXaWBivywC78o3BJYI677C85eAPOraoIr0d2wdd/cFGbS2IVT36znUoiJoEFOGHsuzuUitP7dwZMk7F9G3F2zTcdsawbAk2sFOx//pcE9zH/lnCnCPkRkbnLkITKr9fQllG9o4TOLjXt+yLT6tQ3eEZUaBfvA==
+Received: from CH0PR03CA0363.namprd03.prod.outlook.com (2603:10b6:610:119::32)
+ by DS8PR12MB949492.namprd12.prod.outlook.com (2603:10b6:8:449::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 18:56:27 +0000
+Received: from CH2PEPF000166BD.namprd04.prod.outlook.com
+ (2603:10b6:610:119:cafe::12) by CH0PR03CA0363.outlook.office365.com
+ (2603:10b6:610:119::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Sun, 13
+ Dec 2026 18:56:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH2PEPF000166BD.mail.protection.outlook.com (10.167.252.7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 18:56:27 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 10:56:16 -0800
+Received: from nvidia-4028GR-scsim.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 13 Dec 2026 10:56:12 -0800
+From: <mhonap@nvidia.com>
+To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
+	<sumit.semwal@linaro.org>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>, Manish Honap
+	<mhonap@nvidia.com>
+Subject: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
+Date: Mon, 14 Dec 2026 00:25:48 +0530
+Message-ID: <20261213185557.4160807-1-mhonap@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -72,119 +112,128 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cxl/region: Remove the AUTO_STAGED endpoint decoder state
-To: Alison Schofield <alison.schofield@intel.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
- Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
- Ben Cheatham <benjamin.cheatham@amd.com>
-Cc: linux-cxl@vger.kernel.org
-References: <20261201201413.505714-1-alison.schofield@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261201201413.505714-1-alison.schofield@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BD:EE_|DS8PR12MB949492:EE_
+X-MS-Office365-Filtering-Correlation-Id: 33b3e5d3-4071-46e6-3ea7-08df594acafb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261026140227099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	sOWPKCk/EKXHNeq6BzDzbi+/yT9E8cqaYDZY1hltL+hFVs+evE10EaegSfWPgh5fs/KOzru+Pck1k/xlxvjEidz9tcPJp0eObHU/FpKVPbcJIeOZlrv9fQD+C+lBUwI1Ubqq3A0Qfwt0QUKV8oIy6MaETD2maYn3OO2F95caDcETeQSLA9eWhM8eBmiAOlISMw9GYo4XJOgKbUV8WEXRULSZ2/FIpvtH/gEw0VfwVIJ6feQuTc33X1t40UlMKxj8zcB+BIt7xYEfLUU7U+9nibyB9oLYFOd8iqad2XSeHN/s2a+s8Q+rB8hznsg7q+6N7KjrA8pbjcmnNwJlxHBg6nGH8PBX+lmJwHJPKUT2+g/ovxvfrB5RggTyQ20xViVn/+cdWcrhjc79oknCC8VEvLzjTRG8HsEZGvzTpxIgo5xbes199rOTY4u0PK9Y2azglET/KRHpPxgu5CxmoH583Jrz39BBq0O7QnqdHDFjqq1FYOInulLppSwCjdDPfsOJes/84ak7VNwq/pNxYmvTeuSokB/c0IOf4uN78cyfQune/GDEbizvj1Q1IQqogTzNfzTS1Pdebnaki5byD6lpn2tBHPncdk0wTZe3tdBSZfAwDt9UFMEzJ0sQ8b4CrWyKknuRV1dwTovVHzTxYfeykLqYvnlOHvfbZLZ1VbyAhx8mgKnnW6dg4skmeNrg+tF20uQ4qRH18j7wlDRx96qn/Q==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	MRxQfYw0I6ySrwTWq2nVOjwyqARr5SVSFxxACTXaDu9wdxAvSksIvgj3r3DngeTwksRG4jW/3SEJYRQvJeA6i3mxtUCKITDHoTBn/rs5NGu4iZUqfcCiCXN7EBcJB+/9qomhoKmPOSt1PL+r0W35MdVxTr6+9gx5gmmJCVawgwbjCuBriM5m0605j+F/y4bJPR55kzJznf5D9DE+e6E1jQzSj6nlDfzrEJD5JH9+nyVW2znauqoNCHokoZDhWHLNAKDQqXA3h96aYxmcdH0Pnx/9wzHnO04nBlpt+bMe0UNtS3DO9YFTqbimqVBzNhZB/EvanSdtdE4e8ihnEe1uQzeO+MbF4wOaTl5rEjvl/2RroudWSw1tE1n+oujZvX8v9eCnRuFyziHZ12sdkJ0WuPmDxCREXDwTro8vIhVKY3/YkHRussq1BkbLPEb5HYne
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 18:56:27.6676
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 33b3e5d3-4071-46e6-3ea7-08df594acafb
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166BD.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB949492
+
+From: Manish Honap <mhonap@nvidia.com>
+
+vfio-pci does not let the user access one range of a BAR, the MSI-X
+table. vfio-cxl needs the same for the HDM decoder registers of a CXL
+device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
+one generic interface [2]. This series adds it, with the MSI-X table as
+its first user.
+
+Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
+error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
+Sashiko found in v1.
+
+Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+into a sorted list of ranges, each excluded from read, write or both.
+No functional change.
+
+Patch 8 adds a list for each standard BAR, fixed while the device is
+registered, and puts the MSI-X table on it. The table location is read
+once, at init, instead of at each open.
+
+Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+MSI-X test.
+
+The vfio-cxl series adds the HDM decoder registers, and the mmap and
+dma-buf exclusion with them.
+
+Changes since v2 [3]:
+- 1/9, 2/9:
+  - Fixes tags dropped
+  - Reviewed-by added; the messages name the later users of the error
+    paths (Yishai, Jonathan).
+- 3/9:
+  - simpler fix (Alex).
+- 4/9:
+  - The message gives the alignment rule of vfio_pci_core_do_io_rw()
+    and the one-dword limit of an I/O Request (Richard).
+- 7/9:
+  - size_t loop variable
+  - the loop runs under a NULL check of the list instead of after an
+    early return (Jonathan)
+  - the MSI-X block moves into the non-ROM branch, so patch 8 only
+    replaces it (Alex).
+- 8/9:
+  - the message says why the ROM BAR keeps its list on the stack
+  - kernel-doc wording
+  - the registration helpers instead of refcount_read()
+  - u8 bar
+  - a comment on the clip of the table (Alex, Sashiko)
+  - the insertion point in its own variable
+  - the message says that a config read returning all ones also fails
+    the init (Richard).
+  - Blank line before the trailers (Jonathan).
+  - Patch order unchanged: Alex asked to keep the steps from v1 [4].
+
+Changes since v1 [5]:
+- Patches 1 to 7 reworked after review, with Fixes tags added.
+- Patch 8 reads the MSI-X table location once, at init, and a config
+  read error fails the init with -EIO; patch 9 removes msix_offset and
+  msix_size. A range added after registration gets -EBUSY.
+
+Testing:
+ - Tested with a passthrough ubuntu guest on VR-NVL72 system with
+   running CUDA/UVM workloads in guest.
+
+[1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+[2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+[3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
+[4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
+[5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+
+Manish Honap (9):
+  vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+  vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+  vfio/nvgrace-gpu: Return 0 for a successful resmem access
+  vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+  vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+    range
+  vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+  vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+  vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+  vfio/pci: Refuse ioeventfds over write-excluded ranges
+
+ drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
+ drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
+ drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
+ drivers/vfio/pci/virtio/main.c      |   6 +-
+ include/linux/vfio_pci_core.h       |  18 ++-
+ 5 files changed, 269 insertions(+), 77 deletions(-)
 
 
-
-On 12/1/26 1:14 PM, Alison Schofield wrote:
-> Dan added a new decoder state, AUTO_STAGED, to trigger cleanup when
-> an endpoint decoder was unregistered while waiting for its peers.
-> The cleanup used cxled->pos to find the target entry.
-> 
-> Since commit cbda6a2c2bec ("cxl/region: Fix out-of-bounds access in
-> cxl_cancel_auto_attach()"), the cleanup scans for the decoder pointer
-> and no longer depends on cxled->pos.
-> 
-> Dave Jiang [1] reported a use-after-free during region teardown
-> because AUTO_STAGED is lost when an upstream attach fails and unwinds.
-> That prompted another look at the state. The scan already determines
-> whether there is a target entry to remove, so AUTO_STAGED is redundant.
-> 
-> Drop the state and run the lookup when an AUTO decoder is unregistered
-> with no cxld->region. This covers both decoders waiting for peers
-> (Dan's case) and decoders left in the array after unwind (Dave's case).
-> 
-> [1] https://patch.msgid.link/20261120181228.1466310-1-dave.jiang@intel.com
-> 
-> Fixes: 87805c32e6ad ("cxl/region: Fix use-after-free from auto assembly failure")
-> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
-
-Applied to cxl/next:
-c5659019a06f
-
-> ---
->  drivers/cxl/core/region.c | 12 +-----------
->  drivers/cxl/cxl.h         |  6 ++----
->  2 files changed, 3 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> index f8c88113de35..b30d9705fb00 100644
-> --- a/drivers/cxl/core/region.c
-> +++ b/drivers/cxl/core/region.c
-> @@ -1105,14 +1105,6 @@ static int cxl_rr_ep_add(struct cxl_region_ref *cxl_rr,
->  
->  	if (!cxld->region) {
->  		cxld->region = cxlr;
-> -
-> -		/*
-> -		 * Now that cxld->region is set the intermediate staging state
-> -		 * can be cleared.
-> -		 */
-> -		if (cxld == &cxled->cxld &&
-> -		    cxled->state == CXL_DECODER_STATE_AUTO_STAGED)
-> -			cxled->state = CXL_DECODER_STATE_AUTO;
->  		get_device(&cxlr->dev);
->  	}
->  
-> @@ -1876,7 +1868,6 @@ static int cxl_region_attach_auto(struct cxl_region *cxlr,
->  
->  	p->targets[pos] = cxled;
->  	cxled->pos = pos;
-> -	cxled->state = CXL_DECODER_STATE_AUTO_STAGED;
->  	p->nr_targets++;
->  
->  	return 0;
-> @@ -2247,7 +2238,6 @@ static int cxl_region_remove_target(struct device *dev, void *data)
->  	for (i = 0; i < p->interleave_ways; i++) {
->  		if (p->targets[i] == cxled) {
->  			p->nr_targets--;
-> -			cxled->state = CXL_DECODER_STATE_AUTO;
->  			cxled->pos = -1;
->  			p->targets[i] = NULL;
->  
-> @@ -2264,7 +2254,7 @@ static int cxl_region_remove_target(struct device *dev, void *data)
->   */
->  static void cxl_cancel_auto_attach(struct cxl_endpoint_decoder *cxled)
->  {
-> -	if (cxled->state != CXL_DECODER_STATE_AUTO_STAGED)
-> +	if (cxled->state != CXL_DECODER_STATE_AUTO)
->  		return;
->  
->  	bus_for_each_dev(&cxl_bus_type, NULL, cxled, cxl_region_remove_target);
-> diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-> index baa6df2d362a..ceabc9dfba47 100644
-> --- a/drivers/cxl/cxl.h
-> +++ b/drivers/cxl/cxl.h
-> @@ -314,14 +314,12 @@ struct cxl_decoder {
->  };
->  
->  /*
-> - * Track whether this decoder is free for userspace provisioning, reserved for
-> - * region autodiscovery, whether it is started connecting (awaiting other
-> - * peers), or has completed auto assembly.
-> + * Track whether this decoder is reserved for region autodiscovery, or
-> + * free for userspace provisioning.
->   */
->  enum cxl_decoder_state {
->  	CXL_DECODER_STATE_MANUAL,
->  	CXL_DECODER_STATE_AUTO,
-> -	CXL_DECODER_STATE_AUTO_STAGED,
->  };
->  
->  /**
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.53.0
 
