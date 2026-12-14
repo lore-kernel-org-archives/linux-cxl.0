@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188536;
-	b=WybUaJYVlG/AFm+NOoB2Jj6bMkbCevaXaWYTa70oRJjzTh5EBClLxwXIaSTZV3zSlDTE
-	 vz0hye2yfjp6TrcRGvPPZANatBscLIZLEJiFrYlZZB9yetHHsGVF8KtCPSmakb/PCaq+V
-	 Bjh4njN433kQgHroZOjxDlmoAyh9gXvUwYQ7UqefgpTTIYPDDuiDNEbJLvjkv8AcFRXI+
-	 QNWYLucroTygO9SZbbzZ+X5yTJnq+Lhkfe5+MdF6s1IgCHflodjTH6kraLa1iNFo7+uKu
-	 VQDjaXI6DKdFwz/EicAn8kzc/Ddw6fzvlhtK4Q6+pe3ZbEBRPzZNSZn4SkLp5v9HIjg==
+	t=1797211664;
+	b=R9mm3M5KPzlrzkAFLSKHUwjRrsOXo6sRhtkKe6h5R9EfHtIfFFblE0/BXmMYRnu6AnVF
+	 YTeCltqmQ+87L+u4CvnntiEd2AYWVJ+FopqZG4KMQKa3OalxdogbGXFtSj5q73OWAnIPQ
+	 y8IHayoqSaGV15T2OjTl5bG7nRX29e2HF5Zu7XbCJMXJN7Cns5LL5TJwtU/6wStDT8aXv
+	 mSGVwTULbJhuQxVtZ6xIodnV+w9nltNVjbSPj+QaD3dHDVWjYAk1kMp1K8xkfSTj0Uj1d
+	 5N12EKQ10bXXqXpxok9Za7bcdZdwAtt+Stz+C301/TVfFDcALyyCxM0/11G71LNV2KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188536;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j3xch6mFN5v9o/O4Xf4Uk3tzzYv9zckL5GCaFxSNYx8=;
-	b=iGjr//g3Cb0MPihAgIjbdgDbxvAz8cTufm+WweOzjGrCBoDqeVHa4XuRF+hk4q5xfoS8
-	 HfyVInyMKCld7BRcIxky6ZCtERccY10lH1RI9NT7S6Qh+jmbF487y5qFjKOQdCOakTuLc
-	 iOaMAsQBIQG8SqO752CsTEhD0iDCxHETSlMGSYS3FTnBvhVqOTQNM4xz7JhVfp4ahpkHs
-	 mUsNX+vJv7ZwLB/OiTsAiiFNX6RRjZNdDroARsoH6YrDzsWeS7lCKyZ4+Zpj6OXrJHdOC
-	 os9fXyc9XvsQghKzhNg5FSAKTdB9VcNKuAh+SI5+EmX0XqN7QnARl3DVSsBQcALENCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211664;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
+	 X-CM-SenderInfo;
+	bh=ZyIfksYPsg6IPihSHCm30wN8c8otbDMl8hHq9erqgcM=;
+	b=fvz2sDTUIewL/xNzssES8oZBNKn37/Mft3cvI1xPnU838qPbWJrVXRUX8EdncDyc9BY7
+	 n35Q4QnaFWJkUK0dL7AtlRd9pH6J7lHLggSr45tfSa6yqQ7yvAEON0Z7NRVXt67sfxgM2
+	 KGkuRRB8N3Bvj3lLPj28+sDErcMP2A2AGSglVb4yvg9nwccUdx+DfCjp4lBuglPkUVU2Y
+	 I1OQtwqTz9n4CH6ywBrbhNaRCxM9GoNy2WlA83eyHsPxotMde7nSng+KLUQ781kORWWka
+	 3ItiuCsK8rduRVRjUAGrM4FkGW4cCeo9VchLtC1bHGNeeN169yZwzSyE3byveNY57/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECBPN4rx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cs0BFKQe;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5AE606A31D;
-	Sun, 13 Dec 2026 19:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EE8606A31D;
+	Mon, 14 Dec 2026 01:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EE8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECBPN4rx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76751F00936;
-	Sun, 13 Dec 2026 19:02:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188536;
-	bh=j3xch6mFN5v9o/O4Xf4Uk3tzzYv9zckL5GCaFxSNYx8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ECBPN4rx7erVGQsaxxdXeh9QhVNqvJRvDrtrsmeuAeUPRsqDUFugnhBMbKSebvQU2
-	 0u5+wTVbOq3rt/ujPofJQhqarDHTtl0h7hHctYKJ5DRlyUq9SQ1uqrOqIVmg2nso+D
-	 ymdIeuwAPWBmiGIJQ2tj0IeBWnKRDMkrPJomgtBucMe5oCmQtnbaPMGXHigG6NTvED
-	 pWocYPRYZlAMb3nkmAGHnHv/IRTkR/Eq3AOZwK5dMITc+DZQ86LpyBa41IadyAW5MT
-	 O1lOtfNcN/nKY6Pxbfka8JcblO7/ZSaoSf3EpE+wAGqx3OhyP9MWXvgdVF1hDbUzl2
-	 PURGvXSaXD42A==
-Message-ID: <sashiko-outbox-267154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/9] vfio/pci: Destroy the mutexes when
- vfio_pci_core_init_dev() fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mhonap@nvidia.com
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261213185557.4160807-3-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
- <20261213185557.4160807-3-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cs0BFKQe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
+	Content-Type; bh=ZyIfksYPsg6IPihSHCm30wN8c8otbDMl8hHq9erqgcM=;
+	b=cs0BFKQegY7BNYcdQvAGyOqlUK3DcBI1wLkLMSdFiGIXNhKvb5iov2mwXZoYzZ
+	QN4zPYStW2SMmGlvtmi0tTe89HtXikN+Wu6sT/s0mDoxaR1lkZug3HaS1s/bhkkG
+	LXm5j6e6ow3FCjJQqxCKpw2vsn/8rC+aGtockZDIicFZ8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgD3X1jnRR9redpCLw--.50909S2;
+	Mon, 14 Dec 2026 09:27:23 +0800 (CST)
+From: Yongxin Yang <yangyongxin@kylinos.cn>
+To: Dave Jiang <dave.jiang@intel.com>,
+	Dan Williams <djbw@kernel.org>
+Cc: Alison Schofield <alison.schofield@intel.com>,
+	linux-cxl@vger.kernel.org,
+	linux-acpi@vger.kernel.org
+Subject: Re: [PATCH v10] cxl/core: Create EINJ debugfs files when EINJ is initialized
+Date: Mon, 14 Dec 2026 09:27:02 +0800
+Message-Id: <20261214012702.65642-1-yangyongxin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261203082800.1661949-1-yangyongxin@kylinos.cn>
+References: <20261203082800.1661949-1-yangyongxin@kylinos.cn>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -62,37 +64,33 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:02:15 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgD3X1jnRR9redpCLw--.50909S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr1xXw4DWF1xCw1xJr48Xrb_yoW3Awb_uF
+	yUJry7Ww4I9rZ2k3W7KFyDXrs7Aw1SqwnxJr4DWr9rt34xJFZ7Jwn7K34Iyw1UursF9r9F
+	v3sFyr45tr1q9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRixhL5UUUUU==
+Sender: yang_yongxin123@163.com
+X-CM-SenderInfo: 51dqwsp1rqw5tlqrjji6rwjhhfrp/xtbDABwz0GsfRfwkSQAA3f
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio/pci: missing Fixes trailer for vfio_pci_core_init_dev() fix
---
+Hi Dave, Dan,
 
-commit c42a24b1e1423cd7232e50f763bf6ebe74d8b56d
-Author: Manish Honap <mhonap@nvidia.com>
+A gentle ping on this one.  v9 added the v7 -> v8 changelog that Alison
+asked for (code unchanged), and v10 addressed the two points raised in the
+Sashiko review: take the dport host lock while walking port->dports so the
+walk cannot race with root-port dport teardown, and document that
+einj_cxl_register_ready_cb() takes a single registrant and relies on
+initcall ordering.
 
-> vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->
-> vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
-> it has initialized igate and ioeventfds_lock. vfio_init_device() does
-> not call .release when .init fails, so the two mutexes are never
-> destroyed.
->
-> Destroy them before returning the error. vfio_pci_core_init_dev() will
-> also decode the MSI-X table and leave through the same label when that
-> fails.
->
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+For context, the problem it fixes is that with cxl_core built in,
+cxl_core_init() runs at subsys_initcall and einj_init() at device_initcall,
+so the is_initialized() check in the debugfs setup always reads false and
+einj_types never gets created (Fixes: 8039804cfa73).
 
-[Severity: Low]
-This fixes an error path introduced when pcim_p2pdma_init() was added to
-vfio_pci_core_init_dev().  Should this include:
+Is there anything else you would like changed before it can be picked up?
+I am happy to respin.
 
-  Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions by d=
-efault")
+Thanks,
+Yongxin
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213185557.4160=
-807-1-mhonap@nvidia.com?part=3D2
