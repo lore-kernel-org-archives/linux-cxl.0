@@ -1,103 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287032;
-	b=EBGj7hYfHf1juUrHAVzaiD3solRE1SygLE8UWrRIbrMJAf91QR7hQ8L4+Ze+C+OBtgpy
-	 MQbSUCTodbWLo719MaEo3Z6IWqcAKEaKG1cTTJ7E6BUaxdEN4N2zSWlOimtaipsWBtfxo
-	 7IxXqZ+kM0UqZPnGhwC5kZAamofj6Q3kUBePZpMw3+q+D25h76XOD1sGi6zicRB50xyxS
-	 5EfB/GMu51BCgQDtqxQsPJqXUI0ntaxiKIjEKip9smNv+VgwyKmFsJDWRAnpFuRr0e4t+
-	 A56+xWvvlBGDVbVmMdrNjxfxpIFqik5/04++JwZtAiwi6REdLWSnhTfMPv8DEhnMsyA==
+	t=1797287596;
+	b=qE3+8WyuflzHMXdcXW9oEqtpY0gCKZdWsvXHxJJwh4R3c2IOiRiMPqrje+GCQL83TH2B
+	 aX9lKoH1+eTmWlTr13ZcZKoiH8El8PzTn+3zT+Xaw4PxdysY2EluMxqsEmMq1mgFSIK5q
+	 SyHfG4xOfPCxSGkLrl32UNoJWbIJ2T5vfMhYAcnlroJNX2hgJXlwpbQ6D+ge4GGwQQIk1
+	 tNXGkMNo9bd2qLJSJAAxHtb5Lc+dAG0thQ7MWC773v/scVjLgDNfgAS2onQhClTgDHm4+
+	 KqRwwcLSuu1KY9X08r5mIrYoAzSkHhtqrJQXtMiz8ofrQ6T+vjfS8EUR0UfV+bVQ8uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KdZiR2ypNO80fxT9GfKCeqNDB0KwUjCXJZiBEigNbho=;
-	b=YoRdl+N1g9vLVF5Zo+40sgBC3NxuSHEX8NodrwIkedVlJVsu8xa88buFQl9o7Ej7TkHY
-	 nfEikq84KS2abaA74XgNn/XZtKjbSxVzN4GwVDoSGjNqF4rKQawaRFFlPtm3BO/7LB/6F
-	 jfob/bup2pjAtcdxb4FZohS8BNr0AghLDTdaKVQaBKtRoyf+M+A/BufYeiyJL1Huhirg5
-	 9BXGddoziEPsbQ7qv/LWBvxynZBcdiLzWQ45zEJ06C5Fd6KlIYuqWtEIbmOu7WCHzLztk
-	 PelM1wo2N0Jn5QcX0u68o/bgNPWPJoOmFTr4f9koZpatenNENKQxIY3FVqIAe/GOqeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287596;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=82zspi/0p8UZ9xWiWclHKR1zQBAy1eOZ1WJGjg1LM3E=;
+	b=uWNZk/5OXRndFKZMSGXaeZgvlLpAwyi2/PDSDcRAkTKvf/m31MFGSCvkXFzVuK8L3U+1
+	 Bc4eRClQsJcDmifsQs7iyeSyRAkk4MLR9HtWJo5Igxik6dKxcfwBCEfd+I73tuRR8Wgwo
+	 OEbZN1Za2r4F2LLliCVjrd7ktjkAIzCJlU0SXSx+GSQpD3F4rDBrTwb9fM1tHlBp29i/K
+	 SAWoJXZ01A1ZtYkRrVzzdAcFE4Zu/+4MIs3ih/zGmp6r+qbTpWevHDQDBtGosatJPvG5z
+	 3FxCd2gQaCEXhq0Zi4etTfy1oJppBOFRc7CUeCEEcILPQTPwUooRcDv+udpPMh9eUuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raoOAYLT;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=QArO4J2c;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iZJ5365s;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24774606A31F
-	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 22:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24774606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF37606A31F
+	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 22:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF37606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raoOAYLT
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso96387eec.0
-        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 14:23:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797287031; x=1797891831; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KdZiR2ypNO80fxT9GfKCeqNDB0KwUjCXJZiBEigNbho=;
-        b=raoOAYLTU4m9a/UHYgnA/Co+wAmo/9RDfAAq8stz9wP+thiGPgo2vqehQdi9mBvfQl
-         g9oHbmBtdw0nMsg5tYFJ1ay2S9Nd+6xfeoWBvqr9QV7F9AjQWmyr840j/XDapFGVnv63
-         hy4iFJm31qXSBWXDYvorxFC81nk3l/LxajVc8+QByE4tlfgR32j1da5J2tmrkkQRRuW7
-         oLUWdtZ7sTk3CYNxWGi4QEduH3WB/nqLbGM1iBCnZGE9hC8byzXBancb16MlMNbdcB8J
-         A0RW0Nx0vXMKr985TGBmIUsuKu296QYUzlIsCdiVBFGbcbZzIkwkeZgZcgxc0APCDcOd
-         fHpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287031; x=1797891831;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KdZiR2ypNO80fxT9GfKCeqNDB0KwUjCXJZiBEigNbho=;
-        b=VYRc9YGvevxfhBGGQSejUw62UQdri2taUd/fzQ0TYkFDLfLcEUqg040F/GVEti8xAp
-         9tc3LimgmKshhdzCqpJCVytnueKsrEhEH2zM4Y/kd3YxvHxd2kwPGTU/OqVncoYES/+C
-         aX1gHoaFoj3r/4EH+vKF6FzKEjbe/D2rWi5gMHP+YbFDcevV8X3hIw5/FiyJ+iNpmpoq
-         mwABVsM8tuNkCUBugA4WZ77QyEOtR9591zCtX9EW7OBptSmDgeSjACu3UHSYL6o9Hcec
-         wpsg0OHKeGJO3atOLb1D7gjfiuK4WaDCjN7F1RnI0WduQOe6Oozu0r4CBuJPV29n/e/6
-         yimQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2HxlsKELyWIcGMm1p75wRCirFGCrqlKjYlQFLiWCWv0gRTKpTE3HUT6CjphzI2hIUP50xbHu4a3Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGmX9+t+aB27W15dyi6Q2u8h6Z6QHyq7HfUf4TXbXFvqhtv1Tk
-	xywgh4Ok669RzSeD0rryHqejoMBfRBMAHT605RhsSy/dYa+Mp3hdwlQO
-X-Gm-Gg: AZFdTZdQBiSOvT4eEZPMVJSgPMZF13En7QJfA1gAq4J6Fjr0q2MgWM7ItLu7oq8DyaY
-	vv3Z47DcBnfbTdubf8cqqXA7uF0TOuabI8j4tJP0TX9Gs061aBiMrYlr1tNKNlqOv31TpyCGUSE
-	CPJ31mZbNTPiTssqYbnQz73iy1W2oJtyiooSr/tS4DylDLIrc7BTaeMTN+fTFk5mH3eO77WNANe
-	0gb/L/tOVt7ehP3W/crCIspxYWI/ljuXxZfegf5e7Ew/DBQA0Nxr8v32wqFZjxl3zGSNGxw6YNP
-	/3Y9c4g5+08c5BQYiVzt6pZmpJxbyP05DcrQ5hqR5EB0QYA5r6xl0t1u1g24/jS8RPMbYxAW/Jg
-	xf7xMJd36vqfW0/LajQyoeuvNLXs7NY4BNxT6V35UH/pBFN7wG/3bA4naotIADI3tALB5FTfZNU
-	Yxst72SssiyseWwNws6YGqWhVs6nYMprF62Y+ZRA3e6RXzQpz/xSL8cagNHN3JGMqfXOqyds3MS
-	Z4NNxwnTX6bQ72qQejCkxB3kzmLBmQ3BRwfCIoc0O1hqQ+vdpEXk6glY1dlEEPD4TzpsiQ/cKcV
-	MiVn+3CYHjtD8NFL6MsW4KNo+RlxaXNFem67IguEXHO1LMUqcfkJfaByWmU=
-X-Received: by 2002:a05:7300:50d:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38a4081f695mr216471eec.1.1797287030938;
-        Mon, 14 Dec 2026 14:23:50 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm27751425eec.5.2026.12.14.14.23.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:23:50 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 07:25:27 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 11/14] cxl/extent: Handle DC Release Capacity events
-Message-ID: <ayBs14nWa-XheRIb@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-12-anisa.su@samsung.com>
- <aw3rLA_9Edd97CxL@aschofie-mobl2.lan>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=QArO4J2c;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iZJ5365s
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 623217A04AD
+	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 17:33:14 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 17:33:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797287593;
+	 x=1797373993; bh=82zspi/0p8UZ9xWiWclHKR1zQBAy1eOZ1WJGjg1LM3E=; b=
+	QArO4J2cF9N2kaPdy1sb9yeYcXrW/TX+9jkYQjXkzBTk89NoBOYWVSaf4WiEa0KA
+	ttewkK9vVVYD83mgt19a/ftRG9RuE1mL7uqm7WKjU9h6ppMmCjx4rvtcpgL2xIbi
+	sFaYNqZH62eXRTjiC4KPNyGtmd3lLE4L95rCgmymF0cpOlkBQFHl1n1g591XWmTk
+	wnrMilI3U0jQ/thHpm+GFV0opUlXNJBND1IvSrI7hlYmW4z+31eGkL13F1QKfKW8
+	YUHAsWXwGkWv5LVtg5z64MEbDZ/0v4u7yCEgT9/yQ9Ebti70EC8imTKIa9OUXxIa
+	UA4IqHkcT793NqDNRvqNww==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797287593; x=
+	1797373993; bh=82zspi/0p8UZ9xWiWclHKR1zQBAy1eOZ1WJGjg1LM3E=; b=i
+	ZJ5365sQa3xGPcIZQqDg6SRIM1Odqs0bbaAibfWPvvLspc5hEnn+HILmcWMr5//N
+	7VIP9dFgCXok5+ZjDwCks5Ks6n/QN4sdHL7fc1YHLVsRouwpC4XueN8ymUUAodLx
+	suEhzgwx/UvDAUAkNv2+7bUJIh8RlJ5gzZgTwDlabi532wood45jN+Sb+7EzawbB
+	nK4flutNV4Y6C2lQPWXsERNpwzQLnIkGLJBIFe2MhkSjeQik+z9YXb5WcInzqeFJ
+	NwjjUfYFM6M88EzbM/VH5f/QvO0Qn1rDF3G2unb4PWmWGhzhN+SK6Pv3AkIfp1d7
+	vCdZ57NrxIE5DZnAaJ+qQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797287593; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:JKz3TdJGO5KxQMRqnS+m99OE6GoIpONH6wqY1nlq/+z3hsl
+	J3SZPLZnok+28Ox33I5aXBgiNzK+N3F4GSfbuWwP1YR2xwkY4gYGAT9+/uMTaJrQ
+	54LmEQ2qrRfUUWTAgR6yV+CVIBFqtvAMRIFuYsKFVD3FNPK0akHJud/VN41VSRek
+	PofL5lmJg264UZvCMNMpHWr5nlgl35QJ3/h8EVGYfFva2iCphQxUN92hxtp4pYO5
+	T/RKAhhe/POiC9eAJNC7QFEi/Dzna12R3/GQVHHMzgMGmSrvzBMcjQysK6eHiisB
+	KWl9J+i29xzxfBaFIODpgOdYRf4IuhHzKxhwlhg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:BwlJJP3klatijqeRwa1VXg27k/qXb2BpzJoR85QUz3c=:F9zUr3XOtmcABlkMgX77PcE7a80QlFagNjRTRSfa9jw=;
+X-ME-Sender: <xms:qG4ga853wwINoUEnj_seKHU5WhGV45dJMOnOdBIf9iOxKxJVnjY3zw>
+    <xme:qG4ga340rlUQKCQ0AQpjDCUGurg7XBdZ-WJoesv4Gb1CVuha1It0CG-Bv-ZIULDyD
+    SJe-2ETez1m9E1r9B6ayY29Kq01tGUV_U94MmoxC_pB7XHK2odUB4tI>
+X-ME-Received: <xmr:qG4gayEcvM6LnQ6elAcv0lWpG7LQ3NDXAIF2-CnG8-QjZfwdb_-Rf3X4Db4AYg>
+X-ME-Proxy-Cause: dmFkZTFCo1qpiQ70GRCi3dlm0syDjblDXX6+fNG4fg4jIMXleQVAfkjcyEBAoh/smpKEzV
+    UpQL5y9IoXCRwm3hgb43UskMP+q/T0PWtEEPSNbIJ3SfxzTYCVb4ih8UqnrhNVEjQ5Sqh2
+    w30tmMG1S/am7FRPk77bbm+0m3t0Rm9WY/9OcPieLk+RZRCD62Rp4GrdUNE/k3ue+XzEDs
+    jTR2zIuhAXNjk/xtNrTlmD4JFXncOQmGSlLXDLOSEN/0zmAl469ChMdWLf1VBE7DY8pGZm
+    vfZocRMML/Dl7ikzy5BqoJ960JA5PeRBcbaCq77pynEuzeEJdD/OyNU4Qe5fqWInyHvcKW
+    2qgBqGLyrpF/RtWWOkTQzVaBhn93kvEP/rDeMy3boGFUByElbZl0PC9GiVy/uPvnRqvMHZ
+    E52hiby0LmDcjAL0V7Y91gfysRtL6X62o5BPTzAWi/VE1eW+fRIOVEC3IVo6AbIYflMUUl
+    UsySeQovaCQcYiKnVDgqkYdPI+0QV9wzYSGcJj9BXuPg+uj7ROI+Z9uKQErBG0KCv77p1H
+    p/EAYaVXVuqXLJJYpKM5Jih9F8JKvw7K5MIvWAQ8OL/gzLnG60RJk/5jRDAglrM5yndLJK
+    /SgNnJbsoR2h9JTg378lD2OvpEsZrAwynEe/XCLWFyRKiG7e1KFwNK+BhEsw
+X-ME-Proxy: <xmx:qG4ga_WdgXQBG8DWG_mJjD4VlZSzAc4JY_QtTXNDNdKXKbofs6AFPg>
+    <xmx:qG4ga-WvuaVJiFwSjghgX20u1iQnoLW8Q_uygig1rZlm4b73JVlvLA>
+    <xmx:qG4ga9KC51P1aMYgZYfJeH8NCKSYpP4JceiJjSMuKBv_xQxmD585WA>
+    <xmx:qG4ga2A00fVj2dB2Rw-bjqxBNI0jqrcvfBhlJYx_dP9IwjeDA_XqnQ>
+    <xmx:qW4ga-vizgcNbeuggncXOEl3QixbXZvao3w7jt4go_QLPTIG8BDjO-QM>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 17:33:12 -0500 (EST)
+Date: Mon, 14 Dec 2026 15:33:10 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <ankita@nvidia.com>, <icheng@nvidia.com>,
+ <satyanarayana.k.v.p@intel.com>, <kjaju@nvidia.com>, <kvm@vger.kernel.org>,
+ <linux-cxl@vger.kernel.org>, alex@shazbot.org
+Subject: Re: [PATCH v3 1/2] vfio/pci: Find the start of abutting
+ capabilities with the same ID
+Message-ID: <20261214153310.5e08dec3@shazbot.org>
+In-Reply-To: <20261213130236.3683937-2-mhonap@nvidia.com>
+References: <20261213130236.3683937-1-mhonap@nvidia.com>
+	<20261213130236.3683937-2-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -107,311 +128,314 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw3rLA_9Edd97CxL@aschofie-mobl2.lan>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 01:31:24PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:35AM +0900, Anisa Su wrote:
-> > From: Ira Weiny <iweiny@kernel.org>
-> > 
-> > Replace the ack-all stub for Release Capacity chains with the real
-> > teardown.
-> > 
-> > Similar to add capacity events, Release Capacity records arrive as a
-> > More-chain and are staged in mds->dc_chain until the chain closes;
-> > a chain whose closing record never arrives is dropped by the 20s
-> > watchdog without a response.
-> > 
-> > A tag group is one logical allocation, so a well-behaved fabric manager
-> > is expected to release all members of a tag group together.  However,
-> > CXL r4.0 Section 8.2.10.9.9.4 permits the host to issue an "unsolicited
-> > release" of extents not corresponding to any event.  So as a generous
-> > policy, the kernel releases all members of a tag group upon receiving a
-> > Release Capacity record containing any member of the group.
-> > 
-> > Extents are matched to what the host owns by DPA range and tag.  An
-> > extent not matching any host-owned extent is acknowledged for release
-> > so the device knows the host is not using it.  An extent that overlaps
-> > owned capacity without matching any host-owned extent by tag and DPA is
-> > left out of the response so the device keeps the capacity for the host
-> > and must retry.
-> 
-> Should this also mention that an extent is left ouf of the response
-> when the cache invalidation fails and if -EBUSY (dax_region's unbind
-> already owns teardown).
-> 
-Yes, added to commit message.
+On Sun, 13 Dec 2026 18:32:34 +0530
+<mhonap@nvidia.com> wrote:
 
-> snip
-> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> snip
+> From: Manish Honap <mhonap@nvidia.com>
 > 
-> > +int cxl_resolve_extent(struct cxl_memdev_state *mds, struct cxl_extent *extent,
-> > +		       struct cxl_region **cxlrp,
-> > +		       struct cxl_dc_tag_group **groupp)
-> > +{
-> > +	u64 start_dpa = le64_to_cpu(extent->start_dpa);
-> > +	struct cxl_memdev *cxlmd = mds->cxlds.cxlmd;
-> > +	struct cxl_endpoint_decoder *cxled;
-> > +	struct cxl_dax_region *cxlr_dax;
-> > +	struct dc_extent *dc_extent;
-> > +	struct cxl_region *cxlr;
-> > +	struct range dpa_range;
-> > +	unsigned long idx;
-> > +	uuid_t tag;
-> > +
-> > +	*cxlrp = NULL;
-> > +	*groupp = NULL;
-> > +
-> > +	dpa_range = (struct range) {
-> > +		.start = start_dpa,
-> > +		.end = start_dpa + le64_to_cpu(extent->length) - 1,
-> > +	};
+> vfio_find_cap_start() walks back through pci_config_map to
+> determine the start of a capability. For two capabilities with the
+> same ID back to back such as two DVSECs or two Vendor-Specific
+> capabilities (PCI_CAP_ID_VNDR), it returns the start of the first one
+> for an offset in the second. The header of the second one is then at a
+> non-zero offset, and vfio_direct_config_read() returns its Next pointer
+> from the device instead of vconfig. The user then follows the physical
+> capability chain, which can include the capabilities vfio hides.
 > 
+> Mark each capability start in a bitmap while vfio_[cap|ecap]_init fill
+> the map. The start of an offset is then the last mark at or below it.
+> A Next pointer with bits 1:0 set can put two of these capabilities in
+> one dword, so vfio_pci_cap_remaining_dword() also ends an access at a
+> mark.
 > 
-> Same as Sashiko here wrt a release record w length 0 or a wrapped end.
-> 
-fixed in v2: length 0 or wrapped around end is refused with -EINVAL and
-cxl_rm_pending() drops them from the response so they are not acked for
-release.
+> A capability that overlaps an earlier one clears the marks it covers.
+> The bytes of the earlier capability past the end of the later one
+> would then take the later start and index the permission table of
+> their own ID past its end. Map them as PCI_CAP_ID_INVALID_VIRT, so
+> that vfio serves them from vconfig.
 
-> 
-> > +
-> > +	cxlr = cxl_dpa_to_region(cxlmd, start_dpa, &cxled);
-> > +	if (!cxlr)
-> > +		return -ENXIO;
-> > +
-> > +	cxlr_dax = cxlr->cxlr_dax;
-> > +	if (!cxlr_dax)
-> > +		return -ENXIO;
-> 
-> 
-> Same as Sashiko and Richard here wrt releases acknowledged while the
-> region is being torn down.
-> 
-In v2, groups are found from the host-wide tag group list instead of
-through cxlr->clxlr_dax, which gets cleared by teardown.
-cxl_rm_pending() acquires cxl_rwsem.region read lock while teardown
-acquires write lock. So one must finish before the other.
+I don't like this bitmap idea at all.  The cover letter says it
+protects against a malformed list or user write.  We have protections
+against a malformed list.  We have a loop counter and we have bounds
+checks.  Besides, we're walking the capability lists in PCI-core and
+building the capability lists, so we need robustness regardless.  If
+we're missing a check, add the check.
 
-> 
-> > +
-> > +	import_uuid(&tag, extent->uuid);
-> > +
-> > +	/* RCU keeps entries live during the walk; teardown happens later. */
-> 
-> 
-> Is above comment accurate? The group is freed w kfree() so does RCU keep
-> dc_extent->group live?  (I think) same as a Sashiko raised issue.
-> 
-No more deferred release in v2, so this comment is also gone.
+As for the user writing into the list, we have protections against
+that.  The ID is read from the device and the register is defined as
+read-only.  The next pointer is virtualized in software.  If there's a
+gap in that, fix the gap, don't invent a parallel mechanism to track
+capability start markers.
 
-> 
-> > +	scoped_guard(rcu) {
-> > +		xa_for_each(&cxlr_dax->dc_extents, idx, dc_extent) {
-> > +			if (dc_extent->cxled != cxled)
-> > +				continue;
-> 
-> 
-> Can this lookup miss an extent whose tag group belongs to another
-> region? W the 2-regino tag group raised in Patch 6, every member is
-> stored in the first regions dc_extents.
-> 
-Since v2's lookup now goes through every group of the memdev, an extent
-whose group lives in another region is found.
+A bitmap of config space is another 512 bytes of bloat, for maybe a
+couple handfuls of bits set, on an access that's not a performance path.
 
+> vfio_direct_config_read returns the ID and next bytes for a capability
+> from vconfig. vconfig holds these bytes only where the map covers them.
+> Three capability lengths come from the device with no minimum. Map at
+> least:
+> - a word for the Vendor-Specific Capability,
+> - a dword for the Vendor-Specific Extended Capability,
+> - the header up to Header 2 for a DVSEC.
 > 
-> > +			if (!range_overlaps(&dc_extent->dpa_range, &dpa_range))
-> > +				continue;
-> > +			if (!range_contains(&dc_extent->dpa_range, &dpa_range))
-> > +				return -EINVAL;
-> > +			if (!uuid_equal(&dc_extent->group->uuid, &tag))
-> > +				return -EINVAL;
-> > +			*cxlrp = cxlr;
-> > +			*groupp = dc_extent->group;
-> > +			return 0;
-> > +		}
-> > +	}
-> > +	return -ENXIO;
-> > +}
-> > +
-> > +/**
-> > + * cxl_release_tag_group() - tear a tag group down for a device release
-> > + * @cxlr: region owning the group
-> > + * @group: the group to release
-> > + *
-> > + * The caller acknowledges the group to the device as a whole; the group is
-> > + * dropped without a Release DC of its own.
-> > + *
-> > + * Return: 0 when the group is gone, negative when the caller must leave it
-> > + * intact and let the device retry.
-> > + */
-> > +int cxl_release_tag_group(struct cxl_region *cxlr,
-> > +			  struct cxl_dc_tag_group *group)
-> > +{
-> > +	int rc;
-> > +
-> > +	/*
-> > +	 * Invalidate CPU caches for the region before releasing the capacity
-> > +	 * back to the device so it cannot reassign the range while stale
-> > +	 * cached data lingers.  On failure do not release: leave the tag
-> > +	 * group intact and let the device retry.
-> > +	 */
-> > +	rc = cxl_region_invalidate_memregion(cxlr);
-> > +	if (rc)
-> > +		return rc;
-> 
-> 
-> On a host without cache invalidation support, like a guest without
-> CONFIG_CXL_REGION_INVALIDATION_TEST, this always fails, so every
-> device-initiated release is held forever and each Release Capacity chain
-> WARNs. Teardown on the same host releases anyway, as raised on patch 6.
-> 
-> What is the policy we want here?
-> 
-For v2:
-cxl_dax_region_probe() refuses to bring up a DC dax region at all if
-!cpu_cache_has_invalidate_memregion(), specifically the existing extent
-scan from probe checks it.
+> Sashiko review and code analysis show that with these minimums, a
+> capability at the end of config space can run past pci_config_map and
+> vconfig. Hide a capability that runs past config space.
 
-For device-initiated release, if cache invalidation, we hold onto the capacity
-and wait for the device to retry.
+Nak, it should only be truncated.
 
-For region teardown, we release regardless because region teardown
-can't be refused. Then we're basically screwed but realistically cache
-invalidation shouldn't fail if it's supported?
+> Fixes: 89e1f7d4c66d ("vfio: Add PCI device driver")
 
-> > +
-> > +	/*
-> > +	 * An unbinding dax region has already collected the group's devres
-> > +	 * teardown; let that finish the release rather than race it.
-> > +	 */
-> > +	if (!rm_tag_group(group))
-> > +		return -EBUSY;
-> > +	return 0;
-> > +}
-> > +
-> >  /* The group's device may already be visible: readers walk the xarray under RCU */
-> >  static void cleanup_pending_dc_extent(struct dc_extent *dc_extent)
-> >  {
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index 0fa501f5800c..c3236fe9e7c5 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> > @@ -1747,6 +1747,109 @@ static int cxl_add_pending(struct cxl_memdev_state *mds,
-> >  				    pending, total_accepted);
-> >  }
-> >  
-> > +/*
-> > + * Tear @group down and queue every member on @acks.  Members are queued
-> > + * before rm_tag_group() frees them; on failure nothing is queued and the
-> > + * group stays intact for the device to retry.  Returns the number queued.
-> > + */
-> > +static int cxl_release_group(struct cxl_region *cxlr,
-> > +			     struct cxl_dc_tag_group *group,
-> > +			     struct list_head *acks)
-> 
-> 
-> Tidying up needed here. We've got several release group functions now
-> that are not so crisp in what they actually do:
-> 
-> memdev_release_group()   sends a Release DC for the group
->                          (maybe cxl_send_group_release())
-> cxl_release_group()      tears the group down and queues its extents
->                          for the chain's Release DC
->                          (maybe cxl_queue_group_release())
-> cxl_release_tag_group()  flushes caches, then tears the group down
->                          (maybe cxl_flush_rm_tag_group())
-> rm_tag_group()           only tears the group down
->                          (maybe cxl_rm_tag_group())
-> 
-Applied your suggestion for cxl_send_group_release() and
-cxl_rm_tag_group().
-Rather than invalidate the region's cachelines for each tag group, v2
-has cxl_rm_pending() process the entire pending release list in one go,
-then invalidate the cachelines once for all tag groups, so
-cxl_flush_rm_tag_group() is not applied.
+The patch title doesn't suggest a fix and it's rather hard to pick them
+out from the commit log.  I think we're fixing:
 
-for cxl_release_group() (which you suggested renaming to
-cxl_queue_group_release()), I renamed to stage_group_release(), since
-it's static to mbox.c and is consistent with other stage_*() helpers for
-adding capacity.
+ - Back-to-back capabilities with the same ID - though I'd prefer the
+   chain walk mechanism.
 
-> > +{
-> > +	LIST_HEAD(members);
-> > +	int cnt, rc;
-> > +
-> > +	cnt = stage_group_release(group, &members);
-> > +	if (cnt < 0)
-> > +		return cnt;
-> > +
-> > +	rc = cxl_release_tag_group(cxlr, group);
-> > +	if (rc) {
-> > +		drop_extent_group(&members);
-> > +		return rc;
-> > +	}
-> > +
-> > +	list_splice_tail(&members, acks);
-> > +	return cnt;
-> > +}
-> > +
-> > +/*
-> > + * Flush a staged Release chain.
-> > + *
-> > + * A tag group is one logical allocation: naming any extent of a group
-> > + * releases the whole group, and members the chain did not name go back as
-> > + * an unsolicited release (CXL r4.0 9.13.3).  Each extent is decided on its
-> > + * own, so a group that refuses teardown, or an extent that overlaps owned
-> > + * capacity without naming an owned extent, is held for the device to retry
-> > + * while the rest proceed.  Extents the host is not tracking at all (no
-> > + * region, no dax region, or nothing owned in range) hold no capacity here
-> > + * and are acknowledged as named.
-> > + *
-> > + * Everything released is acknowledged together in the Release DC response
-> > + * once the chain is flushed (split across More-chained commands when the
-> > + * list outgrows the mailbox payload), so a sharable tag is always returned
-> > + * whole (CXL r4.0 8.2.10.9.9.4).
-> > + */
-> > +static int cxl_rm_pending(struct cxl_memdev_state *mds)
-> > +{
-> > +	struct list_head *pending = &mds->dc_chain.pending_extents;
-> > +	struct device *dev = mds->cxlds.dev;
-> > +	struct cxl_extent_list_node *pos, *tmp;
-> > +	LIST_HEAD(acks);
-> > +	int cnt = 0, rc;
-> > +
-> > +	/* cxl_resolve_extent() -> cxl_dpa_to_region() walks every decoder's dpa_res */
-> > +	guard(rwsem_read)(&cxl_rwsem.region);
-> > +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> > +
-> > +	/* Untracked first, before a teardown below makes a sibling look untracked */
-> > +	list_for_each_entry_safe(pos, tmp, pending, list) {
-> > +		struct cxl_dc_tag_group *group;
-> > +		struct cxl_region *cxlr;
-> > +
-> > +		if (cxl_resolve_extent(mds, pos->extent, &cxlr, &group) != -ENXIO)
-> > +			continue;
-> > +		list_move_tail(&pos->list, &acks);
-> > +		cnt++;
-> > +	}
+ - Setting minimums for capabilities where the length is read from
+   config space.
+
+ - Truncating (not hiding) capabilities that extend the capability range.
+
+Those clearly map to three separate patches.
+
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>  drivers/vfio/pci/vfio_pci_config.c | 78 +++++++++++++++++++++++-------
+>  include/linux/vfio_pci_core.h      |  1 +
+>  2 files changed, 61 insertions(+), 18 deletions(-)
 > 
-> 
-> Should the owned groups get a Release DC of their own? That way a bad
-> untracked entry can only cuase its own cmd to be rejected.
-> 
-Hm... it didn't seem worth it to me to issue N mailbox commands + 1 for
-any untagged capacity since this is all done under the cxl_rwsem.region
-lock.
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_pci_config.c
+> index 9914f3ac69ae..3cdcf3c9f516 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+> @@ -20,6 +20,7 @@
+>   * must be negotiated with the underlying OS.
+>   */
+>  
+> +#include <linux/bitmap.h>
+>  #include <linux/fs.h>
+>  #include <linux/pci.h>
+>  #include <linux/uaccess.h>
+> @@ -1131,19 +1132,10 @@ int __init vfio_pci_init_perm_bits(void)
+>  
+>  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  {
+> -	u8 cap;
+> -	int base = (pos >= PCI_CFG_SPACE_SIZE) ? PCI_CFG_SPACE_SIZE :
+> -						 PCI_STD_HEADER_SIZEOF;
+> -	cap = vdev->pci_config_map[pos];
+> -
+> -	if (cap == PCI_CAP_ID_BASIC)
+> +	if (vdev->pci_config_map[pos] == PCI_CAP_ID_BASIC)
+>  		return 0;
+>  
+> -	/* XXX Can we have to abutting capabilities of the same type? */
+> -	while (pos - 1 >= base && vdev->pci_config_map[pos - 1] == cap)
+> -		pos--;
+> -
+> -	return pos;
+> +	return find_last_bit(vdev->pci_config_cap_starts, pos + 1);
+>  }
+>  
+>  static int vfio_msi_config_read(struct vfio_pci_core_device *vdev, int pos,
+> @@ -1353,7 +1345,7 @@ static int vfio_cap_len(struct vfio_pci_core_device *vdev, u8 cap, u8 pos)
+>  		if (ret)
+>  			return pcibios_err_to_errno(ret);
+>  
+> -		return byte;
 
-v2 tries to minimize the blast radius by allocating the response payload
-before tearing any groups down, so -ENOMEM can't strand the capacity. if
-the device refuses the mailbox itself, we report an err, but it's
-recoverable: we ack the next attempt to release that range since we've
-already torn down the group.
+		/* enforce minimum cap length for sizes read from device */
 
-Let me know if you disagree.
+> +		return max_t(int, byte, PCI_CAP_FLAGS);
+>  	case PCI_CAP_ID_EXP:
+>  		if (pdev->cfg_size > PCI_CFG_SPACE_SIZE) {
+>  			/* Test for extended capabilities */
+> @@ -1410,7 +1402,7 @@ static int vfio_ext_cap_len(struct vfio_pci_core_device *vdev, u16 ecap, u16 epo
+>  		if (ret)
+>  			return pcibios_err_to_errno(ret);
+>  
+> -		return PCI_VNDR_HEADER_LEN(dword);
 
-Thanks,
-Anisa
-> snip to end
+		ditto
+
+> +		return max_t(int, PCI_VNDR_HEADER_LEN(dword), PCI_CAP_SIZEOF);
+>  	case PCI_EXT_CAP_ID_VC:
+>  	case PCI_EXT_CAP_ID_VC9:
+>  	case PCI_EXT_CAP_ID_MFVC:
+> @@ -1467,7 +1459,8 @@ static int vfio_ext_cap_len(struct vfio_pci_core_device *vdev, u16 ecap, u16 epo
+>  		ret = pci_read_config_dword(pdev, epos + PCI_DVSEC_HEADER1, &dword);
+>  		if (ret)
+>  			return pcibios_err_to_errno(ret);
+> -		return PCI_DVSEC_HEADER1_LEN(dword);
+
+		ditto
+
+> +		return max_t(int, PCI_DVSEC_HEADER1_LEN(dword),
+> +			     PCI_DVSEC_HEADER2 + 2);
+>  	default:
+>  		pci_warn(pdev, "%s: unknown length for PCI ecap %#x@%#x\n",
+>  			 __func__, ecap, epos);
+> @@ -1534,10 +1527,31 @@ static int vfio_fill_vconfig_bytes(struct vfio_pci_core_device *vdev,
+>  	return ret;
+>  }
+>  
+> +static void vfio_fill_cap_map(struct vfio_pci_core_device *vdev, int pos,
+> +			      int len, u8 id)
+> +{
+> +	u8 *map = vdev->pci_config_map;
+> +	u8 old = map[pos + len - 1];
+> +	int i;
+> +
+> +	bitmap_clear(vdev->pci_config_cap_starts, pos, len);
+> +	__set_bit(pos, vdev->pci_config_cap_starts);
+> +	memset(map + pos, id, len);
+> +
+> +	if (old == PCI_CAP_ID_BASIC || old >= PCI_CAP_ID_INVALID_VIRT)
+> +		return;
+> +
+> +	/* Serve the rest of a capability overlapped here from vconfig */
+> +	for (i = pos + len; i < vdev->pdev->cfg_size && map[i] == old &&
+> +	     !test_bit(i, vdev->pci_config_cap_starts); i++)
+> +		map[i] = PCI_CAP_ID_INVALID_VIRT;
+> +}
+> +
+>  static int vfio_cap_init(struct vfio_pci_core_device *vdev)
+>  {
+>  	struct pci_dev *pdev = vdev->pdev;
+>  	u8 *map = vdev->pci_config_map;
+> +	int end = min_t(int, pdev->cfg_size, PCI_CFG_SPACE_SIZE);
+>  	u16 status;
+>  	u8 pos, *prev, cap;
+>  	int loops, ret, caps = 0;
+> @@ -1586,6 +1600,12 @@ static int vfio_cap_init(struct vfio_pci_core_device *vdev)
+>  			}
+>  		}
+>  
+> +		if (pos + len > end) {
+> +			pci_warn(pdev, "%s: cap %#x@%#x runs past config space\n",
+> +				 __func__, cap, pos);
+> +			len = 0;
+> +		}
+
+This can cause visible changes to existing devices, len = end - pos.  No warning.
+
+> +
+>  		if (!len) {
+>  			pci_dbg(pdev, "%s: hiding cap %#x@%#x\n", __func__,
+>  				cap, pos);
+> @@ -1605,7 +1625,7 @@ static int vfio_cap_init(struct vfio_pci_core_device *vdev)
+>  
+>  		BUILD_BUG_ON(PCI_CAP_ID_MAX >= PCI_CAP_ID_INVALID_VIRT);
+>  
+> -		memset(map + pos, cap, len);
+> +		vfio_fill_cap_map(vdev, pos, len, cap);
+
+I prefer the walk solution.
+
+>  		ret = vfio_fill_vconfig_bytes(vdev, pos, len);
+>  		if (ret)
+>  			return ret;
+> @@ -1663,6 +1683,12 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
+>  			}
+>  		}
+>  
+> +		if (epos + len > pdev->cfg_size) {
+> +			pci_warn(pdev, "%s: ecap %#x@%#x runs past config space\n",
+> +				 __func__, ecap, epos);
+> +			len = 0;
+> +		}
+
+Ditto
+
+> +
+>  		if (!len) {
+>  			pci_dbg(pdev, "%s: hiding ecap %#x@%#x\n",
+>  				__func__, ecap, epos);
+> @@ -1698,7 +1724,7 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
+>  		 */
+>  		BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >= PCI_CAP_ID_INVALID_VIRT);
+>  
+> -		memset(map + epos, ecap, len);
+> +		vfio_fill_cap_map(vdev, epos, len, ecap);
+>  		ret = vfio_fill_vconfig_bytes(vdev, epos, len);
+>  		if (ret)
+>  			return ret;
+> @@ -1750,6 +1776,7 @@ static const struct pci_device_id known_bogus_vf_intx_pin[] = {
+>  int vfio_config_init(struct vfio_pci_core_device *vdev)
+>  {
+>  	struct pci_dev *pdev = vdev->pdev;
+> +	unsigned long *cap_starts;
+>  	u8 *map, *vconfig;
+>  	int ret;
+>  
+> @@ -1769,8 +1796,16 @@ int vfio_config_init(struct vfio_pci_core_device *vdev)
+>  		return -ENOMEM;
+>  	}
+>  
+> +	cap_starts = bitmap_zalloc(pdev->cfg_size, GFP_KERNEL_ACCOUNT);
+> +	if (!cap_starts) {
+> +		kfree(vconfig);
+> +		kfree(map);
+> +		return -ENOMEM;
+> +	}
+
+I'd prefer we not.  Thanks,
+
+Alex
+
+> +
+>  	vdev->pci_config_map = map;
+>  	vdev->vconfig = vconfig;
+> +	vdev->pci_config_cap_starts = cap_starts;
+>  
+>  	memset(map, PCI_CAP_ID_BASIC, PCI_STD_HEADER_SIZEOF);
+>  	memset(map + PCI_STD_HEADER_SIZEOF, PCI_CAP_ID_INVALID,
+> @@ -1849,6 +1884,8 @@ int vfio_config_init(struct vfio_pci_core_device *vdev)
+>  	vdev->pci_config_map = NULL;
+>  	kfree(vconfig);
+>  	vdev->vconfig = NULL;
+> +	bitmap_free(cap_starts);
+> +	vdev->pci_config_cap_starts = NULL;
+>  	return pcibios_err_to_errno(ret);
+>  }
+>  
+> @@ -1858,6 +1895,8 @@ void vfio_config_free(struct vfio_pci_core_device *vdev)
+>  	vdev->vconfig = NULL;
+>  	kfree(vdev->pci_config_map);
+>  	vdev->pci_config_map = NULL;
+> +	bitmap_free(vdev->pci_config_cap_starts);
+> +	vdev->pci_config_cap_starts = NULL;
+>  	if (vdev->msi_perm) {
+>  		free_perm_bits(vdev->msi_perm);
+>  		kfree(vdev->msi_perm);
+> @@ -1875,8 +1914,11 @@ static size_t vfio_pci_cap_remaining_dword(struct vfio_pci_core_device *vdev,
+>  	u8 cap = vdev->pci_config_map[pos];
+>  	size_t i;
+>  
+> -	for (i = 1; (pos + i) % 4 && vdev->pci_config_map[pos + i] == cap; i++)
+> -		/* nop */;
+> +	for (i = 1; (pos + i) % 4; i++) {
+> +		if (vdev->pci_config_map[pos + i] != cap ||
+> +		    test_bit(pos + i, vdev->pci_config_cap_starts))
+> +			break;
+> +	}
+>  
+>  	return i;
+>  }
+> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+> index 2f3fa2787737..3f7ab61050c6 100644
+> --- a/include/linux/vfio_pci_core.h
+> +++ b/include/linux/vfio_pci_core.h
+> @@ -107,6 +107,7 @@ struct vfio_pci_core_device {
+>  	bool			virq_disabled;
+>  	bool			bardirty;
+>  	u8			*pci_config_map;
+> +	unsigned long		*pci_config_cap_starts;
+>  	u8			*vconfig;
+>  	struct perm_bits	*msi_perm;
+>  	spinlock_t		irqlock;
+
