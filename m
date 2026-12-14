@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797251793;
-	b=4SU3rLfZB4W2LZObftLaf93JFCw/mpggRlNhhu76QSK2TYuJxbx67M+km9ebZU2i811L
-	 0MbEGQINv4+ONKtVv9PwnYr/kFx2SiWSdy18TaQ+NsdxR8k1oqzkif2Wb9QxTl7WqeWLN
-	 qZ7xPf1m/l8s3OgaoSKQgo1xry4m+4hntCyFt8Xc3MJTPK1Nacx67DBDgbH6r6/gAj1hq
-	 qi57v26vH7vKM6Gv9/G6r1WHbkWfVFcD5NmTuIw0F24/N0aXfvV1RKt/9v1LWTt8lTz40
-	 +d5eMS+vZGzDyIWvjLBpFAKmncd9EmbWicA4fhYRTpJzp0+L+M3AsgNP09urKmjtsfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251793;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tgFk4Oa2hkEzXqYwsopzNm0L8WlT2TqTDZr0VDj2AMw=;
-	b=LoaSvb53XRjZog/al2OfZRRClyOXO+TmJv3+5yJWHCf5rWqD392b/ldy1lQr+ZzTMqyB
-	 JUViPh7PX3WJtWBusNfSWNqiB6RvctzsdMsOPwiLxPg01X1hsG9UsMMV1R4QhGTRFVTbc
-	 4b7kp3+MuFnvivKR3DM3VjfSloIubYB23KGrYuVPtPAix4B2qqF62asQAIl0e29yfO+gl
-	 tcJ5L34rCeMVUMZGGgJKXIL6jou5BqGe33wuN81wDH8etdx2JhotoJrnWQ4djvCVqUCI1
-	 0FOAh9O3cETH5SPXU9V1FdsDuGV1MoH0s0RGBuYy9jewTNU/noUeH+lcTgKgUA1Rsvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=INWhBdub;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012069.outbound.protection.outlook.com [52.101.53.69])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797252362;
+	b=TPW0hnkfLsSxF/F7ENqHU/zdpXgmtPJCxl9uKe0TvX6USRoRhV5y6m/W6QwbXYPEtvX3
+	 DmhFLZ6INJFEP0swcJZsKEK8e85emYCZBD/MrYwDNMGnZGB4Jy+457PbzroBkhTG9CWx1
+	 0h81fImYSpDVr1MRTRJjnd7TG+PQsY3KXI6v1Or32a6T/W+KjcdA+HAXZhpwD7DeIjUeV
+	 OsnrMuWhVUUsJaQkkxUJhVNTUy71BbxCcTjoWqhRtGddrLJ8V5vJqfDR2djv9hx5X6ywa
+	 mFsQ8Kkr4jKMwJe/aOHZNaG4oompBJ5mszIVeRK2D1eXl9zBgXZPxnkr12OkeZEfPXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252362;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j+XZ6fFeywdlM8JIrZCBzXEVjG8CETztQCwZNMh0JLI=;
+	b=MPIFyn38HgTvZvhJXQL1xQW5rEPyl/CQcl3U5u9A1q9Gjy/5N/U3RjFL7bgaz0L9eUZf
+	 4x/SjvHKrRFNhixxAdTNYkaAv0V22PUrOIjQBPbfZ1Mdx2uGzJYT9q8/8+/g7TJe7sngP
+	 J0wBjCVXVZA5M6Yw8qmfrMBb6c9jNS1S/u+NWlEQc/sO+3RoINHV0hMQ8TPa3lo1RQA3i
+	 zYnuvH4/N/jbQgOapxCAeJ+rgIVCStySS0Cle1qTAm6NTRb1/CeKs+MOrmzQD7LwZYfGW
+	 fFMq7F8MqDgnzS56CZM+4oB/Y09/pPNBuPG3F7/HQJTqvb8KHXTJMjw4ZMLtIQfQRCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek7fCxIF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03522606A31D
-	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 12:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03522606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0590606A31D
+	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 12:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=INWhBdub
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n/IgOehuzjHRah+riHTlXCtcW8Y5cuLJdCPKUAKgrqrLGXLazHZ+KMJ/kIgLl9uEhz0BfO1k2ZGLYkhNyNqhCrKKTeaCYyOGy+DdMiJ0Sn7asNPjmySxPDjmm863RwMqcWNaBhWSwV5g+CR3X5cEuBzbIUUm8MxvkErXJmiKiJolRnKNPyF4U5pdnI0F+a7ztZ6fLqddpxr7hm1UIsriJZ8cTb70xbrQ6hIiuByzJjNXNigwv7hzyImtHrMn8nOZaOTQGUS91+F5pI81Fr52XOLX7XqRHgU5HpMzg8sINorcazksegMq9IDwlSIqM29ftQywUlj1PsaN/bwIeWUwNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tgFk4Oa2hkEzXqYwsopzNm0L8WlT2TqTDZr0VDj2AMw=;
- b=orFUDMLn5dRsmLB0ZcaYONakhwPbQ/xG3FKHsww99iyyIrCbnSQ6mixZxwz0KO7etn2hlfYHniUq3yP3IPAoyBQ0ERpSesg66uHeW7/A+ASWSOwn8PGTyjbgZi8Wf6QvHvAyEtRB8BYECwtkCvwVo11bOnTXH3Dl5mydg5R7gt7AhajTM6MlsLYOXdHorFRBJAtwXB4eWkrZEWkTZWyTk6Z8aUeaLBTgX1KmpQPzofKg98Y6oUpQMZHmZP1aPJACiDJPMh/cNuv/QHHBA990SjojpDiuj+8O6/5nqb/90jRGo4MGj7f7tByyvQ/lw58Rew+Tjtq/8dOeIA1UZsw/bA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tgFk4Oa2hkEzXqYwsopzNm0L8WlT2TqTDZr0VDj2AMw=;
- b=INWhBdub8qx6V0QqFWly+bq66XoyGLKnEhtiKk0RpmJRMvJHXljDwHHeAhShvSyp3QTdywirjzLREQf1txYe/KTV1wv9pz6No/cRJbWnw2+HJqGFpzOVLiah1CCxCVWKop4dfSB8ScBbMMwmPvMFAPfMynpDVjVt5nzSLUFlvMOZ20LempCyyWXY8WmUoRmZSM5V/KTc+wEbBUJDzmnCj6sUvtyxtFhFT5YAgOm7DnIwd7vjMaGIrOdz4eTFS1qhYUJkp5xAiU9hP9ZaHJR0i7G+i9YrJi6S3zGRDlM+2wpEIW1KLbG2WEzbmvmlqztPkAbL+A/SwVaBogG4msKh1Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by SN7PR12MB7953.namprd12.prod.outlook.com
- (2603:10b6:806:345::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Mon, 14 Dec
- 2026 12:36:29 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 12:36:29 +0000
-Date: Mon, 14 Dec 2026 20:36:22 +0800
-From: Richard Cheng <icheng@nvidia.com>
-To: Unsung Lee <unsung0317@gmail.com>
-Cc: linux-cxl@vger.kernel.org, dave@stgolabs.net, jic23@kernel.org, 
-	dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, 
-	djbw@kernel.org, iweiny@kernel.org, ming.li@zohomail.com
-Subject: Re: [PATCH v3] cxl/memdev: Report a firmware upload timeout as such
-Message-ID: <ax_ipuKyEuL9NUNe@MWDK4CY14F>
-References: <20261210123920.55430-1-unsung0317@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210123920.55430-1-unsung0317@gmail.com>
-X-ClientProxiedBy: SI2PR04CA0015.apcprd04.prod.outlook.com
- (2603:1096:4:197::21) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek7fCxIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258191F00936;
+	Mon, 14 Dec 2026 12:46:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797252362;
+	bh=j+XZ6fFeywdlM8JIrZCBzXEVjG8CETztQCwZNMh0JLI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ek7fCxIFmsvksfEiZpkwROZNLzcUgwnY5aDNTndYOY3H1a0Z0hiKCaQoSZQrX+yOI
+	 q5Jf8usUKRUuZAdoXOCzvHnnBY8hIXx/HGjz/QrXp5fHy/bafJ8+RAHJf7PVRG5alp
+	 4n9ahZjD9KSKYRUtKM4JKwloi2+3dGYhgbNnoSfV3RivmavGt6sQqd1OAlAu3TuKkD
+	 qDM/6StLFAyOKarjMoveQfQE8dd8eEdnUvGbYceP3Wh3VV6FZIQcuKXY8bhH0F6+BT
+	 T0TLao3HAU99cZnmUs5rH3LPT8M1GlooBKm/vieppL4NfOwJIOWb03CKGM3tW/PgP0
+	 C3otTpQYSte9A==
+Message-ID: <sashiko-outbox-268532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] tools/testing/cxl: Let the mock return the poison
+ list in chunks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Richard Cheng" <icheng@nvidia.com>
+Cc: linux-cxl@vger.kernel.org
+In-Reply-To: <20261214123217.74875-1-icheng@nvidia.com>
+References: <20261214123217.74875-1-icheng@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -96,102 +60,156 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|SN7PR12MB7953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 648dc76b-fe17-4b20-6d54-08df59dee015
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	LgG0QgXJPE47lcXzNbzYktkQtw/zA6LqRR12W7Cu7zsaqfljHuQkPCkfBu28daX6HGpplpIcoL9LcZfBv2FBqa8Bn0h3/Am0zCIWdDm5aQ7PSNUDqIfV8YIfSarg+oi0HfRrhuW3v+z9IaShgNAzDI4KI0sToMHdcSniKmT05j/6MtyRx6uHwXNMZZbSyXZJUhbItBMVQyiZvwt6nWXF4axt/pEwmZGeAq7lJiEvtLj/btvdPTgg1YFMybXiOmOTfZyiuFP8RfOmy58KPQdqfdWYrFl/B+7QPwdKB8Ej7FA1TOelw8s6Jg6RMcNHHq2/VwzUulxxbL7tyYqZDHjNW750nuBy1ZXtMctJlNi3x66EvjRHd3TGPQzWAHMSPEZdYkrtTCRRppn9aOPJYgIrs8ni5JGaGUp9uRL2cRYrOwfW9/VaycWtlZBfDANDnqj9jrNGXbcmPxDG07OjGn9SUrDLbcZOjmHG+7vDCUO6N7WxRmcxFSCn6qHHP3aRWknL+pD0i4F+nhb//pbZjIgmbH2n+X79OnA1ZRNKrBXVLRHlUsOLwIdmoD4mhoK4H40rVf7+fmFk0rgkZnt0U4XqMTYRwqag8k2RYHaLDFGKEvCRiT8sylkFyg0xhyXUg8pvmns/1SwaFbAVEGDkxOmlrcFUIeKWN6VcUa/vTFKyHDk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?k1W8KAMMwP5JtsYYR1WMzXod/akb5056nx4T7bz2YX/UPSuEDbfCcaobFKwR?=
- =?us-ascii?Q?eknWrXPUPdne9DaYaXJCl21hDP5mSFkQqzNJnHkvpls2HV/1IcFM/ZQ4P3Yj?=
- =?us-ascii?Q?2WWV9J5BOnniKb+bU4uCL12GkCVB5mpm2l+qQiPlTXxMoRqrgveoLDrCA3d5?=
- =?us-ascii?Q?+9u1gnNlSxkhcScWbBI2IDebnH37spnqMJF7AdaE9sxKVZGgHEubjE7Fh/Yj?=
- =?us-ascii?Q?Frzrbg7ya0xNW/XuAvn5aPwJRx4/aJBcKgjsIOdKcsBNLD6zN/BWwJ3wJARW?=
- =?us-ascii?Q?oIzRi9J622Fqb43Uiz6HzJlMFwfAITIE2ErP1KxIASOsMu3ZjQ7AwthGfzEV?=
- =?us-ascii?Q?70cMy6S6a2Fds0gtKmdr/8p/4N524fhkdRnHmjG5Ntm8bZptC6oiErrddM2J?=
- =?us-ascii?Q?n8Wqdz8msFU2ufVLiW3F0K+Ke8WQLmNdjIyq/73614kwkrAPzJProYnz30Cn?=
- =?us-ascii?Q?jYwqUlFIC3ZLWfG+Xfl5bvJ2EkaIJDBg7e74z9a6O9pyx6SUoUkf83cZNAM8?=
- =?us-ascii?Q?Vo+VpwNOhDA236j8NsMfX/ehQx5ZYfsQU0VOaF/mEGgLFsgSz4E0oaKvtBjl?=
- =?us-ascii?Q?SpWbsGk2IYEijHqaWwSZ3lPEk1bbCnfzfOvsh5WFPhq0gf+iBOs7XE22l+JU?=
- =?us-ascii?Q?Idomu86p4ygocGMtPwRzp/xELqv7CB7/6EheQ+IKoUiiriV0LnQe6pRaPIGM?=
- =?us-ascii?Q?E7Ylj05Z1mWkTMGsUOX6rRgziBXlitAIDuQ1wAogw2X+yyuqSHf7KaiUt/ng?=
- =?us-ascii?Q?kGWikfybD9TuLjUqAL4aIj7rRL6JQGQphxI186KTdYopkGH0aESjORIiAii9?=
- =?us-ascii?Q?rlgZmLGLUzxRew/Al5Ai0yTZfonXu1tguZAJgE2Y1loxrLXGKC6aoCHS6zR/?=
- =?us-ascii?Q?AyhZwUkzu2MmU8mWHZDXsjQKS1QgSm2c4igs61ZTRkGDkziuCTIB4AaiO/0N?=
- =?us-ascii?Q?GIJyFVr68LdprQ2RVUN08mDlQUHF5pt/g7WUkEaS2ILLTkM1jEC3v2M+WrBA?=
- =?us-ascii?Q?V2gYkFD+n/NGsyq57I9XENTegwYczcUF65ZkHBon3D1/6ddkI5fOHOJ3CFch?=
- =?us-ascii?Q?dYmvRyhNXLdtlBd4c0MkENPGUvLYqWnixeV1Cje//5Qhy9mssJ8V5zn10Ysm?=
- =?us-ascii?Q?0u12jT/9ElkxlUqbc2uzM5ZhDIMTMQq4c08p7sZyzrnwzKMRN4gXd1GpIcqE?=
- =?us-ascii?Q?DhlzF+gLTsMfhpSRdSN1gQdy4AWLy1fj625DZSAehier8WjxAJFeB2INmOsU?=
- =?us-ascii?Q?oKiksXCw1NVDcoEYz+AMj2h2v7VYcR98jbPj21piUf+zm9XmO3CQ4Ubbz49U?=
- =?us-ascii?Q?TyITC3/dbliY0ZbVqStxkCCngB6jfrgwaKITlPGCDS0cOJS5coqHbSddrQyv?=
- =?us-ascii?Q?BqvIhLSOXghQKW1KGHagVyqbC1qik28dKh7n4bH1YN6EqyvJoTXYTbLZh127?=
- =?us-ascii?Q?o6hwBUStxDWxN7uz25jDSzfCQWD3ul9IdMR64WSfogNiln5ByeOzF4kkH3A/?=
- =?us-ascii?Q?7M6ULR+kXmd+J4SpX6eOUIVwq+Fp5DpX8OTyyOaG0Gdzx5qo4cmmNF7OKwGb?=
- =?us-ascii?Q?xRnJmeN5vpbPL7nK6vA0yX6grRZCLsQThW15WE/Pg/1hmNYbGrov2Ck/mkWa?=
- =?us-ascii?Q?bcfM5va5BIYHOWKr4MRpewvp8TFHc2lGzMmtQ9mxLKY3qYPSpzz2tx3ten8G?=
- =?us-ascii?Q?Yj4JEjH0oTXpNJPlH/06yGsBrO50UOLlIIOFrGuDUfVW1jH0xBHoJJD4Z+ot?=
- =?us-ascii?Q?A8gXMnEo1A=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 648dc76b-fe17-4b20-6d54-08df59dee015
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:36:28.9838
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bCWAwpO59SOtb8nmUK7ATG+uqIAq304xym+rrUg1nSyz0aJdwxhtBTkU6g4JEzVBMoi/ZgQC8kJvWqVj2rFRRw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7953
+Date: Mon, 14 Dec 2026 12:46:01 +0000
 
-On Thu, Dec 10, 2026 at 09:39:20PM +0800, Unsung Lee wrote:
-> When Transfer FW times out, the device may still complete it, yet the
-> upload reports read-write-error. Report timeout instead.
-> 
-> Reviewed-by: Davidlohr Bueso <dave@stgolabs.net>
-> Signed-off-by: Unsung Lee <unsung0317@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] cxl/test: zero poison_list_max_mer in mock_rcd_id() breaks
+  chunked reads
+- [Low] cxl/test: TOCTOU double-read of poison_list_chunk in
+  mock_get_poison()
+- [Low] cxl/test: unsynchronized mdata->poison_read access in
+  mock_get_poison()
+- [Low] cxl/test: mock_get_poison() allows size_out too small for any
+  record
+--
 
-Reviewed-by: Richard Cheng <icheng@nvidia.com>
+commit 110f634c442617aa45ed33c4fe66457b8bbdb866
+Author: Richard Cheng <icheng@nvidia.com>
 
-> ---
-> v3:
-> - Dropped the Activate FW hunk, per Davidlohr and Jonathan. The patch
->   now changes Transfer FW only. I kept Davidlohr's Reviewed-by since the
->   change only got smaller; please say if you would rather I drop it.
-> - Rebased on v7.4-rc6.
-> 
-> v2: https://lore.kernel.org/linux-cxl/20261208081927.11259-1-unsung0317@gmail.com/
-> - Dropped patch 1, per Davidlohr.
-> - Removed Activate FW from the changelog.
-> 
-> v1: https://lore.kernel.org/linux-cxl/20261204125028.540278-1-unsung0317@gmail.com/
-> 
->  drivers/cxl/core/memdev.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
-> index 787988e92965..1ef07546f59d 100644
-> --- a/drivers/cxl/core/memdev.c
-> +++ b/drivers/cxl/core/memdev.c
-> @@ -1121,7 +1121,8 @@ static enum fw_upload_err cxl_fw_write(struct fw_upload *fwl, const u8 *data,
->  
->  	rc = cxl_internal_send_cmd(cxl_mbox, &mbox_cmd);
->  	if (rc < 0) {
-> -		rc = FW_UPLOAD_ERR_RW_ERROR;
-> +		rc = rc == -ETIMEDOUT ? FW_UPLOAD_ERR_TIMEOUT :
-> +					FW_UPLOAD_ERR_RW_ERROR;
->  		goto out_free;
->  	}
->  
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> -- 
-> 2.34.1
-> 
+tools/testing/cxl: Let the mock return the poison list in chunks
+
+This commit updates the cxl_test Get Poison List mock handler to return
+poison records in chunks using CXL_POISON_FLAG_MORE and a per-device read
+cursor, controlled by a new poison_list_chunk driver attribute.
+
+> diff --git a/tools/testing/cxl/test/mem.c b/tools/testing/cxl/test/mem.c
+> index c740372bdaaa5..d9646f5a01fe0 100644
+> --- a/tools/testing/cxl/test/mem.c
+> +++ b/tools/testing/cxl/test/mem.c
+
+[ ... ]
+
+> @@ -1138,54 +1144,78 @@ static struct mock_poison {
+
+[ ... ]
+
+> +static int mock_get_poison(struct cxl_mockmem_data *mdata,
+> +			   struct cxl_dev_state *cxlds,
+> +			   struct cxl_mbox_cmd *cmd)
+> +{
+> +	struct cxl_mbox_poison_in *pi =3D cmd->payload_in;
+> +	struct cxl_mbox_poison_out *po =3D cmd->payload_out;
+> +	u64 offset =3D le64_to_cpu(pi->offset);
+> +	u64 length =3D le64_to_cpu(pi->length);
+> +	struct mock_poison *mp;
+> +	int nr_records =3D 0, nr_max, i;
+> =20
+> -	for (int i =3D 0; i < MOCK_INJECT_TEST_MAX; i++) {
+> -		if (mock_poison_list[i].cxlds !=3D cxlds)
+> -			continue;
+> -		if (mock_poison_list[i].dpa < offset ||
+> -		    mock_poison_list[i].dpa > offset + length - 1)
+> +	if (cmd->size_out < sizeof(*po))
+> +		return -EINVAL;
+> +
+> +	nr_max =3D (cmd->size_out - sizeof(*po)) / sizeof(po->record[0]);
+
+[Severity: Low]
+Can cmd->size_out be too small to hold even a single record?
+
+A raw CXL_MBOX_OP_GET_POISON ioctl (handle_mailbox_cmd_from_user() ->
+cxl_mock_mbox_send()) can pass an output size between sizeof(*po) and
+struct_size(po, record, 1) - 1, which yields nr_max =3D=3D 0.  On the first
+matching poison entry, mock_get_poison() returns success with
+po->count =3D=3D 0 and CXL_POISON_FLAG_MORE set while leaving
+mdata->poison_read.next at that entry, so a caller retrying while
+CXL_POISON_FLAG_MORE is set loops indefinitely with no forward progress.
+
+Checking cmd->size_out < struct_size(po, record, 1) (or !nr_max) avoids
+returning a zero-progress reply.
+
+> +	if (poison_list_chunk)
+> +		nr_max =3D min_t(unsigned int, nr_max, poison_list_chunk);
+
+[Severity: Low]
+Can a concurrent write to poison_list_chunk force nr_max to 0 here?
+
+poison_list_chunk is read twice without READ_ONCE() while
+poison_list_chunk_store() writes it without locking or WRITE_ONCE():
+
+CPU0                              CPU1
+mock_get_poison()                 poison_list_chunk_store()
+  if (poison_list_chunk) // !=3D 0
+                                    poison_list_chunk =3D 0;
+  nr_max =3D min_t(...,
+                 poison_list_chunk)  <-- reloads 0, nr_max =3D=3D 0
+
+With nr_max =3D=3D 0, mock_get_poison() returns po->count =3D=3D 0 with
+CXL_POISON_FLAG_MORE set, causing cxl_mem_get_poison() to break out of
+its loop on !le16_to_cpu(po->count), drop the remaining records, and
+leave mdata->poison_read.next stranded.
+
+Reading READ_ONCE(poison_list_chunk) once into a local variable (paired
+with WRITE_ONCE() and READ_ONCE() in the sysfs handlers) closes the
+race.
+
+> +	/* A new range starts from the first record */
+> +	if (mdata->poison_read.offset !=3D offset ||
+> +	    mdata->poison_read.length !=3D length) {
+> +		mdata->poison_read.offset =3D offset;
+> +		mdata->poison_read.length =3D length;
+> +		mdata->poison_read.next =3D 0;
+> +	}
+
+[Severity: Low]
+Is mdata->poison_read protected against concurrent CXL_MBOX_OP_GET_POISON
+calls on the same device?
+
+Unlike cxl_pci_mbox_send(), which serializes mailbox commands with
+cxl_mbox->mbox_mutex, cxl_mock_mbox_send() runs without holding it.  A
+raw CXL_MBOX_OP_GET_POISON ioctl reaches cxl_mock_mbox_send() via
+handle_mailbox_cmd_from_user() without holding mds->poison.mutex, so
+concurrent calls can race on mdata->poison_read.offset, length, and next
+and corrupt the pagination state.
+
+Taking cxl_mbox->mbox_mutex in cxl_mock_mbox_send() would match real
+mailbox serialization.
+
+[ ... ]
+
+> +	/* Continue from the record that did not fit, or start over */
+> +	mdata->poison_read.next =3D (po->flags & CXL_POISON_FLAG_MORE) ? i : 0;
+
+[Severity: Medium]
+Does chunked reading break on mock cxl_rcd devices because mock_rcd_id()
+leaves poison_list_max_mer zeroed?
+
+mock_cel[] enables poison commands for cxl_rcd devices, and
+poison_list_chunk applies driver-wide, but unlike mock_id(),
+mock_rcd_id() does not set id.poison_list_max_mer.  As a result,
+cxl_dev_state_identify() sets mds->poison.max_errors to 0:
+
+drivers/cxl/core/mbox.c:cxl_mem_get_poison() {
+    ...
+		nr_records =3D nr_records + le16_to_cpu(po->count);
+		if (nr_records >=3D mds->poison.max_errors) {
+			dev_dbg(&cxlmd->dev, "Max Error Records reached: %d\n",
+				nr_records);
+			break;
+		}
+	} while (po->flags & CXL_POISON_FLAG_MORE);
+    ...
+}
+
+When poison_list_chunk is smaller than the number of injected records on
+a cxl_rcd device, cxl_mem_get_poison() breaks out after the first chunk,
+dropping the rest of the list and leaving mdata->poison_read.next
+non-zero so the next read of the same range starts mid-list.
+
+Setting poison_list_max_mer in mock_rcd_id() (matching mock_id()) would
+avoid the early stop.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214123217.7487=
+5-1-icheng@nvidia.com?part=3D1
