@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258543;
-	b=4mXAfftqNth59YtwNIudAe+3L+aZfSsheAuocmigCTwmVkmPS0/Jwe1OJR8foyUSJFsZ
-	 14nGLoNcthHGA092BulEv+IoxNFzwT7ibXK1z5g3ja/32uZJPd1PPRebILHn0G0PNbCTL
-	 hRdfFzXfWGiigQjcFqRzJQNkZ9KUAfyeKebmCB7pdaCsur0MuC2zNOd9Wm7eBN2ZQjTJX
-	 dFEMZzby9jgXaGfDQITtKMPi/pCU1FwcWAA6WpE5XqFm2nn0Q3DhqvykF3sfzJLzu2wFf
-	 2u03W/xnlJ2gE+6UdnThHFIi6Uoa8hEN4kKMKJZERL2KBZ7CU3xvw6lJumM8Eq2URPQ==
+	t=1797260870;
+	b=EnhzU9BTa6cErvJEeHx+9j6cu+e5hn/EGAhYGQ3hXdR9zRRbPWdaDDlO6+GvNeosd5rg
+	 gTRuEXl0m8IPkG8shWdD5DAjNa2IrzllXcKZwyb5/oKrg5guD0k+SQ+6/h4NHuiqFJ2II
+	 ywB7phSVTybLU3f8lPjLI0imNgg1GCO6COgwXPLo0bEVy9O/ya5kpIN37Li92FXB02fD2
+	 skIWOn2mRGVdGOXPgRsDvlAy6AW/kZl2D8Xz69A/iJjNYFQu24LMHiuYpHc5ZBE6JF4y0
+	 L6Kru8bEoJRNb49zR6acE2Nq9P67zLEd266Nl7N0vkdGw6IwcSZoMymqUC1T9bIajww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258543;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
-	b=pH22MG45ggSRGvBTCydd4NmADEvJCy+oTUTUvCAtOIDqbLGS8TM0PfB1ZkPtHlKkBirW
-	 HNzDk0L1Xfr7/g5syT/xDWCgC0Te3YZZWDy8ak3MiEgr6ldO/O8JQc3akZqe6vpxJx/eU
-	 RUPsGpRO9TA3UhNk2GJjvjKsVW6rXkzy35l8744exeAHjF0s22KTXt8+EQaffJOAwirUV
-	 n4p2ZE/CMu7ni/fJSPrj6M11+0j4Sd47j1qItjZX5njd3fRYbduU6mAvOaSITpjt8kYUu
-	 rtqiALpKt7gDiDyeRzaS29yuwRY3sivM+/7/TcJ/g5zPVllvyJza3wbGv1S2qHv7rUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260870;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TtHU+qH6BwsjeE0b6ARLY8dygL7GautoM+otju5CwkA=;
+	b=pa/LyBRmVYxbJlkycjplIeI/KuZacMD1nbQblPwNtEg5ZaeSU7qlJTKxLZ9i3tcHQDLw
+	 Qlnq9ZnEekB3WP0sdbnB/ol81u/4NelBRGODZxNnygqkxpggTucJDoZ5Cavd+wWN+Nobz
+	 QPoib6A+nWmT7JbhTaWDvk7SN/s+FnIlEeCv/EgCXIVy6hl7c7469Pb+fpYmxkYmpLQS7
+	 mOyG9+9SXp0YrIcL89BszVWl7Z3tU7H7sK22Kqb3RdBcUpCxMfUgtkvVXMCLfDHeWjEfs
+	 CbVlsEL/sO1Kty7h4qZf4RcmkKsBDQy1X3lgnfyFafydMoBxd7T+tZrOa8NPtan+rZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aePTWf+4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E353606A31D;
-	Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9690606A329;
+	Mon, 14 Dec 2026 15:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895F71F01565;
-	Mon, 14 Dec 2026 14:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aePTWf+4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117E31F00936;
+	Mon, 14 Dec 2026 15:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258542;
-	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=LSi31LIYlVorxe7ExEx8fiNmETEn3OGgePUcBBFiruO1dvkwDIpTelNbeFYcxA+Au
-	 j24w1CsLSMFaCEFoB2pIso6S69JVj1hHaQDdSj26j+Vx2su5Eil5lxbBB6bfp32fvT
-	 Anat3166gitcicxnZoYlAQCpQyqDctYpvpIRFoEmW7prop8/y0E/Q6CPN02M0sh0G0
-	 e2cwrOweTg4Kl81ODLSao2Q6Q3btqyYTwc0d0z9/RhhYD1lFoj67q5ow+jSY1v3s+T
-	 UUCzFHxT/OMrAJS+OZNSpmkzZ7R0xW7u8HRtG5QYnd9K4dv67AMjRfBjXBUQg5Sxhm
-	 7YXLuS0ZmvR9w==
-From: Christian Brauner <brauner@kernel.org>
-To: hch@lst.de, david@kernel.org, axboe@kernel.dk, 
- akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
- Naman Jain <namjain@linux.microsoft.com>
-Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, 
- kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org, 
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-Message-Id: <20261214-altglas-stock-erzfeind-2ceb222d4c2e@brauner>
-Date: Mon, 14 Dec 2026 15:28:57 +0100
+	s=k20260515; t=1797260870;
+	bh=TtHU+qH6BwsjeE0b6ARLY8dygL7GautoM+otju5CwkA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aePTWf+4k6lrnb6NTcOkrLv/NJrdHMUkZQIky4SiCAHmxX0OEI2uqxgPHIg67drvM
+	 leMV2emUZ7hW1k9dgiHKpz2t0Z+xO5NMH0h+8AP2mtVSkwXqaRBwB9YPO8gMINEmCp
+	 urfli8f/iaZ+tHyQkF0HYrXTQX7iHGXEPziKC1G2ac1ljiFNWhkH9fJ0fh11pnP7IJ
+	 d9DIX+U+Hl4iNtXyCZ4mBTp5juLbg8O9nbC/vkUT2fVu6F0oxlY8vFAne3DaqIYVe0
+	 aQwVJg785gM0MLKWwB3X2W/c7HTS7uVO1nUGH6f8BC1ixPsQz0LdPhAJfn8lT900J4
+	 Z83GvmmRg9Qsg==
+Message-ID: <sashiko-outbox-268810@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] dax/bus: fix self-deadlock when
+ devm_add_action_or_reset() fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, nvdimm@lists.linux.dev
+Cc: linux-cxl@vger.kernel.org, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Pavithra Prakash" <pavrampu@linux.ibm.com>, linux-mm@kvack.org
+In-Reply-To: <2eb7b4c2051bce0d1e97903eee938e013cbdd4b3.1797170921.git.ritesh.list@gmail.com>
+References: <cover.1797170921.git.ritesh.list@gmail.com>
+ <2eb7b4c2051bce0d1e97903eee938e013cbdd4b3.1797170921.git.ritesh.list@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -63,39 +63,95 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Date: Mon, 14 Dec 2026 15:07:49 +0000
 
-On Thu, 03 Dec 2026 08:43:15 +0000, Naman Jain wrote:
-> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-> in a single bio") made bio_add_page() reject pages from different
-> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-> with compatible DMA mapping requirements.
-> 
-> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-> compatible zone device pages") allows these pages in separate bvecs.
-> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-> prevents physically contiguous bvecs from different pgmaps from being
-> merged into one segment.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dax/bus: AB-BA deadlock between dax_region_rwsem and kernfs
+  via device_del()
+- [Medium] dax/bus: unlocked kill_dev_dax() before device_del() races
+  dev_dax_probe()
+--
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+commit 640edb3076a7e2a2787f677fe332191bfe246dbe
+Author: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+dax/bus: fix self-deadlock when devm_add_action_or_reset() fails
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+This patch replaces devm_add_action_or_reset() with devm_add_action() in
+__devm_create_dev_dax() and tears down the device directly on failure so
+unregister_dev_dax() does not re-acquire dax_region_rwsem.
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+> diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
+> index c37f6b946f97f..d37720117ab12 100644
+> --- a/drivers/dax/bus.c
+> +++ b/drivers/dax/bus.c
+> @@ -1543,9 +1543,12 @@ static struct dev_dax *__devm_create_dev_dax(struc=
+t dev_dax_data *data)
+>  		goto err_put;
+>  	}
+> =20
+> -	rc =3D devm_add_action_or_reset(dax_region->dev, unregister_dev_dax, de=
+v);
+> -	if (rc)
+> -		return ERR_PTR(rc);
+> +	rc =3D devm_add_action(dax_region->dev, unregister_dev_dax, dev);
+> +	if (rc) {
+> +		kill_dev_dax(dev_dax);
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
+[Severity: Medium]
+Can calling kill_dev_dax() before device_del() clear dev_dax->pgmap
+under an in-flight dev_dax_probe()?
 
-[1/1] iov_iter: Allow DMA-compatible device pages in bvec extraction
-      https://git.kernel.org/vfs/vfs/c/f66bc2d09e4f
+Once device_add() publishes a dynamic dev_dax device, dax_bus_probe()
+can bind it concurrently under device_lock(dev) without taking
+dax_region_rwsem.  Because kill_dev_dax() runs unlocked here, it can
+clear dev_dax->pgmap to NULL before dev_dax_probe() calls run_dax():
 
+CPU0                              CPU1
+__devm_create_dev_dax()
+  device_add(dev)
+                                  dev_dax_probe()
+                                    dev_dax->pgmap =3D pgmap
+  devm_add_action() fails
+  kill_dev_dax(dev_dax)
+    dev_dax->pgmap =3D NULL
+                                    run_dax(dax_dev)
+                                  /* userspace faults /dev/daxX.Y */
+                                  dax_set_mapping()
+                                    dev_dax->pgmap->vmemmap_shift
+                                      <-- NULL pointer dereference
+
+Calling device_del(dev) before kill_dev_dax(dev_dax) would avoid this
+by synchronously unbinding any active probe before clearing pgmap.
+
+> +		device_del(dev);
+
+[Severity: Medium]
+Can calling device_del() while holding dax_region_rwsem cause an ABBA
+deadlock with sysfs writers?
+
+Both callers of __devm_create_dev_dax() hold dax_region_rwsem for write.
+Once device_add() exposes the writable attributes for a dynamic dev_dax
+device, a concurrent write to size enters size_store() under kernfs
+kn->active and blocks on dax_region_rwsem, while device_del() drains
+kn->active uninterruptibly in kernfs_drain():
+
+CPU0                              CPU1
+----                              ----
+lock(dax_region_rwsem)
+                                  lock(kn->active)
+lock(kn->active)
+                                  lock(dax_region_rwsem)
+
+ *** DEADLOCK ***
+
+CPU0: __devm_create_dev_dax() -> device_del() -> kernfs_drain()
+CPU1: size_store() -> down_write_killable(&dax_region_rwsem)
+
+This stalls device_del() and all dax_region_rwsem waiters until the
+sysfs writer is killed, and triggers a lockdep circular locking splat.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797170921.gi=
+t.ritesh.list@gmail.com?part=3D3
