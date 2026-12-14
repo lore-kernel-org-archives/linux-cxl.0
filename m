@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217501;
-	b=XJFFIxaiAEcgNIJxeMMJ5yQ6v76bWQkgWAcD8Kf/2+iYMr1wePIZSZ0P2qhkH8LY2QSF
-	 4A0Dkz/xvEci+xO/gMl3AQFMPXlfCnGHcRHLmO2kvSe9Ed1cd05vO2jMchlU7r4Uoxjq4
-	 9LuiUjpuZ46BBUuOxJafC3kd9C0T9pKysN6mF64kl0ZUN8IxiMKbje/+Tn9W99ZGCaevb
-	 wySBHWB0cOQAlgxzt+csa3u1QSaHxOjD09dGek+de4TmX2rEaydbL2yWSHCJQww6STwaD
-	 Ds943Iez8pgQwYM8LeiOz1Y9QiEkEGfPCuM2sJEAxjPyIBxpFZ2DouCj401Um5gfipw==
+	t=1797227887;
+	b=0fpmDAKn67AbfZOnBfLuTZga9CiXYq7pHawefH29w/4CD+0hAdmsaV3RcocQPk1YrMEC
+	 ZoO7YHbX2RjahLHVjxgOV/KomZw+es0K6PDhnbx6VwyTBKtHbmNHw2Bh/UQlBzBOgH4AE
+	 Q3UwOKPfs3++Gq8FhSgRkJCEFndrKp6sY9IAM9mURpGQWmn59vdEVyjnDioSHhiOuof6o
+	 gBWQG05jofhF+n7NINIXX/JsEuJVpm8bTuKsnhwQAAtXE/Z0tm0dmf6fDilPj/ORvUq9/
+	 IS4DAIKL4K+LlUUTWNAAxEj1AZltaiTQBKWtKxWFqiJNXjrn7eS5XfDX6/MW7z8rgZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217501;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-	b=anssKesRRn4v1iHMZqGonLR9mULoBhnw7h7g/b6Y4mKlVoT+eDX5wvE4E0Mw2fQaEGz4
-	 4g9O6IIbiVEHsmRMsotSVy7v08pdewyULyDShXQ+Q5uxD1Rm8I0LoWj9qe4g+aztrsdER
-	 9WofLt8+JGO+0bJKShwmkkamVeNj54TiPkrq3XCz1VY859oZWZlBiDmxg547/VGauHt2Z
-	 Ozo/s9tItXIZ4FG/pSAJs9vH9fhE4oFXFxKM7nDspfeK7BUcd3MIqAbC6A1V/ZrOcnN1l
-	 Zc6Bwe1Jezdi5qgrgYjtaAnGfhDVOTDVajOQExokZzsavjUtNUus9D7hQdKlKVy4few==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227887;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
+	b=3+5EyuvwmZGlTTr92OBW3thkfiK5xm/HZaq4GTo0JPwjSHL7oldhSQm7TwHYd17uJiHF
+	 fCibCOxMhPHXnK6NcK709GjZF7nH9KA2uO67bI/f4uLLTA3MXxAiWWH0m4sVga2Lq23+j
+	 dl9oq5M7h2paBEpZoW0T2if6diB/NO4x9NlWrGrpR+zQex6871UZ13ze9+t4dNtWP5EvO
+	 ut4AKGvglsd7JFRBqrGQmr0PzufcK39V94tK5+2i1mdsqmY8wg+1lhLAjlRUVAAGVAqu8
+	 HCh0aLupaZFe11aYKm3zuj/LdehUx3XOpv2tEa+ZkaRAt/ian2n8yOF/ZQkgIdEOCXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfNoBQnp;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F390B60A3814
-	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F390B60A3814
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A327;
+	Mon, 14 Dec 2026 05:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfNoBQnp
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71ade13044aso3165959eaf.0
-        for <linux-cxl@vger.kernel.org>; Sun, 13 Dec 2026 19:04:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217499; x=1797822299; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=WfNoBQnphOHQrSVZBTskoMtYXca59pI7qP/p1zog4+eUFf2xM+/DjzkMjJKhloR3vy
-         5FsN96jfQFL/mPStGeEVql+Gu7QLW4N+ApgjoSkz9E3PkTP5GkfL4/XagYp11axMtVj2
-         0lhGaUmK5xEHR2kVKErOJLSdLwm4ULb9R0k69AvNB2YbgcncTPacb3QxDpueTuw89i+6
-         m8dJvgMj3LUwmpzATq8Y5Z4QhOP2t8ZuFMI7nTgNJHKKPqxpqgoCAq1bgACPNEsb83tx
-         IlzYDRO+t8i9yIK5o6/6s0LnXiDGpSuWldbgnpdosYkIkEhqCBY5mZt1RSJQlk0hGlB8
-         7vvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217499; x=1797822299;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=yVZcM0ntYAUYL7rw6JUyT8FQ5j097uzwZcazBdplBDCFzTcBD8X/W7i+Zp2dNc9sPN
-         BfsQdEY44GA0pgJ7dT7xGxt01PeXDpCtKWvPygNMKrC3pPSpyeEhIFtqUvrGyKEf+aV3
-         BBHgjSdgIiIdZ/Gozr+jBu/+ZFd5S88To3N9JsrWxvI2IxJ7Xcf4Vky6Gz/Qet6tt4Fl
-         Kc4JS24ZIobN7pKHkJscxpUbgfPLzZF3RWSxC3yEp50v3yhTFA5loha0bkxmuD/3iFSA
-         8iymAA/pDU6qxgAAqd8bswsmEqVbNEw7E5fZ0fLHuOzgvDquIj/n1VPconIihY2SqCmQ
-         rHFA==
-X-Forwarded-Encrypted: i=1; AL+hErEA0PGZtdl3FQ0cUntdQiY33wdvUpiEQ5Ds7eb4T2nGKIjtPuOP3xfkMi8pGAhdq2gqkHTvwki5pyc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wrWKM+SkrcfNmMfIR/iL9nungLPY1mHufAZVdX+Tz3ViunQul
-	aggvZmXvc/RcUkpKgymItTj3RMLysCv5w0P7JgAsE+QaxeriK0WpLSdyuVWSQ9hqt3KBi2ikM1w
-	QbY3KaUk0Pk/53Grxr3bZ9VFTxw==
-X-Received: from iofi19-n2.prod.google.com ([2002:a05:6602:7053:20b0:9e9:e318:2af9])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:308c:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c5fc6444fmr5503794eaf.85.1797217498925;
- Sun, 13 Dec 2026 19:04:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:48 +0000
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6644B20B7168;
+	Sun, 13 Dec 2026 21:57:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6644B20B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797227880;
+	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=LYxvpbj63m40OSnYknlBZZngIDkUQUrdmS4qD/gsPg0RBFq9VI7MpTQpbnwjnD6wO
+	 4hLzpTJ2bl6oMEgWAq4F72hx9lhEcRY9rT5GrkyYZQ/3QlwABFRPjp5u2gbyDTTCzU
+	 9Yk2AZvcts+tPFY4gEqEoAsrHpbhm+8hgPxhmKq8=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: hch@lst.de,
+	david@kernel.org,
+	axboe@kernel.dk,
+	akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de,
+	logang@deltatee.com,
+	leon@kernel.org,
+	kbusch@kernel.org,
+	ssengar@linux.microsoft.com,
+	mkp@kernel.org,
+	dlemoal@kernel.org,
+	johannes.thumshirn@wdc.com,
+	anuj20.g@samsung.com,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] iov_iter: Allow DMA-compatible device pages in bvec extraction
+Date: Mon, 14 Dec 2026 05:57:51 +0000
+Message-ID: <20261214055751.104062-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -78,333 +74,177 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-8-souravpanda@google.com>
-Subject: [PATCH 7/7] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard.
+Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+in a single bio") made bio_add_page() reject pages from different
+dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+with compatible DMA mapping requirements.
 
-The test overwrites and discards data at the start of the device, so it
-only runs when the device is named with DAXDEV=/dev/daxX.Y.  Without
-DAXDEV it skips, as it does when the device cannot discard.
+Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+compatible zone device pages") allows these pages in separate bvecs.
+Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+prevents physically contiguous bvecs from different pgmaps from being
+merged into one segment.
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+without checking their DMA compatibility. Direct I/O uses this helper,
+so a non-atomic request submitted as a single bio transfers only the
+data before the pgmap boundary and returns fewer bytes than requested.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
+Fix this by moving zone_device_pages_compatible() from blk.h to
+memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+zone_device_pages_dma_compatible() to make its purpose clear.
+
+Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of mismatching P2P ranges")
+Cc: stable@vger.kernel.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 ---
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
- 3 files changed, 263 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+Changes since v2:
+https://lore.kernel.org/all/20261203084315.3776182-1-namjain@linux.microsoft.com/
+- Correct the Fixes tag to 12da89e8844a ("block: open code bio_add_page
+  and fix handling of mismatching P2P ranges"), which introduced the
+  pgmap check in the page-extraction loop, as noted by sashiko-bot.
+- Add Christoph's Reviewed-by and David's Acked-by.
+- Rebase onto next-20261211. No code changes since v2.
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
+Changes since v1:
+https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
+Address David and Christoph's comments:
+- Rename the helper to zone_device_pages_dma_compatible() and update
+  all callers.
+- Convert the comment to kernel-doc and explain DMA mapping compatibility.
+- Reword the subject and commit message around DMA compatibility, with
+  direct I/O as an example of the failure.
+Other changes:
+- Correct the kernel-doc: COHERENT pages can appear in bios and use the
+  normal DMA mapping path.
+
+ block/bio-integrity.c    |  2 +-
+ block/bio.c              |  2 +-
+ block/blk.h              | 19 -------------------
+ include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
+ lib/iov_iter.c           |  3 ++-
+ 5 files changed, 32 insertions(+), 22 deletions(-)
+
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index aaea5802ecd5d..56a01980502dd 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -231,7 +231,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
+ 	if (bip->bip_vcnt > 0) {
+ 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
  
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
+diff --git a/block/bio.c b/block/bio.c
+index 0bf72f7b9f4dc..42440be5b39d1 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -1081,7 +1081,7 @@ int bio_add_page(struct bio *bio, struct page *page,
+ 	if (bio->bi_vcnt > 0) {
+ 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
  
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..42ce10663bb76
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,259 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_page(bv, page, len, offset)) {
+diff --git a/block/blk.h b/block/blk.h
+index a6bc24c83135c..6e4fa080e3453 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -141,25 +141,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+ 	return true;
+ }
+ 
+-/*
+- * Check if two pages from potentially different zone device pgmaps can
+- * coexist as separate bvec entries in the same bio.
+- *
+- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+- * state from the first segment and applies it to all subsequent segments, so
+- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+- *
+- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+- */
+-static inline bool zone_device_pages_compatible(const struct page *a,
+-						const struct page *b)
+-{
+-	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+-		return zone_device_pages_have_same_pgmap(a, b);
+-	return true;
+-}
+-
+ static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+ 		struct bio_vec *bprv, unsigned int offset)
+ {
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index b5e5e626c7a59..9fe04b15ec151 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -201,6 +201,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+ 		folio_is_pci_p2pdma(page_folio(page));
+ }
+ 
++/**
++ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
++ * @a: First page
++ * @b: Second page
 + *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).
++ * Check whether two pages have compatible DMA mapping requirements.
++ * The block DMA iterator determines the P2PDMA mapping state from the
++ * first segment and reuses it for subsequent segments. If either page
++ * is P2PDMA, both must belong to the same pgmap.
 + *
-+ * The tests overwrite and discard data at the start of the device, so they
-+ * only run when the device is named explicitly with DAXDEV=/dev/daxX.Y.  They
-+ * skip when DAXDEV is unset, when the device cannot be opened, or when it
-+ * reports discard_granularity == 0.
++ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
++ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
++ * pages are not CPU-addressable and are not valid inputs to this helper.
 + *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
++ * Pages from different pgmaps must still remain in separate physical
++ * segments.
++ *
++ * Return: %true if the pages have compatible DMA mapping requirements,
++ * otherwise %false.
 + */
-+#define _GNU_SOURCE
-+#define _FILE_OFFSET_BITS 64
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
++static inline bool zone_device_pages_dma_compatible(const struct page *a,
++						    const struct page *b)
 +{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : NULL;
++	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
++		return zone_device_pages_have_same_pgmap(a, b);
++	return true;
 +}
 +
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	uint64_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+	uint64_t region;
-+
-+	if (!daxdev())
-+		SKIP(return, "set DAXDEV=/dev/daxX.Y to opt in (overwrites device data)");
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->size = (uint64_t)sz;
-+	if ((uint64_t)gran > self->size / 4 || (uint64_t)al > self->size)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	region = 4 * (uint64_t)gran;
-+	if (region < (uint64_t)al)
-+		region = al;
-+	region = (region + al - 1) / al * al;
-+	if (region > self->size || (size_t)region != region)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	self->granularity = (size_t)gran;
-+	self->align = (size_t)al;
-+	self->region = (size_t)region;
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+ static inline bool folio_is_device_coherent(const struct folio *folio)
+ {
+ 	return folio_is_zone_device(folio) &&
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index 0d8d279d69bb0..af174dc4b6cb2 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -4,6 +4,7 @@
+ #include <linux/fault-inject-usercopy.h>
+ #include <linux/uio.h>
+ #include <linux/pagemap.h>
++#include <linux/memremap.h>
+ #include <linux/highmem.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -2198,7 +2199,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+ 		unsigned int nr_to_add;
+ 
+ 		if (*nr_vecs > 0 &&
+-		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
++		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+ 				pages[i]))
+ 			break;
+ 
 
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
