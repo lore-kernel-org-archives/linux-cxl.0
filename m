@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227887;
-	b=0fpmDAKn67AbfZOnBfLuTZga9CiXYq7pHawefH29w/4CD+0hAdmsaV3RcocQPk1YrMEC
-	 ZoO7YHbX2RjahLHVjxgOV/KomZw+es0K6PDhnbx6VwyTBKtHbmNHw2Bh/UQlBzBOgH4AE
-	 Q3UwOKPfs3++Gq8FhSgRkJCEFndrKp6sY9IAM9mURpGQWmn59vdEVyjnDioSHhiOuof6o
-	 gBWQG05jofhF+n7NINIXX/JsEuJVpm8bTuKsnhwQAAtXE/Z0tm0dmf6fDilPj/ORvUq9/
-	 IS4DAIKL4K+LlUUTWNAAxEj1AZltaiTQBKWtKxWFqiJNXjrn7eS5XfDX6/MW7z8rgZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227887;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	b=3+5EyuvwmZGlTTr92OBW3thkfiK5xm/HZaq4GTo0JPwjSHL7oldhSQm7TwHYd17uJiHF
-	 fCibCOxMhPHXnK6NcK709GjZF7nH9KA2uO67bI/f4uLLTA3MXxAiWWH0m4sVga2Lq23+j
-	 dl9oq5M7h2paBEpZoW0T2if6diB/NO4x9NlWrGrpR+zQex6871UZ13ze9+t4dNtWP5EvO
-	 ut4AKGvglsd7JFRBqrGQmr0PzufcK39V94tK5+2i1mdsqmY8wg+1lhLAjlRUVAAGVAqu8
-	 HCh0aLupaZFe11aYKm3zuj/LdehUx3XOpv2tEa+ZkaRAt/ian2n8yOF/ZQkgIdEOCXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A327;
-	Mon, 14 Dec 2026 05:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247713;
+	b=5lTEwPRjfBtz15KkN6YL1LiGO7p9SBB68WLL2vpHGdVcVc2pjJCGrWGzTEzhAx6DJ9of
+	 xyRQw+M9VYvLIKUpfTdRmisx/ilH6N0M67Iy/t2x/XQNagyLzhIKSTzJMIATN5dtXNu/L
+	 BE0j0FW1EtMIxk5EfI5QiNCqz7beN37bnrThbuQeH/Bye6kNbwY7+PtEzSQXuGvYxiB7/
+	 clBg5itcfwFP1mPmztsUxVdDBfwUA7H3XfCT9WPwNuVHLoONZkBMi3a/c9VKR0ENx02gG
+	 S/KFsaqKrccX+hY6mdWJSbuOJ2zaUr001/1NRqJ3HELJhqLuxNWrY0T36vSjxAFZsyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247713;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=09YR+ZsQbtnpeHuZfxLh5Py4nv6X7ylixpvkNyKzgWk=;
+	b=Q4qG2cDRRrRWogZMHyfa/MqMbo0H0d8BONisJ+lQskb9J26LjWgy5clOt8SM+KauFXdr
+	 xc1YFDeEp2tr8tVdoYteY8Bndd/LX7fm8HqxTpp8DKlAf9qs7tkHlCArwsQlRYuP/05di
+	 CKqv369eZKFQ3gdwMHoiG4OWpd1i6PQlbFKHKwL1e2OWrlkqNHqHhrHouV7YpKnBNaINb
+	 +bybKpFkp94lAuyVKsKaop8nXtiE9nYFcyoBC1qh86om9jenqUs932T9bQ904OGJ5l5Ep
+	 LNWvA/LGPeYXeAYc2Ab/Red991qX+ageHcfZOO2oPOvUCf+ojscrAwjq22ZBc7hFRHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VtKAQ9MY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.44
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010044.outbound.protection.outlook.com [40.93.198.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF26606A699;
+	Mon, 14 Dec 2026 11:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF26606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6
-Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6644B20B7168;
-	Sun, 13 Dec 2026 21:57:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6644B20B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797227880;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=LYxvpbj63m40OSnYknlBZZngIDkUQUrdmS4qD/gsPg0RBFq9VI7MpTQpbnwjnD6wO
-	 4hLzpTJ2bl6oMEgWAq4F72hx9lhEcRY9rT5GrkyYZQ/3QlwABFRPjp5u2gbyDTTCzU
-	 9Yk2AZvcts+tPFY4gEqEoAsrHpbhm+8hgPxhmKq8=
-From: Naman Jain <namjain@linux.microsoft.com>
-To: hch@lst.de,
-	david@kernel.org,
-	axboe@kernel.dk,
-	akpm@linux-foundation.org,
-	viro@zeniv.linux.org.uk
-Cc: osalvador@suse.de,
-	logang@deltatee.com,
-	leon@kernel.org,
-	kbusch@kernel.org,
-	ssengar@linux.microsoft.com,
-	mkp@kernel.org,
-	dlemoal@kernel.org,
-	johannes.thumshirn@wdc.com,
-	anuj20.g@samsung.com,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VtKAQ9MY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Rm/GdCzAnRa7S5vCBta8JY6cMO0p2MoDWYjU23jLI3OF8dy8mPsI9ONOvJKF/IFpCzYB04H7wxcVbioYK1ZiPrLw7CkfglRxQZP7FG8V2YqYL6ef7zl5VDu6cm1ww/BXMyRl4UYnvDzPwMLgiPiJ5tISVJ3w5dKCIe3tb/8KGy9MbiOEoeC02bPQ6aGZY19rNSFlBrN3gfyIClqT7FtA2wqwJf/IO9opeqSIVy9DYjpLFitbJYewv/rz/G3K+rFmXW77GiFza7C+WbcdmWpZ2EoBFvCYRzwub9riqv/fyHggIMFejKjSd7GiSTinknfJjM+BNbWgl4Dqa4gDuYSULw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=09YR+ZsQbtnpeHuZfxLh5Py4nv6X7ylixpvkNyKzgWk=;
+ b=LORDzgeChFZuNPanc4zZj5uG4WV07ws0K4j+mjJdf/GEZa6f4Q1+gmcIl1/BSNqrMAvRLKTJzh1kkUKHkCKAoAiyxyP6kXY+HiEI8Up5krcUS+60zyG7G42X71DW7lLuLv5gr+gz/rla0q/IjnQtzkc6YtG1lmavdTeWQbHaLmu+Kq5wfKIi3Pl2PKAn9bdrnSxHswuS0J8X9ep8HTl0//JOKvzlXjFvIBe+QYmDa8nNHMBYZ2FEsaYPzvwUTslk27HgSL+zR3Mr8fBN2pF0y983kF8z8qCMGwKuKWa6dqUj0IggAVjGRaXaGoGiH8u0GWQDr5381wKtnL8mvjkhqw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=09YR+ZsQbtnpeHuZfxLh5Py4nv6X7ylixpvkNyKzgWk=;
+ b=VtKAQ9MYCcgK6PWm4cySqzBkdM6PDW7DI8mpRFEMCqk3sr4MMAt25gXndLD83Ynj5DJg51uRfdtqec3rapX4c44DPprxRqqMzdvwot9gvGRJWmd4f6obKz5mQnrVh/2EtiTeu5UMQZvu6EKJQHnMYnmk5kzCavkEncUCBjx8Uoaj4TfLcM85fon8pfBggf64zljmIyWYT0Y5X8MioF4dyZRx3lc4EBCAS1XIVLGKk9Tb/YUFI1Y2hQEVpjgE5cRwEwt7Vx0+366jRBbrzznVyJmHHfSLUcdOqcDtSViagVNMeX0O5fhPuXYMLnqtSxMKHK+Q5Uo3tsb32qBrRNpG7Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by MN0PR12MB5930.namprd12.prod.outlook.com
+ (2603:10b6:208:37d::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 11:28:28 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 11:28:28 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	icheng@nvidia.com,
+	benjamin.cheatham@amd.com,
+	alucerop@amd.com,
 	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] iov_iter: Allow DMA-compatible device pages in bvec extraction
-Date: Mon, 14 Dec 2026 05:57:51 +0000
-Message-ID: <20261214055751.104062-1-namjain@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] tools/testing/cxl: Fix mock poison mailbox handling
+Date: Mon, 14 Dec 2026 19:28:17 +0800
+Message-ID: <20261214112821.69721-1-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0008.apcprd02.prod.outlook.com
+ (2603:1096:4:1f7::14) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -75,176 +103,83 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|MN0PR12MB5930:EE_
+X-MS-Office365-Filtering-Correlation-Id: 80cfac6f-521c-4d61-85a3-08df59d5604b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|261021123027099003|261009223027099003|6133799003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	1Z9rfz35TFpim4S0dR7HY8XpdiBnJKxYlq8giQdm6p0fsGJW1yM5Te2BFll+9Zx/SDn+/hwi7VkQ9Ln6au24qNHECzD/zc5xf1GTRE8uy6HJyL1zt1diJfQdjo+hYJF/T9dSG6xfhySyP2XZz/t+SacdM8BsZHawCYcbSoG2ovSEnzVW7aY20gwdVXLKiEUJ6kmBvJmF/OONIkq6b81D76aR6l+xTeiKIIudrvQqXX2RCjFEgqJUodX4c4nA9w9F5TDJKOUWHWTS3ChbDuatoOBNL//zqKNRg1s9hOldeCm3tWwZre2Mi3H29z0rmhlawbROzBnuIMhjLml5fpE8dSrS+PnuUKhYcWjJmS01or7vp/bfyHpavdyCoekhkz4Is6UuG/0eWrioimUu7IQsgYfjBHWK6hCHLgxMpLuhxjS8UhY+Dn3CXKCDSNc5yC1UiHCF7K2rS5VWXPlnWDrXdNlHPjq/vj7zp6pxCigwlz+IAvNW+eJAbQQfCwFJGjS3eBV9NwXoiXuLss2ex+z/gydTTed5dFBS9lyGPhEqYC9UM+/cNeULax7chN8MXNPjbYQhGRy/Xhucmd9DcqmerMeLUgwKkLI1VDmQD/ZrmA5rNT6xbLxkvKCCZfQ/93+PchguIr6BrsnkMeCwysIhDxS2u1Q7z6KjUAVLqQsgER4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261021123027099003)(261009223027099003)(6133799003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?y9I/I06Kf6WPejEOTb/2uyYf/FENg4fW47eN6bCTbghL8vvL5hCicEBbJrB6?=
+ =?us-ascii?Q?gs0ExdSFEHy4urLZrqFazUadgjinEC8FEj2Gdd+enOQmCnqNcTZ2875M1lKb?=
+ =?us-ascii?Q?v97okXJRwyM+3dxK6Gciu3jXrwwKJrK2zZhurloyvGoMk+bONFnFdUuB4IrF?=
+ =?us-ascii?Q?GujR5SKao696Q01Y28g4vSQktFd6bKtFH2E+szgEf7DOb4v89H4F9lzJ//pp?=
+ =?us-ascii?Q?hmLd+zutJHZRKbQ+NORik9qcFTeYJUUy6ti4agkGfOip55PM1Dik1IV7d22r?=
+ =?us-ascii?Q?n7Z09W534Gcefea4f+WtlVoizWtQQi10v5uMSR9IaptwZKrn6An3318AACLU?=
+ =?us-ascii?Q?mJboKeCeRDKWuD0K6zot5aNH4ffDtOIv5z2JctfsQBeAWx+DMZk/8N8Ir3D8?=
+ =?us-ascii?Q?h8HoT9zEdw/V5lanTX+BRXanjM/MR1jCLpTDnJAsaliCfjDV9+AGN1EjmMPU?=
+ =?us-ascii?Q?Ok7fndKruO5A2MYANrCAo4QQLwyeNpJ16la6kT8XRZ90n4SXyE40ewlps/0x?=
+ =?us-ascii?Q?WDHGV389jG2SX1Rnsga6gqHml8mSeaDfMyeMYV+dRJ8iT8Dlwr4Ol+syd88A?=
+ =?us-ascii?Q?5N1743AI7WXzu6cU57051AR3MoTnW05YhBZHquUfShe+5eZLeIMBz6u5KY+u?=
+ =?us-ascii?Q?0mrQDUYyeTlzEi4V11L1on17S7dsZKLXmZqpTWyu+kqjjX/N92UdyL31jrLH?=
+ =?us-ascii?Q?nBy6QSTdRqQ7MNJhKxpwi5vsNUHlow0mAX2Oo01VNd30XbsJ96MGRZ5fZgoP?=
+ =?us-ascii?Q?83mCDR3WPDxX+NxxF63SHZHYDOFUtm+9/IDeGuiexipG/JcEwc+MEKvQ3/aP?=
+ =?us-ascii?Q?D4WI5QIOqpgEkhSKdIrGLJRMfiSLVgUHkBE5UzQ7bC8HLIL9YhiOwvOq7vNT?=
+ =?us-ascii?Q?P6boLp4i6sY/dXFGi651xeU/oBwdGdLFicRM1aHxOwEjoktFPHKv4tv8ybYR?=
+ =?us-ascii?Q?dEITtEaC8r5nwjySAoejwyEoEi2FAZFCrceyfwYPAjuKksUZUmsY8lgP74Sg?=
+ =?us-ascii?Q?RbS9JtVEr8hhy13Uo2xSSrT3gtFEV6IgE/Mo1zbkLm5Lc7t0/C96l0wnMp/S?=
+ =?us-ascii?Q?PC2Q9R/d6CC2MdRKRe6WfukZTS7nGJCYcXECnzyR+jbdmpZREgNn/A54Iic/?=
+ =?us-ascii?Q?w+69wUzZwuyA29VFp3t257XUn8syhZ9kVHo64rWW0aapwBf37+VYV9iu2hFO?=
+ =?us-ascii?Q?+wcQfeKxLlKsrkLz1vFN5VjSBixW5IErLYwDfkRPUXaWOymXV5uPh4euT8VU?=
+ =?us-ascii?Q?GKROXWqdVXRYB1nqs1VRiNXd3Z8LQ7/83eXYtTlgAR/krozKN94emg3lsBYH?=
+ =?us-ascii?Q?OBddU12k00iAjDOdOYXkpLa7xaYFvkJPXJBkqSMNwCPqew7ub9G17DgSLJW6?=
+ =?us-ascii?Q?0ZnGQWhpkpADlYMnntfaiJiWkCkPraKeDCyQW5M3oTVCaXyDfMSn9yRWRep5?=
+ =?us-ascii?Q?YMeUIKJkYO4jWozIC1Vd3UZEMNQgPFYwSe3aecb41EmkHWo2n6pjNd3fdq3c?=
+ =?us-ascii?Q?/SqOyiS6OBFlx/7SFEGs5OvqLUEamiFMdMUSmo+N18EiFxhjBzPRm+MhteHP?=
+ =?us-ascii?Q?c9BgAVSedNACZs2ts6CpWiGL9xnt20gsmEOyv2x8l053ZeI4e2A2D4iQ3xdl?=
+ =?us-ascii?Q?9rp3FcVTdunEE23CUzuiYTW5YwkDUDS3+o5AsZkZYw85KQiaNIg/aEtZhyWB?=
+ =?us-ascii?Q?YjhFammkoc8xYnSPVF0El0BwQh34XAn5TBCCmhw+X6r9+YfwRT3Uvnw/mcXp?=
+ =?us-ascii?Q?f0jTrSMnDQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 80cfac6f-521c-4d61-85a3-08df59d5604b
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:28:28.9144
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1vnKHleRhJpEjpe/vgAyQgHcjtGVD/wftvN8E9ay5jIubcQCSddKTrYkANhQ+p5JSEmkT+EtADUlYZRFRwN42Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5930
 
-Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-in a single bio") made bio_add_page() reject pages from different
-dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-with compatible DMA mapping requirements.
+This series fixes the mock poison mailbox handling in the cxl test code.
 
-Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-compatible zone device pages") allows these pages in separate bvecs.
-Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-prevents physically contiguous bvecs from different pgmaps from being
-merged into one segment.
+The first patch corrects the Get Poison List length unit conversion
+so that all injected poison records within the  requested range are
+returned.
 
-But iov_iter_extract_bvecs() still rejects pages from different pgmaps
-without checking their DMA compatibility. Direct I/O uses this helper,
-so a non-atomic request submitted as a single bio transfers only the
-data before the pgmap boundary and returns fewer bytes than requested.
+The second and third patches address malformed raw mailbox requests
+that can cause range underflow or invalid memory accesses.
 
-Fix this by moving zone_device_pages_compatible() from blk.h to
-memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
-zone_device_pages_dma_compatible() to make its purpose clear.
+Best regards,
+Richard Cheng.
 
-Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of mismatching P2P ranges")
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
----
-Changes since v2:
-https://lore.kernel.org/all/20261203084315.3776182-1-namjain@linux.microsoft.com/
-- Correct the Fixes tag to 12da89e8844a ("block: open code bio_add_page
-  and fix handling of mismatching P2P ranges"), which introduced the
-  pgmap check in the page-extraction loop, as noted by sashiko-bot.
-- Add Christoph's Reviewed-by and David's Acked-by.
-- Rebase onto next-20261211. No code changes since v2.
+Richard Cheng (3):
+  tools/testing/cxl: Fix Get Poison List length unit conversion
+  tools/testing/cxl: Fix range underflow in mock Get Poison List
+  tools/testing/cxl: Validate input size for mock poison commands
 
-Changes since v1:
-https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
-Address David and Christoph's comments:
-- Rename the helper to zone_device_pages_dma_compatible() and update
-  all callers.
-- Convert the comment to kernel-doc and explain DMA mapping compatibility.
-- Reword the subject and commit message around DMA compatibility, with
-  direct I/O as an example of the failure.
-Other changes:
-- Correct the kernel-doc: COHERENT pages can appear in bios and use the
-  normal DMA mapping path.
+ tools/testing/cxl/test/mem.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
- block/bio-integrity.c    |  2 +-
- block/bio.c              |  2 +-
- block/blk.h              | 19 -------------------
- include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
- lib/iov_iter.c           |  3 ++-
- 5 files changed, 32 insertions(+), 22 deletions(-)
 
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index aaea5802ecd5d..56a01980502dd 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -231,7 +231,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
- 	if (bip->bip_vcnt > 0) {
- 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
-diff --git a/block/bio.c b/block/bio.c
-index 0bf72f7b9f4dc..42440be5b39d1 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1081,7 +1081,7 @@ int bio_add_page(struct bio *bio, struct page *page,
- 	if (bio->bi_vcnt > 0) {
- 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_page(bv, page, len, offset)) {
-diff --git a/block/blk.h b/block/blk.h
-index a6bc24c83135c..6e4fa080e3453 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -141,25 +141,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
- 	return true;
- }
- 
--/*
-- * Check if two pages from potentially different zone device pgmaps can
-- * coexist as separate bvec entries in the same bio.
-- *
-- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
-- * state from the first segment and applies it to all subsequent segments, so
-- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
-- *
-- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
-- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
-- */
--static inline bool zone_device_pages_compatible(const struct page *a,
--						const struct page *b)
--{
--	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
--		return zone_device_pages_have_same_pgmap(a, b);
--	return true;
--}
--
- static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
- 		struct bio_vec *bprv, unsigned int offset)
- {
-diff --git a/include/linux/memremap.h b/include/linux/memremap.h
-index b5e5e626c7a59..9fe04b15ec151 100644
---- a/include/linux/memremap.h
-+++ b/include/linux/memremap.h
-@@ -201,6 +201,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
- 		folio_is_pci_p2pdma(page_folio(page));
- }
- 
-+/**
-+ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
-+ * @a: First page
-+ * @b: Second page
-+ *
-+ * Check whether two pages have compatible DMA mapping requirements.
-+ * The block DMA iterator determines the P2PDMA mapping state from the
-+ * first segment and reuses it for subsequent segments. If either page
-+ * is P2PDMA, both must belong to the same pgmap.
-+ *
-+ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
-+ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
-+ * pages are not CPU-addressable and are not valid inputs to this helper.
-+ *
-+ * Pages from different pgmaps must still remain in separate physical
-+ * segments.
-+ *
-+ * Return: %true if the pages have compatible DMA mapping requirements,
-+ * otherwise %false.
-+ */
-+static inline bool zone_device_pages_dma_compatible(const struct page *a,
-+						    const struct page *b)
-+{
-+	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
-+		return zone_device_pages_have_same_pgmap(a, b);
-+	return true;
-+}
-+
- static inline bool folio_is_device_coherent(const struct folio *folio)
- {
- 	return folio_is_zone_device(folio) &&
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 0d8d279d69bb0..af174dc4b6cb2 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -4,6 +4,7 @@
- #include <linux/fault-inject-usercopy.h>
- #include <linux/uio.h>
- #include <linux/pagemap.h>
-+#include <linux/memremap.h>
- #include <linux/highmem.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
-@@ -2198,7 +2199,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
- 		unsigned int nr_to_add;
- 
- 		if (*nr_vecs > 0 &&
--		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
-+		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
- 				pages[i]))
- 			break;
- 
+base-commit: 6b178a07f250df126d1d2f156e6918d6bf166321
+-- 
+2.43.0
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
