@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797251549;
-	b=aCa0SfPY914XfdMC/Bim5cU964WdIwH4tZM5qx+dBQPTdhWQA5aLTDjEcbNlJGjydL2g
-	 T3LZhwXMrYVdomiUWZLUBKas639j5hsoLCY5Z8YOD/xuUQl2sHR9lbZbj1buvHKClGeVe
-	 EQtkPSwfr3G8kzAxluOPCIyYcYq02fdOY2AesledwnE6COZ3txxCGCLhUzZU8XT7mL429
-	 RxB/8qUcwZrmPS5h70RWcIwFxkVl+FzimUoNze09A0EzdeapjMXqjxvyp9hmn5K78Ac0u
-	 dki2A/5qJp36EPobHzyx2z9ROzH5UWyDS10e88jrjzAw3p2E5cooLxZEdffQuv22FsQ==
+	t=1797251695;
+	b=ZvTnG6T1vlAEeREMO30H6KOu2iLovvsX86Y1C/Qpvwe8PANGrVR8u4pZtcnEX+2wAd5v
+	 IKY7UX9qfDqfYruSdgGRExtzJXd1FMIb62BMN9LfZ/k91oitSf4QIeoAAkPoHNojLsx67
+	 B4ldRafrF/2sa5KHh5+6U31Vwfj/Qt2b5hRpMnUVZkRIHDoOELh/Gf+15yv4AwDTNDqZt
+	 xHTSDrImN5q8BmTBnmrARvrFIfQEu7GFa+NEM8bLS8zeCCi4V+letkknBf06/xtB0ob1I
+	 xIPPHGOOcUuIwRVmGU6vEiwMKDLyznBiR1zQeDP6Js9gd4FvR4kmv5aa5CqtvEWHtPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251549;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251695;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -24,75 +24,70 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rZvnrtiBnE8OwxCWVseknpfvGDktrQ61Xetjsck3p/E=;
-	b=Bwl3LwTpSzJsEu6BA/UI3cPx77PHH/VXiOD1GFBVIbSRrZ6vNJgGclx6V/Ow9jL39P8l
-	 2cMOxmqKNt0QYnR7fjwLb0SqAyTZihMs8Z5FYBkBi73h8E5bbx6l6ZSqiC7gFN5mAabYU
-	 6/QaWhsBwOUjmqjXzjT7wtleUw817bTGEHPKuo6ldWJTGw54cyRvPpvJ2KR7lNs7YqNOZ
-	 SuNS0zcRXhDa2etblg1DR7hxyAqKfQe+bAj5+wnAjn9mFW0R2w+8Oj/5BkigNTrC7BJXA
-	 s9pnnsuDUg8JkyCLEkLJ7H4WyWXPFCS/RQCOHN/0X0xfb43vm/00vDFuohYdIbVuTbQ==
+	bh=E7kkv2qFx/wOCXDfj9SlW+SJmjRaymE9ZFS9QNCi7Dw=;
+	b=xtpA64Xszj4rc0Op+CD1dfxmX2VgPetqR6jXbjB3sU5R4qL8eEzg5tR10aZ5XFiZNFFi
+	 LAF46y4v3uJuUX2UuEGfk/6fajNbc8WMoBjTSZYwB1sH3EHA6GEYElTxfj9T4vNlcqyGb
+	 dxHvrNf/2IdPYAxNvVccfcIYL7e8p3D+BcLkRqj+J5YAwSaSA9Th504nlZ5OrVCDRlT6C
+	 CMNtdirPSYez9jRHUYH400VltaIPWm1a2gvxIup/4H1flYXGdKuWx/bw4lspv54yBiT7Q
+	 UjC+7FbaUlqHFO5ZWJEji3OhI3deoO/ppeZToxFVRs1PSaEER9l55d2jovCtQRWz6eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=auT6IIUh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012069.outbound.protection.outlook.com [52.101.43.69])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CGp+0Tfn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012010.outbound.protection.outlook.com [40.93.195.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA7A606A31D;
-	Mon, 14 Dec 2026 12:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA7A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E56C606A31D
+	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 12:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E56C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=auT6IIUh
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CGp+0Tfn
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Sd7akp4p/arb4CEdI7Z9wjpY3PMWR16cYSV7B/+JPKGC690JJMsglohA8OUUHL+PoTkFy3o5czW0vCTUanf1DF7NZ3+8A0T716tcUNAqzGqCbDRk8lJ4AtNkdIOySswz6qh2JeJf08+PZI9rzX5LPzCyKw84QdENoojtQJ1/5/7k1D7YQ39Zsya5e8Hwq3MZ2GRSx/MYEcCsMJYmpfeWb9MJ5xxYJKy0iz3/bxNR185hzPGkgPYsUmtTfcF8I047Y8QuQjAf16P50krQX84KjIVsJ0kM8NG5I5R1X9dhfYpuTph4RIArZIdTb+X4MMZwRQMXn42PDlXaTDYXS+lfiA==
+ b=QuCTZi5gHKI1GnLf9TfqPObAs4vXmdQ9OqQSjtEevg2vFPpx0LfJVohyWGT4fOZaW+6WVtkSLlMFh85SyDOOR6ARdGZR/vSone3NevIHjml/c7O+SBUxlCxmqfoFsQHM0gf0mtTzrSxbFPxieq01cWDsbQzjgIuDovMWX4rTLM+rv6cwCJiaVOn1h1XnxRjD688DlgXTN2vQp5qAA77L5FFuTIVMl+6IwOSpOIkNTeZGV0ctNSiMEYQAbY5GQPYDRzLsRGzORZzTU+2VlaxkxC/+mUP2lAEZwPKc7vncELJIQFiC74kfL3I9GtfIVTmqVw7E/ZbOTlUeq62Ygb2TOQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rZvnrtiBnE8OwxCWVseknpfvGDktrQ61Xetjsck3p/E=;
- b=kKa+DUpJHtVPw6jyPHYr5gmfPtUp39sXl6StWSwxUS7aDB86jBmmdtXhY8PiYKo/LFejz8rtWIsCwfExlRcE/LEPR+oIBPv8qLMP0JmDDkfQsFj3CgaBHUiaqlxHWqUD7szDlFlrNixOkwnUXxkeYjb92JhosVLHLKivZXX07C/z4u6QnQ47M6zUWlAoftD0GPFp+VnrQg5pQiHXsWx/c6NH70Tq/TLR1Gl/qXEPoyVoZ8IAEqOyurmt3S/0DrVhP/SVouhJUJTN9XB8UGuEoB9XiFB1MQlBhxF3h4tq1ZuR6ci1wbaYZUo41U/5S3nVix1z/FZw25EQIcFLved+QQ==
+ bh=E7kkv2qFx/wOCXDfj9SlW+SJmjRaymE9ZFS9QNCi7Dw=;
+ b=O2sSzyYSlMIUze4iqUCw1lS3Okzp8LXQTofefVP9Q5bxzGn4QSA050A233DmzlvIWM7WAjhRwuc+jIizG+QYizqvocnEfFuOlY//rhUNtk2Q0jhutOzZSCUwZLHXBPecLAoxfSoP0bNBion4+GniMqCoj+p+MSHB6PwrCDTIO4x7FtsnDJP+OngQQQXu6Z+PNhdOcMI6CEHwFMWayKmPqeCLhhvwAYrv/dlsunV4KgNuSnxn6KI08yVgzLFSB82sCQ+igo40+cSTBCH887YYBSXE/lWCLHwJisqqA/tPgbZ7JUXMyAidM2ACsro4B5bBUjSGg9uPaFq3tOIpoojw6w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rZvnrtiBnE8OwxCWVseknpfvGDktrQ61Xetjsck3p/E=;
- b=auT6IIUhE016YdMwjVDVrj8j3LG9zDuSohfiRkzKvQbpHTMg1gFx1aTY2h+BoL8uNoOMH49PKV6Kle0/qtdYtxDL1PHiv19GM0gFjj+BSNS6OQsOCwLd80SK2ql9h7yVir0QQCB/lrEd1FfB2Qkaa8fyU7V9PDduVjBWUbKrhBzpqGuMrqi1gsqv60vK1rkc8+efuqZyWVLrWuZZFl8MpJCC6fnNtTdxFkrzku/fhNniHFQKuqpY7eSZC9yL0aHasHiFLm+bsGTDjvU8nlnwJsQX/wNpepIGx6rf1+KNFsqcVuNnw09seNJlOlFhDe4BEGiWcfzcb2AUUXK2PWxDuw==
+ bh=E7kkv2qFx/wOCXDfj9SlW+SJmjRaymE9ZFS9QNCi7Dw=;
+ b=CGp+0TfnVJmizdMQjykEbTAyTcUVEe/+mGxQKbxZN5qqTuV2JGle/Rvxrrofxc5KK94dw+1PN/xRuaHcCyTXhoQIZhEtOkNs5sNPm05jH+mPHmODCac6SF+NMepBILg1arGmasl+Opahbz43Ub6mvKy9/r1pLRdhrDFLyHjJx+CLjFgkOxqTr47t+0XVk0AHxxxyucuBdUhQL4uwGEo/raXbjxai9kk/B4boDQBFOombYKTomJLYBtGczTrbpaqN0sbw9WhExP5iCl2Cfeq1HClPd2djc4R/jkETpPg/7wsIDOSKXDLO5HqOx64e0AyxM0IiQAeCBR4Za4FtugCVvA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by MW6PR12MB8997.namprd12.prod.outlook.com
- (2603:10b6:303:23e::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 12:32:24 +0000
+ (2603:10b6:408:40f::22) by SN7PR12MB7953.namprd12.prod.outlook.com
+ (2603:10b6:806:345::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Mon, 14 Dec
+ 2026 12:34:50 +0000
 Received: from LV2PR12MB903269.namprd12.prod.outlook.com
  ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
  ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 12:32:24 +0000
+ 12:34:50 +0000
+Date: Mon, 14 Dec 2026 20:34:44 +0800
 From: Richard Cheng <icheng@nvidia.com>
-To: dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com
-Cc: iweiny@kernel.org,
-	ming.li@zohomail.com,
-	icheng@nvidia.com,
-	benjamin.cheatham@amd.com,
-	alucerop@amd.com,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] tools/testing/cxl: Let the mock return the poison list in chunks
-Date: Mon, 14 Dec 2026 20:32:17 +0800
-Message-ID: <20261214123217.74875-1-icheng@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI1PR02CA0016.apcprd02.prod.outlook.com
- (2603:1096:4:1f4::17) To LV2PR12MB903269.namprd12.prod.outlook.com
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>, 
+	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+	Ben Cheatham <benjamin.cheatham@amd.com>, linux-cxl@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] cxl/memdev: Reject firmware slot counts below the spec
+ minimum
+Message-ID: <ax_iJSUuFsCiKep_@MWDK4CY14F>
+References: <20261210022135.742357-1-alison.schofield@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210022135.742357-1-alison.schofield@intel.com>
+X-ClientProxiedBy: SI3PR01CA0008.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::7) To LV2PR12MB903269.namprd12.prod.outlook.com
  (2603:10b6:408:40f::22)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -104,260 +99,125 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|MW6PR12MB8997:EE_
-X-MS-Office365-Filtering-Correlation-Id: b409c5d5-7b15-4b25-9ab5-08df59de4e48
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|SN7PR12MB7953:EE_
+X-MS-Office365-Filtering-Correlation-Id: 58a32cbc-241b-425f-f9d3-08df59dea582
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|6133799003|261022105027099003|261022113327099003|261022075727099003|261009223027099003|261022115727099003|261021135927099003|261021121427099003|261021133027099003|261021130227099003|261021123027099003|18002099003|56012099006|261026140227099003|261102123227099003|261026121527099003|261026135527099003|261026130827099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|261026140227099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261022115727099003|18002099003|22082099003|56012099006|261028144727099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	W2dgzsqs1KH194Wz2QMKAGTKKHPS0YcQxcPNi3uPykcU9DG4K8cdKH0aHAHnnI5PETwFTiPkX10yJxeG+Q9yM9/Gae2yFpYJ213steXJ3T3ZEM2jYN8DqniUiZiO/foY143t0x/cFWZZPs1D7VFtM4rr3fCDXAkNFLessx89B+P9tO3bWzXvn4KHMPkBcKs4Lj5TAvzCcRpTHPYNpUWPFyoYzdc4eEWP72Hb0SdC01G/MBR2R2t6vd65TKnut/MgenCMffMY5Dcw8nWeRndVPFs6VInCLizLnCX4YCsDe/fFmlJjsJyJck/ChWYIRcuVqL3WdsCizQv7PZwUIydvvcX7ld2biTmjFIzLJS71COV0Wnl5EoqJcT2KwGTVICjPzq0oodBctzz0tyhPHzifKGV/VuI6BVzpvSBc14GNPsgM2HlGT8LojS5S6l5etXXr1ZV8e8IvyEwBG/9c6o4uYjFRMpYst6mWkZJ0XOFMPVdasgZevrhoIPnaWpaOFI3qOMfF5unapJWLTpcFOYSbftMurjLQ+uab+nl26kxBmp73dqScW4Ako10flSs7KAvyVvHv3lMep52JDZgtX9lgYnEg9TSB7sc0nc0O4EJjIIDNdmYXY29ZkXVutj4/R2gDvsynWgIUBnoc9hnZSIK4v3VvTy5ZfUZZtWE42hstSl4=
+	ZqhEThQzOmtcvT7gnBASg4VeBMXNzzHTiHJ5kAC7qi+8ubiBLHc2P1E+Ml+bBcUwvQEfcS9hXUmgFpp94nr3ofcakGeF+xtkI0kQVJAr3K5F0fh5S6KQTdqEfngxnfvzx9Mtruw6sFgjn56irkYCA8kEe9PgQaWumJpnBkgFSuNlil0gakLyy0uJbiiwm6G0/GbPt5njxLSLgFTrX0YjUsOTchwE/ByZ3XNy1xpUgrdt84YvM0Ce2lc5RjMqw41w10jcYYgHqmAnKsM1Vv+iE/zcATtWocXnCulW+gWdfESKvZ9/Y6ZVa/AROYg6Nv9IVu89T85ZaoDStnQ49aEbFAKLMIvQqO03MVTq6Og9oUlJleaytQW+kg/RSD45b7ydzN+QJq6aJrrg4vnDnTXl3P8EsK2VxZLQBUsQ5264oTxORAewPtHg6k5I5PPat8vxULPCH0J4oyWulCi32D8clz612R7Qv21JP5pYNcoV15fwhLLhD7Z67l1/vDYkcDJKRlC5fHZ24XZQC+oVSIi72NMV7x/ALotBNzd5RuHzIvxeWkH5j8585SQma5KN5H85CWoVnWUHsXr5iYIr9OhPWk2G4pseDW5jkZpcJtx6N3pNPEYN+lWd7toS22mCODHDiXQZOoDerFSC9y24RSNXAVDKvG9SDG7jntE0+XbiXsI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(6133799003)(261022105027099003)(261022113327099003)(261022075727099003)(261009223027099003)(261022115727099003)(261021135927099003)(261021121427099003)(261021133027099003)(261021130227099003)(261021123027099003)(18002099003)(56012099006)(261026140227099003)(261102123227099003)(261026121527099003)(261026135527099003)(261026130827099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(261026140227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261022115727099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?s3kLFoYRI6yyxU2IG5wjEm31Mz74ioCzIrtm2pI0VSQc2m9um+XFobVBED6K?=
- =?us-ascii?Q?eVSnz6oHv9/rA9hWRJzdcgLperQh7ixexfLEGS/xV91aDBNPMbf3iUpk/EWM?=
- =?us-ascii?Q?XERKkFxvA85OkIKG/69h2wfNwcq5OjiEYrDIFQMtjnxqfc7H7Pv5TY0Z5Cpz?=
- =?us-ascii?Q?b30e5EtW5d047UrnhH9ILoPGn/T82nga8Sgp7BIh1gwC4ZNFHq88IKReA/Bi?=
- =?us-ascii?Q?nOgxuEs5yA8qywV56N7SVx1FS8SQuEl/LK0chrizoWSh6FvEZjH8wbBrKRfg?=
- =?us-ascii?Q?BE8aI83WbvjZlNbbU9l3xURvIjTBMT2NX5F2EWRar8ZskcUqsLYG/t52zd2n?=
- =?us-ascii?Q?prlPM8GFaVDGOUwGpA2bCpSVDVSm450yMOeYfxvMzXt28GMcHaIlLWzNcPl7?=
- =?us-ascii?Q?gAKlyVmEVsvLEVP5vik5N4sqgOQNvwiFFlbkqOQN0A1w4+J43CpS6HgS0TVp?=
- =?us-ascii?Q?8a2V69KuWbcJHaKjZfY7FRraiNb76V4xFJfXwbzEQUzcwmKiUhpqxxJU0JIP?=
- =?us-ascii?Q?7KBKOj5DcPgROc9VPn4E9K77Egh9/8I9eCik6qYl+QLxqvOTz16ljQSVhBVO?=
- =?us-ascii?Q?pzDyY+LbvdFeqIVvfqemqBbU95ZLItMCxFXzQ8opr6MjRwjVuEjsDMBQ2fbm?=
- =?us-ascii?Q?RY9GuHA4ne7KymBFHa8nRnXpZe7P+gtGUze+c+WLK+Z68iq2Tbyl8NtzD9C2?=
- =?us-ascii?Q?XvLyK9yU48AjaWBHeBkvmKuoRQCPcL8s9k+IOAengGAMCQhUF/uJTtKc8Uv8?=
- =?us-ascii?Q?W6nwQ4+gcOQ9y3Kr/pH1SjJHnIe1fcN239OBwvCJQqXtlh78FfTQrHBAIoqh?=
- =?us-ascii?Q?iO+AulfHtn9piKNOcaM/BeNydVCdLMmTWQH0xXPQBf6FEGWdxG2npaOKLs9S?=
- =?us-ascii?Q?fCyPNFbCovGl8VP2weY6MhT7CzjGhiJz45nTnrx1e7GgSdd+ALpoY+iQoMb6?=
- =?us-ascii?Q?KRYRp6DwRRj+eoA29EHYyK020KfmVCrVLqmk8bQ46QICCPGOgo16JOZKQiYc?=
- =?us-ascii?Q?QPe+9uzexby5GR26qMaLnq1bU7Han+fjqBj00gzZZg41LthBJMRK0vKUQNT9?=
- =?us-ascii?Q?/VXSn9CabXa7O7zolPJPEUe9L4qdNtzfcjCVlteqQmkK1ZBSKJJ+k4bD4oDX?=
- =?us-ascii?Q?gfUhkGomIHWzUGDyM7ZTNP/KcpbiZPgz3NyVMxrpdWJbrLs4jaoJA1NR2f5c?=
- =?us-ascii?Q?U4BOGmgRp5xPU4T+Xt2whJwlCoJhHtJokTJqXaDU/sQC7E3TA2XJb/MBdMlO?=
- =?us-ascii?Q?/nr9KSq/s7WSQGkNOZtBFkcD7gG7m9SD97JiH2Xskhf8eU8sf7/0lgk0abMt?=
- =?us-ascii?Q?GxTlAjfYSjZATANGXxbGwvzu33vSsug48+UUyXYrsX6pQOmV5rxDO1MSJ50K?=
- =?us-ascii?Q?f5UfcERkLc7RcDU08g97fkzAbOKwrF6cG7Vfn+RW053DhHHlpQ042M+eXacj?=
- =?us-ascii?Q?4RgfWM1spJYWxjIiad+7HWSKckAqqbe7s3FsoYSbPEc4nG+eLDKWo0QEsiZ7?=
- =?us-ascii?Q?W5plXb1G/3yO+IjYKb1ykRfjRhbPspY4vKJnHvOPvdZnzyf9wqrYYbcUhVRb?=
- =?us-ascii?Q?2RnjXlPovyrIzW9lI+M5S0h6x3z+ahBdG93qO8fAxG8Rd36rmho6/IwOrgnv?=
- =?us-ascii?Q?6Z0nRJea/+8s1asl42tiKt2avGuwtR2pQAEt+7UGEVd3viTl9BhlDI1ZelJA?=
- =?us-ascii?Q?3i0Ab+qlnMAwoAnu4mKD6W1Elbi5V6U1dZEHnEgoIMii4wXenYwbXNYMZSb9?=
- =?us-ascii?Q?MsL3Zcnrtg=3D=3D?=
+	=?us-ascii?Q?NDcDhJFjLaDCP6EV3D+CWbl3z2Nrffa4JA3Mznk6o5fRTxm5dGESO2b97LRe?=
+ =?us-ascii?Q?xlmWvma66jcJi6Aop3tkO/XnQCXRMLiBHZbsI5gUZAKhCrrAmOzD348OWOX7?=
+ =?us-ascii?Q?WAYPMWifMz5Bu4Xnq5buOUNpcZdhq3uAymmpcLtpYbKlR9AKz+XfpwRMsJUd?=
+ =?us-ascii?Q?h8zkdBNW7gM6z4SIfvMbQSZ4haG1erF0uWuk2W80O1ZrsSB+q7ajdLnXBEgS?=
+ =?us-ascii?Q?2Ecj7uMB9e4/HxI1c4yho+1eiEQ26oG2qRPf3B1kc0WcvamExKPyLkfhQ0te?=
+ =?us-ascii?Q?Cc0zX33NYblxCLZ+RDpNgEoRo3foHiA3eeP6tqmUBy8qoJnwSf52jJmI1e3r?=
+ =?us-ascii?Q?s4qb1Yxmb2lnSUw7ockEprhOFplAPqXvNxvoQqGvlBiuq5wI8sfntn2QuowB?=
+ =?us-ascii?Q?Qzwy9YfCgmp7IYhBUko38PBmz9eKx7guAmIL9lAkOMEtPq2gSJZY7IjvP49g?=
+ =?us-ascii?Q?eOp6tMHuhWweWMqNfSYk+qaJi5NoFNiIeR6jyBFKTmRMCkHk/xmptsc+KD8w?=
+ =?us-ascii?Q?AMgPL+fHp1QTzc6UhmuY04TMv4VoIe0ZO7CBmM0sM6NNsAPRqXpZW2WWCG3X?=
+ =?us-ascii?Q?M+jw8GAvKZ6E+uUc0rGsdoTHk3gFTyLjpGaHXd+XjNp+k+pAdWZgqDaFKU/G?=
+ =?us-ascii?Q?VOsaHML3Z6WPs3727WgE5XFUbA1JRf0WUf6a0aKZ2kTGw4PiGlhmYYu0E40W?=
+ =?us-ascii?Q?Bs1QKbAaHy33B3Vxt1o1mhsbJ9l9OQ2ifa6/hCARj4xY4I3dBaBMZlSgafQu?=
+ =?us-ascii?Q?111a8Jq65NJxdO9qOSH/1/BOF/PItyEkAjBuKb4qHZybN5EYOIimz9eahEW7?=
+ =?us-ascii?Q?ABBzHMktEdJbKfB7MihB7tQlYvSDWgGlK9f/bhgb/978WlxOFU6fxx3G3I4D?=
+ =?us-ascii?Q?V1N2xwBnfaRhkRUen32MmwQKf77Xo/CEPck8kSwNGlR3tP6cfgRRFmNDkfxM?=
+ =?us-ascii?Q?Iy1sUupUdPJEscbosn6Vb0BbNuq182pZR2bCqXSkwM5svHkgsU3est64g5jA?=
+ =?us-ascii?Q?NpWmgn9UTUTmMjHsiiRxZ77QBSIMfB4UHzBvtBUBYSiEb+xUh1jQqcbjF5Ug?=
+ =?us-ascii?Q?cLKzR/OjWDm63C0AO4qktgSCnpr+g7UdxDJ5TjLeYSklrehECn4fA81j29I9?=
+ =?us-ascii?Q?YmU5M81SdzwjGGiw8hKZo3J/KjxAcVrXcYR1QYLpHYWo8B7W6ephKH9b1DQS?=
+ =?us-ascii?Q?E09ovefkjNuhaEeY3sk5m5VUv4DhEzS8uHncpgTy9DLWMM9u/2MqNkn+hDt5?=
+ =?us-ascii?Q?PQNvt4+ElbaBO6iMw1LYYYTmjZE+EOLy3mbvb12m+nH/Kui137gdcBKfIZJ7?=
+ =?us-ascii?Q?k9fQpqruh9ra8tJJqf2sVG4ANmR7OIGQA1bG3K084sWWTQQxMy106ysAZxd4?=
+ =?us-ascii?Q?Sqj6870cbTTzOiou1L+GklqvmtP0qYdMeeykGGW3U9JR6aYi+QkbM3+nYGrQ?=
+ =?us-ascii?Q?gobjYIpemRyz63nyltRX57Z+gu7n3bDCgWI5UDROpPpZTws9SAH9UYNPd7An?=
+ =?us-ascii?Q?PLxg+Vm0LET7Sen8qkIkCPVBoDapOupUJzTXSL5lj4c/E3hReKVo6PpY/3vn?=
+ =?us-ascii?Q?hQHX3LeWj23mP1wI535lZRf9k4Fciao+6kLsWhVREnN+xm8NYbVuddfeVgYp?=
+ =?us-ascii?Q?jymZx+S8dS7ovjBR8RYwYhf8HTig0izWNMt34V6XoVNQC4YrZGVd16sjA/GE?=
+ =?us-ascii?Q?vW9qWPUnbTAFO7Lzn0dDdkqM4OtoGudSBWFZZ9koY6rvQAtyQuYevW6ig45O?=
+ =?us-ascii?Q?uLjiuv9phg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b409c5d5-7b15-4b25-9ab5-08df59de4e48
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58a32cbc-241b-425f-f9d3-08df59dea582
 X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:32:24.3728
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:34:50.5628
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: p/Iv8ltfvmBLhvPvgpHugjSmTqp+4hHVdKjAu3XYAf/5T2uFx0sf+fJhfZXr9HoUB44EzteXTM+dAZ09TE9lfw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8997
+X-MS-Exchange-CrossTenant-UserPrincipalName: o95mIvuTlBe3F2lz2tIiGhoy58uNsZN9aFUc/O7/EZTbATZvZJeCB8DUiFx7O7+r4eWVMoY+HB86xIkRok5vIA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7953
 
-The cxl_test Get Poison List handler returns all records in one reply,
-so it never sets the More Media Error Records flag like a real device
-would.
+On Wed, Dec 09, 2026 at 06:21:33PM +0800, Alison Schofield wrote:
+> The CXL 4.0 specification (section 8.2.10.3) requires at least two firmware
+> slots. A slot count of zero causes a divide-by-zero in cxl_fw_write(). A
+> slot count of one causes the driver to send the entire image before the
+> device rejects the transfer because the target slot is active.
+> 
+> Reject slot counts below two so that the upload fails during preparation,
+> before sending any firmware data.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-12d8d0ce-1cfd-4890-a5da-6f902e768a83
+> Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 
-CXL 4.0 Section 8.2.10.9.4.1 Get Poison List states that a device with
-more records than fit in one reply sets the flag, and the host reissues
-the command until the flag is cleared. Implement that in cxl_test.
+Reviewed-by: Richard Cheng <icheng@nvidia.com>
 
-- Add a poison_list_chunk driver attr that limits the number of records
-  in 1 reply. The default of 0 keeps the current behavior
-- Keep a per-device read position. When a match doesn't fit in the
-  reply, set the More flag and continue from that record on the next
-  request.
+Just a small nit below.
 
-Signed-off-by: Richard Cheng <icheng@nvidia.com>
----
- tools/testing/cxl/test/mem.c | 127 ++++++++++++++++++++++++-----------
- 1 file changed, 89 insertions(+), 38 deletions(-)
+> ---
+> 
+> Previous related patch:
+> https://lore.kernel.org/linux-cxl/20261208232600.710265-1-alison.schofield@intel.com/
+> 
+> Based on cxl/next as this is aiming for 7.6 merge.
+> 
+> 
+>  drivers/cxl/core/memdev.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+> index 787988e92965..2b4cb53dcd05 100644
+> --- a/drivers/cxl/core/memdev.c
+> +++ b/drivers/cxl/core/memdev.c
+> @@ -901,7 +901,8 @@ static int cxl_memdev_release_file(struct inode *inode, struct file *file)
+>   *
+>   * Retrieve firmware info for the device specified.
+>   *
+> - * Return: 0 if no error: or the result of the mailbox command.
+> + * Return: 0 on success, -ENXIO if the device reports fewer than two FW slots,
+> + * or a negative error code from the mailbox command.
+>   *
+>   * See CXL-3.0 8.2.9.3.1 Get FW Info
+>   */
+> @@ -922,6 +923,14 @@ static int cxl_mem_get_fw_info(struct cxl_memdev_state *mds)
+>  	if (rc < 0)
+>  		return rc;
+>  
+> +	/* The spec requires an active slot plus one to stage an update */
 
-diff --git a/tools/testing/cxl/test/mem.c b/tools/testing/cxl/test/mem.c
-index c740372bdaaa..d9646f5a01fe 100644
---- a/tools/testing/cxl/test/mem.c
-+++ b/tools/testing/cxl/test/mem.c
-@@ -24,6 +24,7 @@
- #define MOCK_INJECT_TEST_MAX 128
- 
- static unsigned int poison_inject_dev_max = MOCK_INJECT_DEV_MAX;
-+static unsigned int poison_list_chunk;
- 
- enum cxl_command_effects {
- 	CONF_CHANGE_COLD_RESET = 0,
-@@ -182,6 +183,11 @@ struct cxl_mockmem_data {
- 	unsigned long sanitize_timeout;
- 	struct vendor_test_feat test_feat;
- 	u8 shutdown_state;
-+	struct {
-+		u64 offset;
-+		u64 length;
-+		int next;
-+	} poison_read;
- };
- 
- static struct mock_event_log *event_find_log(struct device *dev, int log_type)
-@@ -1138,54 +1144,78 @@ static struct mock_poison {
- 	u64 dpa;
- } mock_poison_list[MOCK_INJECT_TEST_MAX];
- 
--static struct cxl_mbox_poison_out *
--cxl_get_injected_po(struct cxl_dev_state *cxlds, u64 offset, u64 length)
-+static bool mock_poison_in_range(const struct mock_poison *mp,
-+				 struct cxl_dev_state *cxlds, u64 offset,
-+				 u64 length)
- {
--	struct cxl_mbox_poison_out *po;
--	int nr_records = 0;
--	u64 dpa;
-+	return mp->cxlds == cxlds && mp->dpa >= offset &&
-+	       mp->dpa <= offset + length - 1;
-+}
- 
--	po = kzalloc(struct_size(po, record, poison_inject_dev_max), GFP_KERNEL);
--	if (!po)
--		return NULL;
-+/*
-+ * CXL 4.0 Section 8.2.10.9.4.1 Get Poison List (Opcode 4300h), More
-+ * Media Error Records flag: a device with more records than fit in one
-+ * reply sets the flag, and the host reissues the command with the same
-+ * Physical Address and Length until the flag is clear. A request with
-+ * a different Physical Address or Length returns the entries within
-+ * the new range.
-+ *
-+ * Model that here: a reply holds at most poison_list_chunk records (0:
-+ * as many as the payload holds), and the read position is kept per
-+ * device and starts over when the requested range changes.
-+ */
-+static int mock_get_poison(struct cxl_mockmem_data *mdata,
-+			   struct cxl_dev_state *cxlds,
-+			   struct cxl_mbox_cmd *cmd)
-+{
-+	struct cxl_mbox_poison_in *pi = cmd->payload_in;
-+	struct cxl_mbox_poison_out *po = cmd->payload_out;
-+	u64 offset = le64_to_cpu(pi->offset);
-+	u64 length = le64_to_cpu(pi->length);
-+	struct mock_poison *mp;
-+	int nr_records = 0, nr_max, i;
- 
--	for (int i = 0; i < MOCK_INJECT_TEST_MAX; i++) {
--		if (mock_poison_list[i].cxlds != cxlds)
--			continue;
--		if (mock_poison_list[i].dpa < offset ||
--		    mock_poison_list[i].dpa > offset + length - 1)
-+	if (cmd->size_out < sizeof(*po))
-+		return -EINVAL;
-+
-+	nr_max = (cmd->size_out - sizeof(*po)) / sizeof(po->record[0]);
-+	if (poison_list_chunk)
-+		nr_max = min_t(unsigned int, nr_max, poison_list_chunk);
-+
-+	/* A new range starts from the first record */
-+	if (mdata->poison_read.offset != offset ||
-+	    mdata->poison_read.length != length) {
-+		mdata->poison_read.offset = offset;
-+		mdata->poison_read.length = length;
-+		mdata->poison_read.next = 0;
-+	}
-+
-+	memset(po, 0, sizeof(*po));
-+	for (i = mdata->poison_read.next; i < MOCK_INJECT_TEST_MAX; i++) {
-+		mp = &mock_poison_list[i];
-+		if (!mock_poison_in_range(mp, cxlds, offset, length))
- 			continue;
- 
--		dpa = mock_poison_list[i].dpa + CXL_POISON_SOURCE_INJECTED;
--		po->record[nr_records].address = cpu_to_le64(dpa);
--		po->record[nr_records].length = cpu_to_le32(1);
--		nr_records++;
--		if (nr_records == poison_inject_dev_max)
-+		/* A match that does not fit goes in the next reply */
-+		if (nr_records == nr_max) {
-+			po->flags = CXL_POISON_FLAG_MORE;
- 			break;
-+		}
-+
-+		po->record[nr_records] = (struct cxl_poison_record) {
-+			.address = cpu_to_le64(mp->dpa +
-+					       CXL_POISON_SOURCE_INJECTED),
-+			.length = cpu_to_le32(1),
-+		};
-+		nr_records++;
- 	}
- 
-+	/* Continue from the record that did not fit, or start over */
-+	mdata->poison_read.next = (po->flags & CXL_POISON_FLAG_MORE) ? i : 0;
-+
- 	/* Always return count, even when zero */
- 	po->count = cpu_to_le16(nr_records);
--
--	return po;
--}
--
--static int mock_get_poison(struct cxl_dev_state *cxlds,
--			   struct cxl_mbox_cmd *cmd)
--{
--	struct cxl_mbox_poison_in *pi = cmd->payload_in;
--	struct cxl_mbox_poison_out *po;
--	u64 offset = le64_to_cpu(pi->offset);
--	u64 length = le64_to_cpu(pi->length);
--	int nr_records;
--
--	po = cxl_get_injected_po(cxlds, offset, length);
--	if (!po)
--		return -ENOMEM;
--	nr_records = le16_to_cpu(po->count);
--	memcpy(cmd->payload_out, po, struct_size(po, record, nr_records));
- 	cmd->size_out = struct_size(po, record, nr_records);
--	kfree(po);
- 
- 	return 0;
- }
-@@ -1314,8 +1344,29 @@ static ssize_t poison_inject_max_store(struct device_driver *drv,
- 
- static DRIVER_ATTR_RW(poison_inject_max);
- 
-+static ssize_t poison_list_chunk_show(struct device_driver *drv, char *buf)
-+{
-+	return sysfs_emit(buf, "%u\n", poison_list_chunk);
-+}
-+
-+static ssize_t poison_list_chunk_store(struct device_driver *drv,
-+				       const char *buf, size_t len)
-+{
-+	unsigned int val;
-+
-+	if (kstrtouint(buf, 0, &val) < 0)
-+		return -EINVAL;
-+
-+	poison_list_chunk = val;
-+
-+	return len;
-+}
-+
-+static DRIVER_ATTR_RW(poison_list_chunk);
-+
- static struct attribute *cxl_mock_mem_core_attrs[] = {
- 	&driver_attr_poison_inject_max.attr,
-+	&driver_attr_poison_list_chunk.attr,
- 	NULL
- };
- ATTRIBUTE_GROUPS(cxl_mock_mem_core);
-@@ -1626,7 +1677,7 @@ static int cxl_mock_mbox_send(struct cxl_mailbox *cxl_mbox,
- 		rc = mock_set_shutdown_state(mdata, cmd);
- 		break;
- 	case CXL_MBOX_OP_GET_POISON:
--		rc = mock_get_poison(cxlds, cmd);
-+		rc = mock_get_poison(mdata, cxlds, cmd);
- 		break;
- 	case CXL_MBOX_OP_INJECT_POISON:
- 		rc = mock_inject_poison(cxlds, cmd);
+Can we have the spec section here explicitly ?
 
-base-commit: 6b178a07f250df126d1d2f156e6918d6bf166321
--- 
-2.43.0
+Best regards,
+Richard Cheng.
 
+> +	if (info.num_slots < 2) {
+> +		dev_err(&mds->cxlds.cxlmd->dev,
+> +			"device reports %u FW slots, minimum is 2\n",
+> +			info.num_slots);
+> +		return -ENXIO;
+> +	}
+> +
+>  	mds->fw.num_slots = info.num_slots;
+>  	mds->fw.cur_slot = FIELD_GET(CXL_FW_INFO_SLOT_INFO_CUR_MASK,
+>  				       info.slot_info);
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> -- 
+> 2.37.3
+> 
