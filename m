@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797273317;
-	b=ulYHp2bRPtGliUa6xJYciTXNz7SOfXJosqqOIBaLOIcEYGKDsLbiQCkvZDBjUdN7aPmw
-	 UUvhg4ZpL5TRU5FMaYsN2wNXMNSKDrdgR75PptSdLiGFKaEn8sRR/XJ6WetBPBwlc1WMy
-	 ZJ+f5nk9dSyO3qBQDbw2noN2ZL4WRPDh7mDtsOrCyIrq2qfnw8uX4Gh8kSV0FBZHyWz4g
-	 DZjf3tLqum2aF0mH6nVWz4YKWmX1lk3/1abCOs8wIW6ueW8znKQzuP5nco4FpCalXqHNp
-	 aQyRux8Go1oWDD451FWKB6H65+48FawyCnC/yqv8AW1VcwLAAWG8lRZmqGNEA2JDNUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273317;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797273469;
+	b=B4xlOXsnBxB7zFLmUbyP2a621EpaBs5gHVxkGK7f4Jw1WERwhJypL7+cEvAUfThuwZJm
+	 6i3jCmxooZU3VYKu4aDLL9D/peaXBQjVrSzC0ChPsuFQvur3FHmpFMm9LGFbZUGKvIiyO
+	 6TTFpqbScfmnQPN+Quj1hFK3ZK9c0A4lzvU33yB0w34id5xWFZHEIbMEvGonRaN0gGGJ1
+	 BTU8RtisxI6mPwbk4kT4l/RI1iBIw3U6xv43i9Dq+hhGzLGQyIx6Ix5iNhgaWl1TeLeO8
+	 5QSGenFz7FpJLu+HKo2qp1b9BGmCJJfE33H5B26c3y2mE2zRDw+3JTU9JmFZnOAB07A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273469;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
-	b=xgrmrL81AQzsjzTVwHwFVfm6sB4bDa/I8fQWPPoSYmjZB8cn0gvd1Tn9aEFZ1CBcqZQG
-	 slJr0mlFXczdMysOci52+fDSooUUg9i5OR6MyFSKLcjJsxVwKpWQI6mDNrqPsAAm/i5c9
-	 yyoloLPps4F78bOgF2rhMbJZNWWXvpOCMN1loeNin0xoC7G7EwdDqlZPU7nhmfY/ibY/U
-	 SFxLJK5kiwVp90dtyDeq59yHYgbwcM/PhGBKqyYQVwCB7psTHICiOytFe0Hun1lARGSwZ
-	 uDPTqRep30ngkgpZA1qUPTHyVne/KGMOhRXNjxHxqRsMCm8MU5v4v8NkI2NP3Mg+FaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=VpABDVfMYEmPtW4R2VkuPwqbG4Use8HbdQ3m6sYm3ZE=;
+	b=hnAJLuAgKH47RAHFIPUeked1EAh+huEfxgmfFDCm0L+Ew9VCxvIy331NozqraqzSKiSb
+	 vNPK51vNZClU6ZnNIG+hi2uJIk2tKTEwQWd8rocud3lt0YFbxauNcNPR/2bIRVoEEYbSP
+	 YqbRUuVch7pr71WIRVKz2P+5CQ0nmnAnfCSVpoZPGZeiULOyvCBMPslNA6yDb5TNNXE/d
+	 Xv9GSH70kGo0ax0O1StFPx3ODJKsyrMIhE6GSiMsK/xTj+05QIKC5+4vtSrSTujfBu14I
+	 ncWnsQa/Rwyo9Gga2ufcdltr7I4jRegAUB0bl/zge7MC06SPl87LmL3zlsvkXupODaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHJxqSaw;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFECA606A33B
-	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 18:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFECA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3739606A322
+	for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 18:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3739606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56020306a65so16781cf.1
-        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 10:35:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797273315; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nFLWNa6QB/AWKE1l68gKEIzPYejOJiGMWhTlKNpL+oVALljizJbILkkWSags/X/guB
-         S1UFEPFri0v06SpC0BzGfAc7cvep5PpQ9IcMrTA3ZMYIAqIQnH1kyJRfU+gx8NqbIKO0
-         HZ5MIP8D+BoODauC6FfGBUOgWfpIMSHAIgbrcECQEtuAdmIMDFvWsjBTgAsfCLyive81
-         kReGHrHjwV8Rz24hGUnnl8ThwOWXqvKLrZ106y/RdUULz5KzU9oqB8DfJwxYf/dP539q
-         4blKs6pDVwhdwRDZWF1k/OvCw5xQokYGI/gyTFlO1iMfipJnvO17dgCXNUU4icyYp2pv
-         3Syg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
-        fh=0UwRoM3Zo52QcuydJbb7D6BJgxOJ+R4d4xetDUuSelw=;
-        b=MnxohBsblFyBSVQj9F9/Aifw25jpjGNChIhHFKmJkorDQK3i4rBV5C89Bs8oaXRDOg
-         Z6Cd3OL06IZB0npZ5wTHls2mthe55Loot7soDmBkqtW/5unyJo82MVnfB34T0aXNmOsV
-         lu4WiHmlVBrF+L8ByjVeURAvu9Jg4YB2cQrys25js95y7tJyS6eXbtRsmuBHqAs+Jq7f
-         e4QjmxYus00j4VMPyrRYJnJ1Gv7IeJip6QxYRuTX8RnTdY7QUdEypvIbxemG3XQ2e1rM
-         iIxQREtfDY+cGCLrP3ct76R1y0Ak1UHpVya0Eq8mQA9wA0DEjlWyXioQDn9bTTe+DqE9
-         xnLw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHJxqSaw
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ccca948203aso1291964a12.3
+        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 10:37:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273315; x=1797878115; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
-        b=i+0030tiiicVcOa2tfwfKqL5crzcWjwAByG4/HjpYeJbijFNy82t40MnNWajGHv5tA
-         nvtXJdYg6Gc3ta/q2Ru42OVYmlN9q1MWF7zn3ddK31korR1RTv1GDkxohuNaiFpKJqCd
-         6eun9PaZeDz77qAWUgHdfuGpXEoCuCObwiDKRo+oP7RYTpsRKOMp1BbcNAbxyDOG7T06
-         55xRJOIDzAKHIyFy1EsG7as2D3dAciq2DL0JJPZvfr77F0yYpWLA3erSigk4fI+lmc6S
-         C3Ap3OeFNYFtWi+DS3SQ9i2bpLLfUOTASHGdy4i1fgVzpeSsmVgSK0oL4EEGfUcPP8WI
-         GU+Q==
+        d=gmail.com; s=20260707; t=1797273468; x=1797878268; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VpABDVfMYEmPtW4R2VkuPwqbG4Use8HbdQ3m6sYm3ZE=;
+        b=tHJxqSawhLRhpBed/0Wfhs5kR5zAUqFniBbh738AW0OGOrL0Fh8owH8WMDLSy5381q
+         YLtBfT1or5FPggHYCjyYexI/Bo3ejlSan+khlrRHqK0mwlBUvjtpWp+/GlJnHwkZjSiV
+         p9adDqtJtSmkaUiLTZ3m+lskLpXolu13HgncrrV1snngjm76Qf/RbBQptJftc+m1wNeC
+         4AL18+WsBjYDSMscPaeuOf70Ph7bX8brKC1gozKFxvTQqPwInMfjjFwvtlWH9Pv0znDh
+         N8CcRvXmEbqHr0uuSCtleMu1xSq6qeii+WTU2G6RVDVQOmYE8QXEjguCqkJM7QybKoM4
+         GL9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273315; x=1797878115;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
-        b=TIXNclZo6ZIqWp77S5IaTTwBIa2ol2cmvWYLzc3j7pgfjmrMn+9ILHNgahSSPSJB0b
-         +45qd/WZ5HqxqxknGSAaWLUU81r6g3fDlOx8H2IyUe4t9t5xmfuaC8c4as638+uLNzxD
-         i0cQSexbZJCPOiyyNxeaRnYF/uxsDqzC9IftdC23S19gy6HnsZEicfjmzOmrq1+ioCsr
-         yjI0PanA+5iTW+TOJTkTjLScsnaGcjBjJm4wxVeFGy9uXcoqntZmzuYbbysHU99oEp8g
-         +mhJ/3vxe9xYS3E9t9gT/RR1+guoP5VDtzti4vInrt285fp41AD5OR5JOIvioYR7uxti
-         d6GQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkz1cArh5O3nwYcHcsS8KMpIe+5ZgwIf6y5OQ+WEG6bQlFti1oaJftzEOk3wugTrqgPjEhSuthvlU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/aB+rwavSfg7MQO8oZQT2LaOEbGYOd1pIanb56T7dU0jvFxSG
-	Y0g6WWte4HiYnNAS7CYQUj1vmeYfvEj0sjSyaT+2lS03RSbd4mATXumOlAyH0+Zz8KVvudTN6Ap
-	QnOfj6l2zqDViL4o4da2LahakgX+tOFvwcazliGPL
-X-Gm-Gg: AZFdTZdDraLNs+62hfRQAvFUObQrEnt9kAZoBlHak0vGKmlzFxarlZLn2tIp+0btHCD
-	/S8JpgvZeSzulBm/aZFRJ32kk1rloeZqFxl/eEVtjowCdxvfI1zscApP5Gn2SAHNkGBn9hUB4oc
-	nRPVkq8NqZlXq5Who+pgEUhvikUCE7cc0Z7rg+QZrLWtUiNdjeeHfbiT62rdjdmdgCIK4Dx8fuZ
-	u3fk+882TtOHV2g9e8P7d0+jfm48WN0HFfJYUQ6fb9USq2iDCFEpmtkR1YQP8cVKgq0+G54sPJd
-	FhQIsvw3XuVzlmVQIuE8L0afe4yRfm59I2Gdca2Nk3sspNlYfEABhuC4FjXkFBCHWu/S1G4o/LN
-	a6q1hMYgD/eXURxygl8QTBb8G2lle8aeJJ8MXubsgCZQLPK2vYfq2m7VC/ffH1wSxl0F4UArODa
-	MaTE9O06xYihY68hgLaniS0m6/locRkLPSbbHu5CTvpvQKEU4=
-X-Received: by 2002:ac8:5c94:0:b0:55e:36fd:9305 with SMTP id
- d75a77b69052e-5602f3d369emr252671cf.26.1797273314162; Mon, 14 Dec 2026
- 10:35:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797273468; x=1797878268;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VpABDVfMYEmPtW4R2VkuPwqbG4Use8HbdQ3m6sYm3ZE=;
+        b=Oth8cIPI2y9rYzQx3dKDsvdt5D9l58X825aSL/xPL8Ri2mNicQIEqBzaIaZbKJU1lc
+         rUJaJ3HL9jSVOE/ZVo/8jCQ+RC1tIvIQt4YtbZ9rp8qxEVQuT/y3UFOfLLsAtniakgtd
+         g8qIzV3LdT2yX95zwq2c+7wkJxSWznyDlZedkI1w6wSRotBXbKVV5O0z3hNxsZMlocl1
+         nJhMD4QId1RhMwAh5biv6M1ATPeBjz+bbzlxlyviumhD7MGaF9ror2vLL8KxScCZ3B7f
+         Dhle6IKZ/7P72849wZIYRjUgXaQEQcxoKgb4rkXKFuRI1P1pVdmwwaMM1znC06Io3Kqw
+         jj/Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+w+cbaoLba0btPW4ewTvT4tHDJZdkxemKCn6WQ1AX/eb5lDYCR3o7ys0OX1+O7tutunmuv67B/ms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvY16S5oLqXts0j91ThYuGGkFNb2ZqWHruEzZV4xS/cDIb5d49
+	outR++KjcU9AcPIo/lnk8aT72AsN3wz/aqZ4JL9NEA30pB3ptZJoNIdW
+X-Gm-Gg: AZFdTZf9B3F8ECBiR5POhAs4Jv6RAvAVhMuFdrayhUHLFXo9yzKzNkcqcHK1blJPZLy
+	aUDhZeO7e6PUIqmpCHZ/E50GWTvT6LUwpHeehVUsbIw8w3f7dHAZhU4/3XqK6ncpn8MWFbNr/p4
+	rqYGfZxeKyFPU87Kd5oukzKopxGTUpPwlkvVEPUEcVqwuXVggIDcNGXimizYD9G1szLcAdjwtP0
+	IIW+oYA1Q4BjoBSfNw/YIrIMaOgAzSwe2R+nMQO1Ef5Ze/bODBhNb/NG5QYSqb14GKKY0nd7ivS
+	x+pGiMraBn77Xub/4tgPw56RR+bmkxdzqTOcaEsPrwuVz0aVCzij9s4fBCgcNtTYUCtPwVgN4oz
+	07cELqjn/NKM7Hx/fO0UXPkcUIuxziLR7+nD/nSZB7huMMQizZgtnAoGuc82BPl7cp1U79KV1KE
+	jsGh9OpMmEruH3D4rUt/75F2Ia80qHqhpYw1ODPmTG639W0VENuuabV0EEHllNftMojyFtMPhna
+	XG+B1GpXmWFQm8t+dA6aCN8Iibp6lhlp3SqUX3cY9DCsaCN1Eqn3jsM73uXOqD8/G4vXBT42zpI
+	OdpxbgyDUikX7do2q726IEfk2BA3BYKi4JFEmNYfoIZ7DTzSRq9g78V0bwMKeKmzHdInD4XDOHJ
+	NjAWC
+X-Received: by 2002:a17:90b:394c:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b8e0680827mr6051637a91.32.1797273467961;
+        Mon, 14 Dec 2026 10:37:47 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e4fasm4299169b3a.23.2026.12.14.10.37.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 10:37:47 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Tue, 15 Dec 2026 03:39:24 +0900
+To: Alison Schofield <alison.schofield@intel.com>
+Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
+	Benjamin Cheatham <benjamin.cheatham@amd.com>,
+	Gregory Price <gourry@gourry.net>,
+	Richard Cheng <icheng@nvidia.com>
+Subject: Re: [PATCH v1 09/14] cxl/mem: Enforce tag-group semantics
+Message-ID: <ayA33Ed1-nmjuWnC@cxlqual>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-10-anisa.su@samsung.com>
+ <aw3gc1ObD_K05Rn0@aschofie-mobl2.lan>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -105,78 +109,227 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com> <20261214030448.2826328-6-souravpanda@google.com>
-In-Reply-To: <20261214030448.2826328-6-souravpanda@google.com>
-From: Sourav Panda <souravpanda@google.com>
-Date: Mon, 14 Dec 2026 10:35:02 -0800
-X-Gm-Features: Aa3M54qyHQvuSjQBMeDvZzZDLuzjd6ZJ38l7hSxTrekGQe9c91rvkW2wCGRWEh8
-Message-ID: <CANruzcS6y71eY6T9KMXNCe0yEdMzprt+bEb5PxEjoPrD6q43Rg@mail.gmail.com>
-Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aw3gc1ObD_K05Rn0@aschofie-mobl2.lan>
 
-On Sun, Dec 13, 2026 at 7:04=E2=80=AFPM Sourav Panda <souravpanda@google.co=
-m> wrote:
->
-> vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> or a block device, before it looks at f_op->fallocate.  Let character
-> devices through as well, so that a driver can implement ->fallocate().
->
-> No character device in the tree implements ->fallocate() today.  For
-> those the only change is the error.  Instead of -ENODEV they now get
-> what the checks further down return, which for an otherwise valid
-> request is -EOPNOTSUPP from the f_op->fallocate test, as for a regular
-> file on a filesystem without ->fallocate().
->
-> The first user is device-dax, in a later patch, where punching a hole
-> releases device memory.  An ioctl could do that too, but
-> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> through ->fallocate() lets an allocator release part of a device-dax
-> mapping with the madvise() call it already uses for shmem.
->
-> The permission and sanity checks in vfs_fallocate() are unchanged and
-> still run before the driver is called.
->
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  fs/open.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b07390ac..95ae2d2c1f075 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff_t=
- offset, loff_t len)
->         if (S_ISDIR(inode->i_mode))
->                 return -EISDIR;
->
-> -       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> +       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> +           !S_ISCHR(inode->i_mode))
->                 return -ENODEV;
->
->         /* Check for wraparound */
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+On Mon, Nov 30, 2026 at 12:45:39PM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:33AM +0900, Anisa Su wrote:
+> > The previous commits added validation for individual extents.  Add
+> > two group-level checks to cxl_validate_group():
+> 
+> 
+> "The previous commits" depends on the series order.
+> How about something like this "Individual extents are validated as
+> they are added, but some rules apply to a tag group as a whole."
+> 
+Reworded to your suggestion.
 
-Got feedback from Christian Brauner <brauner@kernel.org> to revert to
-the RFC implementation wherein we do
+> 
+> > 
+> >   - Sequence integrity (cxl_check_group_seq): sharability is taken from
+> >     the group's DC partition attribute (cxl_group_is_shareable).
+> > 
+> >     For a sharable partition, extents have a shared_extn_seq number,
+> >     which must be 0..n-1 for a tag. Any gaps or duplicate values are an
+> >     error.
+> > 
+> >     The field is reserved for non-sharable extents, and
+> >     cxl_validate_extent() rejects a non-zero value there when the group
+> >     is realized.  Therefore, cxl_check_group_seq only applies to
+> >     sharable groups.
+> 
+> 
+> Table 8-30 says field shall be 0, not reserved.
+> 
+Reworded to say shared_extn_seq is 0, not reserved.
 
-+ if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-+    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+> > 
+> >   - cxl_check_group_partition: verify tagged allocations
+> >     don't span DC partitions.
+> 
+> 
+> Func names in changelog read better w parens.
+> Use parens, or describe the checks without naming the helpers.
+> 
+Added parens
 
-https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
-71b822a2@brauner/
+> 
+> > 
+> > Each check drops the whole group on violation.
+> > 
+> > Tag uniqueness checks land in a subsequent commit.
+> 
+> 
+> This depends on the series order too. Perhaps drop or say
+> "Tag uniqueness is enforced separately."
+> 
+Reworded to your suggestion
+
+> snip
+> >  drivers/cxl/core/mbox.c | 138 ++++++++++++++++++++++++++++++++++++++--
+> snip
+> 
+> 
+> > +/*
+> > + * For tagged groups, reject allocations that span DC partitions.  A tag
+> > + * is an allocation identity; the partition's CDAT DSMAS entry is what
+> > + * tells the host which attributes (sharable, writable, coherency)
+> > + * apply.  Untagged groups are skipped — the spec does not define a
+> > + * cross-chain identity for them.
+> > + */
+> > +static int cxl_check_group_partition(struct cxl_memdev_state *mds,
+> > +				     const uuid_t *tag,
+> > +				     const struct list_head *group)
+> > +{
+> > +	struct device *dev = mds->cxlds.dev;
+> > +	const struct cxl_dpa_partition *first_part = NULL;
+> > +	u64 first_dpa = 0;
+> > +	struct cxl_extent_list_node *pos;
+> 
+> 
+> Reverse fir tree order please.
+> 
+See below
+> 
+> > +
+> > +	if (uuid_is_null(tag) || list_empty(group))
+> > +		return 0;
+> > +
+> > +	list_for_each_entry(pos, group, list) {
+> > +		struct cxl_extent *extent = pos->extent;
+> > +		struct range ext_range = (struct range) {
+> > +			.start = le64_to_cpu(extent->start_dpa),
+> > +			.end = le64_to_cpu(extent->start_dpa) +
+> > +				le64_to_cpu(extent->length) - 1,
+> > +		};
+> > +		const struct cxl_dpa_partition *part;
+> > +
+> > +		part = cxl_extent_dc_partition(mds, extent, &ext_range);
+> > +		if (!part)
+> > +			return -ENXIO;
+> 
+> 
+> Maybe the partition can be looked up once per extent?
+> With cxl_group_is_shareable() and cxl_validate_extent() this is up to
+> three lookups, and an extent outside every DC partition is logged twice.
+> 
+See below
+> 
+> > +
+> > +		if (!first_part) {
+> > +			first_part = part;
+> > +			first_dpa = ext_range.start;
+> > +			continue;
+> > +		}
+> > +
+> > +		if (part != first_part) {
+> > +			dev_warn_ratelimited(dev,
+> > +					     "Tag %pUb: extents span DC partitions (DPA:%#llx and DPA:%#llx), firmware bug\n",
+> > +					     tag, first_dpa, ext_range.start);
+> > +			return -EINVAL;
+> > +		}
+> > +	}
+> > +	return 0;
+> > +}
+> 
+> 
+> Should this also catch the 2 region case raised in patch 6?
+> 
+The current function, cxl_checkk_group_seq(), and
+cxl_group_is_shareable() were consolidated to cxl_validate_extent(),
+since the partition is known from the decoder and cxl_validate_extent()
+does the decoder lookup.
+
+> 
+> 
+> > +
+> >  /*
+> >   * Realize a tag @group: assign each extent its dax-side @seq_num and add it
+> >   * via cxl_add_extent(), then online the resulting tag group.  Returns the
+> > @@ -1460,7 +1573,7 @@ static void extract_tag_group(struct list_head *pending,
+> >   * the caller to drop.
+> >   */
+> >  static int cxl_realize_group(struct cxl_memdev_state *mds, const uuid_t *tag,
+> > -			     struct list_head *group)
+> > +			     struct list_head *group, bool shareable)
+> >  {
+> >  	struct device *dev = mds->cxlds.dev;
+> >  	struct cxl_extent_list_node *pos;
+> > @@ -1475,7 +1588,12 @@ static int cxl_realize_group(struct cxl_memdev_state *mds, const uuid_t *tag,
+> >  	/* Each extent gets a dense dax-side seq_num, 0..n-1 */
+> >  	seq_num = -1;
+> >  	list_for_each_entry(pos, group, list) {
+> > -		seq_num++;
+> > +		/* Sharable: device-assigned dense 0..n-1; otherwise by arrival */
+> > +		if (shareable)
+> > +			seq_num = le16_to_cpu(pos->extent->shared_extn_seq);
+> > +		else
+> > +			seq_num++;
+> > +
+> >  		rc = cxl_add_extent(mds, pos->extent, seq_num);
+> 
+> 
+> Is shareable branch above needed? The group is already sorted by
+> shared_extn_seq and checked to be 0..n-1, so seq_num++ gives each
+> extent its shared_extn_seq anyway.
+> 
+Dropped. This function is renamed to cxl_build_tag_group(), which only
+validates and stages the group before the Add Response. Onlining is done
+in cxl_online_group() once the mailbox response is sent.
+
+Thanks,
+Anisa
+> 
+> >  		if (rc < 0) {
+> >  			dev_dbg(dev,
+> > @@ -1517,11 +1635,19 @@ static int cxl_realize_group(struct cxl_memdev_state *mds, const uuid_t *tag,
+> >   * added, or a negative errno if it must be dropped.
+> >   */
+> >  static int cxl_validate_group(struct cxl_memdev_state *mds, const uuid_t *tag,
+> > -			      struct list_head *group)
+> > +			      struct list_head *group, bool shareable)
+> >  {
+> >  	struct device *dev = mds->cxlds.dev;
+> >  	struct cxl_extent_list_node *pos;
+> >  
+> > +	/* Sequence-number integrity */
+> > +	if (cxl_check_group_seq(dev, tag, group, shareable))
+> > +		return -EINVAL;
+> > +
+> > +	/* Partition equality (skipped for null UUID) */
+> > +	if (cxl_check_group_partition(mds, tag, group))
+> > +		return -EINVAL;
+> > +
+> >  	/* Alignment gate — drop the group if any member fails */
+> >  	list_for_each_entry(pos, group, list) {
+> >  		if (!cxl_extent_dcd_aligned(pos->extent)) {
+> > @@ -1559,6 +1685,7 @@ static int cxl_add_pending(struct cxl_memdev_state *mds,
+> >  	while (!list_empty(pending)) {
+> >  		struct cxl_extent_list_node *first;
+> >  		LIST_HEAD(group);
+> > +		bool shareable;
+> >  		uuid_t tag;
+> >  		int cnt;
+> >  
+> > @@ -1581,13 +1708,14 @@ static int cxl_add_pending(struct cxl_memdev_state *mds,
+> >  		 * the stable sort maintains arrival order.
+> >  		 */
+> >  		list_sort(NULL, &group, extent_seq_compare);
+> > +		shareable = cxl_group_is_shareable(mds, &group);
+> >  
+> > -		if (cxl_validate_group(mds, &tag, &group)) {
+> > +		if (cxl_validate_group(mds, &tag, &group, shareable)) {
+> >  			drop_extent_group(&group);
+> >  			continue;
+> >  		}
+> >  
+> > -		cnt = cxl_realize_group(mds, &tag, &group);
+> > +		cnt = cxl_realize_group(mds, &tag, &group, shareable);
+> >  		if (cnt < 0) {
+> >  			drop_extent_group(&group);
+> >  			continue;
+> > -- 
+> > 2.43.0
+> > 
