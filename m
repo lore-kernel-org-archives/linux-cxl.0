@@ -1,143 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797334587;
-	b=RGlNqJXIENdjdh4Ej27ud+1JQa7PFLNsH9RUnrE8DkckBpnpjsOjHo/OeeqfWoJewXnJ
-	 Yi8AvB464yGSdLx+fS5a6boEUjqffXS1wiWPSk9Qd6aapiCZSL6w2rZ17d192CMLD+4SY
-	 lFACobMnMeycBeRteFlubc9bYcBu6IQeXxnmcM270l8MexK8qQyxIFBoMjS3bwqA9Hhmj
-	 RCbAK6i0BT7Eh/rcyfW4ENex2L51vyn5kasanlBlB3ieNG71W1QXxJ1htvukkugVO1U0X
-	 DfI2zv7EeKClRuhd4+amYkWF2++4M0Wdtp8tcHlFXYO50QdpJ3R+lXrbPON22zaXbEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334587;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
-	b=2FZ6H99a2CJuTIKWwJcYz+TAAbuP0NcLHML9piQ0WIU0VPU8nHJ/Zk7/YvPVL1xz31ZY
-	 8ld8cVkCPDctPhNp+cUhSjhWiBn/Rb+smHpN64kN8Vci+/10a6Cd/ShIARr36G1b3d8eh
-	 fSvtCPkptta+zofAdPe2vGS7kbc/qpqsO3tcWZDNkbesh3yTc4Cn4csOaUDB4GnSydzEj
-	 yk3a4rQ3NHOqp2x/ksFlZchMcxPHvkXJQTq/wJp412/XJ3APeJswa7ZLJzVNd4ZfVxM95
-	 NaL+YvOMFOzs7Y2aDjBdtka84v0f1aD9omClRzMLTxRY9LqtPKqRUsnsX/R4dnYPaYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FNn+9jXG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.28
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012028.outbound.protection.outlook.com [40.107.200.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797334683;
+	b=xCgH6QsrJci2/rui1A/NxmkzYbK9yifwJmjSPB2nyZX9fYfoObAZsVOrwQEATnvBQajQ
+	 OHH9IbOnIkXd920quUfUZ0fl/VdSoM3Eesr7hETR1EVsIc6yCLeE5NlQXgWt17bWhBIED
+	 rVypLYJCBQdDPr0OGUg109Y9pIA/0Rt7X9wSocQyLjausIirTjSYHmyex1KiTQCK7q4BX
+	 8zwqpRFWW0OMjc07SWhTGiiegMUwvODj19p8T74SNdgcTvT3ekoflzR9pJ+sBIokQA3NY
+	 A/iRqBoYPipIdUC7MJarnlMB/l/JWCwpQvZg4a0eNJWi7yoWQF++x8FqER66FfGnkYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334683;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
+	b=aonEJZGcJJwYgQqDfcUow8cDhh1/1fbK2tUlHa0pIvPLGR9xSaJjZGhdQ+k1YkQbgF40
+	 Q214mJPTsIBNaPt/W75N9j1KkXYcLzUFk43dKm3ah6gCkaQjeXLK3CRkurxYi9YYSeZLa
+	 AMGstwDmrP/e6n34/STFwaX1PcWmv+vI+JMy8JexF84w+/B1lZ+o4KylFZwD+cX3wAr1f
+	 2ycCTomsLsnQPj/O2qyELiJXq//lh2ztPz0TGb84yvFGFpAHMv88+rqmGmZsoEQYhYc0A
+	 HPgcNsIWK7uwPKPsRhf8zUHG032yV5OcSBBuI20kdOn2oHcJcZAh+0aj7ZHcMD5gwrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LoeHuEOk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jUorVKej;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927F4606A31D;
-	Tue, 15 Dec 2026 11:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF55606A31F
+	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 11:38:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EF55606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FNn+9jXG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eNl7kBGnZJEGrmYFvSNTAoyWqokey77RybvD87POD8OVUd3zTjm1pgwb4P51aXq4sVtXTAyIq3Izwd33yC/8LPzCk69VwmkVo9cJzRDJyQhEH5ntvQ6ATI34GvedCVLFM1B0RrSI5Fzrq3V2fCwaEXwKo5E/xj2rAuWdbCFZZmuvT6Jr8GYhmA06dbjoVkv6NxrlflD+tg9THLIx4syc246qOs6hoTsYpaXrZmQdEppdZEmtZXuYGMj7XQfHqq6YkL8PxoYlybomE2SSX5PZiCcw4ePttuooJgTB0bPyPWaAJn1wYPdfygbxEj+rnnp9AJgdnB2rHQL9zZUYzOHptw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
- b=IZyKXHLID+uBr2nxjh5DOy2vZRU3nvY2KvgNEFeddZOsIt4lKvgHno39qOsjAHjmOCS5nOdVNUyg3YRmp90ZC39m1p7od5l6vd4dI4jBawuqto535TarLOlTtNbCttjoTV86gbq2pAN6+J54kX/Sc4d1aqmWRE98m6F0teecXm/DumxetOYk2SBN+lwqM4pH90Q0sMDuryh2JgPKGZuGlSf8sM0qSUPKAWCZIvsj14aeBzXk68BqcUj8zzuHNx4GDLM7WbkrAXIK0vXljMu/S9sO/WZwORfL5XLxm5bAZmC5dC7+XF/nfIjtRPH82L+19mwlC5SfamxxqkbzITxuuA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
- b=FNn+9jXGiEJNN5RzH7Y7ZFItxoFC8lHvzBBa4/+Gtx3rfDiza9WVMoX+uRUCweGxJkbQVsVe+BgYCBky524ivA+EHno0UzSTdwWlI4z56XfmEpIuOHe6qFl2uYS3ouo7ZjxOogclrMw9l4fSsrUuL8j02hRMnTI+NKQp+irq0Vt1CCVT1EB84nqAmWquwBtb4U8VUFOHxUiocjmSkrUqSm9ImgyEZnLjYzmXigOI+HBU/8C6Vx6gNQVw9CpbfI3AdUcOqNhYZk+VUAax/rRuwCjPdQW9mVfQkTlTKOXBAfXttrqkpzAwAS5bwb/mBNeZhSkoLwS1yRl5pGhch5D0rA==
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
- by MW6PR12MB8757.namprd12.prod.outlook.com (2603:10b6:303:239::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 11:36:23 +0000
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:36:23 +0000
-From: Manish Honap <mhonap@nvidia.com>
-To: Alex Williamson <alex@shazbot.org>
-CC: Ankit Agrawal <ankita@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
-	"satyanarayana.k.v.p@intel.com" <satyanarayana.k.v.p@intel.com>, Krishnakant
- Jaju <kjaju@nvidia.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, Manish Honap
-	<mhonap@nvidia.com>
-Subject: RE: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
-Thread-Topic: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
-Thread-Index: AQHdiwJZvo7591QhKkuzI5N6IT13H7ddIDgAgADZHcA=
-Date: Tue, 15 Dec 2026 11:36:23 +0000
-Message-ID:
- <IA1PR12MB903061F4130D1D5D40DF2092BD5F2@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261213130236.3683937-1-mhonap@nvidia.com>
-	<20261213130236.3683937-3-mhonap@nvidia.com>
- <20261214153320.1227075d@shazbot.org>
-In-Reply-To: <20261214153320.1227075d@shazbot.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|MW6PR12MB8757:EE_
-x-ms-office365-filtering-correlation-id: 76c7fa6e-6136-48af-4084-08df5a9fa57d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|38070700021|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003|5023799004|3023799007;
-x-microsoft-antispam-message-info:
- pcfsx07hIuHQoMAMi7lh+LOTIhW2VQJM07WC+4wENufFC+gPT/HNoIvkDG48bNAZwu+uSKD0yKntjsGm2hZyLB0IDEf/Znwln0MqOGHO0CLyAPBgCJziMw18bB+32e4JszmDiKN6ModidQpCY9WYdKnPGSvq3P4jMfUws2bK+gX8VerxkzB76wvKLk+qDLQQAfSRCmDzFGaw4an41lKi7TpFV0E9LnC0OY5FJiBBIdHRG+NIDY0srZ+MTk2KWkzGdLfyKH2G8Udz7wmvx/Z965iT/uYcJJ/FG7AT5cDLV533rPldoU4IFLgQCq343wbwnjyH+A4j1VmFXNMGQmnICGyG+pTWo+Bj4Q8viUQMbO74/3u4ag8BDn5fxZG+byvRPESS7qI9ZpmXZh0/yHwNIqaa3GkEvNm6A4NKs5EsYT/Pv2BC+0FTND8BL7XeLNYEW63A8iEZMH5KGB/yWKMLlqjjNzpUCq/KSJLD22+IH6IMWIemp8roMJBAnE0pyVa3Xy9u160XGUUjVTuLnrV3iB8r+iow/U3IbR9TKY/mgiovV0HlbavGDCdQSurrScr3uMvWTerLQE2HHtPRzS2WIHp9kGXboY5Oc/CzIPWW433s7ycKhLxLRsGejQd+GR0YQIFG5b1G7yFoHJz0OciVtiYkUWT3h1UBGMpJrt+F7T0rjGkD8JrfWL+ou8z78vrLIjZfikKvPQwfxKYXtCw4/JHNrcRCOHlcUjIGhry4PKg=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?BpzEGZSjDmXLgHJws5RojOdbpZ0WXl9Do0g14mG4Y/PYfLHXKPW96oh/oKe4?=
- =?us-ascii?Q?tCbyVR+ylV4D6KReBEfflvgbo4Ll6oSBbOjEmfy2qHn7dSfIyRHlI5IZ9enk?=
- =?us-ascii?Q?t9peXBSr+6jWeZK5ZFvHY0vpI2AtHkf9nuiHhEX/2C6AVeRS622kQFgICOcq?=
- =?us-ascii?Q?LN7BrVsRFANm/qNgYBaO2joTCnNLFLuCXtf9d18sms7oI55zz8N1dzZQ9Zbf?=
- =?us-ascii?Q?SetTcEzm6mSeCH+AP1TOGWby8WNJqnECIQrENiEz/WaSGHXzAmVyHFEVXWWD?=
- =?us-ascii?Q?CqDArbgEQ0f25ryZf3Yj1GVYk0Gt0QlRRDeXxgLgz5/JtYUHO5hX4kHBqcor?=
- =?us-ascii?Q?paWqZDZeSdE2briK5TcSM7KYLFInEYDEQehH0Owl0r+gmyBGVZA+DoMYRM7Y?=
- =?us-ascii?Q?0/PnoKtNDYTMllOZ9Mkx0LFNnHwbaGuFVzrb25Bf4VC/j+4iEnrGDjL2IWRg?=
- =?us-ascii?Q?1Ajcc/GBnKZV1HD5LoDTu20muDmV57ADquR8N5SdYstn+RHkYR4H30TCbVD8?=
- =?us-ascii?Q?ihDfj56rskNLvEorRXsrBqbMO2a/PGnIUYkMdL1hEHRtCcupmVeVDIC1Q8eX?=
- =?us-ascii?Q?N4p8ySRlec15c6QPinOYdEVxeSSzycwp5ORy2jcbf5dWbRhpByuf1YyRug7E?=
- =?us-ascii?Q?vXG/yj9SpkzPuqSitfDOoTZji5cgB+GmuKG35sO4O/+cDkpKeqv+tpgvdU6M?=
- =?us-ascii?Q?tvjJ+fQfRD+JNhBbYFgR6De3RvZjm81ZHaNObzC7CaLPr5+R5kDMEDhAvnCU?=
- =?us-ascii?Q?rkIkGVPwK09hivSJw+20KWYK5RFDRVj3WskblKk1mqXj6FNoXKeBA7JQRIdx?=
- =?us-ascii?Q?GsY0XBeZnh30yz0m0oi7MgrufKqFgqfb29PaZpg26uYrDsE38u0I0OTmY4bG?=
- =?us-ascii?Q?k+i/x6/1csoqcgg0lwH0qvcC15d4rTiJ5s70FvqaSbYrO6ohzLCngMM+mHOQ?=
- =?us-ascii?Q?W1tz/p2ZxPO/ayXkyFsJ3QsanL7kJDgVq/OEEeGrVKOFrpT1D7mAFUMKFOTP?=
- =?us-ascii?Q?4NNfWHpiVKtPr3J6q6jBmfok/sRj0suPG/BQCV5KIbNAzmxlyfwlX5Un91B6?=
- =?us-ascii?Q?uKpoy/C4oZBnP/xVNykMR8SP4NbrFJBesreXdBqcJmNiuHzXm0MkQXCZ+hcF?=
- =?us-ascii?Q?ef9uncyaFEQ7OXpTlZRl4zRSu7HM/4/ZKYgLf6SXgiUn/gN0gPGSK1dvf6pN?=
- =?us-ascii?Q?TUc0TFeMOoybgumjan8pKqLswK8pXyT8iX04jHnFRYLBI9isBlQ0qY71kcJH?=
- =?us-ascii?Q?iXhgwS7j6Rgr9/c9xIWZfFW5ZsmoinA3eVjaLgZepy68gEqyoVnomcjThpXR?=
- =?us-ascii?Q?h2z/Ltri7vWIh15e6/1ubRNAC55UHV+0cnqogm+q663PZKs5JKVTgyPzBaQQ?=
- =?us-ascii?Q?XWrVoF0WbK5htOQWM7aWg2P4/diT4GLrfNX3joTJ2y6Lj5HoVMA0ecX6RyiV?=
- =?us-ascii?Q?2WzOTCEjOYPUb3PKOs5smYOeHqN5mZDax4RGI49CVDKCn8VwMOvngbitkJcn?=
- =?us-ascii?Q?v0hE6m+fq1eSGBp2XmhHSAUoCnp9fFU093Q9pDMarfqZS6EPcVqWHugB9/Fx?=
- =?us-ascii?Q?adMY211UyHvaSi33tMW4Yii8LuNKCspyMxrtHZdhNACtkpXKtYxICl87tJcU?=
- =?us-ascii?Q?XRKwIIgdhg30Pq77rYuh8X4M9zzzAHKGwJlAafj+OBE4t8Vea6ynL3t3BYfs?=
- =?us-ascii?Q?Q8V9fBO2Pu0UaDBFpQ3tBhovCYG5W04Qu+JSpmDSQUPAVPtR?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LoeHuEOk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jUorVKej
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAEAv71465253
+	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 11:38:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=eBwPQZLu8l89bV3UpUXexx
+	mh/fbam1cDZ73c7IzkJ5M=; b=LoeHuEOkPMgoePs1KZ90kHMtSaIvcLy6eeNip5
+	I7ts7B29iMF3EUwPbX7t1QaPMbewPVS7WEf6Edimv3/KW7XyXujYPWzjfmLR4ran
+	NJJuTfmP++q854tTzSLDYZqUbAcQtsX1kj/N2dcPc72TqLSAxay7ldZ+JvfL9FUC
+	ji9W3xyGnkDoC1O1ujzco3vX9tyE6KS3Z9PhOwCvPPAQeT08kmpnUSv69xWRGm7w
+	w4pmg0XN66tiYyxH3Ofn8+aNK7F/D14LxV6FS9N40T7ZVcCNgYZP/F8E9HS63fb3
+	IxOR8fT+XdbmEyniH13hZ42RPpxuNrSXlVEq0H1e9n+ZUMJw==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy41nx3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 11:38:01 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso1947655eec.1
+        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 03:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797334681; x=1797939481; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
+        b=jUorVKejc0eKC2SIe+TC4zE/i+JXocFbJzcrkxwtm54m+Erm85zCtdXYDE7ztlbHXs
+         vMvWYYweNwdTWH1F0FVOLCWWe3cWHje4OHCSumNu870GBuE2g/83T2InN6TLIBz0B46M
+         /1hoKjN6wSxS1GYK9P/KzeOOOBVBQTCqR7mmJvSachPBxMvEL0vN0cbJoR4xu4uevFup
+         Jz+Uqn4poYxvEtVw88UaRuRcrtzfFoZkhQbltI6OeTS8dMqorRadRMETJhmgyk3vRKgD
+         aL7YvXp/z6fqGhYiz3a6NRAZvmqhrfHRao/gMHEnY/xFWAJUsTPy5hvTI59nkTrBZ7Wk
+         jF7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797334681; x=1797939481;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
+        b=t8dUSFMked4kB/4Q3qiTMDn/Dy1Rd+PwIe+fqzjhyjYJpgufBZTacmvwMWEphIfg86
+         q/ebI20uSuXQJGRghveRiq4qKENEDrVbSGsIzJFZiJkSMfn+0vO9mEPnwgGMMMU1zs6j
+         ThtYK3xRPLW0yqsx/tKy4JMyFIKoeTYUHZ1DO3G8OakmK3aiMPoAu+36uZZRq7DF76ya
+         QGZSnsVgzk9ZRZcE3zobERGmi29YJx2PsEF71lyKW5uf/Z9gTCodLuT76vtXb7SWfRqT
+         zriCasIXIQSpcVjpoo49tSH6F3gyUy85lKIG1VsFBDn9Fa/+qm+oO0a5GQiX5r3e3cNW
+         SvHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBwMDlsn5dBewu30BFKLyefZT7pmqV2VcpcPg8JBf2MFjKXZIogBGPIsQ9qoSt0QQScYJA5e9Bsbg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8NcmeCrbnPjLbqx59j7ACApoSZqSm2AHhOTmp0AY5rpLmojNt
+	kGdLqHeX4K9SvRIQbzXBLBzawQKX83FRAm3xOJUz2IbXpH3UEe4pmgMEvudjZdgfXR4N3nOUXt/
+	o4RJug8RvNRBiVuwDMJzCwgepeHSw1Rm9OisZ0JeztKQ1hfdQ5uzL4xXMm3G4l10=
+X-Gm-Gg: AZFdTZdfA7x11K0Jz8iI9SjIpU1isSx8BQt0Ds4OEiNmfVQyDmPpokfxr10wn3YB89/
+	8m9rSf+yThoy7xLuxwO3Ftg6ZzLi1GC+4ZzQXk/eddq197Wa5hb33Z+s0wzx9m8ECFbRd9Ep9Le
+	dRWfaEdEOz5V57GETuorkQso2SzPtgZ4PhzvImJc2D947s2Sxn7kQsz7F4UJVcgwSIpOiZtiUn2
+	EiRGF7ahSHkJyVZJ59hg8/KQJgSCUsvamvGLLDxTly/h3IclJpd0xMalFyEBQS6XTJKPIQW5yHO
+	t83bB/YaoTsLdN9a/CspyfWzWfztVxZGFFsGPpW4SHOECFoaz+ZbRqE5/6bKAx4KUGxLL02hxRY
+	Dtkr2ZPRucW/epzslsOwB7kwrSI5Jsylvk1wX2VXpBXsl2EkhOgtwHHypNeoLZfVoF1bE8xVP7f
+	20ChgrFXOVq2XasMPr4tlKITWrpfoFDw==
+X-Received: by 2002:a05:7300:f10a:b0:386:ad3b:a48a with SMTP id 5a478bee46e88-389fc7ffc2emr11747061eec.5.1797334680577;
+        Tue, 15 Dec 2026 03:38:00 -0800 (PST)
+X-Received: by 2002:a05:7300:f10a:b0:386:ad3b:a48a with SMTP id 5a478bee46e88-389fc7ffc2emr11746932eec.5.1797334679858;
+        Tue, 15 Dec 2026 03:37:59 -0800 (PST)
+Received: from hu-c-gdjako-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm4654608eec.8.2026.12.15.03.37.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:37:59 -0800 (PST)
+From: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+To: sj@kernel.org, akpm@linux-foundation.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca,
+        jhubbard@nvidia.com, peterx@redhat.com, liam@infradead.org,
+        vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+        tatashin@kernel.org, pratyush@kernel.org, linmiaohe@huawei.com,
+        nao.horiguchi@gmail.com, osalvador@suse.de, gourry@gourry.net,
+        ziy@nvidia.com, joshua.hahnjy@gmail.com, rakie.kim@sk.com,
+        ying.huang@linux.alibaba.com, matthew.brost@intel.com,
+        byungchul@sk.com, apopple@nvidia.com, hannes@cmpxchg.org,
+        surenb@google.com, brendan.jackman@linux.dev, harry@kernel.org,
+        kasong@tencent.com, baohua@kernel.org, qi.zheng@linux.dev,
+        shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com,
+        weixugc@google.com, baoquan.he@linux.dev,
+        baolin.wang@linux.alibaba.com, kexec@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+        sudaraja@quicinc.com, sukadev@quicinc.com, pdaly@quicinc.com,
+        obabatun@quicinc.com, georgi.djakov@oss.qualcomm.com,
+        djakov@kernel.org
+Subject: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within a node
+Date: Tue, 15 Dec 2026 03:37:55 -0800
+Message-Id: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -147,244 +133,108 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76c7fa6e-6136-48af-4084-08df5a9fa57d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:36:23.2198
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GEz2lNzbfhKN7FN5icxY3mkBipSVTMah5zmMepYT4hEzkbHEHLloq4blcqjsDCkYPPsT5RSdT7iT8SVvVUgChQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8757
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b212699 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=583ra03oyRkfm8qM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=7c2DSRdwlPQIyOYFp0kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: Pqvky_XG9YWsMha6NRYK3ou0fVehWV4F
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX4jLwBwwhBQ1f
+ 9r2bbEAye2zDQnGQAnZB0hmKpCkDA76Wgk/ZKkZ6T5J2RJjXR2Pa6dXA1MBdnVtlPKcPinQqZdo
+ XubwwehhRgt4aOyvws89/WslE3KFO0CsBnj7HsuoUGQi018lP0lJuXxIAOwDI8ugzgN5h7bpUOU
+ TLdO2g0SwulOILzCpK8vwOkCpmoMi27MG93sFUojrtJy4ma7Za151DlfXzGEo26n8GJ+5HCb1ov
+ 53G4rtUaJ2J3N/k0NoOICBDcNLBokCP2zhfPM7d5dxCxh1IYCLnWZuPss+YoUZTqrDmpQiYro/r
+ j86s8W+pTgP7lD/eP6CBi9HmIud5N0xNWCFxTqlS194jwSQd75zOmqd2Cb7can2Zyu/L93POYIz
+ pGn8Db1r8btyjjxFrkO/uI/FXHbJat0qO3IX5a4nKRGm3Y1jxRgL6oWRy0NZtG3Gn2ml8eGT9w0
+ SDUcM+AqHBSsuQUv6gQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX4hZChgjOwyDR
+ H9of/be3ohpxdDZfD1WrqMbYuaw5BsUNapVh0BLnsDbkvNmArEsHAgjogo9IMJdXBf+WYNsXAb4
+ d6ejCADhNlJks9AwBaOnafKCNYk5tVQ=
+X-Proofpoint-GUID: Pqvky_XG9YWsMha6NRYK3ou0fVehWV4F
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150046
+
+This series lets a DAMOS migrate_{hot,cold} scheme move pages into a
+specific zone of a node, so that occupancy can be rebalanced between
+sibling zones of the same node under a user-defined policy.
 
 
+Motivation
 
-> -----Original Message-----
-> From: Alex Williamson <alex@shazbot.org>
-> Sent: Tuesday, December 15, 2026 4:03 AM
-> To: Manish Honap <mhonap@nvidia.com>
-> Cc: Ankit Agrawal <ankita@nvidia.com>; Richard Cheng <icheng@nvidia.com>;
-> satyanarayana.k.v.p@intel.com; Krishnakant Jaju <kjaju@nvidia.com>;
-> kvm@vger.kernel.org; linux-cxl@vger.kernel.org; alex@shazbot.org
-> Subject: Re: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
->=20
-> External email: Use caution opening links or attachments
->=20
->=20
-> On Sun, 13 Dec 2026 18:32:35 +0530
-> <mhonap@nvidia.com> wrote:
->=20
-> > From: Manish Honap <mhonap@nvidia.com>
-> >
-> > Since commit 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
-> > Capability to user visible list."), user writes to every DVSEC reach
-> > the device. Every CXL device has the PCIe DVSEC for CXL Devices (CXL
-> > r4.0 Table 8-2), whether it supports CXL.cache, CXL.mem or both.
-> >
-> > In it the user can:
-> > - clear Cache_Enable or Mem_Enable (sec 8.1.3.2),
-> > - start a CXL Reset
-> > - cache write back and invalidation the host does not know about
-> >   (sec 8.1.3.4)
-> > - set CONFIG_LOCK, which only a Conventional Reset clears (sec
-> > 8.1.3.6)
-> > - optional Test Capability DVSEC has writable fields too (sec 14.16.1)
-> >
-> > vfio-pci does not give the user CXL.cache or CXL.mem resources. Drop
-> > writes to every DVSEC with the CXL vendor ID (0x1E98) in the DVSEC writ=
-efn.
-> > Reads still return the device values.
-> >
-> > Sashiko review and code analysis show that the placeholder
-> > vfio_ecap_init() keeps for a hidden first extended capability can get
-> > the DVSEC writefn. The placeholder is mapped with the low byte of the
-> > hidden ID, and that byte can equal PCI_EXT_CAP_ID_DVSEC.
-> > The writefn then reads the vendor ID from vconfig bytes that the
-> > placeholder does not cover. (e.g. a hidden first capability with the
-> > unknown ID 0x0123 was mapped as 0x23, and a write to 0x100 read the
-> > DVSEC vendor ID from vconfig at 0x104)
-> >
-> > Map the placeholder with PCI_EXT_CAP_ID_HIDDEN, a fake ID above
-> > PCI_EXT_CAP_ID_MAX. vfio_pci_config_rw_single() gives such an ID
-> > read-only access that returns the header from vconfig. Every hidden
-> > first capability now takes that branch, whether its ID is known or
-> > not, so drop "unknown" from its comment.
->=20
-> Again, we're solving multiple things:
->=20
->  - Prevent write access to CXL DVSEC
->=20
->  - Prevent an aliased, hidden capability from using the wrong perms
->=20
+On single-memory-node systems that use ZONE_MOVABLE for power management
+(e.g. phones and other embedded devices that offline and online memory
+blocks to save power), a hotremove+hotadd cycle leaves the zones of the
+node badly balanced. Offlining migrates the movable pages down into
+ZONE_NORMAL; when the block is later onlined again as ZONE_MOVABLE, the
+movable zone comes back almost empty while ZONE_NORMAL stays full of the
+displaced anonymous pages. Allocation requests that must come from
+ZONE_NORMAL then run into reclaim even though there is plenty of free
+memory one zone over.
 
-Agreed. I will only keep the first one as vfio-cxl does not depend on secon=
-d
-one. I will send second as a separate fix series.
+Nothing corrects this automatically - the page allocator fills zones in a
+fixed order and kcompactd only compacts within a zone, never across zones.
 
-> > Fixes: 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
-> > Capability to user visible list.")
-> > Cc: Ankit Agrawal <ankita@nvidia.com>
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> > ---
-> >  drivers/vfio/pci/vfio_pci_config.c | 34
-> > +++++++++++++++++++++++++-----
-> >  1 file changed, 29 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_config.c
-> > b/drivers/vfio/pci/vfio_pci_config.c
-> > index 3cdcf3c9f516..2b405906cb3c 100644
-> > --- a/drivers/vfio/pci/vfio_pci_config.c
-> > +++ b/drivers/vfio/pci/vfio_pci_config.c
-> > @@ -32,6 +32,9 @@
-> >  /* Fake capability ID for standard config space */
-> >  #define PCI_CAP_ID_BASIC     0
-> >
-> > +/* Fake capability ID for the placeholder of a hidden first ecap */
-> > +#define PCI_EXT_CAP_ID_HIDDEN        0xFD
->=20
-> Try to be consistent!  This is following the definitions of:
->=20
-> /* Special capability IDs predefined access */
-> #define PCI_CAP_ID_INVALID              0xFF    /* default raw access */
-> #define PCI_CAP_ID_INVALID_VIRT         0xFE    /* default virt access */
->=20
-> These live in vfio_pci_priv.h, not vfio_pci_config.c.  They're not named =
-to be
-> exclusive for standard or extended capabilities.  They're named (more or =
-less)
-> for the perms they use, unassigned and virt.
-> They're explicitly tested rather than subtly catching that they fall outs=
-ide
-> ID_MAX.
+This RFC adds a generic "migrate into zone X" capability driven by DAMON
+policy. It does reuse the generic DAMON/DAMOS machinery and adds a new
+capability as the existing node-to-node mechanism cannot express an
+intra-node zone target (e.g move page from ZONE_NORMAL to ZONE_MOVABLE
+of the same node).
 
-Understood. I will handle this in a separate patch.
+Patch 1 adds migration_target_control::zone_idx, a ceiling on the
+destination zone of a migration. alloc_migration_target() reselects the
+gfp zone bits so gfp_zone() yields the requested zone; the allocator 
+still falls back to lower zones if the ceiling zone is full.
 
->=20
-> > +
-> >  #define is_bar(offset)       \
-> >       ((offset >=3D PCI_BASE_ADDRESS_0 && offset < PCI_BASE_ADDRESS_5 +=
- 4)
-> || \
-> >        (offset >=3D PCI_ROM_ADDRESS && offset < PCI_ROM_ADDRESS + 4)) @=
-@
-> > -284,6 +287,26 @@ static int vfio_raw_config_write(struct
-> vfio_pci_core_device *vdev, int pos,
-> >       return count;
-> >  }
-> >
-> > +static int vfio_dvsec_config_write(struct vfio_pci_core_device *vdev, =
-int
-> pos,
-> > +                                int count, struct perm_bits *perm,
-> > +                                int offset, __le32 val) {
-> > +     int start =3D pos - offset;
-> > +
-> > +     /*
-> > +      * Writes to a CXL DVSEC can disable CXL.mem or CXL.cache, start =
-a
-> > +      * CXL Reset or set CONFIG_LOCK (CXL r4.0 sec 8.1.3).  vfio-pci d=
-oes
-> > +      * not track any of this, so drop all writes to DVSECs with the C=
-XL
-> > +      * vendor ID.  vfio_ext_cap_len() includes the whole DVSEC header=
-, so
-> > +      * the vendor ID is in vconfig.
-> > +      */
-> > +     if (le16_to_cpu(*(__le16 *)&vdev->vconfig[start +
-> PCI_DVSEC_HEADER1]) =3D=3D
-> > +         PCI_VENDOR_ID_CXL)
-> > +             return count;
-> > +
-> > +     return vfio_raw_config_write(vdev, pos, count, perm, offset,
-> > +val); }
-> > +
-> >  static int vfio_raw_config_read(struct vfio_pci_core_device *vdev, int=
- pos,
-> >                               int count, struct perm_bits *perm,
-> >                               int offset, __le32 *val) @@ -1122,7
-> > +1145,7 @@ int __init vfio_pci_init_perm_bits(void)
-> >       ret |=3D init_pci_ext_cap_err_perm(&ecap_perms[PCI_EXT_CAP_ID_ERR=
-]);
-> >       ret |=3D
-> init_pci_ext_cap_pwr_perm(&ecap_perms[PCI_EXT_CAP_ID_PWR]);
-> >       ecap_perms[PCI_EXT_CAP_ID_VNDR].writefn =3D vfio_raw_config_write=
-;
-> > -     ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D vfio_raw_config_writ=
-e;
-> > +     ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D
-> > + vfio_dvsec_config_write;
-> >
-> >       if (ret)
-> >               vfio_pci_uninit_perm_bits();
->=20
-> Above here is the entirety of the CXL DVSEC protection.  Below here is
-> something different.
->=20
+Patch 2 adds a per-scheme target_zone for the migrate actions, plumbed
+down to zone_idx. With it set, the operations layer no longer treats
+same-node migration as a no-op: a folio is skipped only when it is
+already on the target node AND in the target zone, and migrated
+otherwise. This makes intra-node zone balancing an ordinary DAMOS scheme
+(e.g. a paddr scheme over ZONE_NORMAL, action migrate_cold,
+target_zone = ZONE_MOVABLE). Exposed via sysfs next to target_nid;
+defaults to DAMOS_NO_TARGET_ZONE (-1).
 
-Agreed. I will separate this.
+TODO:
+- Document target_zone (ABI + admin-guide), add sysfs selftest
+- The vaddr path not wired yet — only paddr migrate supports target_zone;
+  vaddr weighted multi-dest path stays node-only
+- Figure out if "ceiling" the right exposed semantic, or should it be an
+  exact target that fails rather than falls back
+- Check if a NUMA_NO_NODE target_nid combined with a zone target (migrate
+  within each page's own node to a given zone) is worth supporting
+- NUMA_NO_NODE + zone target (migrate within each page's own node to a
+  zone) is not supported yet
+- hugetlb - the patch1 zone constraint doesn't apply to the hugetlb
+  allocation branch, which is fine for the anon use case for now
 
-> > @@ -1720,11 +1743,12 @@ static int vfio_ecap_init(struct
-> vfio_pci_core_device *vdev)
-> >               /*
-> >                * Even though ecap is 2 bytes, we're currently a long wa=
-y
-> >                * from exceeding 1 byte capabilities.  If we ever make i=
-t
-> > -              * up to 0xFE we'll need to up this to a two-byte, byte m=
-ap.
-> > +              * up to 0xFD we'll need to up this to a two-byte, byte m=
-ap.
-> >                */
-> > -             BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >=3D
-> PCI_CAP_ID_INVALID_VIRT);
-> > +             BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >=3D
-> > + PCI_EXT_CAP_ID_HIDDEN);
-> >
-> > -             vfio_fill_cap_map(vdev, epos, len, ecap);
-> > +             vfio_fill_cap_map(vdev, epos, len,
-> > +                               hidden ? PCI_EXT_CAP_ID_HIDDEN :
-> > + ecap);
->=20
-> IMO, it would be far more clear what this is doing if we overrode the eca=
-p
-> where we set hidden to true.  It would also be more useful if this were
-> PCI_CAP_ID_INVALID_RO and vfio_pci_config_rw_single() explicitly handled =
-it
-> among the other invalid IDs with direct_ro_perms.
+Georgi Djakov (2):
+  mm/migrate: allow migration target allocation to be capped at a zone
+  mm/damon: support migrating to a specific zone with migrate_{hot,cold}
 
-Yes, I will handle this with a new PCI_CAP_ID_INVALID_RO which will be
-Added in vfio_pci_priv.h next to other two caps. vfio_ecap_init will=20
-set ecap to this for hidden caps.
-
->=20
-> >               ret =3D vfio_fill_vconfig_bytes(vdev, epos, len);
-> >               if (ret)
-> >                       return ret;
-> > @@ -1964,7 +1988,7 @@ ssize_t vfio_pci_config_rw_single(struct
-> vfio_pci_core_device *vdev,
-> >               if (*ppos >=3D PCI_CFG_SPACE_SIZE) {
-> >                       /*
-> >                        * We can get a cap_id that exceeds PCI_EXT_CAP_I=
-D_MAX
-> > -                      * if we're hiding an unknown capability at the s=
-tart
-> > +                      * if we're hiding a capability at the start
-> >                        * of the extended capability list.  Use default,=
- ro
-> >                        * access, which will virtualize the id and next =
-values.
-> >                        */
->=20
-> Re-wrap the whole thing.  Thanks,
-
-I will make sure this series is not handling the case mentioned here.
-It will be a separate patch series.
-
-Thanks,
-Manish
-
->=20
-> Alex
+ include/linux/damon.h    | 11 +++++++++++
+ mm/damon/core.c          |  2 ++
+ mm/damon/ops-common.c    | 23 ++++++++++++++++-------
+ mm/damon/ops-common.h    |  3 ++-
+ mm/damon/paddr.c         | 14 +++++++++++---
+ mm/damon/sysfs-schemes.c | 28 ++++++++++++++++++++++++++++
+ mm/damon/vaddr.c         |  3 ++-
+ mm/gup.c                 |  1 +
+ mm/internal.h            |  3 +++
+ mm/memfd_luo.c           |  1 +
+ mm/memory-failure.c      |  1 +
+ mm/memory_hotplug.c      |  1 +
+ mm/mempolicy.c           |  1 +
+ mm/migrate.c             | 33 ++++++++++++++++++++++++++++++---
+ mm/page_alloc.c          |  1 +
+ mm/vmscan.c              |  1 +
+ 16 files changed, 112 insertions(+), 15 deletions(-)
 
