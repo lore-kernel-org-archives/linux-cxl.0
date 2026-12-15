@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295427;
-	b=SUO934dTWyGsPirH5OJrTod7HW9GRxLlbN7fhgM7NSWXQMyzdcho3goOM6wWr66lexxD
-	 4oGWnl2He6Df+DPZm+P3wRj+aW9tS3EE04aqYaIqJgefwvoCRonX+qqotTYix1gT94Ty2
-	 avgJA0w2yuBBoApRtGDj1Dxqj/lm+tRCcuzuqhShIKsUvA7R6l6u561T5p6VXh7mbwocm
-	 eSrMtSnEHtrBWqVmZRMiBd97LOol1tBao/Jp9EGZxXff0JUhAx/4fldnSTFI0zBfzuHRH
-	 R8WoiWspHgArHF4/XQuqAtrMxP4HLRu+hVmBiZ1zYlJnKkEmRQhdFw3+5NJn51ml29A==
+	t=1797296700;
+	b=c6N2sH4vkX3y5kj62RoK0HVzS2O8qx1XwAP5ieDJw4+OQ9Srjk+DCgN/AEgqtIA6rSlQ
+	 jXFmT+zOK2Otr6uG39+8aQHVWvxqCQI0PEAho7LUqp0WZQH8YSH7gaNRK3YHRGzzgPzXO
+	 xEXEDTb/B/ogGIQzpTqYvueqE9n2D+nmC/yfbi4wqNpyeBMYp8xyT5cYY6ZtnKz8v0GJ/
+	 fCfWnbw+1BpuIN7tck15XOZ8aa6xXQDnyNBugNxGSEcKn/sZzEKHfR4Jlu36AIyoWbAjH
+	 jJ34kcpzm74DO8YkmJZDBJl172bac/tZbnzBOjEh4OhHMinjOtM2EKoJnuON5pLDmpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296700;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
-	b=fxNLpTWjihhD+YZgMwbBonxNs6bV3ehdVKG4lI/YeYh1GaX7+yxK2F41BH3rwgN2Q5p4
-	 0Ab9OSmhqO3IXyf2+Jwa8xd5ZP/v4/yKtFOZJox9W2VLKy6xyxXm/MouMPqESfDIL2rZg
-	 Qbi3c2rymolHJJLt54yAUH86gm3T0YzPkfTp1gBoJk+xsHBE7/MS1Q6Jg9yV4/8rl9KCW
-	 xdMf2iJErbiGrGyEKTKdCnEEmGw0gBqijECUg51jRNiHO7M+1y0Pzyqzt3nYcdTpLZWPV
-	 OcnxisdQ7qA4HAYkZ2yR2jThBhuoIHvRDLs0odsMSc8UcyHfww1KpLHIWXdsRZ2PMIw==
+	bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
+	b=f7HtL2i4ycTAWG2S46TdiUPGIR0Fm7jBnG8foV0WDae+3IgUS5k3tqI5m8JsAc512L15
+	 VhWvPxIm+0AQgjD4Ly4TCDRxwyeJjYQBlmY3a0f4j+L+GZFnAdfJ5MmNPloV+Z0Rk1QRA
+	 qwDeXqzfvrG6rgxd0PJqObECtaNyW43/yuo/YuRyabfphvEFfLWI73Z6vxazcQHMbGUPv
+	 JbpThBztkkbbohOzAFpeTwIAlVxPpPKkmMtF+mxrwJ6JIlp/CcQ9vjbOabhp/cKSAHFQy
+	 1D6BJp3Ef86Yu9HcpD4gZpVrydpO0+7xyfAIYLITXdzei/S3szs56ntz4AL10bvdYIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+NpPl4i;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ej6HHXi1;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C051606A32F
-	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 00:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C051606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774BA606A321
+	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 01:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774BA606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+NpPl4i
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so407888eec.1
-        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 16:43:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ej6HHXi1
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so189081eec.1
+        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 17:04:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797295426; x=1797900226; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797296698; x=1797901498; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
-        b=X+NpPl4ioV8giRyDzUhGSKW2yVhvrLAZKp9NUSBVXG9IG5dGDRIfBaGgsJhK/vVaJS
-         +PWD7skLOw2mXmnhy4NiwAltHnOOUUyxAN34keu3ebOVEXq4sYxvyGVPaXNjUglpLFLY
-         HZ+M9pAFIfyKp2Vyqk523itGGIr9BmZ1Y3EV6eDn51WtERlraQTBK7UlrwNHoyBe0mT+
-         wZlz9UlJwL0aBNpZ10ISumknu3x3RqVQplPyPCjqo8+BaMFLDKS6mtZHQEuEsE4wBWXd
-         FsgXjBkzuoRtkgIRfjq0IKuwcHauKKdFkSMOV2sGGCyY3CPi2pWS4D5E7qScO4OZ6PJk
-         XLJA==
+        bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
+        b=ej6HHXi1MVKKfyB6HB3I5O/8LJjw0ke6EoPUb2TV8mKymZ87uArczhLGUrAJsowAfV
+         FnclSooZuiJIbF7hpPDXAlY18l9W6i9mUPtaaEe6ze2RfpRJhE8trzj3AY0EQD+xEXrP
+         xDuYCef4eAR2yOBtyR5UpTokq3bJy6VPMdAcpfaBjW84jvR5yJLlVmtY3hkw+2AkVl1u
+         9Cgs1OWI33uHK27/f4DNrZsAtGLntgYWI6dEbRrhnHNfV1pFlIgORHgnLeoZo4JFGedX
+         BXlH7FJl7+Otb+2eaktTNMenwMSgWQzmZYU46mkp7ZwUDvofJOayfMIWhBwTRvBvFZH3
+         p1Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797295426; x=1797900226;
+        d=1e100.net; s=20260707; t=1797296698; x=1797901498;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UnxN1uTudNE9c05A/98ey1s1G4lquSIgNONzvXVb9vo=;
-        b=glJJybx9RSEab+RKeWVxlSWxWejrPHhdFR9TvmULi4/IqHYy/DeHz4/k8r09Yyu0AR
-         /ZSLuuGBb9aXEmc+h1c7aCyzANmI66ogG/HB3MWLISB6wBRTu+rf3lfqHyH2fToUO8jk
-         rimcmfrGQbZYxFS7XJKlTj9cjpOKp1X3SF1IQtG2QmtRZy0UIAsRQ4yivyuiohTvsXcz
-         CY1FT7Wn83pR8xSTPIuN+3kiSaFWkLqPIw3xJ1jMBgWHwX2pXQVLDWrmCZWKGbdVnpdS
-         uCr3YlytjpGJN8Koa4nDZWsmDvrYopdF6HKyM5tunTd6HOH/tgVC4B7O4LdNcj7YvPWL
-         h/FQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgD/UpYzRMD3bmvd1W4VkWWpzku9ac73gzKNRuSS7G6dkH+FxvNFsgu2/uSDxqxwbu55oiGMkTu7o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENs9soUa/LrRYpnU1zbXcJZwsNaIEDe0LkS0FHz4jpBaePx3nT
-	x+R/+/eEgKUjhzLpZ9yRGdKDQDe1FrcU94cP/k5xXrHwuSpToZwLeq2o
-X-Gm-Gg: AZFdTZc5+I4AGmwnEDnAEJ+28azsLafcTRFQ5mX0q3ffeeGLx+Y6rZc9dllIvIs0b4l
-	C9P+5POFvzx+5e4Crey5XhZ+4AKiNAW8hUN6dOACAcdVnZhI0ljStMkcNFim+PZ2zcvcHvSqALA
-	j572pHFWdhhjzYSDU6Rx57j+rs+jhFPvUf5/J2emRXhw0NtAo7LyVUkKRX1ydKCWXXhkdfC/SWC
-	mc6NRtg+gijAf9r7TP88LY4omcrSDcNHRsiUdt2NwUkK8lVTqIYXeEDFHZ5k0sxfTzXEWviYv5y
-	xeKSbUoZyUH2635D2MhnfJM0XScS82FUoutDeNsa+yLZCK4BEdmIqRGnyuqBtGSY3gDuHyYDPEX
-	h1hz8FDycHJUmBCe9iXQOfmufk9KE6dn06pc7fvLVYQ/HmLuwKGIqApyDxpW4JFdoSCX1ZiGvnw
-	RE24TP9ixHdTGvijTtZOj0Q0mRLVyy0TNcOHtuYZ43i0zw9pSdpME4fwIuM5F2lDJ37F/Jfb9zV
-	8DIc/nt1ovQfwsIOqcahTWxi3vpeYLxfakECrGqEm7JPN465IfqGg7LHth0+1un64qv0XEZBVYM
-	IsUpCIuv0UiyuIm3WbNwnXiRCQC1RtCLQ3e6oVhuV09FimStckt+lX0B0SA=
-X-Received: by 2002:a05:7300:8193:b0:389:b0dd:7f8e with SMTP id 5a478bee46e88-38a40b54f37mr496000eec.32.1797295425861;
-        Mon, 14 Dec 2026 16:43:45 -0800 (PST)
+        bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
+        b=spHRKDnJ/RR1ptS6Ez2D4aaYqtp1RCxoxqb0+CWMv6M9zpkID4KjQQHv5IjpY92XZQ
+         8cdtmFOGi1V0d+xuqw6H99BBJXIgY/Z3/wYdc21wlwbFLWqO4U2bCGUm6jEnImF6umw+
+         TH4tDRxiE0nKbP6LP0+A0UizZdNBqEwTMWi760rQAr+CAqK0BxqIlUXU9cUwfthnUBhY
+         JgbJUprBy9A6K4NB7eAjN8FOGz+tNb7o9gxkzGQkPS2B8BR0v/dfYclS+0aAkq+SloaD
+         HHqSRs6tEBnH8+T68VK7vyv/kgoN8xACOoGtoo7TmAt95alsnijt6+eJWx09IXS+GAwp
+         O95A==
+X-Forwarded-Encrypted: i=1; AL+hErHY2MDvdByJuASepz03Hn5Zo9jpXakr4H2V/VFK/nJx/U4LLsYVhHWL0xy49hb+vBXMsQtZsyJeF6o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcdggf5rHREa7drMBMME6VbWsdQViAF3w74fZxav0Zx05RZuBL
+	NxTexvLlOeJuQPKf3r+pm7irKcGSy1c0zpiOJ1pB+pgXKbPYimcDyAwC
+X-Gm-Gg: AZFdTZcrVGMfHGTEQDTH2myn1wYnPcB3YaqdsrDTkuX1fTqw0fw1cpHqKaae7cPIxWz
+	+GlG2xWzIKtDoHg5Oc52ug2aXT8ylaPftaMrKS4o7mepzmZ7639ImHTwM85+kisDB9ZS4uWgIj5
+	NRCKxmnhtjaVB9YlvI/RCuQeLIedcEb1TGb2PCvAYin8PPMvyOdo0fiEoin8d6uyD0XsaN2+pmN
+	oOwtpsOv03lLIva+VFYmqGZuo8FCNNg30m9as0XkuSNDor8BvoYDPLJIvetTBuGo06MRIk1bM+1
+	gNQyJUv1MXvSFgX4B5Ml4ATI9mwkHX38IlORvTFOprX6CrjgpgTiVV5n/BHkW0TyNvCldQzZITx
+	wNBYrH6OFrjjgp9kZ6CbNDgc0eIrnujezwSEQCS6ip3dNyLfVQsPfFhF3J/XU8qznB7WqcMeHo2
+	4Qym+AIl38RsaywoAEz29uaWhXuhKLb270/2B/7j+rNgsclQ3Fpjc/MxHFL2l0HBS0VM5eSMzhu
+	qoQKL4YqhhUoINxdz1WEtNp2Ng80GYmjgyxz1+tPRnokgKOLigE4u9ED/GaA0SaIYDkMoyC3Yz3
+	/2YXd+g/eqOM69ZkaQs6QKjZ21dL0RAI/09HnWtbxOknJoIex7PD0lh/520=
+X-Received: by 2002:a05:7300:542:b0:389:9758:295f with SMTP id 5a478bee46e88-38a40b4e207mr624606eec.29.1797296697885;
+        Mon, 14 Dec 2026 17:04:57 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm613779eec.7.2026.12.14.16.43.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm719940eec.26.2026.12.14.17.04.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:43:45 -0800 (PST)
+        Mon, 14 Dec 2026 17:04:57 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 09:45:21 +0900
+Date: Tue, 15 Dec 2026 10:06:33 +0900
 To: Alison Schofield <alison.schofield@intel.com>
 Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
@@ -93,11 +93,10 @@ Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
 	Benjamin Cheatham <benjamin.cheatham@amd.com>,
 	Gregory Price <gourry@gourry.net>,
 	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 14/14] Documentation/cxl: Document DCD extent handling
-Message-ID: <ayCNoed9weUh-rZN@cxlqual>
+Subject: Re: [PATCH v1 00/14] DCD CXL Series: Dynamic Capacity extent handling
+Message-ID: <ayCSmVueSGaawz57@cxlqual>
 References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-15-anisa.su@samsung.com>
- <aw3_wmEIKteDPJ5J@aschofie-mobl2.lan>
+ <aw4bopwSt4cxdttI@aschofie-mobl2.lan>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -109,163 +108,378 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw3_wmEIKteDPJ5J@aschofie-mobl2.lan>
+In-Reply-To: <aw4bopwSt4cxdttI@aschofie-mobl2.lan>
 
-On Mon, Nov 30, 2026 at 02:59:14PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:38AM +0900, Anisa Su wrote:
-> > Add a "Dynamic Capacity Extents" section to cxl-driver.rst, describing
-> > when CXL core accepts an offered extent and when a release request
-> > is acknowledged.
+On Mon, Nov 30, 2026 at 04:58:10PM -0800, Alison Schofield wrote:
+> On Thu, Nov 05, 2026 at 08:02:24AM +0900, Anisa Su wrote:
+> > As discussed previously, the remaining DCD series will be split for
+> > reviewability. I made the following split:
+> 
+> Describing the split is important, yet I'd still like a blurb for 
+> those not reading the history. ie  - say what Dynamic Capacity Devices are,
+> what the kernel cannot do with them today, then what this half adds (as
+> you write below).
+> 
+Makes sense, will add to v2 cover letter.
+
+> 
 > > 
-> > Update maturity-map.rst to reflect initial support for "Extent add /
-> > release event handling".  Overall DCD Support stays at [0] until the
-> > DAX layer plumbing lands and extents become usable.
+> >     DCD CXL Core half (current series) enables:
+> >         - pointing an endpoint decoder at a DC partition
+> >         - creating dax_cxl region for DCD (0-sized until resources added)
+> >         - processing Add / Release Capacity events
+> >         - sending DC Add/Release Response back to the device.
 > > 
-> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> > ---
-> >  .../driver-api/cxl/linux/cxl-driver.rst       | 181 ++++++++++++++++++
-> >  Documentation/driver-api/cxl/maturity-map.rst |   2 +-
-> >  2 files changed, 182 insertions(+), 1 deletion(-)
+> > DCD stays disabled here too. The follow up:
 > > 
-> > diff --git a/Documentation/driver-api/cxl/linux/cxl-driver.rst b/Documentation/driver-api/cxl/linux/cxl-driver.rst
-> > index 212df4fb8d63..28f6c0530c8a 100644
-> > --- a/Documentation/driver-api/cxl/linux/cxl-driver.rst
-> > +++ b/Documentation/driver-api/cxl/linux/cxl-driver.rst
-> > @@ -654,6 +654,187 @@ from HPA to DPA.  This is why they must be aware of the entire interleave set.
-> >  Linux does not support unbalanced interleave configurations.  As a result, all
-> >  endpoints in an interleave set must have the same ways and granularity.
-> >  
-> > +Dynamic Capacity Extents
-> > +========================
-> > +
-> > +A `Dynamic Capacity Device (DCD)` advertises capacity in `DC Regions`
-> > +and surfaces individual chunks of that capacity to the host as
-> > +`extents` (CXL r4.0 Section 9.13.3 "Dynamic Capacity Device (DCD)").
-> > +Linux calls a DC Region a `DC partition` (see "DPA Partitions" above)
-> > +so that "region" keeps its software meaning: a :code:`cxl_region` is
-> > +the host-side object that maps DPA into a host physical address range,
-> > +whereas a DC Region is a device-defined slice of DPA space.
-> > +
-> > +Accepting Extents
-> > +-----------------
-> > +Extents are made available to the host through DC Add events: the
-> > +device sends one or more Dynamic Capacity Event Records (CXL r4.0
-> > +Section 8.2.10.2.1.6, Table 8-229) to the host.  Each record carries
-> > +one extent, which the host may accept or reject.  A device offering
-> > +several extents sends one record per extent, chained with `More`: each
-> > +record has the `More` flag set to announce another incoming record,
-> > +until the last record, which carries `More=0` to mark the end of the
-> > +chain.
-> > +
-> > +For each record received, the host stages the offered extent on a
-> > +pending list.  When the chain closes the host knows that every extent
-> > +of this add event has arrived, and the whole pending list is validated
-> > +before anything is accepted.  A chain whose closing record does not
+> >   DCD DAX Series:
+> >                 - create dax_resources from accepted extents
+> >                 - build DAX devices from tag groups
+> >                 - prevent opening devdax w/write permission on read-only partition
+> >                 - expose tag_groups / extents in sysfs,
+> >                 - create_dynamic_ram*_region root decoder files for manual region creation
+> >                 - tools/testing/cxl additions for DCD
+> >                 - enable DCD
+> > 
+> > 	^ NDCTL set goes with this one
+> > 
+> > Nothing in this series is reachable at runtime as posted: with
+> > dcd_supported false no DC partition exists, the decoder mode store
+> > refuses the dynamic_ram modes, no DC region can be created, and no
+> > DCD event is ever read.  The intent is to get the extent handling
+> > reviewed on its own while the DAX side follows.  Testing below is done
+> > with the full series.
+> > 
+> 
+> I'll start a separate thread on testing this series (since nothing
+> here is reachable).
 > 
 > 
-> The code validates and onlines one tag group at a time. Only the Add
-> response waits for the whole list. Should the doc say that?
 > 
-v2 describes that validation is done per tag group. The 20 second
-timeout is also dropped from documentation since its patch is dropped.
-
-> > +arrive within 20 seconds is refused as a whole: the watchdog answers
-> > +with an empty Add Dynamic Capacity Response so the device can reclaim
-> > +the offer, and the staged extents are discarded.
-> > +
-> > +From the pending list, extents that share a (non-null) tag are
-> > +extracted into a tag group so that each group can be validated as a
-> > +unit; a group that is accepted becomes a :code:`struct
-> > +cxl_dc_tag_group`.  A tag group is one logical allocation.  An untagged
-> > +extent is an allocation of its own and becomes a single-member group.
-> > +
-> > +Group-level validation (:code:`cxl_validate_group()`,
-> > +:code:`drivers/cxl/core/mbox.c`) drops the whole group if any check
-> > +fails:
-> > +
-> > +* `Host-wide tag uniqueness`: a non-null tag must not already
-> > +  correspond to a live :code:`cxl_dc_tag_group` anywhere on this host.
-> > +  The orchestrator / Fabric Manager owns tag assignment (CXL r4.0
-> > +  Section 9.13.3.1 "DCD Management by FM" and Section 7.6.7.6 "DCD
-> > +  Management Command Set for LD-FAM"); the list in
-> > +  :code:`drivers/cxl/core/extent.c` (:code:`cxl_tag_register()` /
-> > +  :code:`cxl_tag_already_committed()`) catches firmware bugs and
+> > Patch Organization
+> > ==================
+> >    1: (helper) region search returns the endpoint decoder for a DPA.
+> >    2: Add dynamic_ram* endpoint decoder modes.
+> >    3: Set up DC DAX region: 0-size seed device, with 0 HPA until extents
+> >       are added as children
+> >  4-5: Set up event handler pipeline with stubbed add/release logic
+> > 6-10: Add Capacity: Fill in add logic, introduce cxl_dc_tag_group /
+> >       dc_extent objects, verify extent alignement, shared_extn_seq,
+> >       check tag uniqueness, etc.
+> >   11: Release Capacity: release tag groups as a whole, send Release
+> >       DC response.
+> >   12: Recover existing extents when a DC region's dax_region probes
+> >   13: Rrace event for Dynamic Capacity event records.
+> >   14: Documentation of the extent handling.
+> > 
+> > It will probably be useful to read over patch 14 (documentation) first
+> > which explains how tags/shared extent sequence #s are handled.
+> > 
+> > 
+> > [RFC] Sysfs interface
+> > =====================
+> > Since the sysfs interface spans both series, it's described here as
+> > a whole so the decoder modes in patch 2 can be read in context. The
+> > whole section is RFC, but especially endpoint decoder mode and the
+> > root decoder create region files.
+> > 
+> > Memdev partition (exposed in follow up series):
+> >         memX/ram/{size,qos_class}
+> >         memX/pmem/{size,qos_class}
+> >         memX/dynamic_ram_1/{size,qos_class,shareable,read_only}
+> > 
+> > Currently, only 1 DC partition is supported, but multiple would look
+> > like this:
+> >         memX/dynamic_ram_1/{size,qos_class,shareable,read_only}
+> >         memX/dynamic_ram_2/{size,qos_class,shareable,read_only}
+> >         ...
+> >         memX/dynamic_ram_8/{size,qos_class,shareable,read_only}
+> > 
+> > dynamic_ram_X tells users which index they are looking at.
+> > 
+> > * Endpoint decoder mode (patch 2):
+> >         decoderX.Y/mode/{dynamic ram |
 > 
-> 
-> The section names a lot of static helpers and file paths that can go
-> stale. The rules themselves stay valid. Maybe describe the rules and
-> keep only the user-visible names, such as tag_groupX.Y, extentX.Y and
-> untagged?
-> 
-Removed references to static helper names and file paths. Kept generic
-terms and user-visible names (cxl_region, dax_region, tag_groupX.Y,
-etc.)
-
-> 
-> snip
-> > +* The extent's DPA range must lie within a DC partition of the memdev
-> > +  (:code:`cxl_extent_dc_partition()`).  On a sharable partition the
-> > +  extent must carry a tag; on a non-sharable one its shared extent
-> > +  sequence must be 0.
-> > +* The extent's DPA range must resolve to a CXL region via
-> > +  :code:`cxl_dpa_to_region()`.  An extent with no owning region is
-> > +  dropped, as is one whose :code:`dax_region` has not finished its
-> > +  probe-time scan or has no driver bound (see Recovery below).
-> 
-> 
-> There isn't a 'Recovery' section.
-> 
-Oopsie. Added "Recovery" section to v2 to describe the extent scan from
-cxl_dax_region_probe()
-
-> 
-> snip
-> > +Releasing Extents
-> > +-----------------
-> > +
-> > +A release may be initiated by the device (a Release Capacity event) or
-> > +by the host, for example when tearing down a region.  A host may also
-> > +issue a Release Dynamic Capacity Response not associated with any
-> > +event, an "unsolicited release", at any time (CXL r4.0 Section 9.13.3).
+> s/dynamic ram/dynamic_ram
+> Note this is correct as 'dynamic_ram' in actual ABI file, just not
+> here for reader.
 > 
 > 
-> The spec calls opcode 4803h "Release Dynamic Capacity" (8.2.10.9.9.4).
-> This section says "Release Dynamic Capacity Response" four times.
-> Suggest using the spec name.
+> >                          dynamic_ram_shared |
+> >                          dynamic_ram_ro |
+> >                          dynamic_ram_shared_ro}
+> > 
+> > The code exists in the current series, but is not exposed because
+> > dcd is turned off. It is necessary to keep in the current series
+> > rather deferred for the follow up because extents need a parent
+> > DAX_CXL region that is dc-capable, which requires an endpoint decoder with
+> > dynamic_ram* mode
+> > 
+> > A decoder's DPA is allocated from a DC partition by writing one
+> > of dynamic_ram, dynamic_ram_shared, dynamic_ram_ro or
+> > dynamic_ram_shared_ro to decoderX.Y/mode. We only support 1 DC
+> > partition today, so it must match the partition's read_only
+> > and shareable attributes exactly. But for multiple, the intent
+> > is to iterate over DC partitions and find the first one that
+> > matches. If none match, it's refused with -ENXIO.
 > 
-Now uses spec name
+> Code returns -EINVAL from cxl_dpa_set_part(), the same for an
+> unknown string. -ENXIO is only from mode_store() we DCD disabled.
+> 
+Yes, thanks for correcting that
 
 > 
-> > +The host-initiated path runs :code:`dc_tag_group_teardown()` for each
-> > +tag group of the region: it invalidates the region's cached lines,
-> > +returns the group with its own Release Dynamic Capacity Response and
-> > +unregisters its extents.  The device-initiated path goes through the
-> > +release chain in :code:`drivers/cxl/core/mbox.c`.
+> > 
+> > So users can specify "I want to use the shareable partition", or
+> > "I want to use the read_only partition".
+> > 
+> > But if there were a device with multiple DC partitions that have
+> > the same shareable/read-only attributes, the user will not be
+> > able to select the specific partition.
+> > 
+> > So the other choice is to have dynamic_ram_{1-8} as the possible
+> > modes (so in this series with only the first partition enabled,
+> > the only choice would be dynamic_ram_1).
+> > 
+> > * Root decoder create files & region mode (in follow-up series):
+> >         decoder0.0/create_dynamic_ram_region |
+> >                    create_dynamic_ram_shared_region |
+> >                    create_dynamic_ram_ro_region |
+> >                    create_dynamic_ram_shared_ro_region
+> > 
+> >         regionX/mode/{dynamic ram |
+> >                       dynamic_ram_shared |
+> >                       dynamic_ram_ro |
+> >                       dynamic_ram_shared_ro}
+> > 
+> > The decoder0.0/create_dynamic_ram_* fixes the region's mode at creation,
+> > and every endpoint decoder attached must match the same mode.
+> > 
+> > The alternative is to have a single file:
+> >         decoder0.0/create_dynamic_ram
+> > 
+> > which will create regionN with no mode. The mode is set when endpoint
+> > decoderX.Y is written to target0 by inheriting the decoder's mode.
+> > 
+> > Tag Groups & Extents (in follow-up series)
+> > 
+> >   dax_regionX/tag_groupX.Y/{uuid,size}
+> >                           /extentX.Y/{offset,length[,shared_extent_seq]}
 > 
+> Should directory layout be described here?
 > 
-> This says teardown always invalidates, but teardown releases even when
-> the invalidation fails (raised on patch 6), while the device-initiated
-> path below keeps the group when it fails (patch 11). Whichever policy
-> is chosen, update the doc to state it for both paths.
-> 
-Docs updated for device-initiated release and host-initiated (region
-teardown).
+Sorry is this asking if directory layout belongs in the cover letter at
+all or somewhere else?
 
-> snip
 > 
-> > +
-> > +* The extent is resolved by :code:`cxl_resolve_extent()` to its CXL
-> > +  region and :code:`cxl_dc_tag_group`.
-> > +* An extent the host does not own is acknowledged so the device knows
-> > +  the host is not using it: its DPA range resolves to no region, to a
-> > +  region whose :code:`cxlr_dax` is not set up, or to a range that
-> > +  overlaps nothing the host owns (for example, an extent left over
-> > +  from a host crash that has not yet been re-claimed, or a duplicate
+> > 
+> >   dax_regionX/untagged/{uuid (0000-000....)}/
+> >                         extentX.Y/{offset,length}
+> > 
+> > Accepted capacity appears under the region's dax_regionX grouped by tag.
+> > Under each tag_groupX.Y directory, is the group's UUID, combined size
+> > of all extents in the group, and each extentX.Y in the group.
+> > Each extentX.Y shows its offset, length, and if shared: shared_extn_seq.
 > 
 > 
-> s/re-claimed/reclaimed
+> The attribute is shared_extent_seq in the tree above and shared_extn_seq
+> here. Match those.
 > 
-Applied.
+Everything should read "shared_extn_seq" in v2
+
+> A couple of things to tidy up:
+> 
+> 1) Some patches are authored as anisa.su887@gmail.com but signed off
+> as anisa.su@samsung.com. Those need to match.
+> 
+Fixed for v2
+
+> 2) shareable vs sharable both are valid spelling, but using only one spelling
+> lets a single grep find every place that deals with it. CXL subsystem already
+> follows CDAT here and uses shareable, so I think as the second comer, DCD
+> should do same. There is a mismash now of uses, please make all shareable.
+> 
+v2 says "shareable" everywhere
 
 Thanks,
 Anisa
+> 
+> -- Alison
+> 
+> > 
+> > Untagged extents appear under a general "untagged" directory, with
+> > UUID = null uuid and *no size*, since each untagged extent is its
+> > own logical allocation.
+> > 
+> > Git Info:
+> > =========
+> > Based on v7.4-rc1.
+> > 
+> > GitHub branches:
+> >   this series:  https://github.com/anisa-su993/anisa-linux-kernel/tree/dcd-cxl-v1
+> >   DAX series:   https://github.com/anisa-su993/anisa-linux-kernel/tree/dcd-dax-v1
+> > 
+> > NDCTL:
+> > https://github.com/anisa-su993/anisa-ndctl/tree/dcd-v8
+> > 
+> > Testing
+> > =======
+> > Build: every patch of the series builds drivers/cxl and drivers/dax
+> > with CONFIG_CXL_REGION=y and =n.
+> > 
+> > NDCTL cxl_test:
+> > - no regressions
+> > - cxl-dcd.sh also passing although ndctl set is not posted with this series and
+> > the tools/testing changes for mock DC regions is in the follow-up series
+> > 
+> > Hardware: a DCD with one sharable, writable 128 GiB DC partition:
+> > [   26.524021] cxl_core:cxl_get_dc_config:2377: cxl_pci 0000:0b:00.0: Read 1/1 DC partitions
+> > [   26.524024] cxl_core:cxl_dc_check:2327: cxl_pci 0000:0b:00.0: DC partition 0 start 0x0 size 0x2000000000 blk_size: 0x10000000
+> > [   26.524028] cxl_core:cxl_dev_dc_identify:2473: cxl_pci 0000:0b:00.0: Returning partition 0 0x0 size 0x2000000000
+> > [   26.524031] cxl_core:cxl_configure_dcd:778: cxl_pci 0000:0b:00.0: Adding dynamic ram partition; 0x0 size 0x2000000000
+> > [   26.524036] cxl_core:add_dpa_res:468: cxl_pci 0000:0b:00.0: DPA(dynamic_ram_1): [mem 0x00000000-0x1fffffffff flags 0x200]
+> > 
+> > Test the following driven by a fabric manager over MCTP from the platform BMC (Initiate
+> > Dynamic Capacity Add and Release, prescriptive and tag-based):
+> > 
+> > - FMAPI Add (one More-chain): Tag_A{extent_1}, Tag_B{extent_2-4}
+> >         - extents 2-4 with shared seq num 0, 1, 2
+> > 
+> > - Create DAX device from extent 1 and try mmap:
+> >         anisa@cxlqual:~/ndctl$
+> >         sudo python3 - <<'EOF'
+> >         import mmap, os
+> >         dev, size = "/dev/dax0.1", 0x80000000
+> >         fd = os.open(dev, os.O_RDWR)
+> >         m = mmap.mmap(fd, size)
+> >         m[0:8] = b"DCDHEAD!"                # first page
+> >         m[size - 8:size] = b"DCDTAIL!"      # last page
+> >         m.close(); os.close(fd)
+> >         fd = os.open(dev, os.O_RDONLY)
+> >         m = mmap.mmap(fd, size, prot=mmap.PROT_READ)
+> >         print(m[0:8], m[size - 8:size])
+> >         m.close(); os.close(fd)
+> >         EOF
+> >         b'DCDHEAD!' b'DCDTAIL!'
+> >         anisa@cxlqual:~/ndctl$
+> > 
+> > Try to add a tag that is already committed:
+> > [ 1119.080597] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4801
+> > [ 1119.080646] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6606.397305] cxl_core:cxl_mem_get_event_records:2053: cxl_pci 0000:0b:00.0: Reading event logs: 10
+> > [ 6606.397322] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
+> > [ 6606.397359] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6606.397427] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xb0000000 LEN:0x10000000
+> > [ 6606.397439] cxl_pci 0000:0b:00.0: Tag 1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081: dropping group, tag already committed (firmware/orchestrator bug)
+> > [ 6606.397451] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
+> > [ 6606.397484] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6606.397491] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 27
+> > [ 6606.397497] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
+> > [ 6606.397536] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6606.397544] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
+> > [ 6606.397569] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > 
+> > Reject untagged extent on sharable partition:
+> > [ 6820.356969] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xc0000000 LEN:0x10000000
+> > [ 6820.356981] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff] (DCR:[mem 0x00000000-0x1fffffffff])(00000000-0000-0000-0000-000000000000)
+> > [ 6820.356993] cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff]: sharable-partition extent has null tag (firmware bug)
+> > [ 6820.357003] cxl_core:cxl_realize_group:1612: cxl_pci 0000:0b:00.0: Tag 00000000-0000-0000-0000-000000000000: dropping group, failed to add extent DPA:0xc0000000 LEN:0x10000000
+> > [ 6820.357013] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
+> > [ 6820.357046] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6820.357053] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 28
+> > [ 6820.357059] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
+> > [ 6820.357099] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 6820.357105] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
+> > [ 6820.357130] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > 
+> > Unbind dax_cxl driver releases extents:
+> > [ 6922.815346] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4803
+> > [ 6922.815824] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
+> > [ 6922.815830] cxl_core:unregister_tag_group:737:  extent0.2: DAX region rm extent HPA [range 0x0000000080000000-0x000000008fffffff]
+> > [ 6922.815858] cxl_core:unregister_tag_group:737:  extent0.3: DAX region rm extent HPA [range 0x0000000090000000-0x000000009fffffff]
+> > [ 6922.815866] cxl_core:unregister_tag_group:737:  extent0.4: DAX region rm extent HPA [range 0x00000000a0000000-0x00000000afffffff]
+> > [ 6922.935361] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4803
+> > [ 6922.935542] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
+> > [ 6922.935547] cxl_core:unregister_tag_group:737:  extent0.1: DAX region rm extent HPA [range 0x0000000000000000-0x000000007fffffff]
+> > 
+> > Refuse add extents while dax_cxl not bound:
+> > [ 7064.900283] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xc0000000 LEN:0x10000000
+> > [ 7064.900296] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff] (DCR:[mem 0x00000000-0x1fffffffff])(55555555-5555-5555-5555-555555555555)
+> > [ 7064.900313] cxl_core:__cxl_dpa_to_region:3137: cxl decoder9.0: dpa:0xc0000000 mapped in region:region0
+> > [ 7064.900320] cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff]: dax driver not ready, refusing
+> > [ 7064.900327] cxl_core:cxl_realize_group:1612: cxl_pci 0000:0b:00.0: Tag 55555555-5555-5555-5555-555555555555: dropping group, failed to add extent DPA:0xc0000000 LEN:0x10000000
+> > [ 7064.900337] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
+> > [ 7064.900370] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [ 7064.900377] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 33
+> > [ 7064.900384] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
+> > [ 7064.900453] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
+> > [ 7064.900461] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
+> > [ 7064.900486] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > 
+> > ------ Reboot --------
+> > 
+> > Read previously accepted extents on reboot:
+> > [   26.570494] cxl_pci:cxl_event_config:801: cxl_pci 0000:0b:00.0: Event config : BIOS DCD supported
+> > [   26.872701] cxl_core:cxl_bus_probe:2412: cxl_pmu pmu_mem0.0: probe: 0
+> > [   27.514742] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4801
+> > [   27.514797] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
+> > [   27.514826] cxl_core:cxl_read_extent_list:2546: cxl_pci 0000:0b:00.0: Got extent list 0-3 of 4 generation Num:10
+> > [   27.514829] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 0/4 [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4) seq 0
+> > [   27.514833] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 1/4 [range 0x0000000080000000-0x000000008fffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
+> > [   27.514836] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 2/4 [range 0x0000000090000000-0x000000009fffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
+> > [   27.514838] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 3/4 [range 0x00000000a0000000-0x00000000afffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
+> > [   27.514843] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x0000000000000000-0x000000007fffffff] (DCR:[mem 0x00000000-0x1fffffffff])(e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
+> > [   27.514849] cxl_core:__cxl_dpa_to_region:3137: cxl decoder9.0: dpa:0x0 mapped in region:region0
+> > [   27.514852] cxl_core:cxl_add_extent:570: cxl decoder9.0: Add extent [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
+> > [   27.514855] cxl_core:cxlr_add_extent:496: cxl_dax_region dax_region0: Alloc new tag group
+> > [   27.514873] cxl_core:online_tag_group:842:  extent0.1: dc_extent HPA [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
+> > [   27.514875] cxl_core:cxlr_notify_extent:470: cxl_dax_region dax_region0: Notify: type 0 tag e5407b12-9a68-4c31-8d5e-2f0916bd73a4
+> > 
+> > 
+> > Anisa Su (5):
+> >   cxl/port: Add dynamic capacity options to endpoint decoder mode
+> >   cxl/mem: Add 20 second timeout for stalled DC event chains
+> >   cxl/mem: Enforce tag-group semantics
+> >   cxl/extent: Enforce cross-region tag uniqueness
+> >   Documentation/cxl: Document DCD extent handling
+> > 
+> > Ira Weiny (9):
+> >   cxl/core: Return endpoint decoder information from region search
+> >   cxl/region: Add dynamic DAX region support
+> >   cxl/mem: Introduce DC event handlers
+> >   cxl/extent: Handle DC Add Capacity events
+> >   cxl/mem: Drop misaligned DCD extent groups
+> >   cxl/extent: Validate DC extent partition
+> >   cxl/extent: Handle DC Release Capacity events
+> >   cxl/region: Read existing extents on region creation
+> >   cxl/mem: Trace Dynamic capacity Event Record
+> > 
+> >  Documentation/ABI/testing/sysfs-bus-cxl       |   30 +-
+> >  .../driver-api/cxl/linux/cxl-driver.rst       |  181 +++
+> >  Documentation/driver-api/cxl/maturity-map.rst |    2 +-
+> >  drivers/cxl/core/Makefile                     |    2 +-
+> >  drivers/cxl/core/core.h                       |  105 +-
+> >  drivers/cxl/core/extent.c                     |  754 ++++++++++++
+> >  drivers/cxl/core/hdm.c                        |   21 +-
+> >  drivers/cxl/core/mbox.c                       | 1073 ++++++++++++++++-
+> >  drivers/cxl/core/memdev.c                     |    4 +-
+> >  drivers/cxl/core/port.c                       |   55 +-
+> >  drivers/cxl/core/region.c                     |   74 +-
+> >  drivers/cxl/core/region_dax.c                 |  131 +-
+> >  drivers/cxl/core/trace.h                      |   79 +-
+> >  drivers/cxl/cxl.h                             |  121 ++
+> >  drivers/cxl/cxlmem.h                          |   84 ++
+> >  drivers/cxl/pci.c                             |   20 +-
+> >  drivers/dax/bus.c                             |   23 +
+> >  drivers/dax/bus.h                             |    1 +
+> >  drivers/dax/cxl.c                             |   40 +-
+> >  include/cxl/event.h                           |   37 +
+> >  tools/testing/cxl/Kbuild                      |    5 +-
+> >  21 files changed, 2792 insertions(+), 50 deletions(-)
+> >  create mode 100644 drivers/cxl/core/extent.c
+> > 
+> > 
+> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> > -- 
+> > 2.43.0
+> > 
