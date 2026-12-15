@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298159;
-	b=MqsT/Q4j7O7Fth7DMRIwPALWn5OcPjn8TBwuDOB5+nTDCwpWsEk9WN59/k8a09IBAsES
-	 naeoMgBcg2EOKoPVH3X/JQQ6371FAE7xmf0xDor4zK1k1QkWRRyCdlzqSA0KhuprJ+aDx
-	 iOseBo60+gqI21B2shVwVYkk1rui/pAU1Yj+ZpQDKlvcOUfCVjBoY6M0qXPdt9UGGnB/3
-	 M7wF7ho62tAx3SqOloka0+gz1vLTMmVefhI7zJLl+ZPVX9wQt0dqXx240/+w6/4TNEoac
-	 RvoX9yvDc9QG7NcYRYSGQ83uyeS6p8RJmcKlWYW5pEL3hf5cvz14fRpps36sOiciNyQ==
+	t=1797300484;
+	b=ajsnR8lo06gCcAE4dVxBbacCRNUnmp5E93Cm7B1blnhQ0QLWyIXlBQEar+BQCj/OdA5N
+	 Oje1vWUggX80vZYvs6Hsq5zg+MyzOwwRoiandaAfqVDtNaVFTjVk1Wo0mLnI8jtGp6GD3
+	 eCfvtdZRhmsZTqxn29vQ0nDLd5EmbBCwzEO3M9dtivlK6nwONpGhdBrkeDC8w7/e3p+tY
+	 Uq2BR+2FnhwGi0hvAZgEmwhIZTRNxtRWd7jN+zf6zKEvyrqFyBfjG/PWJFi1Xo6ghJBqp
+	 bD4VUENRAmlaZthwXPiRCYPrf1C8F2RzxTbu1p4hRjMW43N7d2CGV/BKW0NWGff3cjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Oe3nd4Jvnam9YPbSco8/sNmIcg6UdLREkyvYRet8LyA=;
-	b=ApFDlmaUbBPGyuj2TN8IirKhpZGlijmOVJv1BCO6UCxH66hFKkOYLWVZZOqOO78qW1FC
-	 BXJglIvAFNc2Yd5V6IkD3s47rqCzjFocUXcnJSvPdVGsFBrjGcqSYEOVnyyXHs9WXklkH
-	 Etz9SvAlF1QycwI+V4xe4tHg5C1da77QuAUMiZbqK4YzkLI8n0a9inTTyTj7+8TlZyEX+
-	 HTPLUGHrwROyEc5GgEg207gMmOL4NH8Rv5rMSL/V06lxb3VFlbCey9mAMLGaGYt18SHSH
-	 JqC7MSQo1Z5l7n9ReH9KygsShdc4M2uWjVnNwb/FxNOr/Hj5Ud9+02GJdrD+iAG1hSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300484;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=tPfpuKz+YmvM58G1avSVbpLipEyhb/URKeMCimWo5pE=;
+	b=C+CZV5eTLMMy7r6Bvprf46OhvgBdjS1ykTlpjw1hT/R2uQNQuSugC5e2yy6zxlY8U0Q1
+	 V8OPSzhlkxhC7bKNYBMIDo9Ej9JCThchRB4Js4I8zqb2xXjY68Kd4wdgX++b4IhuXBkKK
+	 0kkH9jK/afqrBhfw6VDR45rKVDpLMqhHW3bUzOTYNa8HDSzUuQONpzP5AQvcu8yC7r4p2
+	 Svg1FkCwk7eaKuO0dI44EX4l7dLS52TmEJmUeMKeYtrRm7GOSJpTG4aeHpJDqBJ/5fs7N
+	 w1LGUrpm0kxFzzLD/frXQZppPc29HfcBeIvfKFRaZSHOaGL44fkItSsmd+XW8Qt7NYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kbkT6LRq;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQ4Tqldz;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65526606A31D
-	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 01:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65526606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17F2606A31F;
+	Tue, 15 Dec 2026 02:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F17F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kbkT6LRq
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so435714eec.0
-        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 17:29:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797298158; x=1797902958; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Oe3nd4Jvnam9YPbSco8/sNmIcg6UdLREkyvYRet8LyA=;
-        b=kbkT6LRqIsjpyvKEf/AXR6g/PnmFb3l9IyJz0SPUtQTAfTXqJ73lHpilFkor6OqQc+
-         IOVfShuFEZk4n+KGVHZ2pNOIomt217+/4Ab/12iqeZ2KZpguRD5HHwgqS5OZ0dwoupRM
-         UVR7uw4Axc02o2RNEINz7XYh7ABtW/ib1TctphaDwPcTkFSFRZJ947m7LqoIa5Csi1Gd
-         f8vgMmoWjJtPSIHA3SDavh2rE7kSGuRPEKZFn0o/QSfPllHFG6oEo+sG0nvJYOZjMbFc
-         aj5nNnHOBipuZpve1MqG4mPYfBZdbP90Xtp/VvULqsQmOgPJx3M63qntlFV7LMeYuj/N
-         TbaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797298158; x=1797902958;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Oe3nd4Jvnam9YPbSco8/sNmIcg6UdLREkyvYRet8LyA=;
-        b=t6RhSsGfn8bwATdXaprKjCucL31Dm12ApxK03SLiWKto4T1aFanzutS1mB6oQHpd2I
-         GJiWJUJdy29GoqMdvROxzZkgD7l4JZAJlUsYykmywrFCM2DlkBTR1XOsR2Nmjpos1TEG
-         xR/8kqYQj5NcFKh6PAeWm4viljBoCWwOJJba37HfLcDeas8nzi6oGimebkm+glka7atr
-         WDF/ossW8cPVxFiQ53Gyupazgo9Its5Xpcqb45uNEWH+c2ehGmcSJM/vo7nsIfpIrmsm
-         +yb/wzAdXrF3OMhiwSQNwg2tZlHtpktflVvEWjtvkn2M7Q0PthSTa3lJH2oUaZbnFdOP
-         klNg==
-X-Forwarded-Encrypted: i=1; AL+hErEafF7YUralAew9MxNxlcq6Zs0eTkpq4UPbc3EBlJqvBN0rCEknjuSBlOFubQo5CaMfGC8ECoVr+eI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe6YViMHRxLyANP3F8NGrlkW5tRWkTDCyUcgM8qvAl63fa9qjk
-	wYjuiCc0E2B/OJ91sx74Z/vp09Sre3oTZi3DIqwrfPL2Fu/F2G14UhJ0
-X-Gm-Gg: AZFdTZd3GUKPpvW9MWvFTUXihZat+6HtqOCQbPLMOV+9qYsx7P8Cbrc9FlYcSVZYGIc
-	aIJ4/+eUl5WMIWEpXZ69DNIYMu7IjnbTCk0c9Ua9tG1UaF2stjf4S938ipnTbSFpWA6cR0C9+he
-	8PWQ8UgYYyqkbHkNJG0+hK2t57aaWvo9batZ+wVivRcqlk87PzDx27ivR4bC+ci+oPuj+kpsJWo
-	lG16aQIbj1eAKnQC6an3Ly6b+eYUogKQS10jEeD9jm14e+wKq1qlbubUfcM3mooOHrNsz/N0ZZV
-	T0cO2JW4SrXdsPh0W/qgUQlRocSS6V7tZM4f8LmamTYOpsR6jrEtlE9N68TDxCpXLO/NU8s67G/
-	MDJ5LNE7uyfeKAYDH1fwA7/bWAJHY5jat5h3khNrChfJRhyDc9eeRdXbJgW+YJO+U+1Cv8uWRIb
-	2gqiwEs9ltcQzbdDGBybHLllvxl+R68kqr41fMhKWY1PS9sMLQbVPNmbwNbteMn0LnQW/Eqr0n1
-	KYeKb27tP8D/wmAptrCBQMe/r+1E+haqNSSHLFvPi/dCJBXwe8CfLY33Ze5Clnk1sufxs5Um28I
-	+30cgJMQyTA1izvbopWMkAtpI6ab9fjwXspDS1QqsZ9XFv+aVld4hnKDSAM=
-X-Received: by 2002:a05:7300:7496:b0:387:6059:8c31 with SMTP id 5a478bee46e88-389fc941d63mr11418025eec.21.1797298158463;
-        Mon, 14 Dec 2026 17:29:18 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a99329sm798004eec.29.2026.12.14.17.29.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 17:29:18 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 10:30:54 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQ4Tqldz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tP
+	fpuKz+YmvM58G1avSVbpLipEyhb/URKeMCimWo5pE=; b=TQ4TqldzsvpqaJEb1n
+	JhRxYh1QYBA1BjiJ3+SWiIDAW7o9I1mNr1H3GCOyjjz5IcBtfiTjlLJrUyG/wv2X
+	zNS3L9xqDSICs4rNd4Iv2MXEiPtE3fqmsFAUF9e0n1HIwtm6+LVUzN4BnVdL4Ax5
+	VndT3C4fLY7Nzgqv7Jf2MM2qM=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3v+bGoCBrswyTKg--.55251S2;
+	Tue, 15 Dec 2026 10:07:04 +0800 (CST)
+From: Yongxin Yang <yangyongxin@kylinos.cn>
+To: Davidlohr Bueso <dave@stgolabs.net>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
 	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 00/14] DCD CXL Series: Dynamic Capacity extent handling
-Message-ID: <ayCYToK61fHxEy-R@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <aw4u7uT-0QW8DHob@aschofie-mobl2.lan>
+	Ira Weiny <iweiny@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Richard Cheng <icheng@nvidia.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Len Brown <lenb@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Robert Richter <rrichter@amd.com>,
+	Ben Cheatham <benjamin.cheatham@amd.com>,
+	linux-cxl@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v11] cxl/core: Create EINJ debugfs files when EINJ is initialized
+Date: Tue, 15 Dec 2026 10:07:02 +0800
+Message-Id: <20261215020702.654179-1-yangyongxin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -106,78 +77,375 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw4u7uT-0QW8DHob@aschofie-mobl2.lan>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgA3v+bGoCBrswyTKg--.55251S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3CF4UKw4xtF4UZF4DuF1kAFb_yoW8JFWrAo
+	Z3GFWYgFn8GFn3Aa17ZF15Ar9xWw40grZxtFyYqrZ8Zan7tF4vqr43trnxJ39xJrWrXrnx
+	G3sFqw17JF4kJF18n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcwIDUUUUU
+Sender: yang_yongxin123@163.com
+X-CM-SenderInfo: 51dqwsp1rqw5tlqrjji6rwjhhfrp/xtbC4wg92msgoMilxAAA3O
 
-On Mon, Nov 30, 2026 at 06:20:30PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:24AM +0900, Anisa Su wrote:
-> 
-> snip to chat about testing only:
-> 
-> > Testing
-> > =======
-> > Build: every patch of the series builds drivers/cxl and drivers/dax
-> > with CONFIG_CXL_REGION=y and =n.
-> > 
-> > NDCTL cxl_test:
-> > - no regressions
-> > - cxl-dcd.sh also passing although ndctl set is not posted with this series and
-> > the tools/testing changes for mock DC regions is in the follow-up series
-> 
-> Hi Anisa,
-> 
-> The hardware testing here is great to see. A real DCD driven by a fabric
-> manager over MCTP, covering a multi-extent chain, a repeated tag, an
-> untagged extent on a shareable partition, unbind, an Add with no dax
-> driver bound, and recovery after a reboot. 
-> 
-:)
+einj_types under /sys/kernel/debug/cxl/ and the per-port einj_inject files
+are how ndctl learns that CXL protocol error injection is available, so
+they must exist where it works and stay absent where it does not.
 
-> In addition to that I'd like to get something the CI can run. I get that
-> nothing runs today without cxl-test changes, and some of the unit test
-> depends on DAX, which is the next third of these patch sets.
-> 
-> Here are a couple of options that work w DCD still disabled for real devices:
-> 
-> cxl_test mocking:
-> We could move the DC parts of the cxl_test mock into this series, with DCD
-> enabled for mock memdevs only, so the add, release and recovery paths run
-> against the mock and a test can check the tag_groupX.Y, untagged and
-> extentX.Y devices and the responses the mock receives. This can exercise
-> questions raised in this review: a tag spanning two regions, an Add response
-> that fails, like an Add before the dax driver binds, a release during region
-> teardown, and recovered extents that cross a decoder. (plus a few more)
-> 
-Made CXL half testable by itself.
+With cxl_core built in, cxl_core_init() runs at subsys_initcall and
+einj_init() at device_initcall, so the is_initialized() check there
+always reads false and einj_types is never created.  Register
+cxl_einj_debugfs_setup() with einj_cxl_register_ready_cb(); EINJ invokes
+it from einj_cxl_notify_ready() once it is up, which creates einj_types
+and the dport directories skipped before that point.  The three helpers
+check einj_cxl_is_initialized() and return -ENODEV until then.
 
-Moved the 2 mock commits to this series. It also needs 4 CXL sysfs
-patches (memX/dynamic_ram_1, tag_groupX.Y, extentX.Y, and
-create_dynamic_rynamic_ram*_region root decoder attributes) so NDCTL can
-create a DC region, check partition size, extent count/size/shared_extn_seq,
-etc.
+Ownership is split so that neither side relies on initcall order.  EINJ
+owns the callback readiness state and the serialization:
+einj_cxl_notify_ready() marks the callback side ready and takes any
+pending callback under einj_cxl_ready_lock, while
+einj_cxl_register_ready_cb() checks that same state and queues the
+callback or selects it to run immediately.  The callback is always
+invoked after dropping the lock, so it runs exactly once whether it is
+registered before or after EINJ initializes.  cxl_core owns only the
+debugfs layout: it registers cxl_einj_debugfs_setup() in cxl_core_init(),
+cancels it in cxl_core_exit(), and gates its file helpers on
+einj_cxl_is_initialized().
 
-I'll send the NDCTL patches for this half with v2.
+The dport walk runs from an initcall and can overlap with a cxl_acpi probe
+that is still in flight.  Root-port dports are released by devres on the
+upstream port device rather than on the cxl_port device, so take the dport
+host lock as well as the port lock; otherwise the walk can dereference a
+dport that probe teardown is freeing.
 
-This does grow the series to 20 patches and the other half shrinks down
-to 9. I was trying to keep both parts under 15ish?
+Test on a host with an EINJ table.  With CONFIG_CXL_BUS=y and
+CONFIG_ACPI_APEI_EINJ=y (CONFIG_ACPI_APEI_EINJ_CXL defaults to y),
+einj_types and the dport directories are missing before the change and
+appear after it, and writing a type from einj_types to a port's
+einj_inject reaches the dport path.  With both set to m, cxl_core depends
+on einj, so einj comes up first and the files appear when cxl_core loads.
+On a host without an EINJ table neither file appears.
 
-> kunit tests:
-> The kunit patches queued for 7.5 already adds a stub mailbox, which makes
-> a quick* add for: Add and Release responses split across payloads with the
-> More flag, extent list paging and generation retry, and the group
-> checks, and a zero-length extent.
-> 
-> * quick may be unfair, but it's based on my recent experience using
-> ai assistance for the cxl kunit series. Also I'd be willing to help out
-> with any of these piece, cxl-test, cxl-dcd.sh, or kunit cases.
-> 
-I could add this to v3? But for v2, I've only added the mock stuff (as
-described above), since it brings up the patch count to 20 + ndctl patches. Let's
-see how that goes?
+Link: https://lore.kernel.org/all/20261104061256.1449275-1-yangyongxin@kylinos.cn/
+Fixes: 8039804cfa73 ("cxl/core: Add CXL EINJ debugfs files")
+Signed-off-by: Yongxin Yang <yangyongxin@kylinos.cn>
+---
 
-Thanks,
-Anisa
-> 
-> -- Alison
-> 
+Changes in v11:
+- Track the callback readiness state under einj_cxl_ready_lock inside
+  EINJ, exchange the callback between einj_cxl_register_ready_cb() and
+  einj_cxl_notify_ready() under that lock, and invoke it after unlocking
+  so cxl_core no longer relies on initcall ordering or the module
+  dependency between cxl_core and einj (reviewed by Richard Cheng).
+- Publish and read einj_initialized with WRITE_ONCE() / READ_ONCE().
+- Describe the ownership boundary and synchronization design in the
+  commit message.
+
+Changes in v10:
+- Take the dport host lock while walking port->dports, so the walk cannot
+  race with root-port dport teardown (reported by Sashiko AI review).
+- Document that einj_cxl_register_ready_cb() takes a single registrant and
+  relies on initcall ordering.
+
+Changes in v9:
+- Add the v7 -> v8 changelog that was missing from the v8 posting.
+  No code changes.
+
+Changes in v8:
+- Go back to einj_cxl_is_initialized() as the creation condition and drop
+  the IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) test from v7. The files must
+  exist where injection works and stay absent where it does not.
+- Move the creation out of cxl_core_init() (subsys_initcall, always runs
+  before einj_init()) into a new einj_cxl_register_ready_cb() callback run
+  from einj_cxl_notify_ready(). This makes einj_types appear in the
+  built-in case.
+- From the same callback, walk cxl_bus_type to create the dport
+  directories skipped before EINJ came up, skipping any that already
+  exist (debugfs_lookup()).
+- Move the einj_cxl_is_initialized() check into all three helpers and drop
+  the duplicate check in cxl_einj_inject().
+- Add einj_cxl_register_ready_cb() in include/cxl/einj.h and
+  einj_cxl_notify_ready() in apei-internal.h with a !CONFIG stub;
+  cxl_core_exit() cancels the registration.
+- Move the static cxl_debugfs definition above its first user.
+---
+ drivers/acpi/apei/apei-internal.h |  7 +++
+ drivers/acpi/apei/einj-core.c     |  6 ++-
+ drivers/acpi/apei/einj-cxl.c      | 59 ++++++++++++++++++++++++-
+ drivers/cxl/core/port.c           | 71 ++++++++++++++++++++++++++++---
+ include/cxl/einj.h                |  3 ++
+ 5 files changed, 137 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/acpi/apei/apei-internal.h b/drivers/acpi/apei/apei-internal.h
+index 77c10a7a7a9f..5fb28cb4c7aa 100644
+--- a/drivers/acpi/apei/apei-internal.h
++++ b/drivers/acpi/apei/apei-internal.h
+@@ -137,6 +137,13 @@ int einj_error_inject(u32 type, u32 flags, u64 param1, u64 param2, u64 param3,
+ int einj_cxl_rch_error_inject(u32 type, u32 flags, u64 param1, u64 param2,
+ 			      u64 param3, u64 param4);
+ bool einj_is_cxl_error_type(u64 type);
++
++/* Notified from einj_init() once the CXL side may set up its debugfs */
++#if IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL)
++void einj_cxl_notify_ready(void);
++#else
++static inline void einj_cxl_notify_ready(void) { }
++#endif
+ int einj_validate_error_type(u64 type);
+ 
+ #ifndef ACPI_EINJ_CXL_CACHE_CORRECTABLE
+diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
+index 1f3fa2278584..d3c953e304dc 100644
+--- a/drivers/acpi/apei/einj-core.c
++++ b/drivers/acpi/apei/einj-core.c
+@@ -1187,8 +1187,10 @@ static int __init einj_init(void)
+ 
+ 	einj_dev = faux_device_create("acpi-einj", NULL, &einj_device_ops);
+ 
+-	if (einj_dev)
+-		einj_initialized = true;
++	if (einj_dev) {
++		WRITE_ONCE(einj_initialized, true);
++		einj_cxl_notify_ready();
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/acpi/apei/einj-cxl.c b/drivers/acpi/apei/einj-cxl.c
+index e70a416ec925..5b5c0f901e3b 100644
+--- a/drivers/acpi/apei/einj-cxl.c
++++ b/drivers/acpi/apei/einj-cxl.c
+@@ -30,6 +30,9 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v)
+ 	int cxl_err, rc;
+ 	u32 available_error_type = 0;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	rc = einj_get_available_error_type(&available_error_type, ACPI_EINJ_GET_ERROR_TYPE);
+ 	if (rc)
+ 		return rc;
+@@ -72,6 +75,9 @@ int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
+ {
+ 	int rc;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -90,6 +96,9 @@ int einj_cxl_inject_error(struct pci_dev *dport, u64 type)
+ 	u64 param4 = 0;
+ 	int rc;
+ 
++	if (!einj_cxl_is_initialized())
++		return -ENODEV;
++
+ 	/* Only CXL error types can be specified */
+ 	if (!einj_is_cxl_error_type(type))
+ 		return -EINVAL;
+@@ -108,6 +117,54 @@ EXPORT_SYMBOL_NS_GPL(einj_cxl_inject_error, "CXL");
+ 
+ bool einj_cxl_is_initialized(void)
+ {
+-	return einj_initialized;
++	return READ_ONCE(einj_initialized);
+ }
+ EXPORT_SYMBOL_NS_GPL(einj_cxl_is_initialized, "CXL");
++
++static DEFINE_MUTEX(einj_cxl_ready_lock);
++static bool einj_cxl_ready;
++static void (*einj_cxl_ready_cb)(void);
++
++/**
++ * einj_cxl_register_ready_cb - run a callback once EINJ is initialized
++ * @cb: callback to invoke, or NULL to cancel a pending registration
++ *
++ * cxl_core cannot tell at init time whether EINJ will come up.  If EINJ is
++ * already initialized, @cb runs immediately.
++ *
++ * einj_cxl_ready_lock guards the callback readiness state and the handoff
++ * between registration and einj_cxl_notify_ready(), so @cb runs exactly
++ * once no matter which side comes first.  Only one callback is supported:
++ * a later registration replaces the earlier one.
++ */
++void einj_cxl_register_ready_cb(void (*cb)(void))
++{
++	void (*call)(void) = NULL;
++
++	mutex_lock(&einj_cxl_ready_lock);
++	if (einj_cxl_ready) {
++		einj_cxl_ready_cb = NULL;
++		call = cb;
++	} else {
++		einj_cxl_ready_cb = cb;
++	}
++	mutex_unlock(&einj_cxl_ready_lock);
++
++	if (call)
++		call();
++}
++EXPORT_SYMBOL_NS_GPL(einj_cxl_register_ready_cb, "CXL");
++
++void einj_cxl_notify_ready(void)
++{
++	void (*cb)(void);
++
++	mutex_lock(&einj_cxl_ready_lock);
++	einj_cxl_ready = true;
++	cb = einj_cxl_ready_cb;
++	einj_cxl_ready_cb = NULL;
++	mutex_unlock(&einj_cxl_ready_lock);
++
++	if (cb)
++		cb();
++}
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index 625e4aa427db..bfb65181b2c9 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -802,6 +802,8 @@ static int cxl_dport_setup_regs(struct device *host, struct cxl_dport *dport,
+ 
+ DEFINE_SHOW_ATTRIBUTE(einj_cxl_available_error_type);
+ 
++static struct dentry *cxl_debugfs;
++
+ static int cxl_einj_inject(void *data, u64 type)
+ {
+ 	struct cxl_dport *dport = data;
+@@ -822,6 +824,17 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 	if (!einj_cxl_is_initialized())
+ 		return;
+ 
++	/*
++	 * Skip dports that already got a directory when they came up.  The
++	 * lookup returns an ERR_PTR when CONFIG_DEBUG_FS is off, so it must
++	 * not be handed to dput() unchecked.
++	 */
++	dir = debugfs_lookup(dev_name(dport->dport_dev), cxl_debugfs);
++	if (!IS_ERR_OR_NULL(dir)) {
++		dput(dir);
++		return;
++	}
++
+ 	/*
+ 	 * Protocol error injection is only available for CXL 2.0+ root ports
+ 	 * and CXL 1.1 downstream ports
+@@ -836,6 +849,55 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
+ 			    &cxl_einj_inject_fops);
+ }
+ 
++static struct dentry *einj_types_dentry;
++
++/*
++ * einj_types cannot be created from cxl_core_init(): EINJ is not up yet at
++ * that point, so create it once EINJ reports it is initialized.
++ */
++static void cxl_einj_debugfs_add_types(void)
++{
++	if (einj_types_dentry)
++		return;
++
++	if (!einj_cxl_is_initialized())
++		return;
++
++	einj_types_dentry = debugfs_create_file("einj_types", 0400, cxl_debugfs,
++						NULL,
++						&einj_cxl_available_error_type_fops);
++}
++
++static int cxl_einj_debugfs_create_dport_dirs(struct device *dev, void *data)
++{
++	struct cxl_dport *dport;
++	struct cxl_port *port;
++	unsigned long index;
++
++	if (!is_cxl_port(dev))
++		return 0;
++
++	port = to_cxl_port(dev);
++
++	guard(device)(port_to_host(port));
++	guard(device)(dev);
++	xa_for_each(&port->dports, index, dport)
++		cxl_debugfs_create_dport_dir(dport);
++
++	return 0;
++}
++
++/*
++ * Called from einj_cxl_notify_ready(), or directly from
++ * einj_cxl_register_ready_cb() when EINJ is already up.
++ */
++static void cxl_einj_debugfs_setup(void)
++{
++	cxl_einj_debugfs_add_types();
++	bus_for_each_dev(&cxl_bus_type, NULL, NULL,
++			 cxl_einj_debugfs_create_dport_dirs);
++}
++
+ static int cxl_port_add(struct cxl_port *port,
+ 			resource_size_t component_reg_phys,
+ 			struct cxl_dport *parent_dport)
+@@ -2501,8 +2563,6 @@ const struct bus_type cxl_bus_type = {
+ };
+ EXPORT_SYMBOL_NS_GPL(cxl_bus_type, "CXL");
+ 
+-static struct dentry *cxl_debugfs;
+-
+ struct dentry *cxl_debugfs_create_dir(const char *dir)
+ {
+ 	return debugfs_create_dir(dir, cxl_debugfs);
+@@ -2515,10 +2575,6 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_debugfs = debugfs_create_dir("cxl", NULL);
+ 
+-	if (einj_cxl_is_initialized())
+-		debugfs_create_file("einj_types", 0400, cxl_debugfs, NULL,
+-				    &einj_cxl_available_error_type_fops);
+-
+ 	cxl_mbox_init();
+ 
+ 	rc = cxl_memdev_init();
+@@ -2541,6 +2597,8 @@ static __init int cxl_core_init(void)
+ 
+ 	cxl_ras_init();
+ 
++	einj_cxl_register_ready_cb(cxl_einj_debugfs_setup);
++
+ 	return 0;
+ 
+ err_region:
+@@ -2554,6 +2612,7 @@ static __init int cxl_core_init(void)
+ 
+ static void cxl_core_exit(void)
+ {
++	einj_cxl_register_ready_cb(NULL);
+ 	cxl_ras_exit();
+ 	cxl_region_exit();
+ 	bus_unregister(&cxl_bus_type);
+diff --git a/include/cxl/einj.h b/include/cxl/einj.h
+index 624ff6ff41f9..af2af62c8eaa 100644
+--- a/include/cxl/einj.h
++++ b/include/cxl/einj.h
+@@ -21,6 +21,7 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v);
+ int einj_cxl_inject_error(struct pci_dev *dport_dev, u64 type);
+ int einj_cxl_inject_rch_error(u64 rcrb, u64 type);
+ bool einj_cxl_is_initialized(void);
++void einj_cxl_register_ready_cb(void (*cb)(void));
+ #else /* !IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) */
+ static inline int einj_cxl_available_error_type_show(struct seq_file *m,
+ 						     void *v)
+@@ -39,6 +40,8 @@ static inline int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
+ }
+ 
+ static inline bool einj_cxl_is_initialized(void) { return false; }
++
++static inline void einj_cxl_register_ready_cb(void (*cb)(void)) { }
+ #endif /* CONFIG_ACPI_APEI_EINJ_CXL */
+ 
+ #endif /* EINJ_CXL_H */
+
+base-commit: bc35965f6940a9bf834d54187b6088b8eb09206d
+-- 
+2.25.1
+
