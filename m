@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303927;
-	b=GBA8oeISckdife+mbSUvR4t7QssQBrPkwjp/Bnzaj+AKIhgxf4aQf4NslzYmnzFqNod4
-	 OwwNFhxwLgdT0B2kgaiWOm6bWlhcNCcw6ZBW8yQSepe5AVvqzabUanEPo/IBCstkHzgIK
-	 XAxas0B/1gGhk3gdI3hFJ5eb89xAMTK7msIyBfhnjz5pStHn95zQSUmL2UnA9pcs6B9HH
-	 DyxT2XGYU9tP2uDyNGGBeoc2tQI7DiaMjfu/LdcLme/Uh7Ob6aj/73IfhSWcPH+bxoygr
-	 JnEbS99daVZgawyilBq+tIiwf8kDG6yn+pOpTb+d5RYIVkQBjGj6gf1Kr8+64vUDjqg==
+	t=1797303941;
+	b=029g6bq4wZCT9+szQqMKQIRH2eKwscobdkotz6kUkVFi9UoHamyW0vUVxs2g+30fVcyE
+	 B4XUGA9Ep5F2cXKjoKjb9qMiFj48LvYcNw0x9PiLDiVhMhe6m+NPXHFFNBtr+W5PqWhuz
+	 c1AalAt6gxrIjmM/Ge3Vw8TGfL7R2++gCzmyy0VdbN5PRh9TjjeEAFv5jOkR5ZSvtZrTR
+	 HSkpOutFfNd3aiOiQVfDEnOea8FOb/LCs7OJ1S0CXRFxqPg/cvbTQcyjWNvTveQa4w9wL
+	 G5mImRsb/uxhnuhyRGCuxR8g7RhQ581SyKxwQc2t9TqBG1YpzocAsLM3/+/Rg8o0V8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-	b=UFfv+V7fuGuEvUPhchhOpCPVH8TN3NopxuobEDZID1pvP+k8vuFlC5z3tmVwWFSMkG7F
-	 wOAnBTJ/ZeVNp8NxKa+SUWgQb+HhR6yE2lf4vsiIJQZEFCTiA9oSargZDFsqSxAOWqLvP
-	 uBZNBAGQiYkAKsEYPvt7UZkYHrlhlBqLjZaMHx5foUZbCEVbITcTSCUZtzd8sMFStYV6k
-	 8X0ObnnkCjE7X8XjAUhoLj9TKa9obKNZFW4TP8tMPcYXyMRC+TIjFJbPH4JC8kGJCdjpr
-	 uPmR29gNXvUuL83k58Wl15yZGuL/DkEJpiUZzb/MqcssUAnnyNyiymBgOYkOrhk52SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303941;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
+	b=LiSCAdejDm2Snie4JkQYy6zuKZ/uIe2z0p3CQG38213cyWEKWarGqSTpiGlJJ9CMScbv
+	 suhs/7HPT0XijDNokW/BmfQzZ34hGaLTyM5fRz3qKh4K8a7pWLjvgeEiT6Smq5TRXYLvJ
+	 Beo4c62rmNbsNE1gFTPHIZkVoFaCAvnuJiijMnSGPFLHxccFl0LwByU8aGNVSdyU8AP9E
+	 6KY/uhAomGuM9oIr+sbKq3kf9vweRlktfO2MSunBTkoTRX+5zWf4GZ9d0mLJ3OPdUpfmX
+	 sXctGJM/FTvK3Hh7lQWub9EikZzj9JCk+38U+iaPNO388+trGMzFGpacaKh7EEgE/hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF1tVnGf;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDSvhfrU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50DA606A31D
-	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 03:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E50DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB075606A31D;
+	Tue, 15 Dec 2026 03:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF1tVnGf
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55fc7e8596fso2481211cf.0
-        for <linux-cxl@vger.kernel.org>; Mon, 14 Dec 2026 19:05:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797303926; x=1797908726; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-        b=fF1tVnGffkgc0uvAwKnh6ZsQP+3gpSXYppZ6hzVctQtHknn6Bn/RK3lDsH4ONaPgQW
-         F5790dDQ9TJzsvTGeHEPhL3XazQ4OY8qlzQwDyvAjcVvX8BOEiVj5mziD4s2pBcd5IKB
-         K1xYsxbbjCKJ3x1C6abUdmHTmB144YbrYUXSZ/AHkDzUIu+uRt4wMb7TKPnLcx6PyHkz
-         S0O4Ih72stK800uM4iYvlPylwNH6J23g9KZMCNoeaRgKLXbN+c0xiU8MVJLbU1ZTLMgf
-         8nk/fwx5QBu3bL5p4oRHNHBAJGNkxKe5fU6Ht+biz5dr60qqNgp1zW6aJhg75geCTU0i
-         kavA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303926; x=1797908726;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-        b=w8+m58RDZUk78k7ds+lfzFYXrUPP8iBEjbV0xa+NeOtxPz77NruJDJqR8g+ZxUeJrw
-         HUz5GO3+VO6pQNz/cT8J4aSihgjNh9cLG3jaMFgfjZv66F74kTwfFiNBrKpVpwyJHhpV
-         cDfWhIDJHuN3+JDD6jW4IVBTLIsagz6NVOKTRCGbG8ungYP8k3vjAc2Bh/CjpYfJ1aSR
-         uVkh+EdvpB+NCCuLyO9ngN11XVTrbu6DyAhuQX8nv3BpGmXj+camfJ2zOw1R3We+w7/v
-         MI5iep05LiMJ+J5KTZyXqzXbk9WsPDOY+BOd12gPiDtqpNr6dLQqxU5/NprwDbj6o20H
-         EyWw==
-X-Forwarded-Encrypted: i=1; AL+hErGU3pX1IAFnVTnaMjZ8SwpPHMPxXRrnJvHoGh9cnp+OBQ0W3aPjASiUi27BG11R0r9ZjIuHs5BLSYU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83121nQohy6mEGpyTLzKEfaXHLBa6BFrVRVjna9F/PaWW731Rv
-	iMK5nqxqzsWajTxbGgcJI3A54C1/UyrZz4xeV+GsiQsMCx8jWb3EQc/A
-X-Gm-Gg: AZFdTZcVSqn27RFJtPQDtTXqFaOIocM2YAa6JjaDh7RN8qx9XZhnP1kKYzdaKLYFBgh
-	+NNZYrErNZsYBWEmGsPbD0EucZOr2iEgg/TdDULhZT+NFASz0h2JQ4fMftl8BNlS4OzLW37aB5o
-	uzt43pVX3T6vq8n92VLCbCmvSlrR6K+laWFC23ZTQd8h7vyRscPqjosXysfJtFi47VRFKZC2fln
-	nPTVeuV880Qwnn8+DZpmNNs5YfPpZWBmo93Vmz4oImT3OVWuA4z5iOLBCCl1HdsNeL0PCY7V3jL
-	2f2HZnbQ3anofGUlU9/bWMK0HCIzvZtyvDR2eS41ggf+FeNvOF2UFV7F8h34HcUbNfhwVeAWXxb
-	7jsOvQnBQ6DqXc6U2l4TT8vpBgIWWrLQRgT7ZN3fauOyRylEjDPFi94WHB0zeXak+c0/uFbs+7W
-	zUTcVd2cMHgU/5wMz8y8shFPKj96G3QZxmhY9Co0py6bJqp0luDei3ppE41reOIS/w2nG3+o8Nh
-	HG1zupHL+Whz9a/Bf8OiNGKnpwk4TIa4O+XkK5Qb0/fO9xSAYlcLFcJuYijcDu5WTMN20gblQyg
-	MMDGONsoXhaK0HLfD3MG65L7oBxtkllEJucGxkLNG6JzuIzidYYzxi0j610Wt75ffZInSIgvKEt
-	Q3RzvMaAdiOm+lq6NaSoWr0C93g==
-X-Received: by 2002:a05:622a:191e:b0:535:a5f8:a5c4 with SMTP id d75a77b69052e-55eab5e2adbmr158956861cf.68.1797303925701;
-        Mon, 14 Dec 2026 19:05:25 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d64acsm1422976d6.10.2026.12.14.19.05.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:05:25 -0800 (PST)
-Date: Tue, 15 Dec 2026 06:05:23 +0300
-Message-ID: <966c1926b1819425381fcc851459e828.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mm/memory_hotplug: add kernel-doc summary for
- try_offline_node()
-In-Reply-To: <c25c2c76-5d0e-44f3-b29a-4a5da90b3b1b@kernel.org>
-References: <20261212201536.20-1-ndokutovich@gmail.com>
- <c25c2c76-5d0e-44f3-b29a-4a5da90b3b1b@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDSvhfrU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99A91F01564;
+	Tue, 15 Dec 2026 03:05:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303941;
+	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZDSvhfrUGABeZUPJiK6MBix50Sd/1prZEWdHqaHpvWigFFh9A0dK7q/UHrbMrSUOl
+	 cWvdDkzoWktMHGc9NX0sk+76fAvddmvLcW8KXwosFjEcMFS0Rg4Zj763jJD3j+QQPM
+	 nFLs8hB44FRGNGstU5nFML+esmLe6z7uUyq0st3qU0ZRQvXPqy9oIeDtKLbVdFF5/5
+	 /LJIR50FwUFuehVmHhOiBKbN/Q8HLQwl0Tf9Jn3lKPfNKswP5HnSBkfxh++YkHd8Ku
+	 wighbVgkNjAz4/XNKifFUW1g1joiI8m+zWS7HmPXSILpPQTWdd+dSFO+droy9QSvps
+	 kILJJ567kuG/A==
+Message-ID: <sashiko-outbox-269886@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/7] libnvdimm: add a discard operation to nd_region
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sourav Panda" <souravpanda@google.com>, djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261214030448.2826328-3-souravpanda@google.com>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+ <20261214030448.2826328-3-souravpanda@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,35 +60,87 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 03:05:40 +0000
 
-kernel-doc -Wall reports a missing initial short description for
-try_offline_node() (mm/memory_hotplug.c:2249): the comment starts with
-the bare function name and has no "function - description" summary.
-Add one so the generated MM API documentation has a summary for the
-function.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] libnvdimm: unlocked data race and TOCTOU on nd_region->ro in
+  nvdimm_discard()
+--
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
-v2: reword the short description as suggested by David Hildenbrand.
+commit daa9f2828153e1920f49ccd3e19d91e2d21b10d7
+Author: Sourav Panda <souravpanda@google.com>
 
- mm/memory_hotplug.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+libnvdimm: add a discard operation to nd_region
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b9f02bc6ed0d..b64b0f586343 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -2247,7 +2247,7 @@ static int check_cpu_on_node(int nid)
- }
- 
- /**
-- * try_offline_node
-+ * try_offline_node - offline a node with no present memory and CPUs
-  * @nid: the node ID
-  *
-  * Offline a node if all memory sections and cpus of the node are removed.
--- 
-2.43.0
+This commit adds a discard callback and discard_granularity field to
+nd_region_desc and nd_region, along with the nvdimm_discard() helper to
+validate ranges and invoke the provider's discard callback.
 
+> diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
+> index 09842ca681107..f248f1f61010a 100644
+> --- a/drivers/nvdimm/region_devs.c
+> +++ b/drivers/nvdimm/region_devs.c
+
+[ ... ]
+
+> @@ -1173,6 +1178,46 @@ int nvdimm_has_flush(struct nd_region *nd_region)
+
+[ ... ]
+
+> +int nvdimm_discard(struct nd_region *nd_region, const struct range *rang=
+es,
+> +		   unsigned int nr)
+> +{
+> +	struct range region =3D {
+> +		.start =3D nd_region->ndr_start,
+> +		.end =3D nd_region->ndr_start + nd_region->ndr_size - 1,
+> +	};
+> +	u64 gran =3D nd_region->discard_granularity;
+> +	unsigned int i;
+> +
+> +	if (!nd_region->discard)
+> +		return -EOPNOTSUPP;
+> +	if (nd_region->ro)
+> +		return -EPERM;
+> +	if (!nr || nr > ND_DISCARD_MAX_RANGES || !nd_region->ndr_size)
+> +		return -EINVAL;
+> +	for (i =3D 0; i < nr; i++) {
+> +		const struct range *r =3D &ranges[i];
+> +
+> +		if (r->start > r->end || !range_contains(&region, r) ||
+> +		    !IS_ALIGNED(r->start - region.start, gran) ||
+> +		    !IS_ALIGNED(range_len(r), gran))
+> +			return -EINVAL;
+> +	}
+> +
+> +	return nd_region->discard(nd_region, ranges, nr);
+
+[Severity: Medium]
+Can nvdimm_discard() race with read_only_store() and discard ranges on a
+read-only region?
+
+CPU0                                 CPU1
+nvdimm_discard()
+  if (nd_region->ro) /* 0 */
+  ...
+                                     read_only_store()
+                                       nd_region->ro =3D 1
+                                       device_for_each_child(...,
+                                         revalidate_read_only)
+                                       return len
+  nd_region->discard(...)  <-- discards read-only region
+
+read_only_store() updates nd_region->ro and notifies children without
+synchronizing against active nvdimm_discard() calls.  Because
+dax_pmem_driver does not implement a notify callback for
+NVDIMM_REVALIDATE_REGION, nvdimm_discard() is the only read-only gate for
+device-dax discards, so an in-flight discard can still zero backing storage
+after sysfs marks the region read-only and returns success.
+
+The plain unlocked load of nd_region->ro here and plain store in
+read_only_store() are also a data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.2826=
+328-1-souravpanda@google.com?part=3D2
