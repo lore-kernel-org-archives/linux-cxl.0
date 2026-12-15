@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356649;
-	b=icJuvBV7t8GayhJAUGC52kBOkvTjuZvoyLubd1URdgTHsx/9y4LqQL5+tcw+ZlhBf7JA
-	 nOHz0PebrAC0bFcS91Bke+vz172Pl6p6XMd9vlKZglWPQI4VTujyKl6tULx4rBWUVSiYw
-	 f7L1foKq01ykluF2+otQ44/KhK0S9QLktgEQRCm53YsiMsxYtUvt/TGHsGBIHe2wR8FLK
-	 c+tRHU81LThcCjLUcwolmXf/Gv3/XZzxZig/7ryvQT3hM7MPgbXalipJY/C48aSb+qTI6
-	 +R7Q7cJub54sebik0/SfdFaksp5NoyjhsV5YGmpsZDWuwf9BdjJj55jYPZUafuJgbTA==
+	t=1797356651;
+	b=EkLnXZTAzghtPiWToBRASfIkwoozcFrb6p+xPDnlD1hqjs0sq88cA1O6NkCmL57jjZJs
+	 em+JjWUFKscbNjY8jg4k1P6uFDYAJ12uQZsGhb5/wJk0OsHriYy434XRaKpO052wID/gT
+	 +VFtYjt5O6JHl3FDNwdsHUC4+fmJzwso3BRnjGfuaMfIT9cSQQ50g5m6VHBjDqnBSrk4E
+	 ZjJ7fmxRrrIN1EuvlcJZqBwSSUS21c8Oq73s7yZySHAUrOB6XmjR+05BLyY3SnMFpg1+Y
+	 4SmkJZy1KPqAYn7OITFyDagT9vdXkUfxwbRl9YR0Lv5mgB6EBDbPRRZXxrEKJPY0o3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356651;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=X5b3dGLvSd/6uzx0KhfXS6QTIRDveqMEuKEzfJfn9W0=;
-	b=Q70tgO3uD9ZIO4FqYyj41Z6eHFKOZb3LialwhrPxkzmbfJ3tB5uqiJQnUgwW1j4hq32q
-	 aIg12n5xP3QxJ9nVHOcA/S1g8ZTUc58v2Dgadah2vxs2dzIKh5v98QErljMAaHIut0hul
-	 B2QKRlz5aH7tfVGFVFuNKMxr1u/qsL0uAkYTtBCG1Y9/YTxuzYFv6ujemm9pAZa1npGw9
-	 47SC/QSP96duH6eyAwrKuVJf5qREoBTYAyJHRRjp8RUozTKjHN1Hut5iHkf9SiMPJgnLJ
-	 U35kGRDnaZFUG/03W/qvXN4ba3j+YgkNwYTLteGgGxBoXKe9hzms/Md1Ys+xx9wuvLQ==
+	bh=mwN2UTWRYbtjPClCgVBhgzMyKTUQLeiYIMB0+s+ob2U=;
+	b=uZgg903nQk1GWIp2Ner1PJ99+1OdME2UR3AA7+enP0s6/rm4NEGAs/2x7uyAuv20qwSR
+	 uWiGEU1P818YiAfp6pxP+6BrfWEt1MQYK9IQ/AsB+gnsNrpfQclJm8Qk02CgzCW9XaOS1
+	 iccCabrE1RGAxCrcIQtJXcnYXGi7iUeupobhdHWIHKpprpstutTYRTmEGB1MzF8Fhk8jc
+	 bBLm5imG9IKzTv2NacxMk74sfqvS4l8kWlz/X15wAjeWO5lNlwrl5cBM2S1+8y2XUq6US
+	 0ufHcYGJsiJQ/nD15hybfjr/oEhdk9pHbjJI8ny1GpO++Jb/ze0xEjLZpCaWQX/h6+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=A1SnxuWS;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=E7ydsBA8;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A77D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C599E606A686
 	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 17:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A77D606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C599E606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=A1SnxuWS
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55e31e33b00so9773751cf.1
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=E7ydsBA8
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5361e313e63so9401471cf.3
         for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 09:44:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797356648; x=1797961448; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797356649; x=1797961449; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X5b3dGLvSd/6uzx0KhfXS6QTIRDveqMEuKEzfJfn9W0=;
-        b=A1SnxuWSu+RyBGfD9P54YOhfval+LbflTKC67qnDJl2LsXxezH2epYH1ZHn6ah42yw
-         rKIlBXuiTieEJDvf3kvE8sonsX/P89OjNN7XMS24bAfqgKYrqF0P6QXNZrhc7BjCEdDE
-         NXEGmpUpG+koG4nw+U1aMzEU3T7lR3XwVrGZBKnAUUJC9c1eBL0SyDeYsv3oZOdOK5kT
-         pPi4Iki6TNxpHKXX2XE5EhW0sCkcee3XjO1qEJMtyXqxIQwgnxPq2GZxZa8nYeTjbm3c
-         ibPnCdMOibmA6nOyLAFRtLecYM2J0+fr03GvZzuh3JO+5XK+tvC8bRvfxH0JEpfiygTJ
-         b8uw==
+        bh=mwN2UTWRYbtjPClCgVBhgzMyKTUQLeiYIMB0+s+ob2U=;
+        b=E7ydsBA8nrrXhSARDLi78tqFOiz9M7k25UcvSX/ysD10p8QWdIfSRiq6Ed2INV41iS
+         L1Q0+1tNSBMiAIAAzb8G3jjHc4roF366ZF+DCFrICIKZZK0+LGSyddrwktF264VFr784
+         d42cpKijyiYeFEtH8rV+/odSTu2moHcJ7fToAuaTembaVYq7aNvBblw68u5nhBsJf57X
+         aAuKVLQT18RYdlUFd2oPtK4pTM33cWv02evaxH8zSrnzWVe51QChuqQ2gerDU+lhd8fM
+         6Xe4xbPHWB2iirS+PzIceja2VtwK4Vr4H/b/NjRH9V86TSCSWQrOJ/W7m3T1fyPKlMjv
+         Nq9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356648; x=1797961448;
+        d=1e100.net; s=20260707; t=1797356649; x=1797961449;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=X5b3dGLvSd/6uzx0KhfXS6QTIRDveqMEuKEzfJfn9W0=;
-        b=RrrwGwWEjx+jkOhliZ+4eFRIOMyFhL3rN0XpzFxi5xFEAPqZTujYXOEsYuyB3b1FXS
-         UgVHLh68+XPHAKh8ca8bmCH54CkGP4IZszhcqxVwa8TrahdZNBWQnxNpDFt35MKqrJ5s
-         M6YoEbae9t0+3acyNBVunavzibwAIcQlg4RukTt9Is2UxDlPb7/aetDjo6n0N3Tj3Uus
-         Y0zkTWvAal9rUVc4jZzk3ICmgLbFs7/vd2Tr0ZScTQmXLXRnNfr+o1kJ/MJu3j4OCe6l
-         ifkv8122qbNBPP6KNnEUMxRLxsxDEB2a9RlhjC9zUAfcQSan2tTjQLJ/VTTnEDdB8O1p
-         q2Qw==
-X-Forwarded-Encrypted: i=1; AL+hErH3PXKCQlWyf/oiLvGF7mM1gj2qloYWca7d0HDpr0RYXwMXSqdYnKlXACunx4rdbbC1zoxHb2xi+mE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9rp0fzWuzTwM8ZjgcpNkBm8bK94QU1kogN28al7sKwixed7Jf
-	HdaYMjCTrQeUPgqa/feybi0v1PZh69SvdUSbCAsDMxaV12cDRTzaHZTPy9Ra3hR/uB4=
-X-Gm-Gg: AZFdTZcEkny3j918OsT4yzu4uEoCpvYt5tma20agMhqlydsKOlIzEmIOpIF9MtYLF7S
-	c2e0IJRKifED4RRN65W1FCv6/xQHOamAAbk2yXp/8wGVEHpKzjtuqxC2JtpFqOZOjSte4/BBIrr
-	S26NuoFVBF0qxaCtWnGl7D0LbU9c3G0cDi3XNMnhMsrLhNqGP/XvVShxy0/VIgs2R1b1U9vmUqn
-	4nQtaTzzP8vnSIbX421Mt8SS4Hsttq9tzdbY/SSol9y04qa4qdblklwM+8pWoxem7RRdK8x9rGb
-	3sy8B0gggliWsR4euSZsAWjgrQSZIsY87X+ATXAU/oj2JJ0wQsI4+ZsMjHEO77kngrqXPaFtbKF
-	bJAMxf9h/BoZjo7Hcwh9X+ACxL9QRQR2mtUFepeReioLUclXh2NNCQiw6txkHXhkvD3s8jlNoF9
-	xrYZYedXUvc/iJ7eBytidtETecCIt92Gj3/wsvspJyqNnlheUijdx1u69ZuKbT+kVFJo+RvQ4FC
-	ambrSo+txFGxTZK3iy7RS0hUeF7HjM3bAMMmXGkq1WDVFwobd/Au/IBW0JWRlvbdFXFE7i7Py0h
-	VAbtd9Tpx6mxpolZwBz43xU7mHStHGvx/GaLZE2OJQSLj1QHXYZjIqOLjMuhmIstxVaJR+e6b5S
-	n7zBAKAf7YwUS8NvfRW+xqI3l/B9q
-X-Received: by 2002:a05:622a:250d:b0:535:a5fb:6446 with SMTP id d75a77b69052e-5603dd5af75mr1283311cf.64.1797356648203;
+        bh=mwN2UTWRYbtjPClCgVBhgzMyKTUQLeiYIMB0+s+ob2U=;
+        b=v+UNpnGUTaAr6Eye8Ghk9x0j0TmB4Q1sQ1SfZFCrYwF/CSdONbIaW8nQ2lMxwfkiFa
+         18lwFtcmP02JZLv+dvgsJQaj4rnHucqNUjQWL9KNTHqfnbxrcmGyYTr1H1w5qlqobx4T
+         3Pov8eagv5aXW3MZHCXSOLf0tHmu+o9PHHxvoffmHH4CeiuvbFenCPpfRlAA9PcFzmNs
+         sNlFuaTDKmMCXeQPsdQSkWLJb3TpfxI26B22h8KTmZiPGyaWCgrPUW+/5yNtHsFyL7N1
+         Y8X78ibVAQC7H70BPcFnrdC0ZC5+/lcCVO6264Z1M9ftoLFnRpsCtm5bc+ztV9qkuUAY
+         uE0g==
+X-Forwarded-Encrypted: i=1; AL+hErFQqQcUnTQAb7fIebIxCgI134zero1TcuKCWlUoUqY4cGKpyCeIPNF+QTmwbCGZdE9MQ7ZXhINih7k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbhvz6MkPs8DXbT2LiVhqdrFQ+P5whJrwdb/kSdQ3rhwjNVe9D
+	HB6Ua/53lxcJg67Z73HPpPXfOXsaFr/H8coRKVgGWUTUKtR+bx+ej0Bzhd+7tdHcTcM=
+X-Gm-Gg: AZFdTZdUshxgkv6D+Xq0xyTv9L0VFe7WgkfPbP8BHE6O1oqVEcG2+95VOqQxoOhFRiZ
+	iqj3RMa8ppLsbbu0YZC3EqPuzOJbNTMyQ6jGUXbpt8WJOxsC38dSRh625HD2ZVcGPvu3AGRVTCb
+	7syUrPvZ/0+sboS+Kb/EsGDM2ubBAKzqPpFF0d9rwuGeJoWBw1/cjKz43zV+l+VRJSky7SHik12
+	TMofQS1oAzLwYH/v/57xOpqAgF9tZtVMnCQ9Ca4p4mwcjifYE97jMVJEFuztut771wB+LNfawdj
+	Vlr0yCtTfPQ8E+w5FEZI87gMHhHkaWfoAbbF4vqtjCccNfzTSYorPjFnsrtGCJz5B+iXnn9/XvG
+	fcArvbOS7o/lnmTvG/rKqd2IxmD6GbjhxIihH/+wdcL7LRSqBhANTqKiKrxHVI5Na0gxxYYGYeG
+	jsAxFXTUty7rMpGxOghwCzaabZenWLW1V7KAQPcuQNy8/jnGZINwKdlEDmrMFyDlex3EX/JNuBu
+	iNV19AwW/u+rfgnZGAqCmguguR7PJzQ0TDNhPaoVOlclX5hQM9veOEpWkGSqTgjDUbXz2EWoh8y
+	zv2HziJhLWR3IWr2Ee4C8xOMvil2MW2spHoLgXJ8pOVyCh6j1qKd/tdRymX6k0T5JAPPJu7H8e3
+	BsOUZ1j9BYoXgwkUwKM2dLiAtJLk=
+X-Received: by 2002:a05:622a:2b49:b0:55e:b49a:a6b0 with SMTP id d75a77b69052e-5603dcec61emr1758581cf.14.1797356648699;
         Tue, 15 Dec 2026 09:44:08 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56033122d27sm16263081cf.4.2026.12.15.09.44.07
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56033122d27sm16263081cf.4.2026.12.15.09.44.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:44:07 -0800 (PST)
+        Tue, 15 Dec 2026 09:44:08 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Tue, 15 Dec 2026 12:43:56 -0500
-Subject: [ndctl PATCH v2 2/3] libdaxctl: online with "online_kernel" for
- --no-movable
+Date: Tue, 15 Dec 2026 12:43:57 -0500
+Subject: [ndctl PATCH v2 3/3] libdaxctl: check the zone of onlined memory
+ blocks
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-libdaxctl-check-the-zone-of-onlined-memo-v2-2-c7d888523365@gourry.net>
+Message-Id: <20261215-libdaxctl-check-the-zone-of-onlined-memo-v2-3-c7d888523365@gourry.net>
 References: <20261215-libdaxctl-check-the-zone-of-onlined-memo-v2-0-c7d888523365@gourry.net>
 In-Reply-To: <20261215-libdaxctl-check-the-zone-of-onlined-memo-v2-0-c7d888523365@gourry.net>
 To: nvdimm@lists.linux.dev
@@ -104,29 +104,64 @@ Cc: Alison Schofield <alison.schofield@intel.com>,
  "Gregory Price (Meta)" <gourry@gourry.net>
 X-Mailer: b4 0.17-dev
 
-Writing "online" lets the kernel pick the zone, which can be
-ZONE_MOVABLE, e.g. with memory_hotplug.online_policy=auto-movable.
-Write "online_kernel" so --no-movable always gets a kernel zone.
+daxctl_memory_online_with_zone() returns early whenever it onlined any
+blocks, so the zone scan that catches other agents racing to online
+blocks only runs when daxctl onlined none.  A block a udev rule onlined
+into the wrong zone goes unreported.
 
-Fixes: f3f0d1f7ed0f ("libdaxctl: add an API to online memory in a non-movable state")
+Return early only on errors, and fix the comment above the scan, which
+says it checks for ZONE_MOVABLE rather than the requested zone.
+
+daxctl_memory_online() and daxctl_memory_online_no_movable() now return
+the number of blocks they onlined.  When they onlined none, they used to
+return the number of blocks found by the scan.
+
+Fixes: 0542201b5902 ("daxctl: detect races when onlining memory blocks")
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 ---
- daxctl/lib/libdaxctl-private.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ daxctl/lib/libdaxctl.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/daxctl/lib/libdaxctl-private.h b/daxctl/lib/libdaxctl-private.h
-index b902e3d..5827476 100644
---- a/daxctl/lib/libdaxctl-private.h
-+++ b/daxctl/lib/libdaxctl-private.h
-@@ -54,7 +54,7 @@ static const char *zone_strings[] = {
- };
+diff --git a/daxctl/lib/libdaxctl.c b/daxctl/lib/libdaxctl.c
+index 9b4cc4b..e56772d 100644
+--- a/daxctl/lib/libdaxctl.c
++++ b/daxctl/lib/libdaxctl.c
+@@ -1780,7 +1780,7 @@ static int daxctl_memory_online_with_zone(struct daxctl_memory *mem,
+ 	struct daxctl_dev *dev = daxctl_memory_get_dev(mem);
+ 	const char *devname = daxctl_dev_get_devname(dev);
+ 	struct daxctl_ctx *ctx = daxctl_dev_get_ctx(dev);
+-	int rc;
++	int rc, count;
  
- static const char *state_strings[] = {
--	[MEM_ZONE_NORMAL] = "online",
-+	[MEM_ZONE_NORMAL] = "online_kernel",
- 	[MEM_ZONE_MOVABLE] = "online_movable",
- };
+ 	switch (zone) {
+ 	case MEM_ZONE_MOVABLE:
+@@ -1793,13 +1793,14 @@ static int daxctl_memory_online_with_zone(struct daxctl_memory *mem,
+ 		err(ctx, "%s: BUG: invalid zone for onlining\n", devname);
+ 		rc = -EINVAL;
+ 	}
+-	if (rc)
++	if (rc < 0)
+ 		return rc;
++	count = rc;
  
+ 	/*
+ 	 * Detect any potential races when blocks were being brought online by
+ 	 * checking the zone in which the memory blocks are at this point. If
+-	 * any of the blocks are not in ZONE_MOVABLE, emit a warning.
++	 * any of the blocks are not in the requested zone, fail with -EBUSY.
+ 	 */
+ 	mem->zone = 0;
+ 	rc = daxctl_memory_op(mem, MEM_GET_ZONE);
+@@ -1813,7 +1814,7 @@ static int daxctl_memory_online_with_zone(struct daxctl_memory *mem,
+ 		return -EBUSY;
+ 	}
+ 
+-	return rc;
++	return count;
+ }
+ 
+ DAXCTL_EXPORT int daxctl_memory_online(struct daxctl_memory *mem)
 
 -- 
 2.56.1
