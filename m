@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797334570;
-	b=j1aH+CpRvmkmzgT2eDHtn8fk0ZE6uNtPydSkK2lusZheGO72kZHDyZcBhHwbhsfgs5vJ
-	 PPZOCjd0YlgqFM08tuUO0xiEeTXiKdoMGx7qlqSF9yAQPS4PVIHqSsebb65Zy0dsAlqP1
-	 7tk5Ym3JyptgO9MOlPUgV41XX73P5FL44EijzWtzJP6XeTxr8piq9vQ0vjhra5veSpH5o
-	 aa9O8HjO8/hgWuTfQCKH3sDA/uWq1rrgSMR2IVD2a2IkExIwUlPkoclFhWFXv4ZU0piKh
-	 t6wIrzyyKQ835TasiU0b3vSw/wVKWhYXpeZI5a5nP4GLY9W8NJZH5tHEjWplaqzJ7TQ==
+	t=1797334587;
+	b=RGlNqJXIENdjdh4Ej27ud+1JQa7PFLNsH9RUnrE8DkckBpnpjsOjHo/OeeqfWoJewXnJ
+	 Yi8AvB464yGSdLx+fS5a6boEUjqffXS1wiWPSk9Qd6aapiCZSL6w2rZ17d192CMLD+4SY
+	 lFACobMnMeycBeRteFlubc9bYcBu6IQeXxnmcM270l8MexK8qQyxIFBoMjS3bwqA9Hhmj
+	 RCbAK6i0BT7Eh/rcyfW4ENex2L51vyn5kasanlBlB3ieNG71W1QXxJ1htvukkugVO1U0X
+	 DfI2zv7EeKClRuhd4+amYkWF2++4M0Wdtp8tcHlFXYO50QdpJ3R+lXrbPON22zaXbEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334587;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -25,52 +25,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NLDuSatRCZBm/ae1fqxCpwccgonKGC2xOQJjOwJFeT8=;
-	b=w0aFEZk6bkmmHZldBBYdftKYZgsqjK1J0ZiYHZOxFw6xHTe0WxxCquwT+vDDisYehOhu
-	 xCbSrYB+s+N5/vHHL/8aih+S1ONFQ0raCDEGYIWC8QJV/TLw60vyF2usCJ6n146fz1ELx
-	 +6hMY3lRoYlEdcXAO5ABMgiQZIdXz3qgwFUU3SxA7XzMFmWqT+wFLdbafhsP5xdvWNkot
-	 DhVgtuB2ua/vRiUVSu4qfx/8yE65yvsAIsj36k9TM3a0pir9Dg3a/K19olarErydh1CIS
-	 Rj7qfyK5dnltgTKqOeYOImZnkAC6MKIfYkjKlJyzuDTporMb5YcMGICd8ye/ni9kKOg==
+	bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
+	b=2FZ6H99a2CJuTIKWwJcYz+TAAbuP0NcLHML9piQ0WIU0VPU8nHJ/Zk7/YvPVL1xz31ZY
+	 8ld8cVkCPDctPhNp+cUhSjhWiBn/Rb+smHpN64kN8Vci+/10a6Cd/ShIARr36G1b3d8eh
+	 fSvtCPkptta+zofAdPe2vGS7kbc/qpqsO3tcWZDNkbesh3yTc4Cn4csOaUDB4GnSydzEj
+	 yk3a4rQ3NHOqp2x/ksFlZchMcxPHvkXJQTq/wJp412/XJ3APeJswa7ZLJzVNd4ZfVxM95
+	 NaL+YvOMFOzs7Y2aDjBdtka84v0f1aD9omClRzMLTxRY9LqtPKqRUsnsX/R4dnYPaYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IhlASpEc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010067.outbound.protection.outlook.com [52.101.201.67])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FNn+9jXG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.28
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012028.outbound.protection.outlook.com [40.107.200.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66063606A31D;
-	Tue, 15 Dec 2026 11:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66063606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927F4606A31D;
+	Tue, 15 Dec 2026 11:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927F4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IhlASpEc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FNn+9jXG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W5rBlJmYZkRqk56yzqUAjAhhjREcNJ+AIDQlmE0C0G8K8u63ewQuxU3X9v+XT/oiYOjs+lHMK3i8J/C3F/ubgcRYRkjMCF5zKEQYJyZRik1O4/kVpTr2fjGmz4HOOTF5Yk4ejWypYfscfuB4Vz8SGtM2mGnLqwYB7pXL/r+1zL+zp4zhuPgSc60wuVYEa18NSgFQyHAjupmx1JAY6w+DDz7Udin5uURh1Yy/xuw1X6hOW9MbIDf/WnItwgMIjJ+urzTucRDHjbHBI/Cvk3ijkOjNjtOrhJwL6rgscVy5+UK1wPYNZ6HjalA+ENxBRx+/lUa5784DF28Bk95WRG5Ktg==
+ b=eNl7kBGnZJEGrmYFvSNTAoyWqokey77RybvD87POD8OVUd3zTjm1pgwb4P51aXq4sVtXTAyIq3Izwd33yC/8LPzCk69VwmkVo9cJzRDJyQhEH5ntvQ6ATI34GvedCVLFM1B0RrSI5Fzrq3V2fCwaEXwKo5E/xj2rAuWdbCFZZmuvT6Jr8GYhmA06dbjoVkv6NxrlflD+tg9THLIx4syc246qOs6hoTsYpaXrZmQdEppdZEmtZXuYGMj7XQfHqq6YkL8PxoYlybomE2SSX5PZiCcw4ePttuooJgTB0bPyPWaAJn1wYPdfygbxEj+rnnp9AJgdnB2rHQL9zZUYzOHptw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NLDuSatRCZBm/ae1fqxCpwccgonKGC2xOQJjOwJFeT8=;
- b=C4zX5rVdSa4hR5F69vgXhpbZ+uJ0b+8mWluq/KKvTXqpnuyLaFd/dxmru2GqcE+E+LPVo5pVZ0rlDElIabTNjkTrP4gS/XVYma4xn2+5EA9nquGAlpiollBKL23FoomCwSxXBrSlND1Zxp+Z+XIFkJNgMmNi+UyL58XbV06mBBKnghxXinKFZtoIDp8LlLwpH22fsZd2y5Be6g705PfBg7H+7URagRpLHiQU59xOtHBDSFAgB6prSg7aelBFwWEZOptrPu+NbolugOUDGK8dUwN96rUmHdDAXtu0wOPuvP4czdfVOYBVna3H1J/oOEP/GN5rbal7bF+CX/pyyu0yyQ==
+ bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
+ b=IZyKXHLID+uBr2nxjh5DOy2vZRU3nvY2KvgNEFeddZOsIt4lKvgHno39qOsjAHjmOCS5nOdVNUyg3YRmp90ZC39m1p7od5l6vd4dI4jBawuqto535TarLOlTtNbCttjoTV86gbq2pAN6+J54kX/Sc4d1aqmWRE98m6F0teecXm/DumxetOYk2SBN+lwqM4pH90Q0sMDuryh2JgPKGZuGlSf8sM0qSUPKAWCZIvsj14aeBzXk68BqcUj8zzuHNx4GDLM7WbkrAXIK0vXljMu/S9sO/WZwORfL5XLxm5bAZmC5dC7+XF/nfIjtRPH82L+19mwlC5SfamxxqkbzITxuuA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NLDuSatRCZBm/ae1fqxCpwccgonKGC2xOQJjOwJFeT8=;
- b=IhlASpEcV+YWBwzItbKFy7YQ0+BrGZEOfnrkWZoYYpJMFF5cNrvxvx4u3/tTLGVbuX9cHyDVlk2kOmHx8211hzro0zMCu7rZyOVG4KsV0zo0Ce2UBQ9QDZvuMDc9KUQpGku+hMhIrkW+/We0C4Hjxhu9+MzF1EJBFI0RkSvPBteC26XjNKHJ28c1ThSYQH9NQFODDWsezJKz8T9OXi5fiPu985D78v2DAME+veHhIoJX4lkwMoZRD2KU+ZCt9t5EfWbEsvZRJZ/MJpkWSgSj++nr1I5D+M8XU53P2pdTaEBJ+Qzm6nYOTJRnDFeya00uG7JFeQGuRErHcQjaCr4hmg==
+ bh=2w/4xMreWK8wXmpXNVq27XHvfEve2tuNUmq3ZuSpoFc=;
+ b=FNn+9jXGiEJNN5RzH7Y7ZFItxoFC8lHvzBBa4/+Gtx3rfDiza9WVMoX+uRUCweGxJkbQVsVe+BgYCBky524ivA+EHno0UzSTdwWlI4z56XfmEpIuOHe6qFl2uYS3ouo7ZjxOogclrMw9l4fSsrUuL8j02hRMnTI+NKQp+irq0Vt1CCVT1EB84nqAmWquwBtb4U8VUFOHxUiocjmSkrUqSm9ImgyEZnLjYzmXigOI+HBU/8C6Vx6gNQVw9CpbfI3AdUcOqNhYZk+VUAax/rRuwCjPdQW9mVfQkTlTKOXBAfXttrqkpzAwAS5bwb/mBNeZhSkoLwS1yRl5pGhch5D0rA==
 Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
  by MW6PR12MB8757.namprd12.prod.outlook.com (2603:10b6:303:239::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 11:36:04 +0000
+ 2026 11:36:23 +0000
 Received: from IA1PR12MB9030.namprd12.prod.outlook.com
  ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
  ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:36:04 +0000
+ 11:36:23 +0000
 From: Manish Honap <mhonap@nvidia.com>
 To: Alex Williamson <alex@shazbot.org>
 CC: Ankit Agrawal <ankita@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
@@ -78,18 +78,16 @@ CC: Ankit Agrawal <ankita@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
  Jaju <kjaju@nvidia.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
 	"linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, Manish Honap
 	<mhonap@nvidia.com>
-Subject: RE: [PATCH v3 1/2] vfio/pci: Find the start of abutting capabilities
- with the same ID
-Thread-Topic: [PATCH v3 1/2] vfio/pci: Find the start of abutting capabilities
- with the same ID
-Thread-Index: AQHdiwJUzwThKWvxEkGEQkI1EGcjYbddIC0AgADVsOA=
-Date: Tue, 15 Dec 2026 11:36:04 +0000
+Subject: RE: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
+Thread-Topic: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
+Thread-Index: AQHdiwJZvo7591QhKkuzI5N6IT13H7ddIDgAgADZHcA=
+Date: Tue, 15 Dec 2026 11:36:23 +0000
 Message-ID:
- <IA1PR12MB90303AC7342BE21875B510A6BD5F2@IA1PR12MB9030.namprd12.prod.outlook.com>
+ <IA1PR12MB903061F4130D1D5D40DF2092BD5F2@IA1PR12MB9030.namprd12.prod.outlook.com>
 References: <20261213130236.3683937-1-mhonap@nvidia.com>
-	<20261213130236.3683937-2-mhonap@nvidia.com>
- <20261214153310.5e08dec3@shazbot.org>
-In-Reply-To: <20261214153310.5e08dec3@shazbot.org>
+	<20261213130236.3683937-3-mhonap@nvidia.com>
+ <20261214153320.1227075d@shazbot.org>
+In-Reply-To: <20261214153320.1227075d@shazbot.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -98,46 +96,46 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|MW6PR12MB8757:EE_
-x-ms-office365-filtering-correlation-id: 46950044-77e5-4c56-0fb9-08df5a9f9a26
+x-ms-office365-filtering-correlation-id: 76c7fa6e-6136-48af-4084-08df5a9fa57d
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|38070700021|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003;
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|38070700021|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003|5023799004|3023799007;
 x-microsoft-antispam-message-info:
- cQ39gBR3KQAHpfv2XoqbYDE5jqgnips8Ph+qp6WQeqneQ98KPy2TDwLcp5qsAgblMSAAkfY94tJQoq67+uXMd/7fFk0Jq7OdHVhlqzYF3nsxtu9m+rLQGh/LnsoU8VKSeFp4gOvMF8V9aRF32RN8z6Cr2HfpHICQ9ZtIMISooW09/IbescC/dNMHObDslR0g2oSjc9rKx23IIsq2JdvfqJk7J4H2OWr3zMYJt7ZP4fJuzMLLNxXIpCnZ6MvbOtlDim0WWc54b3ga+wpi0IilWzF+GvS5yW7wrgExPtdAsr60qTrE9qtXerwznvMoR4EB6FIyJHGVMpdxfYfO2ZY5qMjQRGvXTfOURtaptUi3mkvRU8MDRvFFfHaYsEhDbrxhmOBJiyiJNHp5DNf/u0hLYnp9Ehp4JNZsuBwmW/YkswBnuoNU8fR48X0h0r5VcvfRUa2O6a8TAIkgN9ypHpjqvLVaAfUaqAcLtdv9scXREPV+O3vpt04sE9lXD2vhHGx5aGiWW+c/2DmVss7vhaszo6bo6LwX1yva5rD12q1bb2soJqSc6T2Tp2XhRYTyPwyP3W4fHiOn3XTGibLnICd1PKK0R8hduG6QZx/WoQsdQZczLblrc2CoXoGxGnNT+jjNVKGelq3C4JW090ABeYm/GEztviHUDLN6+jZAQ5vHVY+n561oK9l4AJeG2aa6N2+7whHT0SkSF2XMxDz5U0pNHG5+IDYhQ53qR5z6z+gezmc=
+ pcfsx07hIuHQoMAMi7lh+LOTIhW2VQJM07WC+4wENufFC+gPT/HNoIvkDG48bNAZwu+uSKD0yKntjsGm2hZyLB0IDEf/Znwln0MqOGHO0CLyAPBgCJziMw18bB+32e4JszmDiKN6ModidQpCY9WYdKnPGSvq3P4jMfUws2bK+gX8VerxkzB76wvKLk+qDLQQAfSRCmDzFGaw4an41lKi7TpFV0E9LnC0OY5FJiBBIdHRG+NIDY0srZ+MTk2KWkzGdLfyKH2G8Udz7wmvx/Z965iT/uYcJJ/FG7AT5cDLV533rPldoU4IFLgQCq343wbwnjyH+A4j1VmFXNMGQmnICGyG+pTWo+Bj4Q8viUQMbO74/3u4ag8BDn5fxZG+byvRPESS7qI9ZpmXZh0/yHwNIqaa3GkEvNm6A4NKs5EsYT/Pv2BC+0FTND8BL7XeLNYEW63A8iEZMH5KGB/yWKMLlqjjNzpUCq/KSJLD22+IH6IMWIemp8roMJBAnE0pyVa3Xy9u160XGUUjVTuLnrV3iB8r+iow/U3IbR9TKY/mgiovV0HlbavGDCdQSurrScr3uMvWTerLQE2HHtPRzS2WIHp9kGXboY5Oc/CzIPWW433s7ycKhLxLRsGejQd+GR0YQIFG5b1G7yFoHJz0OciVtiYkUWT3h1UBGMpJrt+F7T0rjGkD8JrfWL+ou8z78vrLIjZfikKvPQwfxKYXtCw4/JHNrcRCOHlcUjIGhry4PKg=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?hhqwa+z60L9mrbQWGN8i9QwFjR20Jb0lKVEhwkOP3+uvnnzzWqT/Ui2pR4de?=
- =?us-ascii?Q?WzydAQz72qVKocNI4fd5bisqpT2GbhdwOJRwqvwl0GujtxqIsCWV81bwbvoq?=
- =?us-ascii?Q?eVBL8h8N1a2S9fToEwpKToLRa8JsYEwd883puq9ZXel7A6W0K9j/NivCLeGx?=
- =?us-ascii?Q?EDC82iVc7GZhiO/A/w9C5Dl/L/K0r8Y4mYyykxxqsemzOKoY5nrW24fzlmr4?=
- =?us-ascii?Q?kfcvF8e1llkMGP0UaNxuw/rLbpflkt+4SQD3kN+C1j9HKP1ylSIOwEJGp2M3?=
- =?us-ascii?Q?hmhlJWlCGBSTNqxI6mc29XQ700RmzE2TT41+VtEBh3iPnH3FJwearBylteZe?=
- =?us-ascii?Q?TbmufYzCoAWTJTSRcMqWxJjxxOjGarjKisnVoqKbrlYEpjxvAUMhWuXiG7Oy?=
- =?us-ascii?Q?4kBVyyrz92XQ+t+sCNUYp94UhUc88KlMRBygbrpDgiWvmqVR1boUAruALwAu?=
- =?us-ascii?Q?UMgMf76XkJ+RCeOKuYXj3D2RsuQR3yQNv+ZXG4mAgF1F9EONcNO2BaYulRHl?=
- =?us-ascii?Q?FZROlKsGHBjiKCvo8+FFuv0350zUIvxx31KQd5PWZDyv9qk2zzv2jSFvbAeL?=
- =?us-ascii?Q?P3LcSmBO3qc1WxoIKtVCf6MsQEeL6N+S2qP/LoZVO5vkamL7p+A19l4bRWxt?=
- =?us-ascii?Q?MNzf0XSFQ4aMO9lQoIM9bGtBfHEG0kv9/uMPwLHs/qrGBJrlHzzWpfAKK07s?=
- =?us-ascii?Q?TZsr2C3dfXXKO4fJzmT8CTJDUD4XOVW2n0gmxdK53mLrhu2TySoUSM1g32cu?=
- =?us-ascii?Q?5d10LS4Xh/scMr3ea1ePH+eM+sWvYcK9PCb8dMB4kSlEIML8Q+C4kT/5MjIo?=
- =?us-ascii?Q?rn48YipbiIDq9f34922k6u6wZ6rUndDQUpYPzXaxjYNbG+IDQj6U0Sp/qmHM?=
- =?us-ascii?Q?9deeCfXa2LY/Z7GZ7yLfKzyrOY2aioyRBy5ey7kUfO86eIkQt+wNTkiqAfDz?=
- =?us-ascii?Q?AzDpFExHU+6NcR3KqEfhaUjUsC8KU/biwYqxoA4qVMY7rMTzz8DqbXyJ7XjN?=
- =?us-ascii?Q?iBHHc1shPRYlLqdAIDjx+iYPYvXvcdoQ3qytFVwDMIUnHc9p9DuKs/r4CmgY?=
- =?us-ascii?Q?hgj+TIJ1FRN37YckJoigLF7IA9WV29elSy1/VVmOA4lV34CY0NQBmloCusp6?=
- =?us-ascii?Q?xsNQUPXFft/RiJqX2E5syyXpXqaHx9DNrW2bBwN+7CiLQ5Pc278c3lQ/Fgmq?=
- =?us-ascii?Q?44juS8Xy0qwpEXkWYCoI3eb7Q7zTgWdMAVx9nVOl9BCYyGJi0avopix1mycQ?=
- =?us-ascii?Q?ObnkzBG0flU9yVAvOtFZSAXx1V1MbJZ+AbwWV6p4AyXtEl2K3pl1+PQt6gJj?=
- =?us-ascii?Q?+PBi6E/nkFuHvE78TpA6G1rA+HgDijNE/r9M7nnBa81fxkJC2Yrd5okD2Uy0?=
- =?us-ascii?Q?xUGkk5Dk0ugwCSVhG9AP9KkKwvuY2JMXP5uJdS1iR5XVyG7U1OuU5Pu9VRvi?=
- =?us-ascii?Q?FPf2qJFf2OqzwoZlr92A2vbC/zvEIvYWjqactim2rG693ZIgwbhVovL0nq05?=
- =?us-ascii?Q?xJ18lMsHFY6OWiIxB+3sXygMa3ClKYI3CZ1Z7yT1zcfM+PtjT2uoywWkp0EZ?=
- =?us-ascii?Q?PYr28PPVKUQh3Y7e3YW6rNCxKCtrIFBCQu7pREgl8SdFQC5Iw4AUj6fDgXNF?=
- =?us-ascii?Q?EgN7V4P27Ac10POx+EgGFvUT/VVqesichvXRwQBWDoQXGSEa4LgzWopjXVBQ?=
- =?us-ascii?Q?x8Q9wMYXP4Dwf3bqtiJmjYu2OXfWKvX9R98mutICGdLeTHFP?=
+ =?us-ascii?Q?BpzEGZSjDmXLgHJws5RojOdbpZ0WXl9Do0g14mG4Y/PYfLHXKPW96oh/oKe4?=
+ =?us-ascii?Q?tCbyVR+ylV4D6KReBEfflvgbo4Ll6oSBbOjEmfy2qHn7dSfIyRHlI5IZ9enk?=
+ =?us-ascii?Q?t9peXBSr+6jWeZK5ZFvHY0vpI2AtHkf9nuiHhEX/2C6AVeRS622kQFgICOcq?=
+ =?us-ascii?Q?LN7BrVsRFANm/qNgYBaO2joTCnNLFLuCXtf9d18sms7oI55zz8N1dzZQ9Zbf?=
+ =?us-ascii?Q?SetTcEzm6mSeCH+AP1TOGWby8WNJqnECIQrENiEz/WaSGHXzAmVyHFEVXWWD?=
+ =?us-ascii?Q?CqDArbgEQ0f25ryZf3Yj1GVYk0Gt0QlRRDeXxgLgz5/JtYUHO5hX4kHBqcor?=
+ =?us-ascii?Q?paWqZDZeSdE2briK5TcSM7KYLFInEYDEQehH0Owl0r+gmyBGVZA+DoMYRM7Y?=
+ =?us-ascii?Q?0/PnoKtNDYTMllOZ9Mkx0LFNnHwbaGuFVzrb25Bf4VC/j+4iEnrGDjL2IWRg?=
+ =?us-ascii?Q?1Ajcc/GBnKZV1HD5LoDTu20muDmV57ADquR8N5SdYstn+RHkYR4H30TCbVD8?=
+ =?us-ascii?Q?ihDfj56rskNLvEorRXsrBqbMO2a/PGnIUYkMdL1hEHRtCcupmVeVDIC1Q8eX?=
+ =?us-ascii?Q?N4p8ySRlec15c6QPinOYdEVxeSSzycwp5ORy2jcbf5dWbRhpByuf1YyRug7E?=
+ =?us-ascii?Q?vXG/yj9SpkzPuqSitfDOoTZji5cgB+GmuKG35sO4O/+cDkpKeqv+tpgvdU6M?=
+ =?us-ascii?Q?tvjJ+fQfRD+JNhBbYFgR6De3RvZjm81ZHaNObzC7CaLPr5+R5kDMEDhAvnCU?=
+ =?us-ascii?Q?rkIkGVPwK09hivSJw+20KWYK5RFDRVj3WskblKk1mqXj6FNoXKeBA7JQRIdx?=
+ =?us-ascii?Q?GsY0XBeZnh30yz0m0oi7MgrufKqFgqfb29PaZpg26uYrDsE38u0I0OTmY4bG?=
+ =?us-ascii?Q?k+i/x6/1csoqcgg0lwH0qvcC15d4rTiJ5s70FvqaSbYrO6ohzLCngMM+mHOQ?=
+ =?us-ascii?Q?W1tz/p2ZxPO/ayXkyFsJ3QsanL7kJDgVq/OEEeGrVKOFrpT1D7mAFUMKFOTP?=
+ =?us-ascii?Q?4NNfWHpiVKtPr3J6q6jBmfok/sRj0suPG/BQCV5KIbNAzmxlyfwlX5Un91B6?=
+ =?us-ascii?Q?uKpoy/C4oZBnP/xVNykMR8SP4NbrFJBesreXdBqcJmNiuHzXm0MkQXCZ+hcF?=
+ =?us-ascii?Q?ef9uncyaFEQ7OXpTlZRl4zRSu7HM/4/ZKYgLf6SXgiUn/gN0gPGSK1dvf6pN?=
+ =?us-ascii?Q?TUc0TFeMOoybgumjan8pKqLswK8pXyT8iX04jHnFRYLBI9isBlQ0qY71kcJH?=
+ =?us-ascii?Q?iXhgwS7j6Rgr9/c9xIWZfFW5ZsmoinA3eVjaLgZepy68gEqyoVnomcjThpXR?=
+ =?us-ascii?Q?h2z/Ltri7vWIh15e6/1ubRNAC55UHV+0cnqogm+q663PZKs5JKVTgyPzBaQQ?=
+ =?us-ascii?Q?XWrVoF0WbK5htOQWM7aWg2P4/diT4GLrfNX3joTJ2y6Lj5HoVMA0ecX6RyiV?=
+ =?us-ascii?Q?2WzOTCEjOYPUb3PKOs5smYOeHqN5mZDax4RGI49CVDKCn8VwMOvngbitkJcn?=
+ =?us-ascii?Q?v0hE6m+fq1eSGBp2XmhHSAUoCnp9fFU093Q9pDMarfqZS6EPcVqWHugB9/Fx?=
+ =?us-ascii?Q?adMY211UyHvaSi33tMW4Yii8LuNKCspyMxrtHZdhNACtkpXKtYxICl87tJcU?=
+ =?us-ascii?Q?XRKwIIgdhg30Pq77rYuh8X4M9zzzAHKGwJlAafj+OBE4t8Vea6ynL3t3BYfs?=
+ =?us-ascii?Q?Q8V9fBO2Pu0UaDBFpQ3tBhovCYG5W04Qu+JSpmDSQUPAVPtR?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -152,13 +150,13 @@ MIME-Version: 1.0
 X-OriginatorOrg: Nvidia.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46950044-77e5-4c56-0fb9-08df5a9f9a26
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:36:04.1542
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76c7fa6e-6136-48af-4084-08df5a9fa57d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:36:23.2198
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: m9f10WVUWl8r9HOU6YZY5VCReECLv7vJTI1OzmA7bQsNz+qZMIaxMNBhzWt+aF7nLS5hOMx70dh31n95lVPRqg==
+X-MS-Exchange-CrossTenant-userprincipalname: GEz2lNzbfhKN7FN5icxY3mkBipSVTMah5zmMepYT4hEzkbHEHLloq4blcqjsDCkYPPsT5RSdT7iT8SVvVUgChQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8757
 
 
@@ -170,381 +168,223 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8757
 > Cc: Ankit Agrawal <ankita@nvidia.com>; Richard Cheng <icheng@nvidia.com>;
 > satyanarayana.k.v.p@intel.com; Krishnakant Jaju <kjaju@nvidia.com>;
 > kvm@vger.kernel.org; linux-cxl@vger.kernel.org; alex@shazbot.org
-> Subject: Re: [PATCH v3 1/2] vfio/pci: Find the start of abutting capabili=
-ties with
-> the same ID
+> Subject: Re: [PATCH v3 2/2] vfio/pci: Make the CXL DVSECs read-only
 >=20
 > External email: Use caution opening links or attachments
 >=20
 >=20
-> On Sun, 13 Dec 2026 18:32:34 +0530
+> On Sun, 13 Dec 2026 18:32:35 +0530
 > <mhonap@nvidia.com> wrote:
 >=20
 > > From: Manish Honap <mhonap@nvidia.com>
 > >
-> > vfio_find_cap_start() walks back through pci_config_map to determine
-> > the start of a capability. For two capabilities with the same ID back
-> > to back such as two DVSECs or two Vendor-Specific capabilities
-> > (PCI_CAP_ID_VNDR), it returns the start of the first one for an offset
-> > in the second. The header of the second one is then at a non-zero
-> > offset, and vfio_direct_config_read() returns its Next pointer from
-> > the device instead of vconfig. The user then follows the physical
-> > capability chain, which can include the capabilities vfio hides.
+> > Since commit 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
+> > Capability to user visible list."), user writes to every DVSEC reach
+> > the device. Every CXL device has the PCIe DVSEC for CXL Devices (CXL
+> > r4.0 Table 8-2), whether it supports CXL.cache, CXL.mem or both.
 > >
-> > Mark each capability start in a bitmap while vfio_[cap|ecap]_init fill
-> > the map. The start of an offset is then the last mark at or below it.
-> > A Next pointer with bits 1:0 set can put two of these capabilities in
-> > one dword, so vfio_pci_cap_remaining_dword() also ends an access at a
-> > mark.
+> > In it the user can:
+> > - clear Cache_Enable or Mem_Enable (sec 8.1.3.2),
+> > - start a CXL Reset
+> > - cache write back and invalidation the host does not know about
+> >   (sec 8.1.3.4)
+> > - set CONFIG_LOCK, which only a Conventional Reset clears (sec
+> > 8.1.3.6)
+> > - optional Test Capability DVSEC has writable fields too (sec 14.16.1)
 > >
-> > A capability that overlaps an earlier one clears the marks it covers.
-> > The bytes of the earlier capability past the end of the later one
-> > would then take the later start and index the permission table of
-> > their own ID past its end. Map them as PCI_CAP_ID_INVALID_VIRT, so
-> > that vfio serves them from vconfig.
->=20
-> I don't like this bitmap idea at all.  The cover letter says it protects =
-against a
-> malformed list or user write.  We have protections against a malformed li=
-st.
-> We have a loop counter and we have bounds checks.  Besides, we're walking
-> the capability lists in PCI-core and building the capability lists, so we=
- need
-> robustness regardless.  If we're missing a check, add the check.
->=20
-> As for the user writing into the list, we have protections against that. =
- The ID is
-> read from the device and the register is defined as read-only.  The next =
-pointer
-> is virtualized in software.  If there's a gap in that, fix the gap, don't=
- invent a
-> parallel mechanism to track capability start markers.
->=20
-> A bitmap of config space is another 512 bytes of bloat, for maybe a coupl=
-e
-> handfuls of bits set, on an access that's not a performance path.
-
-Understood. Sorry for the churn. I will change this back to the chain walk=
-=20
-as done in v2 for standard and extended capabilities.
-
->=20
-> > vfio_direct_config_read returns the ID and next bytes for a capability
-> > from vconfig. vconfig holds these bytes only where the map covers them.
-> > Three capability lengths come from the device with no minimum. Map at
-> > least:
-> > - a word for the Vendor-Specific Capability,
-> > - a dword for the Vendor-Specific Extended Capability,
-> > - the header up to Header 2 for a DVSEC.
+> > vfio-pci does not give the user CXL.cache or CXL.mem resources. Drop
+> > writes to every DVSEC with the CXL vendor ID (0x1E98) in the DVSEC writ=
+efn.
+> > Reads still return the device values.
 > >
-> > Sashiko review and code analysis show that with these minimums, a
-> > capability at the end of config space can run past pci_config_map and
-> > vconfig. Hide a capability that runs past config space.
+> > Sashiko review and code analysis show that the placeholder
+> > vfio_ecap_init() keeps for a hidden first extended capability can get
+> > the DVSEC writefn. The placeholder is mapped with the low byte of the
+> > hidden ID, and that byte can equal PCI_EXT_CAP_ID_DVSEC.
+> > The writefn then reads the vendor ID from vconfig bytes that the
+> > placeholder does not cover. (e.g. a hidden first capability with the
+> > unknown ID 0x0123 was mapped as 0x23, and a write to 0x100 read the
+> > DVSEC vendor ID from vconfig at 0x104)
+> >
+> > Map the placeholder with PCI_EXT_CAP_ID_HIDDEN, a fake ID above
+> > PCI_EXT_CAP_ID_MAX. vfio_pci_config_rw_single() gives such an ID
+> > read-only access that returns the header from vconfig. Every hidden
+> > first capability now takes that branch, whether its ID is known or
+> > not, so drop "unknown" from its comment.
 >=20
-> Nak, it should only be truncated.
+> Again, we're solving multiple things:
 >=20
-> > Fixes: 89e1f7d4c66d ("vfio: Add PCI device driver")
+>  - Prevent write access to CXL DVSEC
 >=20
-> The patch title doesn't suggest a fix and it's rather hard to pick them o=
-ut from
-> the commit log.  I think we're fixing:
->=20
->  - Back-to-back capabilities with the same ID - though I'd prefer the
->    chain walk mechanism.
->=20
->  - Setting minimums for capabilities where the length is read from
->    config space.
->=20
->  - Truncating (not hiding) capabilities that extend the capability range.
->=20
-> Those clearly map to three separate patches.
+>  - Prevent an aliased, hidden capability from using the wrong perms
 >=20
 
-Okay, agreed. I will move these changes to one patch each:
+Agreed. I will only keep the first one as vfio-cxl does not depend on secon=
+d
+one. I will send second as a separate fix series.
 
-vfio/pci: Fix capabilities extending past config space
-vfio/pci: Fix short capability lengths read from the device
-vfio/pci: Fix the start of abutting capabilities with the same ID=20
-
+> > Fixes: 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
+> > Capability to user visible list.")
+> > Cc: Ankit Agrawal <ankita@nvidia.com>
 > > Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > > ---
-> >  drivers/vfio/pci/vfio_pci_config.c | 78 +++++++++++++++++++++++-------
-> >  include/linux/vfio_pci_core.h      |  1 +
-> >  2 files changed, 61 insertions(+), 18 deletions(-)
+> >  drivers/vfio/pci/vfio_pci_config.c | 34
+> > +++++++++++++++++++++++++-----
+> >  1 file changed, 29 insertions(+), 5 deletions(-)
 > >
 > > diff --git a/drivers/vfio/pci/vfio_pci_config.c
 > > b/drivers/vfio/pci/vfio_pci_config.c
-> > index 9914f3ac69ae..3cdcf3c9f516 100644
+> > index 3cdcf3c9f516..2b405906cb3c 100644
 > > --- a/drivers/vfio/pci/vfio_pci_config.c
 > > +++ b/drivers/vfio/pci/vfio_pci_config.c
-> > @@ -20,6 +20,7 @@
-> >   * must be negotiated with the underlying OS.
-> >   */
+> > @@ -32,6 +32,9 @@
+> >  /* Fake capability ID for standard config space */
+> >  #define PCI_CAP_ID_BASIC     0
 > >
-> > +#include <linux/bitmap.h>
-> >  #include <linux/fs.h>
-> >  #include <linux/pci.h>
-> >  #include <linux/uaccess.h>
-> > @@ -1131,19 +1132,10 @@ int __init vfio_pci_init_perm_bits(void)
-> >
-> >  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int
-> > pos)  {
-> > -     u8 cap;
-> > -     int base =3D (pos >=3D PCI_CFG_SPACE_SIZE) ? PCI_CFG_SPACE_SIZE :
-> > -                                              PCI_STD_HEADER_SIZEOF;
-> > -     cap =3D vdev->pci_config_map[pos];
-> > -
-> > -     if (cap =3D=3D PCI_CAP_ID_BASIC)
-> > +     if (vdev->pci_config_map[pos] =3D=3D PCI_CAP_ID_BASIC)
-> >               return 0;
-> >
-> > -     /* XXX Can we have to abutting capabilities of the same type? */
-> > -     while (pos - 1 >=3D base && vdev->pci_config_map[pos - 1] =3D=3D =
-cap)
-> > -             pos--;
-> > -
-> > -     return pos;
-> > +     return find_last_bit(vdev->pci_config_cap_starts, pos + 1);
+> > +/* Fake capability ID for the placeholder of a hidden first ecap */
+> > +#define PCI_EXT_CAP_ID_HIDDEN        0xFD
+>=20
+> Try to be consistent!  This is following the definitions of:
+>=20
+> /* Special capability IDs predefined access */
+> #define PCI_CAP_ID_INVALID              0xFF    /* default raw access */
+> #define PCI_CAP_ID_INVALID_VIRT         0xFE    /* default virt access */
+>=20
+> These live in vfio_pci_priv.h, not vfio_pci_config.c.  They're not named =
+to be
+> exclusive for standard or extended capabilities.  They're named (more or =
+less)
+> for the perms they use, unassigned and virt.
+> They're explicitly tested rather than subtly catching that they fall outs=
+ide
+> ID_MAX.
+
+Understood. I will handle this in a separate patch.
+
+>=20
+> > +
+> >  #define is_bar(offset)       \
+> >       ((offset >=3D PCI_BASE_ADDRESS_0 && offset < PCI_BASE_ADDRESS_5 +=
+ 4)
+> || \
+> >        (offset >=3D PCI_ROM_ADDRESS && offset < PCI_ROM_ADDRESS + 4)) @=
+@
+> > -284,6 +287,26 @@ static int vfio_raw_config_write(struct
+> vfio_pci_core_device *vdev, int pos,
+> >       return count;
 > >  }
 > >
-> >  static int vfio_msi_config_read(struct vfio_pci_core_device *vdev,
-> > int pos, @@ -1353,7 +1345,7 @@ static int vfio_cap_len(struct
-> vfio_pci_core_device *vdev, u8 cap, u8 pos)
-> >               if (ret)
-> >                       return pcibios_err_to_errno(ret);
-> >
-> > -             return byte;
->=20
->                 /* enforce minimum cap length for sizes read from device =
-*/
->=20
-
-Okay, I will add this comment to all the three places where this is changed=
-.
-
-> > +             return max_t(int, byte, PCI_CAP_FLAGS);
-> >       case PCI_CAP_ID_EXP:
-> >               if (pdev->cfg_size > PCI_CFG_SPACE_SIZE) {
-> >                       /* Test for extended capabilities */ @@ -1410,7
-> > +1402,7 @@ static int vfio_ext_cap_len(struct vfio_pci_core_device *vde=
-v,
-> u16 ecap, u16 epo
-> >               if (ret)
-> >                       return pcibios_err_to_errno(ret);
-> >
-> > -             return PCI_VNDR_HEADER_LEN(dword);
->=20
->                 ditto
->=20
-> > +             return max_t(int, PCI_VNDR_HEADER_LEN(dword),
-> > + PCI_CAP_SIZEOF);
-> >       case PCI_EXT_CAP_ID_VC:
-> >       case PCI_EXT_CAP_ID_VC9:
-> >       case PCI_EXT_CAP_ID_MFVC:
-> > @@ -1467,7 +1459,8 @@ static int vfio_ext_cap_len(struct
-> vfio_pci_core_device *vdev, u16 ecap, u16 epo
-> >               ret =3D pci_read_config_dword(pdev, epos + PCI_DVSEC_HEAD=
-ER1,
-> &dword);
-> >               if (ret)
-> >                       return pcibios_err_to_errno(ret);
-> > -             return PCI_DVSEC_HEADER1_LEN(dword);
->=20
->                 ditto
->=20
-> > +             return max_t(int, PCI_DVSEC_HEADER1_LEN(dword),
-> > +                          PCI_DVSEC_HEADER2 + 2);
-> >       default:
-> >               pci_warn(pdev, "%s: unknown length for PCI ecap %#x@%#x\n=
-",
-> >                        __func__, ecap, epos); @@ -1534,10 +1527,31 @@
-> > static int vfio_fill_vconfig_bytes(struct vfio_pci_core_device *vdev,
-> >       return ret;
-> >  }
-> >
-> > +static void vfio_fill_cap_map(struct vfio_pci_core_device *vdev, int p=
-os,
-> > +                           int len, u8 id) {
-> > +     u8 *map =3D vdev->pci_config_map;
-> > +     u8 old =3D map[pos + len - 1];
-> > +     int i;
+> > +static int vfio_dvsec_config_write(struct vfio_pci_core_device *vdev, =
+int
+> pos,
+> > +                                int count, struct perm_bits *perm,
+> > +                                int offset, __le32 val) {
+> > +     int start =3D pos - offset;
 > > +
-> > +     bitmap_clear(vdev->pci_config_cap_starts, pos, len);
-> > +     __set_bit(pos, vdev->pci_config_cap_starts);
-> > +     memset(map + pos, id, len);
+> > +     /*
+> > +      * Writes to a CXL DVSEC can disable CXL.mem or CXL.cache, start =
+a
+> > +      * CXL Reset or set CONFIG_LOCK (CXL r4.0 sec 8.1.3).  vfio-pci d=
+oes
+> > +      * not track any of this, so drop all writes to DVSECs with the C=
+XL
+> > +      * vendor ID.  vfio_ext_cap_len() includes the whole DVSEC header=
+, so
+> > +      * the vendor ID is in vconfig.
+> > +      */
+> > +     if (le16_to_cpu(*(__le16 *)&vdev->vconfig[start +
+> PCI_DVSEC_HEADER1]) =3D=3D
+> > +         PCI_VENDOR_ID_CXL)
+> > +             return count;
 > > +
-> > +     if (old =3D=3D PCI_CAP_ID_BASIC || old >=3D PCI_CAP_ID_INVALID_VI=
-RT)
-> > +             return;
+> > +     return vfio_raw_config_write(vdev, pos, count, perm, offset,
+> > +val); }
 > > +
-> > +     /* Serve the rest of a capability overlapped here from vconfig */
-> > +     for (i =3D pos + len; i < vdev->pdev->cfg_size && map[i] =3D=3D o=
-ld &&
-> > +          !test_bit(i, vdev->pci_config_cap_starts); i++)
-> > +             map[i] =3D PCI_CAP_ID_INVALID_VIRT; }
-> > +
-> >  static int vfio_cap_init(struct vfio_pci_core_device *vdev)  {
-> >       struct pci_dev *pdev =3D vdev->pdev;
-> >       u8 *map =3D vdev->pci_config_map;
-> > +     int end =3D min_t(int, pdev->cfg_size, PCI_CFG_SPACE_SIZE);
-> >       u16 status;
-> >       u8 pos, *prev, cap;
-> >       int loops, ret, caps =3D 0;
-> > @@ -1586,6 +1600,12 @@ static int vfio_cap_init(struct
-> vfio_pci_core_device *vdev)
-> >                       }
-> >               }
-> >
-> > +             if (pos + len > end) {
-> > +                     pci_warn(pdev, "%s: cap %#x@%#x runs past config =
-space\n",
-> > +                              __func__, cap, pos);
-> > +                     len =3D 0;
-> > +             }
->=20
-> This can cause visible changes to existing devices, len =3D end - pos.  N=
-o warning.
->=20
-
-Okay, I will remove this warning and use only len =3D max(end - pos, 0) for=
- handling
-Sashiko.
-
-> > +
-> >               if (!len) {
-> >                       pci_dbg(pdev, "%s: hiding cap %#x@%#x\n", __func_=
-_,
-> >                               cap, pos); @@ -1605,7 +1625,7 @@ static
-> > int vfio_cap_init(struct vfio_pci_core_device *vdev)
-> >
-> >               BUILD_BUG_ON(PCI_CAP_ID_MAX >=3D PCI_CAP_ID_INVALID_VIRT)=
+> >  static int vfio_raw_config_read(struct vfio_pci_core_device *vdev, int=
+ pos,
+> >                               int count, struct perm_bits *perm,
+> >                               int offset, __le32 *val) @@ -1122,7
+> > +1145,7 @@ int __init vfio_pci_init_perm_bits(void)
+> >       ret |=3D init_pci_ext_cap_err_perm(&ecap_perms[PCI_EXT_CAP_ID_ERR=
+]);
+> >       ret |=3D
+> init_pci_ext_cap_pwr_perm(&ecap_perms[PCI_EXT_CAP_ID_PWR]);
+> >       ecap_perms[PCI_EXT_CAP_ID_VNDR].writefn =3D vfio_raw_config_write=
 ;
+> > -     ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D vfio_raw_config_writ=
+e;
+> > +     ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D
+> > + vfio_dvsec_config_write;
 > >
-> > -             memset(map + pos, cap, len);
-> > +             vfio_fill_cap_map(vdev, pos, len, cap);
+> >       if (ret)
+> >               vfio_pci_uninit_perm_bits();
 >=20
-> I prefer the walk solution.
-
-Okay.
-
+> Above here is the entirety of the CXL DVSEC protection.  Below here is
+> something different.
 >=20
-> >               ret =3D vfio_fill_vconfig_bytes(vdev, pos, len);
-> >               if (ret)
-> >                       return ret;
-> > @@ -1663,6 +1683,12 @@ static int vfio_ecap_init(struct
+
+Agreed. I will separate this.
+
+> > @@ -1720,11 +1743,12 @@ static int vfio_ecap_init(struct
 > vfio_pci_core_device *vdev)
-> >                       }
-> >               }
-> >
-> > +             if (epos + len > pdev->cfg_size) {
-> > +                     pci_warn(pdev, "%s: ecap %#x@%#x runs past config=
- space\n",
-> > +                              __func__, ecap, epos);
-> > +                     len =3D 0;
-> > +             }
->=20
-> Ditto
-
-Ack.
-
->=20
-> > +
-> >               if (!len) {
-> >                       pci_dbg(pdev, "%s: hiding ecap %#x@%#x\n",
-> >                               __func__, ecap, epos); @@ -1698,7
-> > +1724,7 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
+> >               /*
+> >                * Even though ecap is 2 bytes, we're currently a long wa=
+y
+> >                * from exceeding 1 byte capabilities.  If we ever make i=
+t
+> > -              * up to 0xFE we'll need to up this to a two-byte, byte m=
+ap.
+> > +              * up to 0xFD we'll need to up this to a two-byte, byte m=
+ap.
 > >                */
-> >               BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >=3D
-> > PCI_CAP_ID_INVALID_VIRT);
+> > -             BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >=3D
+> PCI_CAP_ID_INVALID_VIRT);
+> > +             BUILD_BUG_ON(PCI_EXT_CAP_ID_MAX >=3D
+> > + PCI_EXT_CAP_ID_HIDDEN);
 > >
-> > -             memset(map + epos, ecap, len);
-> > +             vfio_fill_cap_map(vdev, epos, len, ecap);
+> > -             vfio_fill_cap_map(vdev, epos, len, ecap);
+> > +             vfio_fill_cap_map(vdev, epos, len,
+> > +                               hidden ? PCI_EXT_CAP_ID_HIDDEN :
+> > + ecap);
+>=20
+> IMO, it would be far more clear what this is doing if we overrode the eca=
+p
+> where we set hidden to true.  It would also be more useful if this were
+> PCI_CAP_ID_INVALID_RO and vfio_pci_config_rw_single() explicitly handled =
+it
+> among the other invalid IDs with direct_ro_perms.
+
+Yes, I will handle this with a new PCI_CAP_ID_INVALID_RO which will be
+Added in vfio_pci_priv.h next to other two caps. vfio_ecap_init will=20
+set ecap to this for hidden caps.
+
+>=20
 > >               ret =3D vfio_fill_vconfig_bytes(vdev, epos, len);
 > >               if (ret)
 > >                       return ret;
-> > @@ -1750,6 +1776,7 @@ static const struct pci_device_id
-> > known_bogus_vf_intx_pin[] =3D {  int vfio_config_init(struct
-> > vfio_pci_core_device *vdev)  {
-> >       struct pci_dev *pdev =3D vdev->pdev;
-> > +     unsigned long *cap_starts;
-> >       u8 *map, *vconfig;
-> >       int ret;
-> >
-> > @@ -1769,8 +1796,16 @@ int vfio_config_init(struct vfio_pci_core_device
-> *vdev)
-> >               return -ENOMEM;
-> >       }
-> >
-> > +     cap_starts =3D bitmap_zalloc(pdev->cfg_size, GFP_KERNEL_ACCOUNT);
-> > +     if (!cap_starts) {
-> > +             kfree(vconfig);
-> > +             kfree(map);
-> > +             return -ENOMEM;
-> > +     }
+> > @@ -1964,7 +1988,7 @@ ssize_t vfio_pci_config_rw_single(struct
+> vfio_pci_core_device *vdev,
+> >               if (*ppos >=3D PCI_CFG_SPACE_SIZE) {
+> >                       /*
+> >                        * We can get a cap_id that exceeds PCI_EXT_CAP_I=
+D_MAX
+> > -                      * if we're hiding an unknown capability at the s=
+tart
+> > +                      * if we're hiding a capability at the start
+> >                        * of the extended capability list.  Use default,=
+ ro
+> >                        * access, which will virtualize the id and next =
+values.
+> >                        */
 >=20
-> I'd prefer we not.  Thanks,
+> Re-wrap the whole thing.  Thanks,
 
-Okay, I will remove this.
+I will make sure this series is not handling the case mentioned here.
+It will be a separate patch series.
 
 Thanks,
 Manish
 
 >=20
 > Alex
->=20
-> > +
-> >       vdev->pci_config_map =3D map;
-> >       vdev->vconfig =3D vconfig;
-> > +     vdev->pci_config_cap_starts =3D cap_starts;
-> >
-> >       memset(map, PCI_CAP_ID_BASIC, PCI_STD_HEADER_SIZEOF);
-> >       memset(map + PCI_STD_HEADER_SIZEOF, PCI_CAP_ID_INVALID, @@
-> > -1849,6 +1884,8 @@ int vfio_config_init(struct vfio_pci_core_device *vd=
-ev)
-> >       vdev->pci_config_map =3D NULL;
-> >       kfree(vconfig);
-> >       vdev->vconfig =3D NULL;
-> > +     bitmap_free(cap_starts);
-> > +     vdev->pci_config_cap_starts =3D NULL;
-> >       return pcibios_err_to_errno(ret);  }
-> >
-> > @@ -1858,6 +1895,8 @@ void vfio_config_free(struct vfio_pci_core_device
-> *vdev)
-> >       vdev->vconfig =3D NULL;
-> >       kfree(vdev->pci_config_map);
-> >       vdev->pci_config_map =3D NULL;
-> > +     bitmap_free(vdev->pci_config_cap_starts);
-> > +     vdev->pci_config_cap_starts =3D NULL;
-> >       if (vdev->msi_perm) {
-> >               free_perm_bits(vdev->msi_perm);
-> >               kfree(vdev->msi_perm);
-> > @@ -1875,8 +1914,11 @@ static size_t
-> vfio_pci_cap_remaining_dword(struct vfio_pci_core_device *vdev,
-> >       u8 cap =3D vdev->pci_config_map[pos];
-> >       size_t i;
-> >
-> > -     for (i =3D 1; (pos + i) % 4 && vdev->pci_config_map[pos + i] =3D=
-=3D cap; i++)
-> > -             /* nop */;
-> > +     for (i =3D 1; (pos + i) % 4; i++) {
-> > +             if (vdev->pci_config_map[pos + i] !=3D cap ||
-> > +                 test_bit(pos + i, vdev->pci_config_cap_starts))
-> > +                     break;
-> > +     }
-> >
-> >       return i;
-> >  }
-> > diff --git a/include/linux/vfio_pci_core.h
-> > b/include/linux/vfio_pci_core.h index 2f3fa2787737..3f7ab61050c6
-> > 100644
-> > --- a/include/linux/vfio_pci_core.h
-> > +++ b/include/linux/vfio_pci_core.h
-> > @@ -107,6 +107,7 @@ struct vfio_pci_core_device {
-> >       bool                    virq_disabled;
-> >       bool                    bardirty;
-> >       u8                      *pci_config_map;
-> > +     unsigned long           *pci_config_cap_starts;
-> >       u8                      *vconfig;
-> >       struct perm_bits        *msi_perm;
-> >       spinlock_t              irqlock;
 
