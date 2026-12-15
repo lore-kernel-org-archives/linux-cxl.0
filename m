@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797347486;
-	b=FDKRIbv/MFFVPujhe64TliOi+d9MS35w//cLAAGAjQm2okGhNTJRSIOZelviznkl2DDJ
-	 jQgOc5AKmiZMjuooM4iQtglA8gPQwDs7Yr34Mh8VA3NzIIH0CZvUKxwfgAi8GRTsJIN8N
-	 WdP8d7rez9/OjL0hZ2IKPtDmTnAutSCjODHfCuHd86otNi3HVuIYkBzsBFJjfjV+onRbR
-	 jtzCfg96KktQNT2wERMWVRS6HreITEOtOyh8xHNoG2/KRxfj+asrJTWJLaI3KZhD8hEpk
-	 BcZEjfRqZ7ohFicFgMyb2kq40As0/UernJXRPm1DgeRLGXJoZJLGpx5JcMEI/tWTzQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
-	b=GaQk0WfCyb/3QV5+rBzISxAWTWoepkuLBCJgY2WmDwSDPIuGzZmZEEZgMgif3HpleZ6R
-	 4LQWNymUfOLE/eFhOIK4HiL2aJlCbXZoHa4ckusaLcih/6Yr3xm1pv9L/ykLGs2ZgHH2z
-	 5HRr8zAALbFLw89a8eEQBGLV4/ksfHY667dPQL8laW1ClrYEEoI9LarLhzZAxGDyBZJ7I
-	 IpopRFigsXD18B/snIJEmXZKr2ePqI/i0EomiC/uoV61av68qa2fS+Qsftl2tLkIfkSYK
-	 Q3VF6kYN4vSsoWmygjJQynBhnBiCvOtl2lJDgr4EkGHOQW4Qd4XkJDO/0tWXxzz2wmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ko3p2HFr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797347945;
+	b=EpVshMcehOoA21czD9B+nfszGCLivoeyppCUU2WtTcyFRqpNPaQOoXyV8JuaWMDzpOrW
+	 WmzWIOyujrxpCGzruQ9nRlQewaEGVDvqScRhTEx9yUgKoO181tkFIRYnAcllWQ1ngMYDp
+	 dT25feAXV9+0t0KCrv6yqbtPdTV1GP88/0634X4Twz1AK5Ka86pJdQg3qx9MSjm6P6ARu
+	 8OQl5Sw+wU+zLzQ+My1NLarDUM1yLmKnRNrAi7cERPDELkV6LtAYIqGKo1FWajTWzWvzJ
+	 hSpu9YfL0iCbgNYkwHWnTYGJ6KotFRQJQd+E+BgMfHEGkTbeZCuH8XZOCLjFiXT4+Aw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347945;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fqqTwTqE+FQbtzh7QIGIyj/I7df8Pv7vtPqBAmCC1CA=;
+	b=O1h5yIdvc393Lmn/zA/tRWNbbiFH37RkHsmXJS7s5sui7CWkG6dtBNR0d6NKpzeoZtKo
+	 uTuhjcaad/2jfA7pv8j4qMCfYbUM6bdwkpSZALWImJ7W9RimpJAFPgitiREiSj+SVZpoB
+	 SD/ZSZIE34xjBQ5C14BQ+Rj5rMAQjIyFvneKvKAL/xLHSdk8QSAN2y358sJ4sNXvnNfBU
+	 YJdY+emGt9r/gy1f+6DSyc1WrQTNcIhp4lYrz+69ff/yWEj666FaBZQEfvvjOFQOQfHbZ
+	 fj4z6i8YYbwUuvvLPC4cOs6TrrEoLvSH2Kkk82DUhvu9V+mq/8i3EiqKZ4w9DIxjFew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ag6KLjnq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC51F606A31D
-	for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 15:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC51F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AA9606A332;
+	Tue, 15 Dec 2026 15:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ko3p2HFr
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db23d8892so886286d50.2
-        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 07:11:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797347485; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bas7IdFLXBns1RtYPdrPJCdBtQiW/QbcQVU0QqhlEIKISGfBhHtHzEbytxeTRdHsSz
-         Zr9eSVBRisbMn7a4AXQBbh3Oghyc0t78Ctkk2MyqMQdmEavDgEsI2e3SpSbZK6o77zi6
-         rMk12u4Hj+WyhV6B4HE+5+UgFeEz1iphER/c3aQcf4iM2KIt7i7isqn8hW40Ljl2A/is
-         LFmVLiT98c1Am8lwOpUBvV8zdj8WsYbZ40fg7mt7L38rtIlrMsf213ArMnbAScQPhL6N
-         SvpmgqLA4xFsuZVhBFs5eTrkvcQUHKn9plvelMEbOMyP8//jfLUNiTaCytV7RFpG2uf8
-         KIOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
-        fh=56f/sB6Ao3Wm6hHlzgzvrpjIXSOLlBPUg4XW7kvqG3o=;
-        b=sX2bV2dzARdmi2vs2hXdoYBDwrlpKknP+i9w5FCMFrolMWe60j/gICe98PLNfnHG2L
-         yNIDvycYltahX7M2ZDhplTtL1viZuQk9fekkdVeNKKLCh0AiPDYh7J66zEsi0Rsv1t3i
-         XaVAVfDmVG4VxOgdUxbFUzsx+1iAjomFk9QHksHofGkGy0aSNFqwFOa4g59ee/HAl79t
-         goR31eUjzrAX9mPegk46dta/afynXK052SenpC3s/UOhkU85WmqbPUyPJt5Toplk4yie
-         U6GN+qLnKkfm0R0T5qpYLpw/3R/R3Eg4HLpoa75Sk087ht7Y/AKntZelUkHLUTyO7T50
-         /OcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797347485; x=1797952285; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
-        b=Ko3p2HFrc5nvKhWOTBgbmnCDbLtOxiN+tFD7AHeAakfrO2/t8ySedI+jOGCvoAzYZH
-         0cSHZXUl4RGwxWz41UdeAqPgGjC8Rg0uT/VWC6Rwb5ReJZdz3i2LV31zfFf4vjpRuAbD
-         KDiqVauW8FF40JfXxlvVoG0Sc2Myuz7NCIFDSolPUAvRuzNgc31gdKbmJ44VbJzebF+n
-         A2vCcBRB9gMG32P431uY4XMYGuNVkDvlJR5oPPdrbyj0kz91q7c6NByXANdIVFN702sS
-         Cy6JnwhL1H2fwxNFSjc40Bh3r6BzHvBOKy2omG1OCUXu94xlV+IvmQXkOL3Qh//EcXde
-         KrZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347485; x=1797952285;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
-        b=d6dboTWGCg/jKk0dYyEWr6EuDVx1Vlhlp/v4JdojNKMyrwRWfTPN23EvetA5Au4gtD
-         b7U5mOsE3qeP/xPUp3w9GR3ErT96u8hD9uIMK9ZDyfW3lOu9Nz+k7T5m9ZqDIPrjQXYT
-         YuJdPEJ7YKlu/k53h+fVMzDL2HF4HaBDkG/VNENCf06Qb4sx5ai6o4HzwHRlus/ZdbR2
-         6TFz5wJR5OuRHljh9EPbcHsVh/y1ws6fYknaJUA1up/oPP6bEkoDryBSWzRK/NkUXtXN
-         Aw2H5qXSAOTrOyc91jlfmTRMZVXZ3UKUooYb1LGcRe+yi2Ihc/5O9oEV34G0eoh2wKpr
-         zbAA==
-X-Forwarded-Encrypted: i=1; AL+hErGpwjmCeXaTQTh2nra6r+uXpwISlS9nWwYDkhZYyshzYrZLLp06qpJp3Xakg5+UU+OHxkiSxUDBGRw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQYtk0BF+zn1RKg7OZMwnHZOe7j7lA6kUdk2Z2V6YZjxIrQvhc
-	Vt4NUU8hmXQY2lSD8wFJ/VGVk7lBXx+LCBtxt8kwfyTmRu2X1uBomi72iAr8hjGIruUc6ffFG+T
-	HLJfhKb3pJtsWzzKZL+2up3BAPmLRyEo=
-X-Gm-Gg: AZFdTZfLc+TscdqrR2alLUSLs5i40v2Fv1Y2/9HOu6JgV+v5Byzxq2ke01IjyzdfBix
-	4Osoj212/qO/QPrizLvVG3oTn9bqW8YhjT2ruJsCQjcuP/cngAFrpp7jGmdGML8DEThVTSbQ50R
-	lSJLA8GUq53gO6d/T4eYWE1OU0kcV4QBuwFm/z1RXyrTfyJ89yXi/49AHH1nt+0DPYNx3E2eTTd
-	NoL8XdshhTrdoAta2/G0lRpobZ+jIVOLclIY5gFijvWdb/lOktqtP/nzVvSl2+LqWwWDxokrnaU
-	Cp5TMsu9l5ZrqYyVU7p8OsQYT/7tsYpv0PPYtx04h3h4kvIgObkDQB5MxAp646ro6IIlQJSnUgK
-	fpxS0XFFiH/xxVUOZoGY480mxx5ZtKLz8vw==
-X-Received: by 2002:a05:690e:1202:b0:679:9e0b:dc48 with SMTP id
- 956f58d0204a3-68093de3518mr1316741d50.102.1797347484511; Tue, 15 Dec 2026
- 07:11:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ag6KLjnq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D421F01569;
+	Tue, 15 Dec 2026 15:19:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347945;
+	bh=fqqTwTqE+FQbtzh7QIGIyj/I7df8Pv7vtPqBAmCC1CA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ag6KLjnqGrYHZTU0tQn/s1B9wrkNkmtyqC1V6BS3UFjH6kTvSOhZu6ObGo5kXvBE4
+	 /xew71cjPm/rQ1BODT964eQSIuXpDWn8CiER7wOUSY6Xv2TCpEdYRIuaDbxZnMtCVc
+	 BqWoJIgNye2dSjYvMgD+CSp8jV50c2swAiTqi1R02RdG8ATaJuttOpbbiQ8nmLeseT
+	 Spy56kCVCzsXhtji5YYrPeVAKs74fYLCmhNkEhSLodQM3tS8G4uxyQXoG56jCvNWix
+	 23TsJah01uVT4vXH0vEYCa2+3XU8qwYfRB0DzhDurSpWCPtN1cYB0a7jZWmB853NMi
+	 8RtDw0vGYwv1A==
+From: SJ Park <sj@kernel.org>
+To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	david@kernel.org,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	peterx@redhat.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	tatashin@kernel.org,
+	pratyush@kernel.org,
+	linmiaohe@huawei.com,
+	nao.horiguchi@gmail.com,
+	osalvador@suse.de,
+	gourry@gourry.net,
+	ziy@nvidia.com,
+	joshua.hahnjy@gmail.com,
+	rakie.kim@sk.com,
+	ying.huang@linux.alibaba.com,
+	matthew.brost@intel.com,
+	byungchul@sk.com,
+	apopple@nvidia.com,
+	hannes@cmpxchg.org,
+	surenb@google.com,
+	brendan.jackman@linux.dev,
+	harry@kernel.org,
+	kasong@tencent.com,
+	baohua@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	sudaraja@quicinc.com,
+	sukadev@quicinc.com,
+	pdaly@quicinc.com,
+	obabatun@quicinc.com,
+	djakov@kernel.org
+Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within a node
+Date: Tue, 15 Dec 2026 07:18:50 -0800
+Message-ID: <20261215151851.84985-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+References: 
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -103,45 +103,69 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
-In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
-From: Jin Jo <jinjooo0321@gmail.com>
-Date: Wed, 16 Dec 2026 00:11:13 +0900
-X-Gm-Features: Aa3M54qldcl-ta08nJnA46qCqWd9fqbAsMl9thY2oKiLtubBjLWN7sXN85PoXo0
-Message-ID: <CAJBmuSge1pyBKs1xBDC6Fz-u6tacw=sPJG2fck6y69uGXhsgAQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within
- a node
-To: georgi.djakov@oss.qualcomm.com
-Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
-	linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
-	peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
-	linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
-	gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, rakie.kim@sk.com, 
-	ying.huang@linux.alibaba.com, matthew.brost@intel.com, byungchul@sk.com, 
-	apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
-	brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
-	baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
-	axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
-	baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
-	pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Georgi,
+Hello Georgi,
 
-> Figure out if "ceiling" the right exposed semantic, or should it be an
-> exact target that fails rather than falls back
+On Tue, 15 Dec 2026 03:37:55 -0800 Georgi Djakov <georgi.djakov@oss.qualcomm.com> wrote:
 
-I think an exact target would be more appropriate for the
-ZONE_NORMAL -> ZONE_MOVABLE use case. If allocation falls back to
-ZONE_NORMAL and the migration succeeds, we incur the cost of copying
-the folio within the same zone. With an exact target, if allocation
-in ZONE_MOVABLE fails, the folio stays in place and no copy is needed.
+> This series lets a DAMOS migrate_{hot,cold} scheme move pages into a
+> specific zone of a node, so that occupancy can be rebalanced between
+> sibling zones of the same node under a user-defined policy.
+> 
+> 
+> Motivation
+> 
+> On single-memory-node systems that use ZONE_MOVABLE for power management
+> (e.g. phones and other embedded devices that offline and online memory
+> blocks to save power), a hotremove+hotadd cycle leaves the zones of the
+> node badly balanced. Offlining migrates the movable pages down into
+> ZONE_NORMAL; when the block is later onlined again as ZONE_MOVABLE, the
+> movable zone comes back almost empty while ZONE_NORMAL stays full of the
+> displaced anonymous pages. Allocation requests that must come from
+> ZONE_NORMAL then run into reclaim even though there is plenty of free
+> memory one zone over.
 
-Is there a DAMOS use case where falling back to a zone below
-target_zone would be useful?
+Thank you for sharing this interesting motivation.
+
+> 
+> Nothing corrects this automatically - the page allocator fills zones in a
+> fixed order and kcompactd only compacts within a zone, never across zones.
+> 
+> This RFC adds a generic "migrate into zone X" capability driven by DAMON
+> policy. It does reuse the generic DAMON/DAMOS machinery and adds a new
+> capability as the existing node-to-node mechanism cannot express an
+> intra-node zone target (e.g move page from ZONE_NORMAL to ZONE_MOVABLE
+> of the same node).
+
+I will let MIGRATION developers to comment about the migration side change.
+
+DAMON side change looks good and reasonable to me.
+
+[...]
+> TODO:
+
+It would be nice and helpful if you could share measurements of the benefits
+that you can get from this change.
+
+> - Document target_zone (ABI + admin-guide), add sysfs selftest
+
+Thank you for calling these out.  I wouldn't mark these as strict blockers.  It
+is fine to document ad add tests later, in my opinion.  Especially selftest
+could be added later.
+
+> - The vaddr path not wired yet — only paddr migrate supports target_zone;
+>   vaddr weighted multi-dest path stays node-only
+
+It is ok to have some DAMON features that not supported on specific operation
+set.  We don't ask all operation sets to support all the features.
+
+Hence, if you have no plan to use this feature with vaddr, I wouldn't mind
+keeping it unsupported on vaddr.
+
 
 Thanks,
-Jin Jo
+SJ
+
+[...]
