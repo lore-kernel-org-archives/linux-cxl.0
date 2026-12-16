@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451645;
-	b=gJIZ8NeNzeYnol7FbhaZvOPZ4cPnMhDgvvl2U5UV9cDFhBmCO0zx+uxBPdNMZWKH8GP2
-	 C/l13BNIXresj2qft79i3UIFcUvEy7uwknuNEOLQhaCDxAahhnq+/EMCeWO7yoti1opFb
-	 xhM0T3IZCOc1tFmEs8VIEcJhhYZbVqg8w4VtV87VGUgcWvq0+wkD6VhymEyW+uFn6jfEg
-	 qF6lYZqf4hd8ZG/6SQzvifu1Ls+GOfQdrQdtnkOfEc5GX7BVYVErEES0hXj+IYLEN6VTK
-	 /yRlU7NTeAHZvhaOzipjADhUEyMN2axumE0f7AWMn8yAtFBhFTT54E/L4hA9MAN9HSg==
+	t=1797451660;
+	b=f6mBY4Hchx3Vbsji5csWYkJzu6if8f+MLKB6IUUI25BW4tPvc+tdpg0S1QGSnI+4DEbb
+	 C/DDnTj7wZF893az71Ma6wq4ZsWprL6n/HIbul7we8DfKnK/yYf0TV+HjgNhh36kgfWcq
+	 DXCNFqBoNREC2Y6Myu2R5BIm0aHqhzH0ZCFAzvVf/XdkF8ZgutMfwtlnSZAofInc1lQhW
+	 Li1sZWKl617Nc+aBie0TASwW21rjKPpNz7P9VnQikkA6zwrl0aXZ1yMuLzqaObt5iWMLU
+	 4XAu6MYkbPH7Xpi68fIu8nTSAo4yItMWWU60Ps5NZoyxnlmOJIzdUt1ZjyhyuGkjkOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451660;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
-	b=wN0R+ZmUTCGmTbVddBML07mCvAE4bEP4+/DfmnXj5fjQWQz4AgpfsIKAQfvml00Hxoo2
-	 OsABpLNQy9E2Efjpzn4JZfFTY6rK5mI61hxljQWELb/LojKVSCFt67M1uEBKjW4I63JrO
-	 PFMDQ9B8L2t1JGoDxla2abJwtwlXa8Zu2bCB/kyj6RJAy6YBuP6Jd0wEWhJDtvu3ybRVj
-	 hmnFsr7INnluzg1ktr3cu7cjjtSoLtJW9RU0ONgxLW6iz5QpmT5ngnle1pOYYhA5GDCOA
-	 Xw6UO8IZTGr+oQO+75jXBHuuvCggKWW67fjmLK68BoOADenSYoDt2LfZavBpduYFGOA==
+	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
+	b=FHoG9t2owDYY48vSSoqkeacowHhQS4s4dwVzvrp9BywBET/ZUjzLLakepbtxsgTy8ac6
+	 CW0ISJzPxmYBp6kqTQ8PqC9rJgOBbHSxT7BnGlhegXbHMPcRiApMl8bS20ebHlf3ubvao
+	 1cdqrAWCh7mryCxaag4mi0jXa7Y/nVoE5I7gK32PYsrm68L5BIAmxnB9c6zYxnB9NaCWg
+	 /gKy9F+ZVEz8EmKw6cJCNmOCJPUaMnu9NloYZ7T+rWTu6f3ljZUdT5loIlfSysS6k/KDU
+	 KtAzACrcMMSrglrzkT1fj4OuvCzvEc8zCB5h2/SskfyXiqKkySjUVAr5sZkI0gO5RXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V78zfWl1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fPc/z+4v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1760606A6B8;
-	Wed, 16 Dec 2026 20:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85A8606A682;
+	Wed, 16 Dec 2026 20:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V78zfWl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9604F1F00936;
-	Wed, 16 Dec 2026 20:07:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPc/z+4v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278D51F00936;
+	Wed, 16 Dec 2026 20:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451644;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
+	s=k20260515; t=1797451659;
+	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V78zfWl1pmagAXBXCXpq7mhzkMKqXICKAnTm4zNjKfQBtq3QSUcpvanqaBXL1PHMF
-	 d/hp1NcySU66g6ySIJKiFT6LMRhtoq+I6u2mGuOXcqIK93TBap+t1POaAqspbtA4MQ
-	 h1YcaskQ3rz1q4juNqaB6wtNjZpdaLExKRO1B0SQl9PHN+jGxJCgwbPnIQgAxhcVex
-	 +QI0pj7PDogEdEEycsfrxezo5ejSXHuqION54lNI//4N2GpryvXf3hCK1FZs+RfHiW
-	 cwDXAj6lbJoS+sk6N+KAJZD8ExAd1zYj4i+WHpIs0x0APCm9RkUqwRqN5NC5TGHN/r
-	 YF26S9UHd04Wg==
+	b=fPc/z+4vfPibNY1pcUcQ4+jMMCGgKwlxNM8NaP/nQYgfWR4lLqxsX7bsqSi7Ki9xK
+	 1GgDVYo0tiV8WsJrWWRuPEPfxBuk0HFChXnpyRs4WceCXqIWMp+DGmVicHzE9XCLw4
+	 d91a/u+/Jibi1HSB3IbMC+HECqoFpJPOTuTv/m0QPiTd30HVFOqXEMHXkrBajGqkoI
+	 Ziyqbs1QJs7AdpXgeiIVIBBxvFdWQNOqbXSOxYkM+4VY5JfgUzdq+/J0ufqO+QSsIy
+	 c8kCoj7usYSVBWiYSvJE6j6oVKAzCnoqnLTupdd+/bMipgkiuYLSuWlXfDeF47LrMw
+	 jJ3rY3wW2Dc9g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:16 +0100
-Subject: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
+Date: Wed, 16 Dec 2026 21:03:17 +0100
+Subject: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
+ folio in snapshot_page()
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -95,109 +95,53 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3393; i=david@kernel.org;
- h=from:subject:message-id; bh=lMLoWxb3mgq7r1ih9SqgOqYR0Zc49mcdOddB6kye6tM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUwcU+cdH5yjsrzLV2Tv4Yzd0kp7forv/ao2e+i8
- z62qnpSHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykhIvhv5dDceziXTxnGYR2
- TxI9/Hbm8WMRxn5HahauUNJ88CFVrI2R4erFs0s+/HbglT9zK9LiyOudH9VS/nM5X2f/NKsoYlu
- LOjsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1635; i=david@kernel.org;
+ h=from:subject:message-id; bh=E/neAHBCV1SIL3jm4e2lBxNZmbD1gUuwQVxDF0ePjc8=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUoayhLrq1keuZ+RmBZ1IO71rvlknRciv9stJNfc
+ zNdMWZBRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABOp+MPwT4U3J7SaN37ZpeSm
+ +gWLXG88YA2SaOOW4r2mop/pc8dFh+HHYSOvyxzPtv5ZGiUw44n1NTPLad/idhb/PJS3fM3Rz2q
+ MAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+When splitting a large folio, __split_folio_to_order() reinitializes the
+second page as a new folio while the first page is still a head page.
 
-When splitting a large file folio, __folio_freeze_split_file() drops the
-new folios beyond EOF from the page cache. As i_size_read() cannot nest
-inside the i_pages lock on 32-bit, it reads i_size early, before
-unmapping the folio, relying on the folio lock to serialize against
-truncation.
+If snapshot_page() copies the first two pages in that window, the folio
+size it reads from the second page can be garbage.
 
-However, i_size can grow without the folio lock, and shmem maps large
-folios across EOF. Consequently, a task can grow a shmem file through
-ftruncate() and store beyond the old EOF through an existing mapping, or
-through a GUP pin, while we are splitting the folio. We then drop the
-written pages based on the stale i_size, losing data.
+snapshot_page() then copies a third page if the bogus size is larger
+than 2. For an order-1 folio, that page might lie past the memory map,
+for example if the next memory section is not present, so we can fault.
 
-Let's fix it by reading i_size only after unmapping the folio and making
-sure that nobody else holds a reference, so nobody can write to the folio
-anymore. For that, we now freeze the folio before taking the i_pages lock,
-like we already do for anon folios.
+Let's improve it by only copying the third page if the folio is aligned
+to four pages, as any folio with more than two pages is.
 
-This has low urgency, as it is hard to trigger in practice. But do CC
-stable as we can lose data.
+This is very hard to hit, as it requires snapshotting an order-1 folio
+right before a memory hole while it is being split. Mostly only debug
+mechanisms via root trigger this. So it is not even worth a Fixes: tag.
 
-Fixes: 006d3ff27e88 ("mm/huge_memory: fix lockdep complaint on 32-bit i_size_read()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify comments and description ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/huge_memory.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ mm/util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 49660d86b7df2..cd79003e8e7b8 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
- 	/* Currently device private folios can only back anonymous memory. */
- 	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
- 
-+	ret = unmap_folio(folio);
-+	if (ret)
-+		goto fail_mmap_unlock;
-+
-+	/*
-+	 * Page cache lookups spin on a frozen folio, so we must not get
-+	 * preempted while the folio is frozen. Disable IRQs, which the
-+	 * i_pages lock below keeps disabled until we unfreeze the folio.
-+	 */
-+	local_irq_disable();
-+
-+	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		local_irq_enable();
-+		ret = -EAGAIN;
-+		goto fail_mmap_unlock;
-+	}
-+
- 	/*
--	 * The loop below may need to trim off pages beyond
--	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
--	 * seqlock, which cannot be nested inside the page tree lock.
--	 * So note end now: i_size itself may be changed at any moment,
--	 * but folio lock is good enough to serialize the trimming.
-+	 * Read i_size only once nobody can write to the folio anymore, as
-+	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
-+	 * i_size_read() cannot nest inside the i_pages lock, so read it
-+	 * before taking the i_pages lock.
- 	 */
- 	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
- 	if (shmem_mapping(mapping))
- 		end = shmem_fallocend(mapping->host, end);
- 
--	ret = unmap_folio(folio);
--	if (ret)
--		goto fail_mmap_unlock;
--
--	xas_lock_irq(&xas);
-+	xas_lock(&xas);
- 
- 	/*
- 	 * Check if the folio is present in page cache.
- 	 * We assume all tail are present too, if folio is there.
- 	 */
- 	if (xas_load(&xas) != folio) {
--		ret = -EAGAIN;
--		goto fail;
--	}
--
--	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		folio_ref_unfreeze(folio, old_nr_pages + 1);
- 		ret = -EAGAIN;
- 		goto fail;
- 	}
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fbc..ef572bdff4a1c 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
+ 		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
+ 		/* On races, or when freeing pages, we can read 0. */
+ 		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
+-		if (nr_pages > 2)
++		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
+ 			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
+ 			       sizeof(struct page));
+ 		set_ps_flags(ps, foliop, page);
 
 -- 
 2.56.1
