@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385429;
-	b=xBVwKemiQ+5Ph6haVRozS2wiaKCcaB64PFV8uUPtTjj2a8QjkXQxgysHA1ZsUc7wzSle
-	 ci1M/hD/2yD1xKGrV/moYARNYitBqyoAdcR6IJEUHjlQp0m8k/YpQOT87AVnkfhNgqYnC
-	 MQbFI39KkCJQN9ri6pdyXpQj0G7AeoYqW0kIFPtFtBQpvS6Z0Is1fJw7kUI1h1wHOJaVv
-	 9nmMkZTOdJA8DRVAjJjVQYmh7Cq9/obXq5vSkL3XpGndnQlLwBWThAuVgByRuiKCG+BpG
-	 taqXxeTikt1aatR8+D5lizaEKhHeNrCA7f7g7sK4gHEFo/J05p/NkNbhRl+FpjBGwqA==
+	t=1797385434;
+	b=r83Irj8BqH0/OLm216zQImgQcWHJvSYYGixxS77mW3KHUxsK7BzqlbQUEh5V+wwj0hu2
+	 0c9Spw5C2HGwfvtexSxQYfaK88NUPCQ9+PHdUy7kX5sQalmoJck4Q5PWSLDvsdER37H5M
+	 6r3lnz7+CfYIwowmSFVDCJ4usYcVHoXckYZuNTFCUuAGQQDBQLrlG7LBWedptFqqFxmnB
+	 OSo4N37DgN/bkaqh/1tJt0snAdaGkj1adzeSQqJfyTxqDO8qR88st06IiERhdZvUjYOcG
+	 PaxGWdQXDqhIV6hjF+ni34vnlllzQORhGerbhJsRH9Iw3N5FlttRApN6H0C19RyT5Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XZIFC8Z2pbuxyrhqqVpTujpXR63qLWS6nhzbQmeJnSE=;
-	b=IYS1ZmREsJaV9pcJvbNx5rjv9bJSceb3NEmRoV4VO+Gx4H0aTHoz9Uh/ZdUa3+ZQID1Y
-	 kEn63+CDMqKa+iPWaRlOvCO2eefOxSTeV3h/Uejma0iEnKU1E4ZQtOxvcqozqtW12iYdu
-	 LR3uVBBe3tBCSWgudSniwtNjAGe42UbdkEHP55EEB7DEAmJ23U0yAeQRVSEzNR54HQGMg
-	 bNZ8xHGMS6/xKxjcPITDnRlIiHb5wdRc4DsavYyS7T2B7e6lnOC5S8matUMQmCcp44YOH
-	 ZlOnJiAxulvzoIY67iPpy1aRNFLQD8k71sZ1BAkkS2pRxp4aIraLz9kM1zPwTBobrWQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Lk16Zg1LvyGlNdLpYniOKMjbRCYoWXtX43utHkQblRk=;
+	b=z4PlUmUETaRciBIwJKtlLUcz+eNOqgkn1101RE955rHDTYsQttbOTV+QQUq09kZVqcLd
+	 yOT2iLCkXw28XL+MnzzFoqeBJ+A3juKJvAVudd86OwcwBfeYvtl3QLlYyaalo+883R6Vn
+	 o7koxcgT8U/PYVIT7zEejyybmCSVWgFQkfyIDXTW7TJ4GFtnqV7WHGdmn/WhQnkEc63j3
+	 wMSX41UX/5W5/ADCmK1DGyupQP21NyhH1BeN2ZrxW/sPv3jd1DGSWreHGWDgRSU9VrFfS
+	 +5CnuMDyyaA5qlBxqbaxGRt2LOQF0zbWEtc1LjXq96Z+UqqGSqNCZiHvdvpVFbzliig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMgN2uJV;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LEs82DT;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B747606A33D
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B747606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72409606A33D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72409606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMgN2uJV
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1922494c88.1
-        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 17:43:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LEs82DT
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf7625cso2039381eec.0
+        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 17:43:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797385427; x=1797990227; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XZIFC8Z2pbuxyrhqqVpTujpXR63qLWS6nhzbQmeJnSE=;
-        b=ZMgN2uJV2ptxB5o3Akcs67vFUDUzIEYGiogRl7W06Fr0IqFRu5h+pzN3nVUJnGVTUJ
-         YzI5lqSFcMFFj7FkAihKNn5o9WUjzlfw/SIfzD/6gS7wRNXG/vZRmzo8VV+pvskiajYW
-         aBgUQCmsp5rEfiVTuAkojWj1wEs+0BhA9Jz+QSA9DWFfySvlpl2+ErNAF825Z0JEnz3P
-         tbLsZ8zR7mFgWrOqoIBNt4tT7lbZYsTTPBGD9TgXjxMwYfy5xfglHWnZyn2RL/NXWd8q
-         Dz2lvKr5qZ0CsAwI6mSWL3A2d5LHNfPwGs5h8kY1gA3+6OX3zlca/smFPNuQe7+OSK2R
-         vahQ==
+        d=gmail.com; s=20260707; t=1797385433; x=1797990233; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lk16Zg1LvyGlNdLpYniOKMjbRCYoWXtX43utHkQblRk=;
+        b=0LEs82DT44DfIDhhSb70xkk24NrdcwvHHW3VbmDqo4+mDlrHb32aQU7CNNI69vVJGs
+         yQyZlJf6/pwnaaXkR+Ruo21/P2xiW1JZ8oTioX6mM+rgLGNJs2LQUq56PjipCIRbTuNN
+         bqjbALDVOusjeBpmH2zxf+tRGCN8MjddyCxTR6fc6AVGSwj5yXnpf1qdqdrGoB3VcXy1
+         soXaTcuQzdQmRcj+ygW9Kv517rhZ/6xOued1J4kU3XEhKZ4r+6qUrFuCc0r7tDZvsG7b
+         QJBRBnVb3kxBU/bMabXfO9QOaQkibCppQ+rqAuQygIps2TAmlK42SqAP20miBuAFZbBu
+         otnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385427; x=1797990227;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZIFC8Z2pbuxyrhqqVpTujpXR63qLWS6nhzbQmeJnSE=;
-        b=DjjnxcXeUodwXvxBAERc2dmdvCOKL818/N8cMO99jJzTMpjjQkxSAfSnGuhdYsTZNc
-         gS4B2X8wi9Wj3M9BjKCR5RDcVjARa5gXiS6myativqgFAC+n10wSciWvCxKblRUVCw7Z
-         LvOzW1+Lk7/OLxMykw/J/d+RUcHdNB6RbZyk+FYO/BQRQMq783Vcu7Opbe+1L9uidtBZ
-         u4OPd98AOUG5O1L3yxsD23jr5vY6qY0H9V6z/nu5oOlR+Cojw8VLuX4uyERSeyrOAO7d
-         +bQq8Ll5JYadq0pA25oGGkYGg0vKH2HXMo2PZ3lksY4F13SqJV5Sb2Pw5COceVoLGy5B
-         TzVA==
-X-Gm-Message-State: AB4q+uHNLHAqLroDZi8UdwfTPf/+o1xxPJtIw7KM5kbqrU7/YF0aeqTu
-	T/yoppitUgKLEP0j/NpZcG065De8y+Oypqgcyb6uq+C1YuNPn01BZ2HO
-X-Gm-Gg: AZFdTZfPSvucqkqu3fAKu+ETLh+MxU/FhfcCAMftZR8z9nTVLfE64KSeNbKcmxRuhvd
-	pveWPIjht7b43DnXvg+BD3/v2tH5GxK5CIbCZgpuh7Md13//3t4hjIzjf6MUtK1kQzBYv11FDHu
-	gN6Lct15hy/1zcvliazn2E0HL1LqmL9VzO22ka2CBny/V8LtJ66GmKrHqulL8R1ZlCgy25+Gp4m
-	AxraRnkzL05zAH+CBXWJ1VKNJsmyB5F5W8T2EqU10hQBnsZse4/egdjQmiDsposX3jsuu7PfnMm
-	FmjniwXZTtNdjKmEABfix4MrOvHQ1Yn53c/tYUi8EieiJ49dcDIKJA0GaGtZJPRVYgUDlLC9CR4
-	KT/NabT6fw+MlLV3mACM+Bq+tGrxHH6YeJRqxJH/Zo9ao0mXwbIEZ1A9noHe/R2xdNA8/Wng4RR
-	D3IEGzz8CpHFo7GnuzASk+fRXE1QJxuWHsrRtDu8g6apUDy/qVb1r//Fuhd9B6j3mwqoHvFVL70
-	80xJIPcQPzvGxC5X72gJMOQM0nMuKztSSKPPbrabG45GzTLev4Gdy+mm3XGLBJnDW8A+9SMV8wu
-	+vt7ia6Kf//tAI0ibJLYx66hs5vdw6gtY/Fzyockf0p9L7bmFa5iNtmyFiIfsq3cNwNL0Z3WmZS
-	mF8Zfl8TBiJF3jbJzCdMLJZS7ZxBTKQ==
-X-Received: by 2002:a05:7300:503:b0:386:c850:1f25 with SMTP id 5a478bee46e88-38a546813eemr1664244eec.21.1797385427255;
-        Tue, 15 Dec 2026 17:43:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797385433; x=1797990233;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lk16Zg1LvyGlNdLpYniOKMjbRCYoWXtX43utHkQblRk=;
+        b=RkpCIJL/ouoUfUuHRdW6kvlgXwjI8Fs4cy50ffc3VHYrYvkD/8HBhf6scS2+CWKvwy
+         6b/skvHHOyE+eZwKjrgkvL0vAyyMFW0TQ40rDjDMCGFvcF26pQ/5RGtPlwS1qEz+UnkW
+         Mq8wMBoCu9f1oVvO5FY/U41l9N9OqyqNTEp+GXAVE/QJEi89qNu7GB9vKaG/LmMLvKEm
+         3V/SvTe7hKMuw3PjgZ0AwUhXZkLnt5n+oWKCUF5eL5ezwrvZMam5LrukatWq+8FNgrCy
+         9QP3jtAwz3R1EDGM4ock0dRo3l67wK6bpfz3p0zVs2gRXFdLuqFnlePt+sE85xYlt21g
+         NGiA==
+X-Gm-Message-State: AB4q+uE9PJJbKS0XJXdl/+lXfD7xVhMXR0eP7uPDRN0ZScXI8lKtnGbD
+	ddQk+HSD/Aw3jH7CuGlQZVcr/bk0a9sU/5mG+AMXjEPareWiDTCyvvXt
+X-Gm-Gg: AZFdTZcQ+KI+5B/QOT9wA/DHYaq5PJsgEUS0xpsNjivKNFHcx4dCiMWpwY4P1xJ8vdo
+	MXsvpAWvXiBfFZ8cA8G5iNUT255xeLu5Y1MAnD8HWh94Le0e+SG9lUb8DqB3HYLMaGOeYC+YvOn
+	+q5XB6cBCeRdaibOiDkCF8ziuBnAzduNvWe4luj1sRVBoD1vmvYNqzGnZiHzUw9uELhZ1Q/4rdX
+	n7aY0Xs6BahQgLrK/8gjeFUNhea+fsmsl8IpWy61+8HGMW98zOkUTVzBuWJa98ky9LupHfyvFCV
+	naLyjvJ1g5DxO6b9Dl8xFSQbMFO+1ALDLDaFW8Y4KpFhaxQdKhFC8Zej5j7AOSYB1QMMsuF2ZYZ
+	mxpt1tm8mDIkcW8hdAO7DdgpGM1VL8+YLG4vpHOxl56iZFMCxsK+bf4VK8sv7Uw/+EZH/bb86Lr
+	t4CT356ufQWEJtpYTxrajchuGYwYK6oxTGY4EZp9lmnN+5Flwx58V5G6Vl5c1SQA59clZQQhgSV
+	xpuNCXzXRGblmulXGf2MN/dG5kboHT73sGKD8i6owmvRT1KEfnfgtXD0p51n8tclBVxVPr9Drpw
+	Uo2q+h3wSuPXQYQMh8vC9rRCFSaZyC92kfJ3HKDMqkdT+J64+Qajw4WdSzzoVbYPQ7y97ltcJz1
+	KFEaduypw4k48k0eAORFPiVKelLDo
+X-Received: by 2002:a05:7301:fa06:b0:384:2662:a7fe with SMTP id 5a478bee46e88-38a5734c272mr702379eec.1.1797385432299;
+        Tue, 15 Dec 2026 17:43:52 -0800 (PST)
 Received: from cxlqual.. ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm9357882eec.9.2026.12.15.17.43.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm9357882eec.9.2026.12.15.17.43.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:43:46 -0800 (PST)
+        Tue, 15 Dec 2026 17:43:51 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
 To: nvdimm@lists.linux.dev
@@ -93,9 +95,9 @@ Cc: linux-cxl@vger.kernel.org,
 	John Groves <John@Groves.net>,
 	Ira Weiny <iweiny@kernel.org>,
 	Anisa Su <anisa.su@samsung.com>
-Subject: [ndctl PATCH 3/4] cxl/region: Add extent output to region query
-Date: Wed, 16 Dec 2026 10:46:07 +0900
-Message-ID: <20261216014633.18364-4-anisa.su@samsung.com>
+Subject: [ndctl PATCH 4/4] cxl/test: Add Dynamic Capacity extent tests
+Date: Wed, 16 Dec 2026 10:46:08 +0900
+Message-ID: <20261216014633.18364-5-anisa.su@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216014633.18364-1-anisa.su@samsung.com>
 References: <20261216014633.18364-1-anisa.su@samsung.com>
@@ -108,232 +110,1010 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Ira Weiny <iweiny@kernel.org>
 
-DCD regions have 0 or more extents.  The ability to list those and their
-properties is useful to end users.
+cxl_test provides a good way to ensure quick smoke and regression
+testing.  The complexity of DCD and the DC regions required to use it
+benefits greatly from a series of smoke tests.
 
-Add an option for extent output to region queries.  An example of this
-is:
+The only part of the kernel stack which must be bypassed is the actual
+irq of DCD events.  However, the event processing itself can be tested
+via cxl_test calling directly into the event processing.
 
-	$ ./build/cxl/cxl list -r 8 -Nu
-	{
-	  "region":"region8",
-	  ...
-	  "type":"dc",
-	  ...
-	  "extents":[
-	    {
-	      "offset":"0x10000000",
-	      "length":"64.00 MiB (67.11 MB)",
-	      "uuid":"00000000-0000-0000-0000-000000000000"
-	    },
-	    {
-	      "offset":"0x8000000",
-	      "length":"64.00 MiB (67.11 MB)",
-	      "uuid":"00000000-0000-0000-0000-000000000000"
-	    }
-	  ]
-	}
+In this way the rest of the stack, the management of DC regions and the
+extent device lifetimes, can be tested: regions created on a DC
+partition, extents added and released alone and as More-chained tag
+groups, the groups the host refuses (overlapping or re-offered
+capacity, a misaligned extent, a group spanning two regions, a tag
+reused, a shareable group with a sequence gap), and the extents
+returned when the dax driver unbinds or the region is destroyed.  The
+tests of the DAX devices built over the extents come with the DAX half
+of the kernel series.
+
+Add Dynamic Capacity Device tests for kernels which have DCD support.
 
 Signed-off-by: Ira Weiny <iweiny@kernel.org>
+Co-developed-by: Anisa Su <anisa.su@samsung.com>
 Signed-off-by: Anisa Su <anisa.su@samsung.com>
 ---
- Documentation/cxl/cxl-list.txt | 29 +++++++++++++++++
- cxl/filter.h                   |  3 ++
- cxl/json.c                     | 59 ++++++++++++++++++++++++++++++++++
- cxl/json.h                     |  3 ++
- cxl/list.c                     |  3 ++
- util/json.h                    |  1 +
- 6 files changed, 98 insertions(+)
+ test/cxl-dcd.sh  | 944 +++++++++++++++++++++++++++++++++++++++++++++++
+ test/meson.build |   2 +
+ 2 files changed, 946 insertions(+)
+ create mode 100755 test/cxl-dcd.sh
 
-diff --git a/Documentation/cxl/cxl-list.txt b/Documentation/cxl/cxl-list.txt
-index 193860b..7512687 100644
---- a/Documentation/cxl/cxl-list.txt
-+++ b/Documentation/cxl/cxl-list.txt
-@@ -426,6 +426,35 @@ OPTIONS
- }
- ----
- 
-+-N::
-+--extents::
-+	Append Dynamic Capacity extent information.
-+----
-+13:34:28 > ./build/cxl/cxl list -r 8 -Nu
+diff --git a/test/cxl-dcd.sh b/test/cxl-dcd.sh
+new file mode 100755
+index 0000000..addf393
+--- /dev/null
++++ b/test/cxl-dcd.sh
+@@ -0,0 +1,944 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (C) 2024 Intel Corporation. All rights reserved.
++
++. "$(dirname "$0")/common"
++
++rc=77
++set -ex
++
++trap 'err $LINENO' ERR
++
++check_prereq "jq"
++
++rc=1
++
++dev_path="/sys/bus/platform/devices"
++cxl_path="/sys/bus/cxl/devices"
++
++# test extent tags (UUIDs).  pre_ext_tag matches the second pre-injected
++# extent tag in the kernel mock (tools/testing/cxl/test/mem.c).
++pre_ext_tag="deadbeef-cafe-baad-f00d-fedcba987654"
++test_tag_a="11111111-1111-1111-1111-111111111111"
++test_tag_b="22222222-2222-2222-2222-222222222222"
++
++#
++# The test devices have 2G of non DC capacity.  A single DC reagion of 1G is
++# added beyond that.
++#
++# The testing centers around 3 extents.  Two are "pre-existing" on test load
++# called pre-ext and pre2-ext.  The other is created within this script alone
++# called base.
++
++#
++# | 2G non- |      DC region (1G)                                   |
++# |  DC cap |                                                       |
++# |  ...    |-------------------------------------------------------|
++# |         |--------|       |----------|      |----------|         |
++# |         | (base) |       |(pre-ext) |      |(pre2-ext)|         |
++
++dra_size=""
++
++base_dpa=0x80000000
++
++# base extent at dpa 2G - 64M long
++base_ext_offset=0x0
++base_ext_dpa=$(($base_dpa + $base_ext_offset))
++base_ext_length=0x4000000
++
++# pre existing extent base + 128M, 64M length
++# 0x00000088000000-0x0000008bffffff
++pre_ext_offset=0x8000000
++pre_ext_dpa=$(($base_dpa + $pre_ext_offset))
++pre_ext_length=0x4000000
++
++# pre2 existing extent base + 256M, 64M length
++# 0x00000090000000-0x00000093ffffff
++pre2_ext_offset=0x10000000
++pre2_ext_dpa=$(($base_dpa + $pre2_ext_offset))
++pre2_ext_length=0x4000000
++
++mem=""
++bus=""
++device=""
++decoder=""
++
++# ========================================================================
++# Support functions
++# ========================================================================
++
++create_dcd_region()
 +{
-+  "region":"region8",
-+  "resource":"0xf030000000",
-+  "size":"512.00 MiB (536.87 MB)",
-+  "type":"dc",
-+  "interleave_ways":1,
-+  "interleave_granularity":256,
-+  "decode_state":"commit",
-+  "extents":[
-+    {
-+      "offset":"0x10000000",
-+      "length":"64.00 MiB (67.11 MB)",
-+      "uuid":"00000000-0000-0000-0000-000000000000"
-+    },
-+    {
-+      "offset":"0x8000000",
-+      "length":"64.00 MiB (67.11 MB)",
-+      "uuid":"00000000-0000-0000-0000-000000000000"
-+    }
-+  ]
-+}
-+----
++	local mem="$1"
++	local decoder="$2"
++	local reg_size_string=""
++	local region
++	if [ "$3" != "" ]; then
++		reg_size_string="-s $3"
++	fi
 +
++	# create region
++	region=$($CXL create-region -t dynamic_ram -d "$decoder" -m "$mem" ${reg_size_string} | jq -r ".region")
 +
- -r::
- --region::
- 	Specify CXL region device name(s), or device id(s), to filter the listing.
-diff --git a/cxl/filter.h b/cxl/filter.h
-index 54cd6b6..0416f65 100644
---- a/cxl/filter.h
-+++ b/cxl/filter.h
-@@ -36,6 +36,7 @@ struct cxl_filter_params {
- 	bool alert_config;
- 	bool dax;
- 	bool media_errors;
-+	bool extents;
- 	int verbose;
- 	struct log_ctx ctx;
- };
-@@ -98,6 +99,8 @@ static inline unsigned long cxl_filter_to_flags(struct cxl_filter_params *param)
- 		flags |= UTIL_JSON_DAX | UTIL_JSON_DAX_DEVS;
- 	if (param->media_errors)
- 		flags |= UTIL_JSON_MEDIA_ERRORS;
-+	if (param->extents)
-+		flags |= UTIL_JSON_EXTENTS;
- 	return flags;
- }
- 
-diff --git a/cxl/json.c b/cxl/json.c
-index 44d51b8..60c8a5b 100644
---- a/cxl/json.c
-+++ b/cxl/json.c
-@@ -1057,6 +1057,62 @@ void util_cxl_mappings_append_json(struct json_object *jregion,
- 	json_object_object_add(jregion, "mappings", jmappings);
- }
- 
-+void util_cxl_extents_append_json(struct json_object *jregion,
-+				  struct cxl_region *region,
-+				  unsigned long flags)
-+{
-+	struct json_object *jextents;
-+	struct cxl_region_extent *extent;
++	if [[ ! $region ]]; then
++		echo "create-region failed for $decoder / $mem"
++		err "$LINENO"
++	fi
 +
-+	if (!cxl_extent_get_first(region))
-+		return;
-+
-+	jextents = json_object_new_array();
-+	if (!jextents)
-+		return;
-+
-+	cxl_extent_foreach(region, extent) {
-+		struct json_object *jextent, *jobj;
-+		unsigned long long val;
-+		char uuid_str[40];
-+		uuid_t uuid;
-+		int seq;
-+
-+		jextent = json_object_new_object();
-+		if (!jextent)
-+			continue;
-+
-+		val = cxl_extent_get_offset(extent);
-+		jobj = util_json_object_hex(val, flags);
-+		if (jobj)
-+			json_object_object_add(jextent, "offset", jobj);
-+
-+		val = cxl_extent_get_length(extent);
-+		jobj = util_json_object_size(val, flags);
-+		if (jobj)
-+			json_object_object_add(jextent, "length", jobj);
-+
-+		cxl_extent_get_uuid(extent, uuid);
-+		uuid_unparse(uuid, uuid_str);
-+		jobj = json_object_new_string(uuid_str);
-+		if (jobj)
-+			json_object_object_add(jextent, "uuid", jobj);
-+
-+		seq = cxl_extent_get_shared_extent_seq(extent);
-+		if (seq >= 0) {
-+			jobj = json_object_new_int(seq);
-+			if (jobj)
-+				json_object_object_add(jextent,
-+						       "shared_extent_seq", jobj);
-+		}
-+
-+		json_object_array_add(jextents, jextent);
-+		json_object_set_userdata(jextent, extent, NULL);
-+	}
-+
-+	json_object_object_add(jregion, "extents", jextents);
++	echo ${region}
 +}
 +
- struct json_object *util_cxl_region_to_json(struct cxl_region *region,
- 					     unsigned long flags)
- {
-@@ -1161,6 +1217,9 @@ struct json_object *util_cxl_region_to_json(struct cxl_region *region,
- 		}
- 	}
- 
-+	if (flags & UTIL_JSON_EXTENTS)
-+		util_cxl_extents_append_json(jregion, region, flags);
++check_region()
++{
++	local search=$1
++	local region_size=$2
++	local result
 +
- 	if (cxl_region_qos_class_mismatch(region)) {
- 		jobj = json_object_new_boolean(true);
- 		if (jobj)
-diff --git a/cxl/json.h b/cxl/json.h
-index eb7572b..f9c07ab 100644
---- a/cxl/json.h
-+++ b/cxl/json.h
-@@ -20,6 +20,9 @@ struct json_object *util_cxl_region_to_json(struct cxl_region *region,
- void util_cxl_mappings_append_json(struct json_object *jregion,
- 				  struct cxl_region *region,
- 				  unsigned long flags);
-+void util_cxl_extents_append_json(struct json_object *jregion,
-+				  struct cxl_region *region,
-+				  unsigned long flags);
- void util_cxl_targets_append_json(struct json_object *jdecoder,
- 				  struct cxl_decoder *decoder,
- 				  const char *ident, const char *serial,
-diff --git a/cxl/list.c b/cxl/list.c
-index 0b25d78..47d1351 100644
---- a/cxl/list.c
-+++ b/cxl/list.c
-@@ -59,6 +59,8 @@ static const struct option options[] = {
- 		    "include alert configuration information"),
- 	OPT_BOOLEAN('L', "media-errors", &param.media_errors,
- 		    "include media-error information "),
-+	OPT_BOOLEAN('N', "extents", &param.extents,
-+		    "include extent information (Dynamic Capacity regions only)"),
- 	OPT_INCR('v', "verbose", &param.verbose, "increase output detail"),
- #ifdef ENABLE_DEBUG
- 	OPT_BOOLEAN(0, "debug", &debug, "debug list walk"),
-@@ -135,6 +137,7 @@ int cmd_list(int argc, const char **argv, struct cxl_ctx *ctx)
- 		param.decoders = true;
- 		param.targets = true;
- 		param.regions = true;
-+		param.extents = true;
- 		/*fallthrough*/
- 	case 0:
- 		break;
-diff --git a/util/json.h b/util/json.h
-index 560f845..79ae324 100644
---- a/util/json.h
-+++ b/util/json.h
-@@ -21,6 +21,7 @@ enum util_json_flags {
- 	UTIL_JSON_TARGETS	= (1 << 11),
- 	UTIL_JSON_PARTITION	= (1 << 12),
- 	UTIL_JSON_ALERT_CONFIG	= (1 << 13),
-+	UTIL_JSON_EXTENTS	= (1 << 14),
- };
++	result=$($CXL list -r "$search" | jq -r ".[].region")
++	if [ "$result" != "$search" ]; then
++		echo "check region failed to find $search"
++		err "$LINENO"
++	fi
++
++	result=$($CXL list -r "$search" | jq -r ".[].size")
++	if [ "$result" != "$region_size" ]; then
++		echo "check region failed invalid size $result != $region_size"
++		err "$LINENO"
++	fi
++}
++
++check_not_region()
++{
++	local search=$1
++	local result
++
++	result=$($CXL list -r "$search" | jq -r ".[].region")
++	if [ "$result" == "$search" ]; then
++		echo "check not region failed; $search found"
++		err "$LINENO"
++	fi
++}
++
++destroy_region()
++{
++	local region=$1
++	$CXL disable-region $region
++	$CXL destroy-region $region
++}
++
++inject_extent()
++{
++	local device="$1"
++	local dpa="$2"
++	local length="$3"
++	local tag="$4"
++	local seq="$6"
++	local more="0"
++	local cmd
++
++	if [ "$5" != "" ]; then
++		more="1"
++	fi
++
++	cmd="${dpa}:${length}:${tag}:${more}"
++	if [ -n "$seq" ]; then
++		cmd="${cmd}:${seq}"
++	fi
++	echo ${cmd} > "${dev_path}/${device}/dc_inject_extent"
++}
++
++# Shared-extent inject targets a *shareable* DC partition.  The mock
++# stamps the sentinel serial onto a single cxl_mem instance, and the
++# script routes shared-extent tests to that memdev via $shareable_device.
++inject_shared_extent()
++{
++	local device="$1"
++	local dpa="$2"
++	local length="$3"
++	local tag="$4"
++	local seq="$6"
++	local more="0"
++	local cmd
++
++	if [ "$5" != "" ]; then
++		more="1"
++	fi
++
++	cmd="${dpa}:${length}:${tag}:${more}"
++	if [ -n "$seq" ]; then
++		cmd="${cmd}:${seq}"
++	fi
++	echo ${cmd} > "${dev_path}/${device}/dc_inject_shared_extent"
++}
++
++# remove_extent <device> <dpa> <length> <tag> [more] [seq]
++#
++# A tag group is released as a whole, so releasing a multi-extent group
++# takes a More-chain: every record but the last with "more" set.  On the
++# shareable memdev the release record must also carry the extent's seq.
++remove_extent()
++{
++	local device="$1"
++	local dpa="$2"
++	local length="$3"
++	local tag="$4"
++	local more="0"
++	local cmd
++
++	if [ "$5" != "" ]; then
++		more="1"
++	fi
++	cmd="${dpa}:${length}:${tag}:${more}"
++	if [ "$6" != "" ]; then
++		cmd="${cmd}:$6"
++	fi
++
++	echo ${cmd} > "${dev_path}/${device}/dc_del_extent"
++}
++
++
++# wait for dax_cxl to bind the region's dax_region device
++wait_dax_region_probe()
++{
++	local drv="/sys/bus/cxl/devices/dax_region${1#region}/driver"
++	local i
++
++	for i in $(seq 100); do
++		[ -e "$drv" ] && return 0
++		sleep 0.1
++	done
++	echo "FAIL dax_region${1#region} did not probe"
++	err "$LINENO"
++}
++
++check_extent()
++{
++	local region=$1
++	local offset=$(($2))
++	local length=$(($3))
++	local result
++
++	result=$($CXL list -r "$region" -N | jq -r ".[].extents[] | select(.offset == ${offset}) | .length")
++	if [[ $result != $length ]]; then
++		echo "FAIL region $1 could not find extent @ $offset ($length)"
++		err "$LINENO"
++	fi
++}
++
++
++check_extent_cnt()
++{
++	local region=$1
++	local count=$(($2))
++	local result
++
++	result=$($CXL list -r $region -N | jq -r '.[].extents[].offset' | wc -l)
++	if [[ $result != $count ]]; then
++		echo "FAIL region $1: found wrong number of extents $result; expect $count"
++		err "$LINENO"
++	fi
++}
++
++
++# dmesg_count <pattern>: occurrences of <pattern> in the kernel log, taken
++# before an action so check_dmesg_logged can tell that the action logged it.
++dmesg_count()
++{
++	dmesg | grep -c -- "$1" || true
++}
++
++# check_dmesg_logged <pattern> <count before the action>
++check_dmesg_logged()
++{
++	local pattern="$1"
++	local before=$2
++	local now
++
++	now=$(dmesg_count "$pattern")
++	if [ "$now" -le "$before" ]; then
++		echo "FAIL kernel did not log '$pattern'"
++		err "$LINENO"
++	fi
++}
++
++
++# ========================================================================
++# Tests
++# ========================================================================
++
++# testing pre existing extents must be called first as the extents were created
++# by cxl-test being loaded.  The mock fixture is one untagged extent at
++# pre_ext_dpa and one tagged (pre_ext_tag) extent at pre2_ext_dpa.
++test_pre_existing_extents()
++{
++	echo ""
++	echo "Test: pre-existing extents (untagged + tagged)"
++	echo ""
++	region=$(create_dcd_region ${mem} ${decoder})
++
++	# | 2G non- |      DC region                                        |
++	# |  DC cap |                                                       |
++	# |  ...    |-------------------------------------------------------|
++	# |         |                   |----------|         |----------|   |
++	# |         |                   |(pre-ext) |         |(pre2-ext)|   |
++	# |         |                   | untagged |         | tagged   |   |
++	check_region ${region} ${dra_size}
++	check_extent ${region} ${pre_ext_offset} ${pre_ext_length}
++	check_extent ${region} ${pre2_ext_offset} ${pre2_ext_length}
++
++
++	# Release events must carry the tag identity so cxl_rm_extent's
++	# uuid_equal lookup matches the right region_extent.
++	remove_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	remove_extent ${device} $pre2_ext_dpa $pre2_ext_length "$pre_ext_tag"
++	check_extent_cnt ${region} 0
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++
++test_untagged_extents_not_grouped()
++{
++	echo ""
++	echo "Test: untagged extents in one More-chain are independent, not one group"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++
++	# Two untagged extents delivered in a single More-chain.  A null tag
++	# carries no allocation identity, so each is an independent extent and
++	# must NOT be coalesced into one tag group.  (Regression guard:
++	# extract_tag_group used to uuid_equal-match every untagged extent into
++	# one group.)
++	inject_extent ${device} $base_ext_dpa $base_ext_length "" 1
++	check_extent_cnt ${region} 0   # held until More=0 closes the chain
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 2
++
++	# Release ONLY the base extent.  With per-extent groups the pre extent
++	# survives (count 1).  If the two were wrongly grouped, the release
++	# would tear down the whole containing tag group atomically (count 0) --
++	# this is the observable bit that distinguishes the fix.
++	remove_extent ${device} $base_ext_dpa $base_ext_length ""
++	check_extent_cnt ${region} 1
++
++	# The surviving untagged extent is independently removable.
++	remove_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 0
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++
++test_destroy_region_without_extent_removal ()
++{
++	echo ""
++	echo "Test: Destroy region without extent removal"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	inject_extent ${device} $base_ext_dpa $base_ext_length ""
++	check_extent_cnt ${region} 2
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++
++test_reject_overlapping ()
++{
++	echo ""
++	echo "Test: Rejecting overlapping extents"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++
++	# | 2G non- |      DC region                                        |
++	# |  DC cap |                                                       |
++	# |  ...    |-------------------------------------------------------|
++	# |         |                   |-------------------|               |
++	# |         |                   | (pre)-existing    |               |
++
++	check_extent_cnt ${region} 1
++
++	# Attempt overlapping extent: start halfway through pre_ext, same
++	# length so it straddles the end of pre_ext.
++	#
++	# |         |                   |---------|---------|               |
++	# |         |                   |(pre-ext)| overlap |               |
++
++	partial_ext_dpa="$(($pre_ext_dpa + ($pre_ext_length / 2)))"
++	partial_ext_length=$pre_ext_length
++	inject_extent ${device} $partial_ext_dpa $partial_ext_length ""
++
++	# Should only see the original ext
++	check_extent_cnt ${region} 1
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# A tag group is one allocation: an extent that fails a per-extent gate
++# (here, overlap with accepted capacity) drops its whole group, not just
++# itself.  CXL r4.0 8.2.10.9.9.3 requires all-or-none for shareable
++# capacity; the host applies the same rule to every tagged group.
++# A chain that re-offers capacity the host already accepted is dropped
++# whole: CXL r4.0 8.2.10.9.9.3 makes an Add response naming a DPA range
++# already added Invalid Physical Address, and a tag group is one
++# allocation.
++test_reject_duplicate()
++{
++	echo ""
++	echo "Test: re-offered accepted capacity drops the group"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 1
++
++	# A range inside pre-ext.  The mock refuses a repeated start DPA, so
++	# re-offer its second quarter.
++	#
++	# |         |                   |----|----|---------|               |
++	# |         |                   |(pre-ext)| dup     |               |
++	dup_dpa=$(($pre_ext_dpa + ($pre_ext_length / 4)))
++	dup_length=$(($pre_ext_length / 4))
++
++	# Untagged: its single-extent group is dropped.
++	inject_extent ${device} $dup_dpa $dup_length ""
++	check_extent_cnt ${region} 1
++
++	# A tagged More-chain mixing a new extent with the re-offer: nothing
++	# from the chain is accepted and the tag is never committed.
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a" 1
++	inject_extent ${device} $dup_dpa $dup_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++
++	# The good extent alone is still accepted under the tag.
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 2
++	check_extent ${region} ${base_ext_offset} ${base_ext_length}
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# Two extents of one More-chain that repeat or overlap each other.  The
++# device refuses an Add response naming both (CXL r4.0 8.2.10.9.9.3), so the
++# host must catch the repeat against the chain's own groups, not only
++# against capacity already online.
++test_reject_chain_duplicate()
++{
++	echo ""
++	echo "Test: duplicate extents inside one More-chain drop their group"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++
++	# The mock refuses a repeated start DPA, so the repeat is the second
++	# quarter of base, offered in the same chain as base itself.
++	#
++	# |         |----|----|----|----|                                   |
++	# |         |        (base)     |                                   |
++	# |         |    |dup |                                             |
++	dup_dpa=$(($base_ext_dpa + ($base_ext_length / 4)))
++	dup_length=$(($base_ext_length / 4))
++
++	# Same tag: the repeat is caught against the group under
++	# construction and the whole group is dropped by the host, before
++	# the Add response.  (The mock, like a real device, refuses a
++	# response naming the range twice; the host must not rely on that.)
++	dup_msgs=$(dmesg_count "already accepted; dropping group")
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a" 1
++	inject_extent ${device} $dup_dpa $dup_length "$test_tag_a"
++	check_extent_cnt ${region} 0
++	check_dmesg_logged "already accepted; dropping group" $dup_msgs
++
++	# Two tags in one chain, the second only overlapping the first:
++	#
++	# |         |----|----|----|----|                                   |
++	# |         |        (base)     |                                   |
++	# |         |         |     overlap       |                         |
++	#
++	# The first group is accepted, the second dropped (silently: only
++	# a re-offer of accepted capacity is logged).  Were both reported,
++	# the device would refuse the response and the host would lose the
++	# first group too.
++	ovl_dpa=$(($base_ext_dpa + ($base_ext_length / 2)))
++	ovl_length=$base_ext_length
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a" 1
++	inject_extent ${device} $ovl_dpa $ovl_length "$test_tag_b"
++	check_extent_cnt ${region} 1
++	check_extent ${region} ${base_ext_offset} ${base_ext_length}
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# A release record of length 0 names no capacity.  It must be refused and
++# held for the device to retry, neither releasing the extent at its start
++# nor being acknowledged back to the device as capacity the host does not
++# own.
++test_zero_length_release()
++{
++	echo ""
++	echo "Test: zero-length release record is refused"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++
++	# A zero-length record at the extent's own start overlaps nothing and
++	# is acknowledged as untracked; one strictly inside the extent is the
++	# dangerous shape: [start, start - 1] lies within the extent's range.
++	zero_dpa=$(($base_ext_dpa + ($base_ext_length / 2)))
++	held_msgs=$(dmesg_count "names no owned extent; holding for retry")
++	remove_extent ${device} $zero_dpa 0 "$test_tag_a"
++	check_extent_cnt ${region} 1
++	check_extent ${region} ${base_ext_offset} ${base_ext_length}
++	check_dmesg_logged "names no owned extent; holding for retry" $held_msgs
++
++	# The group is still whole, and a proper release of it still works.
++	remove_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 0
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_group_all_or_nothing()
++{
++	echo ""
++	echo "Test: per-extent failure drops the whole tag group"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 1
++
++	# | 2G non- |      DC region                                        |
++	# |  DC cap |                                                       |
++	# |  ...    |-------------------------------------------------------|
++	# |         |--------|          |---------|---------|               |
++	# |         | (base) |          |(pre-ext)| overlap |    tag_a      |
++	#
++	# One tagged More-chain: base is fine on its own, the closing record
++	# overlaps pre-ext.  The group is refused whole, so base must not
++	# surface either.
++	partial_ext_dpa="$(($pre_ext_dpa + ($pre_ext_length / 2)))"
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a" 1
++	check_extent_cnt ${region} 1
++	inject_extent ${device} $partial_ext_dpa $pre_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++	check_extent ${region} ${pre_ext_offset} ${pre_ext_length}
++
++	# A refused group was never committed, so the tag is still free:
++	# the same extent offered on its own is accepted.
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 2
++	check_extent ${region} ${base_ext_offset} ${base_ext_length}
++
++	remove_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	remove_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 0
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# Same on the shareable memdev, where the spec mandates it: a shareable
++# group acknowledged with a subset is an Invalid Extent List.
++test_shared_group_all_or_nothing()
++{
++	echo ""
++	echo "Test: shareable group with one bad extent is refused whole"
++	echo ""
++
++	region=$(create_dcd_region ${shareable_mem} ${shareable_decoder})
++	check_region ${region} ${shareable_dra_size}
++
++	inject_shared_extent ${shareable_device} $pre_ext_dpa $pre_ext_length \
++		"$test_tag_b" "" 0
++	check_extent_cnt ${region} 1
++
++	# seq 0 is fine, seq 1 overlaps the accepted tag_b extent: the
++	# whole tag_a group is refused.
++	partial_ext_dpa="$(($pre_ext_dpa + ($pre_ext_length / 2)))"
++	inject_shared_extent ${shareable_device} $base_ext_dpa $base_ext_length \
++		"$test_tag_a" 1 0
++	check_extent_cnt ${region} 1
++	inject_shared_extent ${shareable_device} $partial_ext_dpa $pre_ext_length \
++		"$test_tag_a" "" 1
++	check_extent_cnt ${region} 1
++
++	# tag_a was never committed: the good extent alone is accepted.
++	inject_shared_extent ${shareable_device} $base_ext_dpa $base_ext_length \
++		"$test_tag_a" "" 0
++	check_extent_cnt ${region} 2
++
++	remove_extent ${shareable_device} $base_ext_dpa $base_ext_length "$test_tag_a" "" 0
++	remove_extent ${shareable_device} $pre_ext_dpa $pre_ext_length "$test_tag_b" "" 0
++	check_extent_cnt ${region} 0
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_two_regions()
++{
++	echo ""
++	echo "Test: create 2 regions in the same DC partition"
++	echo ""
++	region_size=$(($dra_size / 2))
++	region=$(create_dcd_region ${mem} ${decoder} ${region_size})
++	check_region ${region} ${region_size}
++
++	region_two=$(create_dcd_region ${mem} ${decoder} ${region_size})
++	check_region ${region_two} ${region_size}
++
++	destroy_region ${region_two}
++	check_not_region ${region_two}
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_group_spanning_regions()
++{
++	echo ""
++	echo "Test: tag group with an extent in each of two regions is dropped"
++	echo ""
++	region_size=$(($dra_size / 2))
++	region=$(create_dcd_region ${mem} ${decoder} ${region_size})
++	check_region ${region} ${region_size}
++	region_two=$(create_dcd_region ${mem} ${decoder} ${region_size})
++	check_region ${region_two} ${region_size}
++
++	# One More-chain, one tag, first extent in the first region's DPA
++	# half, second in the other region's: a tag group is confined to a
++	# region, so the whole group is dropped and neither region surfaces
++	# an extent.
++	span_dpa=$(($base_dpa + $region_size + $pre_ext_offset))
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a" 1
++	check_extent_cnt ${region} 0
++	check_extent_cnt ${region_two} 0
++	inject_extent ${device} $span_dpa $pre_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 0
++	check_extent_cnt ${region_two} 0
++
++	# The same two extents offered as separate single-extent groups,
++	# one tag each, are fine: the rule is about the group, not the DPA.
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++	inject_extent ${device} $span_dpa $pre_ext_length "$test_tag_b"
++	check_extent_cnt ${region_two} 1
++	remove_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	remove_extent ${device} $span_dpa $pre_ext_length "$test_tag_b"
++	check_extent_cnt ${region} 0
++	check_extent_cnt ${region_two} 0
++
++	destroy_region ${region_two}
++	check_not_region ${region_two}
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_more_bit()
++{
++	echo ""
++	echo "Test: More bit"
++	echo ""
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length "" 1
++	# More bit should hold off surfacing extent until the more bit is 0
++	check_extent_cnt ${region} 0
++	inject_extent ${device} $base_ext_dpa $base_ext_length ""
++	check_extent_cnt ${region} 2
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_driver_tear_down()
++{
++	echo ""
++	echo "Test: driver remove tear down"
++	echo ""
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent ${region} ${pre_ext_offset} ${pre_ext_length}
++	# remove driver releases extents; the add before it is refused
++	modprobe -r dax_cxl
++	check_extent_cnt ${region} 0
++}
++
++test_driver_bring_up()
++{
++	# leave region up, driver removed.
++	echo ""
++	echo "Test: no driver inject refused"
++	echo ""
++	check_region ${region} ${dra_size}
++	# No dax driver bound: the add is refused, not held for a later probe
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 0
++
++	# The driver registers from a workqueue and probes asynchronously;
++	# wait for the probe before offering the extent again.
++	modprobe dax_cxl
++	wait_dax_region_probe ${region}
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length ""
++	check_extent_cnt ${region} 1
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++test_driver_reload()
++{
++	test_driver_tear_down
++	test_driver_bring_up
++}
++
++
++# A second tagged Add-event reusing a previously committed tag must be
++# dropped by the cross-More uniqueness gate (firmware-bug path).  Skipped
++# for the null UUID.
++test_cross_more_uniqueness()
++{
++	echo ""
++	echo "Test: cross-More uniqueness drops second event with same tag"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++
++	# First Add-event (single extent) commits tag_a at base_ext_dpa.
++	inject_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++
++	# Second Add-event reuses tag_a at a different DPA: must be dropped.
++	inject_extent ${device} $pre_ext_dpa $pre_ext_length "$test_tag_a"
++	check_extent_cnt ${region} 1
++
++	# The original tag_a allocation is still there and releasable.
++
++	remove_extent ${device} $base_ext_dpa $base_ext_length "$test_tag_a"
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# Shareable-partition test: two extents in one tagged More-chain with
++# device-stamped seq 0..1.  Per CXL r4.0 Table 8-230 a shareable n-extent
++# allocation is numbered 0..n-1.  Uses the shareable memdev (serial 0xDCDC).
++test_shared_extent_inject()
++{
++	echo ""
++	echo "Test: shared extent inject on shareable partition"
++	echo ""
++
++	region=$(create_dcd_region ${shareable_mem} ${shareable_decoder})
++	check_region ${region} ${shareable_dra_size}
++
++	inject_shared_extent ${shareable_device} $base_ext_dpa $base_ext_length \
++		"$test_tag_b" 1 0
++	check_extent_cnt ${region} 0
++	inject_shared_extent ${shareable_device} $pre_ext_dpa $pre_ext_length \
++		"$test_tag_b" "" 1
++	check_extent_cnt ${region} 2
++
++
++	remove_extent ${shareable_device} $base_ext_dpa $base_ext_length "$test_tag_b" 1 0
++	remove_extent ${shareable_device} $pre_ext_dpa $pre_ext_length "$test_tag_b" "" 1
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# Shareable extents must arrive with a dense 0..n-1 shared_extn_seq (CXL
++# r4.0 Table 8-230).  A gap (0, 2) is refused by the cxl-side density
++# check so the group never materializes.  Uses the shareable memdev.
++test_seq_integrity_gap()
++{
++	echo ""
++	echo "Test: shareable extents with seq gap (0,2) are refused"
++	echo ""
++
++	region=$(create_dcd_region ${shareable_mem} ${shareable_decoder})
++	check_region ${region} ${shareable_dra_size}
++
++	# A shareable group's sequence numbers are 0..n-1 (Table 8-230): a
++	# gap drops the whole group before the Add response.
++	gap_msgs=$(dmesg_count "must be dense 0..n-1")
++	inject_shared_extent ${shareable_device} $base_ext_dpa $base_ext_length \
++		"$test_tag_b" 1 0
++	check_extent_cnt ${region} 0
++	inject_shared_extent ${shareable_device} $pre_ext_dpa $pre_ext_length \
++		"$test_tag_b" "" 2
++	check_extent_cnt ${region} 0
++	check_dmesg_logged "must be dense 0..n-1" $gap_msgs
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++# CXL_DCD_EXTENT_ALIGN is 2M; an extent that is not 2M-aligned must drop
++# the whole group.  Inject a 64M extent at a 1M-offset DPA.
++test_alignment_rejection()
++{
++	echo ""
++	echo "Test: misaligned extent drops the group"
++	echo ""
++
++	region=$(create_dcd_region ${mem} ${decoder})
++	check_region ${region} ${dra_size}
++
++	# 1M past base — not 2M aligned
++	mis_dpa=$(($base_ext_dpa + 0x100000))
++	inject_extent ${device} $mis_dpa $base_ext_length ""
++	check_extent_cnt ${region} 0
++
++	destroy_region ${region}
++	check_not_region ${region}
++}
++
++
++test_event_reporting()
++{
++	# Test event reporting
++	# results expected
++	num_dcd_events_expected=2
++
++	echo "Test: Prep event trace"
++	echo "" > /sys/kernel/tracing/trace
++	echo 1 > /sys/kernel/tracing/events/cxl/enable
++	echo 1 > /sys/kernel/tracing/tracing_on
++
++	inject_extent ${device} $base_ext_dpa $base_ext_length ""
++	remove_extent ${device} $base_ext_dpa $base_ext_length ""
++
++	echo 0 > /sys/kernel/tracing/tracing_on
++
++	echo "Test: Events seen"
++	trace_out=$(cat /sys/kernel/tracing/trace)
++
++	# Look for DCD events
++	num_dcd_events=$(grep -c "cxl_dynamic_capacity" <<< "${trace_out}")
++	echo "     LOG     (Expected) : (Found)"
++	echo "     DCD events    ($num_dcd_events_expected) : $num_dcd_events"
++
++	if [ "$num_dcd_events" -ne $num_dcd_events_expected ]; then
++		err "$LINENO"
++	fi
++}
++
++
++# ========================================================================
++# main()
++# ========================================================================
++
++modprobe -r cxl_test
++modprobe cxl_test
++
++# The mock stamps a single cxl_mem instance with this serial (0xDCDC).
++# That memdev's DC partition is advertised as shareable in CDAT and is
++# the only one that can host the shared-extent tests.  All other DCD
++# memdevs stay non-shareable and host the rest of the suite.
++MOCK_DC_SHAREABLE_SERIAL=56540
++
++readarray -t memdevs < <("$CXL" list -b cxl_test -Mi | jq -r '.[].memdev')
++
++shareable_mem=""
++shareable_decoder=""
++shareable_bus=""
++shareable_device=""
++shareable_dra_size=""
++
++for cand in ${memdevs[@]}; do
++	cand_dra=$($CXL list -m $cand | jq -r '.[].dynamic_ram_1_size')
++	if [ "$cand_dra" == "null" ]; then
++		continue
++	fi
++	cand_decoder=$($CXL list -b cxl_test -D -d root -m "$cand" |
++		  jq -r ".[] |
++		  select(.volatile_capable == true) |
++		  select(.nr_targets == 1) |
++		  select(.max_available_extent >= ${cand_dra}) |
++		  .decoder")
++	if [[ -z "$cand_decoder" ]]; then
++		continue
++	fi
++	cand_serial=$($CXL list -m $cand | jq -r '.[].serial')
++	cand_bus=`"$CXL" list -b cxl_test -m ${cand} | jq -r '.[].bus'`
++	cand_device=$($CXL list -m $cand | jq -r '.[].host')
++
++	if [ "$cand_serial" == "$MOCK_DC_SHAREABLE_SERIAL" ]; then
++		if [ -z "$shareable_mem" ]; then
++			shareable_mem="$cand"
++			shareable_decoder="$cand_decoder"
++			shareable_bus="$cand_bus"
++			shareable_device="$cand_device"
++			shareable_dra_size="$cand_dra"
++		fi
++	else
++		if [ -z "$mem" ]; then
++			mem="$cand"
++			decoder="$cand_decoder"
++			bus="$cand_bus"
++			device="$cand_device"
++			dra_size="$cand_dra"
++		fi
++	fi
++
++	if [ -n "$mem" ] && [ -n "$shareable_mem" ]; then
++		break
++	fi
++done
++
++echo "TEST: non-shareable bus:${bus} decoder:${decoder} mem:${mem} device:${device} size:${dra_size}"
++echo "TEST: shareable     bus:${shareable_bus} decoder:${shareable_decoder} mem:${shareable_mem} device:${shareable_device} size:${shareable_dra_size}"
++
++if [ "$decoder" == "" ] || [ "$device" == "" ] || [ "$dra_size" == "" ]; then
++	echo "No non-shareable mem device/decoder found with DCD support"
++	exit 77
++fi
++
++if [ "$shareable_mem" == "" ]; then
++	echo "No shareable mem device found (mock did not stamp MOCK_DC_SHAREABLE_SERIAL)"
++	exit 77
++fi
++
++# testing pre existing extents must be called first as the extents were created
++# by cxl-test being loaded
++test_pre_existing_extents
++test_untagged_extents_not_grouped
++# These two run on the shareable memdev (serial $MOCK_DC_SHAREABLE_SERIAL).
++test_shared_extent_inject
++test_seq_integrity_gap
++test_cross_more_uniqueness
++test_alignment_rejection
++test_destroy_region_without_extent_removal
++test_reject_overlapping
++test_reject_duplicate
++test_reject_chain_duplicate
++test_zero_length_release
++test_group_all_or_nothing
++test_shared_group_all_or_nothing
++test_two_regions
++test_group_spanning_regions
++test_more_bit
++test_driver_reload
++test_event_reporting
++
++modprobe -r cxl_test
++
++check_dmesg "$LINENO"
++
++exit 0
+diff --git a/test/meson.build b/test/meson.build
+index 0af19db..dd749e4 100644
+--- a/test/meson.build
++++ b/test/meson.build
+@@ -181,6 +181,7 @@ cxl_mbox_sh = find_program('cxl-mbox.sh')
+ cxl_kunit = find_program('cxl-kunit.sh')
+ cxl_region_finer_gran = find_program('cxl-region-finer-gran.sh')
+ cxl_back_invalidate = find_program('cxl-back-invalidate.sh')
++cxl_dcd = find_program('cxl-dcd.sh')
  
- void util_display_json_array(FILE *f_out, struct json_object *jarray,
+ tests = [
+   [ 'libndctl',               libndctl,		  'ndctl' ],
+@@ -222,6 +223,7 @@ tests = [
+   [ 'cxl-kunit.sh',           cxl_kunit,          'cxl'   ],
+   [ 'cxl-region-finer-gran.sh', cxl_region_finer_gran, 'cxl' ],
+   [ 'cxl-back-invalidate.sh', cxl_back_invalidate, 'cxl'   ],
++  [ 'cxl-dcd.sh',             cxl_dcd,            'cxl'   ],
+ ]
+ 
+ if get_option('destructive').enabled()
 -- 
 2.43.0
 
