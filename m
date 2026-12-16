@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451614;
-	b=CmcIYkxLEMmfyr1TCXniJayxK3cf5m91DUbppCN4sg2z/pphilIdQH3vRGZeNv8oCeCu
-	 FDXIM/0kjQk1IDsOHUvhMO0Rxw3ZwilC71Ut40bWPq62UKSMI8l8FMe0mcUtW3mIr+peL
-	 LPQM/q4A8PpgTDSOLlPr3xieqfIkGDlcAGfjdgG1hEFJDshq7iGMrYweJYoKiXsxHF0k8
-	 SY7fUfoN8TGip/bHTKBifOh0lpeEQ8i+YJCHPhPw7hC7ohJCMhBXNMTVebUv5PvbZs3QL
-	 WwuJH+YjtSnSM5yXGzPhlfdPK9rGSF4AAWhVL30Ix547OlzTzNa6tr+DYL5xbo2SoIg==
+	t=1797451629;
+	b=PacP11X3rvZQ/MNQH0JzX3g/YQeUOGDPnKriKzTx0Vobg9Hq/utCWlAR63xybLearspz
+	 eIc7BmZLIXkXBDwfaKSZcemvmYXgvB1w2BOcSLEPVOL6GlYBlgTAnXXG2JOsJEAfaaT6X
+	 M9Z9zuTU0zscgLaQNsD2a+X2iNPkxn67eH+wmh7lJLOXSO4N2f3P4cmGJXOn/+F9KLgBh
+	 r7nNoMi4/BlL/EKJh4J+XCiuQ1Xt8mO1EbN5+WVDxS+43k/LwGn/oTmdxI6YCBj3Wocae
+	 r8mO7O8Z6W52bXJ+9Is+lY5ojL3nH9LtNkDjgJvI4weR8iBkbeadtV8UDN5Tq3vHRTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451629;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7N2xJLXzoqmSvjvZ0Bc3VSVnQi6dvF78VzUf+W7rkcM=;
-	b=NXjHJahlfyonaRImqg5uWSv9Bqikvnu8uhiyNl9xEX1qaUyTpuvjWBVVggbDMaOsPGuk
-	 YM+DjdplY8QOL34EsM3Tp2LG7cFVYRNLA7o6Llevxp64hjCRP4OLyswcAf9+e4lXabRAi
-	 2ZQTaW3tOjYhNku3oli0V35RBRyyyIuE9K8pCkyH//kvgJ5Fb6ZDS/I3/mT1LutOlIygA
-	 5BYdPiMQZb1/KqiGU3nEIJvn/fxiyhr/HqsS7Y4h7m6RUkXUkMT2VjsBwc9/NDZ3YeiFk
-	 x1SAdQ8ruV4Mpm10DiRnxZ66cDeIPWIEn/wkyO0AIAts2CyifnYjacf4wkPFD/u7bNA==
+	bh=zV6tUj1i0pN6t688UdlyuKs4yaz7xQJ9VQVTltKnoGo=;
+	b=MMWP+cLmIubbPkfAgFukRIHs1K/yBHRjqcO2iBZo5n2LNll5PsdFuWdsLLgcUhYNhClm
+	 fbCq6Xh9wgTjkzwhl56YMXskXXo+Z/XQ/4pAvRIbSALg/FcmzUJ6B1j3Xx2So2FXrfYrv
+	 JH93ha91/XM6Fb4kyyXUyK8rTOup32gdIEVZgKgo/g0mAOUCL25Unbf0jeQR9RxtILbSG
+	 kBUEt+OUl98nf7b4V9Prk179XNi1BCSM3t+I0UHqDtVbMKEicRuLb5Alt1Nd24vGGSTLf
+	 yzlRKmVoTaJMl/kefltBROrN+CLyFFJAs6DvN9ZB2PR6TUt2IPzA7eRy6ZY7HJm7qTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDCCfgLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkO3oHq+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA37606A680;
-	Wed, 16 Dec 2026 20:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7371D606B55B;
+	Wed, 16 Dec 2026 20:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDCCfgLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEB1B1F0156B;
-	Wed, 16 Dec 2026 20:06:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkO3oHq+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E871F01576;
+	Wed, 16 Dec 2026 20:06:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451614;
-	bh=7N2xJLXzoqmSvjvZ0Bc3VSVnQi6dvF78VzUf+W7rkcM=;
+	s=k20260515; t=1797451629;
+	bh=zV6tUj1i0pN6t688UdlyuKs4yaz7xQJ9VQVTltKnoGo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FDCCfgLZVhfAKVUaXxJfYqvXlbdCOpAlpxw+GS/64W1GBqsIl6oypWl+AqY2b6XqT
-	 AcezhnkTbtcc2NN7uQB8Y/1vwqRGRsJx5YqTXHE8axkyqB/0F0mT19bVpXaR0RFaaW
-	 h7FzX04S1jFMSI9XoYU+p7nP/3nCTx514eyQPNC7GhU+dvH/04gCzOaomrW4FEBNF5
-	 o7YszJVzPoS3LPuptM1xZp/G/X72aSd/aMOlLLhfd+6wsP3dB01vGh2pL31I6qEEhy
-	 qfZL+CiJ09ZWwCmDkz30hvYYW760gs3S8+vwu4+Kr5RRVicW6bHq9qa0RxHVRQCe5i
-	 ij09w9UaQqzqA==
+	b=EkO3oHq+HAo9joCZuQKidFqYxS0imLTJXkjktFYEmf1XMuWhfWZKRmig/CLGWTW/i
+	 MINbzj8q7uYtoCsswIiDREgLufyb43qpTNRoF+4CSh1GnJ78gzCRBat36K2ROt2s2T
+	 P0EcVp3T5nsmT7X0GZ6rrRaYc26/3LhjdIhR7KPCIhDi4Dv0X7GV3tfxEFNJVifiYM
+	 r9stZdrc7WhTtZgxz/hDaVqGIox1QbpgzrFsGomThJWpcsA54cV0Um+JB1tdIUod2o
+	 SL2P0J2FqEVapsJMYNn1UyunV41MLobnu+aKpXlxBNNDFNkpVzh/Wr44QKYma67y5D
+	 vx1+QNDjBw+/Q==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:14 +0100
-Subject: [PATCH 14/28] mm/khugepaged: don't collapse anonymous memory in a
- reaped mm
+Date: Wed, 16 Dec 2026 21:03:15 +0100
+Subject: [PATCH 15/28] mm/huge_memory: deposit page table before mapping
+ the PMD in UFFDIO_MOVE
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-14-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -95,63 +95,59 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1653; i=david@kernel.org;
- h=from:subject:message-id; bh=gA1Rt/0maGgSDGz7C39t0WyRACv6Ca3u39pSulNV8eM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jX432Tnl94550Dqu5SnaxWZSowv7ZpzhVHd84bmh
- aV2fxbodZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCR1t0MfwUuW77PSozKN/e+
- +kDwwXwWro8GU/ujrI68t5aZv9Rsdhkjw9xFkvOPN31On8By/egfx7czeFb12iY6nGJnWnRnJkf
- bKR4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1639; i=david@kernel.org;
+ h=from:subject:message-id; bh=MffHPtN2h8jH2+Rr8uyP0yYF7MjxrfKcCsIm3Pb2F0k=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUonVSawXfJ7eGPQ3tFlFmuTWrY7lV2uHSrhlOqf
+ VTpjaVVHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkpynD/+qP7Vv6PeeFZjod
+ kLZqC9JesLjga7fwxCVzq+NvSApIKjEytGy1KfP8ZZykx2V7aqFrpurDL7x34kVSA8Wjlz9Tnru
+ aBQA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-We recently taught various places to check for unstable address spaces
-before populating empty page table entries in CoW mappings.
+When mapping a THP through a PMD, we must deposit the page table before
+setting the PMD. On ppc64 with the hash MMU, the lockless hash fault
+handler relies on that, as it will use the deposited page table once it
+walks the PMD. Note that ppc64 has proper memory barriers in place to
+make this work correctly.
 
-However, collapse_huge_page() doesn't check MMF_UNSTABLE yet.
-MADV_COLLAPSE can currently collapse in a completely empty PTE table,
-effectively placing a zeroed THP. Consequently, anybody still accessing the
-MM reads zeroes instead of failing.
+However, move_pages_huge_pmd() sets the destination PMD before
+depositing the page table. Consequently, a concurrent hash fault can
+dereference a NULL page table. An unprivileged user can trigger this
+through UFFDIO_MOVE.
 
-Let's fix it by checking vma_may_populate_pgtable() in
-hugepage_vma_revalidate().
+Let's fix it by depositing the page table before setting the destination
+PMD, like move_huge_pmd() does.
 
-Note that checking under the mmap lock in write mode is sufficient.
-Collapsing file mappings already checks under the PMD table lock in
-do_set_pmd().
+This has medium urgency: it can crash the kernel, but only on ppc64 with
+the hash MMU and 64K pages.
 
-This has low urgency, as the target MM is about to go away anyway. No
-need to CC stable.
-
-Fixes: 62b98015d988 ("mm: enable khugepaged anonymous collapse on non-writable regions")
-Reported-by: Chris Mason <mason@kernel.org>
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/khugepaged.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/huge_memory.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 1c9fb79abd627..3a43063077ad5 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -26,6 +26,7 @@
- #include <linux/pgalloc.h>
- #include <linux/backing-dev.h>
- #include <linux/cleanup.h>
-+#include <linux/oom.h>
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 5cc21030aa6c1..49660d86b7df2 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3076,10 +3076,10 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+ 		_dst_pmd = pmd_mkuffd(_dst_pmd);
+ 	}
  
- #include <asm/tlb.h>
- #include "collapse.h"
-@@ -1053,6 +1054,8 @@ static enum scan_result hugepage_vma_revalidate(struct mm_struct *mm, unsigned l
- 	*vmap = vma = find_vma(mm, address);
- 	if (!vma)
- 		return SCAN_VMA_NULL;
-+	if (!vma_may_populate_pgtable(vma))
-+		return SCAN_ANY_PROCESS;
- 
- 	/*
- 	 * We cannot collapse VMA regions that do not span the full PMD. This is
+-	set_pmd_at(mm, dst_addr, dst_pmd, _dst_pmd);
+-
+ 	src_pgtable = pgtable_trans_huge_withdraw(mm, src_pmd);
+ 	pgtable_trans_huge_deposit(mm, dst_pmd, src_pgtable);
++
++	set_pmd_at(mm, dst_addr, dst_pmd, _dst_pmd);
+ unlock_ptls:
+ 	double_pt_unlock(src_ptl, dst_ptl);
+ 	/* unblock rmap walks */
 
 -- 
 2.56.1
