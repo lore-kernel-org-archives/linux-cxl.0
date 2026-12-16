@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454362;
-	b=zKFa7PKSpa3QT1E3MSVR6sYYVWTgC27Yi0zwNm/+GoRVMIGeAjhGz2D8Zo+HtYxV+AYg
-	 TspQgrEYPs+mwzJTeiHmwKP8vyJgWFt4cxMKPC2RUoVf7THvAJ1v+cgorcRZL2MgtCNut
-	 LG0x9dyOk3PKQffElmWbl3dmjcY+nSajE6qORKyHVRKLYxudAzdFmrJidHtJ4b5TdmnEw
-	 wvdkOZojTTrfvybfuhmVHxbqer0zrSvmbq7rfhDGNnZmohp7kau4mzglQzlSuT8BUGrdB
-	 yBWlucyxJL90WLCNUOa7/zC1LbTDmhT4TzYj1qvwWIJvgqw8ubziQAatD02TiK79Gmg==
+	t=1797454363;
+	b=gVvMxr6I/HejYdb9XpO1aGXSp2UfiFacgNHy8EepI7PSxLxIp842hbVlvbUtTsUSfQRQ
+	 KgQMublDmF9EQJSVNNwzNNa5/9NdOEqynB7Lf29uDz4QH/+YDPxNc4Ka3+EprcB93jPY9
+	 7R3bXIL7jJhXv+bFKUZpX90gI+oY53yKja53txb0whdS0xDQNY+rfJ0iJSCp5k/VYDeED
+	 P8TiTbtoG6Qj9PHvhYverDyxHm8Icmwa/Ie/cuwCDQENp/W+I7eUT2ts84DYmVbY0Rxr+
+	 JGzgU1l0X+kpgSO82y0VIcNp0cimA6Il1/9z0NZEdiZQ7XTKcoCPtiI1IoRezTiyybQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rboIGC8wRr3wc9zkUkMqh6yke/7A4MKPukVo878v6ac=;
-	b=QxXX6lrljlz5JolU7Q/dslItoXDTtiRcaS9DgaKafqzv+8G5unE9YpX7LTKW1HEPkr73
-	 GMZ4YHu6JZkUsjxqvKQrIANOFTDICtsuqK4nM9ww6Vyq2iOZE4BMIo+c+NgJp02cQhZZc
-	 HqRAv6avBrA0Kxzf/KRTT2qYww2i9pKPkVmiLhg1plhS/6Dt4WJyJ28/qrPDKJoHIx7/O
-	 3C1EEAnR4s0BMmEl5iUmAlYf23ZfE3R2HsBAqF02G9SVEkeQW7YtBrlBQJsyRp29G4+d7
-	 l0fv1w3oZ4v23uPhG58Dm+m3SBefAnHCHx9aaT0MmXtd4FuQptEZXBQrjM2xCeAA5Iw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Q5YEgqkWTSrHv7VPOmIt4a6qmSD3nRKtbyvZcpANZ/I=;
+	b=5K2wNa8RzsN1zCiUPQAVJANL5VDX/N7iPjsSE1GGz4GJpnOL7zI9Tvk7MNeITSKXaGtC
+	 V+4OVdP5hwQLYaR6O6Z8z+j5VM9QbfGkXSd8E2xC7VUjYBv2+BlKcKq1n5ftjqkyZC3b6
+	 dTawnGHNkJng7bE+4LmitRFSC8Srqb+HhmMyVS40cQqX0hKP2xZJTmo1I6RROfXFIgCsG
+	 z5ib/IzTaeRMlFy5KpASbkis8xxe8cekygmmnko2wMhXz2BuATNRdmtJkg4FPAYEPpnxO
+	 iKYY4MeOgpSTZS1qmu/bFRzm48iRFpD0EGt8bjeN5Ub3sEzJsBoShcovgPVSfmCItcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFi8FIxu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bbJYeJ/q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E76606A33A;
-	Wed, 16 Dec 2026 20:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CA3606A680;
+	Wed, 16 Dec 2026 20:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFi8FIxu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA70D1F00936;
-	Wed, 16 Dec 2026 20:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbJYeJ/q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8656B1F01565;
+	Wed, 16 Dec 2026 20:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797454362;
-	bh=rboIGC8wRr3wc9zkUkMqh6yke/7A4MKPukVo878v6ac=;
-	h=From:To:Cc:Subject:Date;
-	b=cFi8FIxuzuzQZUqdeZHa9X2tGEiA53JnEq8bPkolPCTpyQMj59DW1xbPo0OCAKANO
-	 wfCTGlJ5KDaJ3dWo6QQTxfLa0Q8AdQ1kULcfyztceS9Mri0tuVvyF+PCP/FXPS4I9n
-	 TSvaz7oYXPpKOQkHxtMddRkL8lgAKPkcQZcS2SQ7cRH7IT6JkppHykHCKePcimjuI+
-	 e8cdluRNngk/KUUvDqMIelf+vR+B4ikr9Nr51QGWq0uDVdr4yZaEe/rHeOiZogqRZ9
-	 qbdv8lY8hgJDie9ZKWcpWj6ZUC8VeQBCyKZtFRnCJLbEPC2f0z9w0dLm/X1tRwuxxg
-	 4WrcoggxU/xsg==
+	bh=Q5YEgqkWTSrHv7VPOmIt4a6qmSD3nRKtbyvZcpANZ/I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bbJYeJ/q5uRmDfc3YfE1ye80PJs+50r23VQQBHd1wYwSEHU81PeL6ZWswU/hX/h7C
+	 4oba0AzGhdEjVy9kPqZWoCWM+3+lTcsxex4tRxX9aULCMvGoBj9JTWeEM3BHvdXcXM
+	 30pF2s4n0ygdr3LgyWoIPg4wjULJoMR+aPl6c4DDgSs8UA1VyT/rSw+UpUNyX/IkQM
+	 058kJm6aL6UiGfmNaOsvuvFF3sAKkrlxVJ6ZXtxFy8VqekJ6S92auw/KvbChsYjdKB
+	 ElSchpDDW1DC2is8CloFcBawphkdzyvY1g9Fomylq+ciQdtVibY3RvVRnEXzJzL0AX
+	 rV2f7X30EgkIg==
 From: PJ Waskiewicz <ppwaskie@kernel.org>
 To: linux-cxl@vger.kernel.org,
 	dave.jiang@intel.com,
@@ -52,10 +52,12 @@ Cc: dave@stgolabs.net,
 	icheng@nvidia.com,
 	alejandro.lucero-palau@amd.com,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/6] cxl: Add explicit release for Type-2 provider regions
-Date: Wed, 16 Dec 2026 12:52:28 -0800
-Message-ID: <20261216205237.499403-1-ppwaskie@kernel.org>
+Subject: [RFC PATCH 1/6] cxl/region: Use cxl/next decoder capability names
+Date: Wed, 16 Dec 2026 12:52:29 -0800
+Message-ID: <20261216205237.499403-2-ppwaskie@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216205237.499403-1-ppwaskie@kernel.org>
+References: <20261216205237.499403-1-ppwaskie@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -67,66 +69,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Accelerators such as FPGAs sometimes need a reset or reprogramming to
-load new application logic or firmware. To do that without rebooting
-the host, the provider needs to stop CXL.mem decoding before the
-device disconnects. Driver unbind alone does not confirm this.
+The Type-2 provider RFC v2 uses CXL_DECODER_F_TYPE2 and
+CXL_DECODER_F_TYPE3, which cxl/next renamed to CXL_DECODER_F_DEVMEM and
+CXL_DECODER_F_HOSTONLY. Use the new names without changing the selection
+logic. Keep this as a temporary follow-up until the RFC is updated.
 
-Add a checked release operation for a quiesced Type-2 provider's
-firmware-adopted or software-created RAM region. It leaves the memdev,
-root window and DPA pool registered. The scope is a single-target
-region on a direct host-to-endpoint path.
+Signed-off-by: PJ Waskiewicz <ppwaskie@kernel.org>
+---
+ drivers/cxl/core/region.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Track ownership before publishing the region. Provider ownership blocks
-userspace reconfiguration and deletion; it does not override a fixed
-firmware window or a hardware decoder lock. Release waits for COMMIT and
-COMMITTED to clear on both decoders before freeing HPA or DPA. Partial
-commits use the same checked rollback. If decommit cannot be confirmed,
-retain the reservations. Forced removal is outside this contract.
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index f6f2e3fab1a3..18cb330928f5 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -4571,7 +4571,7 @@ static int create_memdev_ram_region(struct device *dev, void *data)
+ 	type = ctx->cxlmd->cxlds->type == CXL_DEVTYPE_CLASSMEM ?
+ 		CXL_DECODER_HOSTONLYMEM : CXL_DECODER_DEVMEM;
+ 	caps = CXL_DECODER_F_RAM | (type == CXL_DECODER_DEVMEM ?
+-		CXL_DECODER_F_TYPE2 : CXL_DECODER_F_TYPE3);
++		CXL_DECODER_F_DEVMEM : CXL_DECODER_F_HOSTONLY);
+ 	if ((cxld->flags & caps) != caps || cxld->interleave_ways != 1 ||
+ 	    cxlsd->nr_targets != 1 || !cxlsd->target[0] ||
+ 	    cxlsd->target[0]->dport_dev != endpoint->host_bridge ||
+-- 
+2.56.1
 
-This series follows Richard Cheng's Type-2 RAM region creation RFC v2:
-
-https://lore.kernel.org/linux-cxl/20261007090540.43817-1-icheng@nvidia.com/
-
-The first patch in the series is a throw-away to allow the RFC v2 patches
-this builds on to compile after rebasing the tree to cxl/next.
-
-The cxl/next replay uses a separate decoder capability rename after the
-RFC. It passed 322 Type-2 and 15 Type-3 checks in a KASAN+lockdep guest.
-
-Tested from this RFC, a Type-2 FPGA with an out-of-tree provider driver
-on Intel Granite Rapids completed release, PCI removal, reprogramming,
-rescan, and fresh region creation on one Linux boot.
-
-Selected readbacks:
-
-  Checkpoint              State     Host CTRL  EP CTRL    Regions DPA used
-  Firmware adoption       ADOPTED   0x00000600 0x00000600       1   1 GiB
-  Release adopted         EMPTY     0x00000000 0x00000000       0   0 GiB
-  Create                  SOFTWARE  0x00000600 0x00000600       1   1 GiB
-  Release before remove   EMPTY     0x00000000 0x00000000       0   0 GiB
-  Rebind after rescan     EMPTY     0x00000000 0x00000000       0   0 GiB
-  Create after rebind     SOFTWARE  0x00000600 0x00000600       1   1 GiB
-
-Pruned CXL device tree (-> denotes a decoder's region association):
-
-  Adopted / recreated                  Released / rebound EMPTY
-  root0                                root0
-  |-- decoder0.6 (root window)         |-- decoder0.6 (root window)
-  |   `-- region6                      `-- port3
-  `-- port3                                |-- decoder3.0
-      |-- decoder3.0 -> region6            `-- endpoint5
-      `-- endpoint5                            `-- decoder5.0
-          `-- decoder5.0 -> region6
-
-Physical address ranges:
-
-  Root window HPA:  0xc4000000000-0xc403fffffff  (1 GiB)
-  Region HPA:       0xc4000000000-0xc403fffffff  (1 GiB)
-  mem0 RAM DPA:     0x00000000-0xffffffff       (4 GiB pool)
-  Region DPA:       0x00000000-0x3fffffff       (1 GiB)
-
-Release removed the child HPA reservation and DPA allocation, not the
-root window or the bound memdev's DPA pool. After rebind, a fresh create
-reused the same addresses and Linux region ID. This was a control-plane
-test; no CXL.mem data traffic was exercised.
