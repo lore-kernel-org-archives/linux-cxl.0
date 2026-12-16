@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385262;
-	b=A7psB/uK6FGnGUggk6TPYcphdc49uF3RYDUL6plD3OO9NouoDuuKuaEpE5jipDDCOg6V
-	 I7DuP8YNgl2v1kPqBIF9i3qj5bxYZnMtyMoRwqNH6WLMyCZeADUx1Sfus6VIsf+yp1HQM
-	 ipCcD8C/vigIrktdKsTKo8Hu57puMUirzeWNoFCkszwK7krWmnjCBDFH4aOC7vklNd7Lo
-	 Fsa7JDRJdICRyzJbMQyBWyryveUnRltd6RZJq4r6GVUrTn6BFKitE4e31wggowyHnl/JG
-	 L64hUqkGCOIQx7UPGpPTm/HbF5kEAYt453qAiIx3LmQlYvq/NORUFC2XzfI3VNScJWw==
+	t=1797385267;
+	b=ihI0xuNZNEPTLE7dj6paa8uFp3DP5JS5h2UvikHuW0SZx1GjohZgBY1a206snx5h0qZ3
+	 wDXRxI+U+xoi466n10NT4pgpGGlSnrgEbvs4QMEgvrWX2TkH4HVRkQS4CIg1P8BtcUKz1
+	 ERGedzIy+TnzUYxKQ3tEIN/DaO5eOolnk2JpeadmS+PDORfkx8ojLm9iSPhPWJOh+zzjg
+	 QrtlFeKH/bSBHbXzOC26fBC5HNmUJVw1nckWESKjrrgeO7VlWL3LcQWzo1Czug44w5PQ0
+	 bsLE2MhCuPJE1l6CMjKSnLLQvbKt16dpKYLer76AdBamcQnktE1pWuXTRDS4kI5ihSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=H7/aaaXpbOlz2xDQDJaHcI0ane25Oi3x7mXku2LRy48=;
-	b=a3IJmjhP5QhXiOB6UWU1Qzv7i6zGGZEB+Uf0aeVSePAwKs/hOE/VmJ3zINdkdAL+/qEC
-	 uwNCxK+bUXz1jlW1EaknKSHnxTxS6fBzIZvyO3ivMyBuQNxm3K5LmjxKWhzXHIFuuB3Rx
-	 Bmdfpzvfj7AfT/Lz+Vu+dCSUOK2lBG3ae80SuLj9uxfC6/Kdu0zjLQsZBRN/m0LsFlt27
-	 3ictzxyRATHuH/B02VecTDsoN0kIGkDJ18jbAVaoJZfnNqRxeYfuk6LgmY53u2qzmCS3I
-	 J52unChdcfiC/+uL1zGaNV0leJ5jrwcRDp586M4zmrPoGJ4APN4+2w63DDVR6Gyktig==
+	bh=3WG0GGMFsiQUNqvavmqd6UXKaKcvZiDY14aFeTIDvUs=;
+	b=bl6YW0+zZFuXICjs28/bOP4dl+ys6CiBoJ3c/IIr6xLJtsp2ZhJS7J0WV7lKqNxuAvU+
+	 300PjI4VSMjGeGWijPl26baZwjiqd5LTpkNKfJAUrigwVLmb+9Y+vzl4dcIdgijsFGzgi
+	 C+t8JtVWI8JkxEesvyugGm1w2Qdtn1anKytAk7teWardhCqC0z0EIJK6+2+g1LGDe44ad
+	 3yvYDegfCzMKnA3hGRuy+4rE6E/vn1HldP8dSQOiiUU8P7dv5Jjs7tfC4wtM2Z9g0FVvg
+	 Xapqrxcb96Efu8+563I+WIWPqgDLG1J4StHS4R2yE0uq++lmlS+lR9FcNa6hqpiITfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zteDV4FL;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UqnZxuZ2;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E2A606A31F
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E2A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257EA606A31D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:41:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 257EA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zteDV4FL
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a3c08d6928so2198229c88.0
-        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 17:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UqnZxuZ2
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso2036376eec.0
+        for <linux-cxl@vger.kernel.org>; Tue, 15 Dec 2026 17:41:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797385261; x=1797990061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797385266; x=1797990066; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H7/aaaXpbOlz2xDQDJaHcI0ane25Oi3x7mXku2LRy48=;
-        b=zteDV4FL40eEOo9BbDY+yAUAkZ7fyhYVP2RpitCIbuL9nS+pYtB/cSp35groBvKIij
-         7Y5/ihb6bJ8er0rAeodwf2lqT+PSFfExBjFPhXlpI5Sy87maDB0gb401qP32r17hXvlW
-         yxLc7ub4ty1+oJJLA5PdjNoaXZOlre4z5dmOtxdrUvOTJ47/ysYegBAzC3xbgOYoxpVw
-         mDvwYkhblqFTLYJ0skQe21yoZpBey1aR4nl5KJFFjr7ISRLn6HzOlTxfjIVq9rOkqixd
-         WIO0ZwyLkTmnQdDhc6EOE227iYwqtp7nIFLi5OZtbd/3HoN+2x6LsuKBeI52LBNck+sy
-         XIBw==
+        bh=3WG0GGMFsiQUNqvavmqd6UXKaKcvZiDY14aFeTIDvUs=;
+        b=UqnZxuZ2lXLbhThVQU5WL+NLaXHSwGFMVE2NetMDpyKgD/wo7U1dFUZlW+eFSWtYAe
+         DnmWE7efMlm+IsBFcONy3HGSxF1kg4q1k08ZAU3plSRKsCL3n2sEUhA6ailo7XwUfQQB
+         0+OGjKqrfrAvL1/7E2REqGOdy4k1mKjTCxEscVm+1hoLN/DafFwtkYcZGY3RnyU53Pf2
+         vy4pDcmROCymOxLmGNabwnop/MCfyRHhcpLVJY86azbZw/gBzMKi/WLZ1AoLq6Sl0fgS
+         Zd40wFD7H4Iht9JOz+WMaDp7+AD4N49xoez10XEVvetaSK94addTxLeIxsMzRrGgaSlJ
+         UiNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385261; x=1797990061;
+        d=1e100.net; s=20260707; t=1797385266; x=1797990066;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H7/aaaXpbOlz2xDQDJaHcI0ane25Oi3x7mXku2LRy48=;
-        b=WttfBuMFgVDqdGZbcQetb2x8r1UkbMS0FPLladRIeORMN2qLLSeB/MAzT6IkRhYlFT
-         +Tnc2QhG3VRkqW9sEnEMIGEUKNlTyIU9edNkQTW4p2AKKV4CPPMFjLFO58bj3iiISQWq
-         8F/E56wLlrtzyiBq9UoJDq9A3dLV+p++KI5BxGwyTZxrB0QKNDj7m8i0p0R7GTy8XnbV
-         rB7p2lGRdV1MfPu4TRPQTlbmd2mH4qSmCXod1uVgOakq4hL9kWy60Dik6PHridRqdiy4
-         PLVWgEN5I4Vmze0gzLWWZ36m2EXeE8NaMNW23/bPdIbPyaPeAYmfDSe8aM67f6+k5cym
-         eqwg==
-X-Gm-Message-State: AB4q+uGzem+9z/JQfMvpJ/lQYulF/YyocLrObALF2oQ+t07Qi71m0D9H
-	MvHRSCvFBXcz2kkKLBmJO0ljXcQiVrTk3fOR/zNN1l/uNQcbbF/98wKJuvWkfLg3
-X-Gm-Gg: AZFdTZf2V5rUSX1WzXMJqSVmhTLDAMa5sInEBH5WTogJEQ/F54wuOcjULS+cfJ07069
-	CMuJ7KaDbzlfxWEow5rxYgMdQNNWKCUouEcxBgk6XP1+X+/m5iKzoHiCOS1gdoYlFD8pla8Ol9E
-	T6sC5A350SBcrobDNCAPZSNvtmO0FjoqpG9YYlWG0v9NmAEVm6oPDOgUnSlb0O4KbuuPLJBylS6
-	OOrnxDC4JeDGPChEohj06I4yZyx5Nnv61sZSydmT5tgQaHAP16ZHCl0FMoSQiN2avg9mYikSPWb
-	YaZBSyUCa4IVtuXbZpKTSErofdS33aUB38skA2FSByI8P6ltOqVcOM5KQE6QGRcHWFdHFDeojHs
-	zyD+Ke02M9kJ6Q9yjsO/Mej6/aH/ztXyG4PQ4mW0ZnEN3Lpw1p0hoiPgn86646EksfrOoT4Tpcw
-	7u0qV67PrKUL+6NDmjGNpy70hY46mg/LymsrRUdbS2NR+e5cTGYqhC0RC8OUPvHw0ZxAMrC4iq+
-	/aPHkkCyrUR2IuCAZm9TK6zRtphaGwMOUAMuzeyUOUvEa/6fORTWDmVrglBlK24Vxyhew2WABL4
-	AWI0hISqLVDll/9+cZwSscHJAU7N0zt6V4pyIuIjdixC9ND6lqp090OBl/mcjkvxWEd1dNvojxn
-	vRXovHf1pmmP6iydvsP/5R0+h5AQmxg==
-X-Received: by 2002:a05:7300:bc10:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-38a53f8efc6mr1694731eec.10.1797385261353;
-        Tue, 15 Dec 2026 17:41:01 -0800 (PST)
+        bh=3WG0GGMFsiQUNqvavmqd6UXKaKcvZiDY14aFeTIDvUs=;
+        b=K6OJbdDr3e606ktJtzcawre1E3+0TPnUewfcv61I1tnntb/HC4voUkUL1spZcUe0AP
+         Oy12rMyA39HxgOq3hmL8ORjEqdN341kQD5rPm9dVX7XIcvw42a/J7UNp1pVcxR4D0wY0
+         G70BxVrVXC7K3aJkZnEjooZJbegrjSN/TkS9TsfN/WTHSfqJNvPBEPsxVFEUQEYDSE3g
+         xC38zYJTucZQqW8N2RDwYVzgsmL2Ev/4MY6Hh7UyH5SBoiRgZ8gkjvSRy7lCrR9tuhld
+         nEyKG9FKdf3AGo4mezoJVxDorLunQR2lpSo+weOIRQ+pnrF7VH1Br5voglcoNxGp2Z9S
+         pJrw==
+X-Gm-Message-State: AB4q+uE2oxRxmmQ08z5efzk8kEa0ns/lPD5NuUdWxXoV7tuB/0Ils9Xs
+	HKHdecmOye26EsS924LEM3/rOkIAPog9dzOmUTqeSwMlA23Gxaa8MnT/jnjTO5R4
+X-Gm-Gg: AZFdTZe8U4pvB6Cp/bU/12o1nPlAQiwku3VucSFi2fBa9g8TwMKwJ70uQuqT4O8MF6r
+	2qOLXCxEbORb5+sq/YEkoWKLh+M2Xv22YOKbCUKxxL1sZuFuSeCFAsqe9rXsq3Nl06e5CSLrtQv
+	qY/AAM/wpjO170QJZV2wCrfvhF7fqh5o0nptCfeLUcN0FtNq1y8x0GCyRJfG0bP+Ww4s4zp/A3j
+	BcNQpSdUaetnzQ5OZlmMTKHGWvGbydjCzWxKYSFtiEKYlmuqUT1h2AGO+zTkElnlDbWdttbVnl9
+	UQMJf04iEaMgWL0ZcVf9RmLSAA09O12NLkYtlRTc14sbS3e2zvqpNqfEp9Pt7snQ8u28lxrotgG
+	v0+ea9V6QaJ8Swl8tBWApnF4PVH3BFtIVQosA2G0gW6fwx9scCLqiFlcsyT03t+UI+eocFzMrPC
+	2ViE8949+lmDp5ljGOqG6wnMi8pk3nN6vufjfPzgw3DebyZ28iE8I+tabo+nRsoc8G1993oa0L8
+	2Zy8UUede+6CNAvkoC9Dvk+2eQQNoziC29tAcJvOI11FauBicI0gm/dPpCBWrEK3G2qn8QDzONM
+	pLgGgSkDLptmF21e5wZKZSatNeYNCgMBd/hfGeiGsfhPAWLccNBPn/Qwk5Rhkjm0i51R3c74TbJ
+	vDjQps0ur
+X-Received: by 2002:a05:7300:7309:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a57695edbmr636286eec.16.1797385265840;
+        Tue, 15 Dec 2026 17:41:05 -0800 (PST)
 Received: from cxlqual.. ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1da8sm7978385eec.2.2026.12.15.17.40.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1da8sm7978385eec.2.2026.12.15.17.41.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:41:01 -0800 (PST)
+        Tue, 15 Dec 2026 17:41:05 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 To: linux-cxl@vger.kernel.org
 Cc: Dave Jiang <dave.jiang@intel.com>,
@@ -90,9 +90,9 @@ Cc: Dave Jiang <dave.jiang@intel.com>,
 	Ben Cheatham <benjamin.cheatham@amd.com>,
 	John Groves <John@Groves.net>,
 	Anisa Su <anisa.su@samsung.com>
-Subject: [PATCH v2 17/20] cxl/region/extent: Expose tag group uuid and size in sysfs
-Date: Wed, 16 Dec 2026 10:36:35 +0900
-Message-ID: <20261216014157.17959-18-anisa.su887@gmail.com>
+Subject: [PATCH v2 18/20] cxl/region: Add create_dynamic_ram*_region to root decoders
+Date: Wed, 16 Dec 2026 10:36:36 +0900
+Message-ID: <20261216014157.17959-19-anisa.su887@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216014157.17959-1-anisa.su887@gmail.com>
 References: <20261216014157.17959-1-anisa.su887@gmail.com>
@@ -109,121 +109,184 @@ Content-Transfer-Encoding: 8bit
 
 From: Anisa Su <anisa.su@samsung.com>
 
-A tagged allocation is a tag_groupX.Y device under the dax_region that
-holds the extentX.Y devices of its extents, but the directory carries
-no attributes yet: user space can see which extents belong together but
-not the tag itself.
+Dynamic regions can so far only be assembled from committed decoders.
+Add root decoder files to create one by hand:
 
-Add uuid and size to tag_groupX.Y: the tag, and the total length of
-the group's extents, which is the size of the DAX device created for
-the tag. An untagged extent sits directly under the dax_region and
-has no tag to report.
+  create_dynamic_ram_region
+  create_dynamic_ram_shareable_region
+  create_dynamic_ram_ro_region
+  create_dynamic_ram_shareable_ro_region
+
+Each file fixes the shareable and read-only properties the region is
+created with, matching the selectors the endpoint decoder 'mode' file
+accepts. Attach already refuses a decoder on a partition whose
+properties differ.
+
+The files are visible whenever create_ram_region is; a root decoder
+has no memdev to consult. With DCD disabled, attaching a decoder to
+the resulting region fails with -ENXIO.
 
 Signed-off-by: Anisa Su <anisa.su@samsung.com>
 ---
- Documentation/ABI/testing/sysfs-bus-cxl | 19 +++++++++++++++++++
- drivers/cxl/core/extent.c               | 25 +++++++++++++++++++++++++
- drivers/cxl/cxl.h                       |  3 +++
- 3 files changed, 47 insertions(+)
+ Documentation/ABI/testing/sysfs-bus-cxl | 27 ++++++++++++--------
+ drivers/cxl/core/core.h                 |  4 +++
+ drivers/cxl/core/port.c                 | 11 +++++++++
+ drivers/cxl/core/region.c               | 33 ++++++++++++++++++++++---
+ 4 files changed, 61 insertions(+), 14 deletions(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-bus-cxl b/Documentation/ABI/testing/sysfs-bus-cxl
-index 2abdba02006f..05e7ff699762 100644
+index 05e7ff699762..358a5a31594b 100644
 --- a/Documentation/ABI/testing/sysfs-bus-cxl
 +++ b/Documentation/ABI/testing/sysfs-bus-cxl
-@@ -735,3 +735,22 @@ Description:
- 		assigned (CXL r4.0 Table 8-230), this extent's position in the
- 		allocation's address space, 0 to n-1 across the group's n
- 		extents.  Absent on a non-shareable partition.
+@@ -467,19 +467,26 @@ Description:
+ 
+ What:		/sys/bus/cxl/devices/decoderX.Y/create_pmem_region
+ What:		/sys/bus/cxl/devices/decoderX.Y/create_ram_region
+-Date:		May, 2022, January, 2023
+-KernelVersion:	v6.0 (pmem), v6.3 (ram)
++What:		/sys/bus/cxl/devices/decoderX.Y/create_dynamic_ram_region
++What:		/sys/bus/cxl/devices/decoderX.Y/create_dynamic_ram_shareable_region
++What:		/sys/bus/cxl/devices/decoderX.Y/create_dynamic_ram_ro_region
++What:		/sys/bus/cxl/devices/decoderX.Y/create_dynamic_ram_shareable_ro_region
++Date:		May, 2022, January, 2023, November, 2026
++KernelVersion:	v6.0 (pmem), v6.3 (ram), v7.5 (dynamic_ram)
+ Contact:	linux-cxl@vger.kernel.org
+ Description:
+ 		(RW) Write a string in the form 'regionZ' to start the process
+-		of defining a new persistent, or volatile memory region
+-		(interleave-set) within the decode range bounded by root decoder
+-		'decoderX.Y'. The value written must match the current value
+-		returned from reading this attribute. An atomic compare exchange
+-		operation is done on write to assign the requested id to a
+-		region and allocate the region-id for the next creation attempt.
+-		EBUSY is returned if the region name written does not match the
+-		current cached value.
++		of defining a new persistent, volatile, or dynamic RAM memory
++		region (interleave-set) within the decode range bounded by root
++		decoder 'decoderX.Y'. The value written must match the current
++		value returned from reading this attribute.  An atomic compare
++		exchange operation is done on write to assign the requested id
++		to a region and allocate the region-id for the next creation
++		attempt.  EBUSY is returned if the region name written does not
++		match the current cached value. The dynamic_ram files each fix
++		the shareable and read-only properties that every endpoint
++		decoder attached to the region must have; the names follow the
++		selectors accepted by /sys/bus/cxl/devices/decoderX.Y/mode.
+ 
+ 
+ What:		/sys/bus/cxl/devices/decoderX.Y/delete_region
+diff --git a/drivers/cxl/core/core.h b/drivers/cxl/core/core.h
+index 08e1aaa94ffa..cd77acd04114 100644
+--- a/drivers/cxl/core/core.h
++++ b/drivers/cxl/core/core.h
+@@ -51,6 +51,10 @@ struct cxl_region_context {
+ 
+ extern struct device_attribute dev_attr_create_pmem_region;
+ extern struct device_attribute dev_attr_create_ram_region;
++extern struct device_attribute dev_attr_create_dynamic_ram_region;
++extern struct device_attribute dev_attr_create_dynamic_ram_shareable_region;
++extern struct device_attribute dev_attr_create_dynamic_ram_ro_region;
++extern struct device_attribute dev_attr_create_dynamic_ram_shareable_ro_region;
+ extern struct device_attribute dev_attr_delete_region;
+ extern struct device_attribute dev_attr_region;
+ extern const struct device_type cxl_pmem_region_type;
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index 4d0cefb41285..62a738c62147 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -388,6 +388,10 @@ static struct attribute *cxl_decoder_root_attrs[] = {
+ 	&dev_attr_qos_class.attr,
+ 	SET_CXL_REGION_ATTR(create_pmem_region)
+ 	SET_CXL_REGION_ATTR(create_ram_region)
++	SET_CXL_REGION_ATTR(create_dynamic_ram_region)
++	SET_CXL_REGION_ATTR(create_dynamic_ram_shareable_region)
++	SET_CXL_REGION_ATTR(create_dynamic_ram_ro_region)
++	SET_CXL_REGION_ATTR(create_dynamic_ram_shareable_ro_region)
+ 	SET_CXL_REGION_ATTR(delete_region)
+ 	NULL,
+ };
+@@ -417,6 +421,13 @@ static umode_t cxl_root_decoder_visible(struct kobject *kobj, struct attribute *
+ 	if (a == CXL_REGION_ATTR(create_ram_region) && !can_create_ram(cxlrd))
+ 		return 0;
+ 
++	if ((a == CXL_REGION_ATTR(create_dynamic_ram_region) ||
++	     a == CXL_REGION_ATTR(create_dynamic_ram_shareable_region) ||
++	     a == CXL_REGION_ATTR(create_dynamic_ram_ro_region) ||
++	     a == CXL_REGION_ATTR(create_dynamic_ram_shareable_ro_region)) &&
++	    !can_create_ram(cxlrd))
++		return 0;
 +
-+
-+What:		/sys/bus/cxl/devices/dax_regionX/tag_groupX.Y/uuid
-+Date:		November, 2026
-+KernelVersion:	v7.5
-+Contact:	linux-cxl@vger.kernel.org
-+Description:
-+		(RO) [For Dynamic Capacity regions only] The tag of the
-+		allocation whose extentX.Y devices sit under this group.
-+
-+
-+What:		/sys/bus/cxl/devices/dax_regionX/tag_groupX.Y/size
-+Date:		November, 2026
-+KernelVersion:	v7.5
-+Contact:	linux-cxl@vger.kernel.org
-+Description:
-+		(RO) [For Dynamic Capacity regions only] Total length of the
-+		group's extents, which is the size of a DAX device created
-+		for its tag.
-diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-index c3b34eca9095..3a93b5042573 100644
---- a/drivers/cxl/core/extent.c
-+++ b/drivers/cxl/core/extent.c
-@@ -125,6 +125,29 @@ static struct cxl_dc_tag_group *to_dc_tag_group(struct device *dev)
- 	return container_of(dev, struct cxl_dc_tag_group, dev);
+ 	if (a == CXL_REGION_ATTR(delete_region) &&
+ 	    !(can_create_pmem(cxlrd) || can_create_ram(cxlrd)))
+ 		return 0;
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index d54359049050..be73bcffb4c9 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2866,7 +2866,8 @@ static struct cxl_region *__create_region(struct cxl_root_decoder *cxlrd,
  }
  
-+static ssize_t tag_group_uuid_show(struct device *dev,
-+				   struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%pUb\n", &to_dc_tag_group(dev)->uuid);
-+}
-+
-+static struct device_attribute dev_attr_tag_group_uuid =
-+	__ATTR(uuid, 0444, tag_group_uuid_show, NULL);
-+
-+static ssize_t size_show(struct device *dev, struct device_attribute *attr,
-+			 char *buf)
-+{
-+	return sysfs_emit(buf, "%#llx\n", to_dc_tag_group(dev)->size);
-+}
-+static DEVICE_ATTR_RO(size);
-+
-+static struct attribute *dc_tag_group_attrs[] = {
-+	&dev_attr_tag_group_uuid.attr,
-+	&dev_attr_size.attr,
-+	NULL
-+};
-+ATTRIBUTE_GROUPS(dc_tag_group);
-+
- static void dc_tag_group_release(struct device *dev)
+ static ssize_t create_region_store(struct device *dev, const char *buf,
+-				   size_t len, enum cxl_partition_mode mode)
++				   size_t len, enum cxl_partition_mode mode,
++				   bool shareable, bool read_only)
  {
- 	struct cxl_dc_tag_group *group = to_dc_tag_group(dev);
-@@ -138,6 +161,7 @@ static void dc_tag_group_release(struct device *dev)
- static const struct device_type dc_tag_group_type = {
- 	.name = "tag_group",
- 	.release = dc_tag_group_release,
-+	.groups = dc_tag_group_groups,
- };
- 
- /* A tagged group is a tag_groupX.Y device, parent of its extents */
-@@ -477,6 +501,7 @@ static int tag_group_insert_extent(struct cxl_memdev_state *mds,
+ 	struct cxl_root_decoder *cxlrd = to_cxl_root_decoder(dev);
+ 	struct cxl_region *cxlr;
+@@ -2881,7 +2882,7 @@ static ssize_t create_region_store(struct device *dev, const char *buf,
  		return rc;
- 	}
- 	(*group)->nr_extents++;
-+	(*group)->size += range_len(&dc_extent->hpa_range);
  
- 	return 0;
+ 	cxlr = __create_region(cxlrd, mode, id, CXL_DECODER_HOSTONLYMEM,
+-			       false, false);
++			       shareable, read_only);
+ 	if (IS_ERR(cxlr))
+ 		return PTR_ERR(cxlr);
+ 
+@@ -2892,7 +2893,8 @@ static ssize_t create_pmem_region_store(struct device *dev,
+ 					struct device_attribute *attr,
+ 					const char *buf, size_t len)
+ {
+-	return create_region_store(dev, buf, len, CXL_PARTMODE_PMEM);
++	return create_region_store(dev, buf, len, CXL_PARTMODE_PMEM, false,
++				   false);
  }
-diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-index d4fad19c7fcc..aba782fb885f 100644
---- a/drivers/cxl/cxl.h
-+++ b/drivers/cxl/cxl.h
-@@ -630,6 +630,8 @@ struct cxl_dax_region {
-  *		for how seq_num is sourced for shareable vs non-shareable
-  *		allocations.
-  * @nr_extents: number of member dc_extents
-+ * @size: total length of the member dc_extents; fixed, like @nr_extents,
-+ *	  once the group is built
-  * @pending_online: built, awaiting the Add response; on the memdev's
-  *		    dc_chain.tag_groups list
-  * @node: anchor on the host-wide list of online groups, from
-@@ -648,6 +650,7 @@ struct cxl_dc_tag_group {
- 	uuid_t uuid;
- 	struct xarray dc_extents;
- 	unsigned int nr_extents;
-+	u64 size;
- 	struct list_head pending_online;
- 	struct list_head node;
- };
+ DEVICE_ATTR_RW(create_pmem_region);
+ 
+@@ -2900,10 +2902,33 @@ static ssize_t create_ram_region_store(struct device *dev,
+ 				       struct device_attribute *attr,
+ 				       const char *buf, size_t len)
+ {
+-	return create_region_store(dev, buf, len, CXL_PARTMODE_RAM);
++	return create_region_store(dev, buf, len, CXL_PARTMODE_RAM, false,
++				   false);
+ }
+ DEVICE_ATTR_RW(create_ram_region);
+ 
++/* One create file per DC flavor; the region's flavor is fixed at creation */
++#define CXL_DC_CREATE_REGION_ATTR(name, shareable, read_only)		\
++static ssize_t name##_show(struct device *dev,				\
++			   struct device_attribute *attr, char *buf)	\
++{									\
++	return __create_region_show(to_cxl_root_decoder(dev), buf);	\
++}									\
++static ssize_t name##_store(struct device *dev,				\
++			    struct device_attribute *attr,		\
++			    const char *buf, size_t len)		\
++{									\
++	return create_region_store(dev, buf, len,			\
++				   CXL_PARTMODE_DYNAMIC_RAM, shareable,	\
++				   read_only);				\
++}									\
++DEVICE_ATTR_RW(name)
++
++CXL_DC_CREATE_REGION_ATTR(create_dynamic_ram_region, false, false);
++CXL_DC_CREATE_REGION_ATTR(create_dynamic_ram_shareable_region, true, false);
++CXL_DC_CREATE_REGION_ATTR(create_dynamic_ram_ro_region, false, true);
++CXL_DC_CREATE_REGION_ATTR(create_dynamic_ram_shareable_ro_region, true, true);
++
+ static ssize_t region_show(struct device *dev, struct device_attribute *attr,
+ 			   char *buf)
+ {
 -- 
 2.43.0
 
