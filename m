@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451570;
-	b=LKqNHxt9fhI2b7BRQwMMTkD+RkvSrqidB1LYFsJ4IfZEoro+JkLZ53E7H9vGsSQKsgh6
-	 QryN9wd20j+mihgucwlBy2i276gSqtFNJqlOpeP1ReaTjZlSJSQhCYFNN+JtjZX99pMOS
-	 pqTChQtCunSqv6lqqikv0ReYgu6ESUEXG1sZlxTlmFTZaF3OGduBfdJYbbwzrPM4IgE8P
-	 N3Uh11iVOXeAg3VtpXOcSS/5uIRlgKog4YaprsyBxckB24xCPOfsmqoHjuNWK0KGYMOhu
-	 CjxL3W3JuW/pXXCz1WhA/+J7II49p1m2MLN452znewXekUoWl8+cd4QlYCfCUShs8pg==
+	t=1797451584;
+	b=wSUKoktSw3Uy+964ny0Fj50CGHwEn7Oo+98UhIjo/83j4ilu6VzwcaLu6JZ5XpU/5JN5
+	 q6L8Epz/v6lRvLjMptKAqYOb2TGZyUFrL8qMOj8zSh7LtqPP1dk+T22G3VQPPtyi3c2w8
+	 nqd9zU0vP500dV/nS1Z/WUjwmUdNX1V/ZlewsXyZ2mTLzioLo/9VomJjOCjRmSNRDsk+A
+	 2hSDJP2eihJ8N/iLgNmf+WpnYwc+2upO99Eg+hwwsI6nG4z4fMDgiQVCzZJXiGc18HVhZ
+	 5g+UEU4wT0ARJdxsn30ZzZpJJ/aoCHq+cQcvvVsPoTD8LbBS37t+XITZ7e8PgG/Qm6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451584;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6nl08th6fzj2d24IGQanUNx0fFwJxzTItIfgBLGSn0s=;
-	b=Nu2OZT9edoT8nLwn0aKv/cKZjwDh3BdAgYSBsiJyJtilDmU7D8bZLn72Gs1Ok2Ry9Sdt
-	 ZR6oWJX4vqb7/iOUzA96dBckCXFFebpxghFNeChL8hJwYpbt4YUei8QTaNyYn9xcqcRXp
-	 a1thFuLT//vZ7Lu2ZMIKMfrRuVSyW8/pOQyggKbsmBNlsyf3ef6BPvSA9n5Zu0poOYPHx
-	 eRHH5LeqbadaZfJgX41jikpaAPsXNL7smkFSMpESVTRBGeDQcJvluQx+gnXu4GQ44ljA9
-	 OcZLslqoJjHRn9m0YaKq+Mc/BF9ib9mIJdlFiIOUInH361tBeFsSGd14b3ddos8r6Qg==
+	bh=zYH2e84hgSqTkM8HxXkBAMMyMagDnMpEhoSg6gzeCK0=;
+	b=sbWfYv1hWpYoUlOAxVLbhDBsXSo6FkB6ArtZpEYXz7YkEQtPmdy2Z8ld82oeclpyQYRW
+	 g8ZbgVIYfIuhuBa9Km1yrOy8lLvCfBENipeQIDUtSLA68iWEBSOraxtMFGKlpbV2nZdlJ
+	 tiJxsgX2OBIYCBVno0WHNAB7kLiuhrLnM9jc3YfXOEQ3WmrCZ1gVLWLYvFAmuw7UqNgk4
+	 iDBqkz0nSG1rgPw7vTUAoALyBgv4fdCXVpkw9wVmjN9zgXa0rnHX8WygdQIgise6Slj6d
+	 LRYp4Rlb2DrTKPHbBvqoUTrjZuSHy7xqeIT0fz9d3zCt34OaEbmWb2E9oULZLA4amzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsVBvufo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kG+SqHLg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E12606AC55;
-	Wed, 16 Dec 2026 20:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B84F606A6AD;
+	Wed, 16 Dec 2026 20:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsVBvufo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655351F01565;
-	Wed, 16 Dec 2026 20:05:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kG+SqHLg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6FC71F01562;
+	Wed, 16 Dec 2026 20:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451569;
-	bh=6nl08th6fzj2d24IGQanUNx0fFwJxzTItIfgBLGSn0s=;
+	s=k20260515; t=1797451584;
+	bh=zYH2e84hgSqTkM8HxXkBAMMyMagDnMpEhoSg6gzeCK0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SsVBvufoDREvhcv8ykQwS2z2Zlr868xYzzOKvh4yCcKrf5TObnfN1ObiNtQhpXtki
-	 OLB6QZOvsLmpEsAdz9o1gBmhbwiaVCAHiGdhQgSQKJLSTNc1ckF84MLu+CTCWr/ron
-	 5UKoHIzjfJO+FLt8zqvkCm7fuE9LHnWesqynfDDF3R33Vygn2y6HHRSJYWA+zz/BPq
-	 cwhdf8DATZmNrQDDmGk5oVaMN4YgYbjW329igb5rKACYjndi+awqGm8mXfhT4hLsS2
-	 aQrHaXdKXyGQE8JKqKOWYKklrdQkryYGExse04BEWUmC6nEhLb9zBOvMMBcYW0zqd0
-	 RE0G3A9PNQi1A==
+	b=kG+SqHLgG8CRDI4KMjD3IiaWTaUlAi/iaXRQ3iVqbZQkHW1UNZYpSNiLzNo50D2+Q
+	 AMlEzDdUCbd2NR1HQ9hJbMEPWqH7gysETynrFFba+I5TDJ8RdWVp5pfHi1golH6bNc
+	 Hi8fN9yggkFT61tTOs0J6FqAqyHhOElL3/o1YiJVH3TR4QLK4M65HxQdAzwaqLAad4
+	 EfdUIbWc+vnqqg2Sm/4LdCe1BYw/T9oGRHJvjS8n56A3vvxdyDx+bPVjTgIIja/nRW
+	 OaZopNhEVe2ObulBmjXhiUgV/AnWekCCiwgxcNr/9nO1valBYklSQKGio6oH+wdlBE
+	 aFxKfAzXAKnsw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:11 +0100
-Subject: [PATCH 11/28] mm/gup: don't treat truncated folios as
- non-secretmem in GUP-fast
+Date: Wed, 16 Dec 2026 21:03:12 +0100
+Subject: [PATCH 12/28] mm/gup: fail memfd_pin_folios() if folios overlap
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -97,70 +96,64 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2389; i=david@kernel.org;
- h=from:subject:message-id; bh=CmYDqx3DxGtoEJVfGsilCsQAhCoWbSqdsOZiaT7mjkU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jWIvLJ2+rlQtUXyTdqsgISq5S7BK84c5G14KviHq
- UnzStrrjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACYiqMLwv1x9F8MG5mdvTb6z
- tm812jZT9FfBooViSh5JQcsEPFXuPGRkeHWrQTHk/eJUWU+HsmWtffrSW4SWXdZne3U5nOdHz7t
- dHAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=david@kernel.org;
+ h=from:subject:message-id; bh=GUDXMx7u41F2W2/0jzv4guRMc7UirGlJSqnm5y4XJDA=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jXI1j8xzIqqFTqzfs/6GwLXP7eImnHnXpmU0xGuU
+ 1LBmKLUUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwET43Bn+aWXudW15vYap4tXi
+ +ef/ub0zrzfpPXFxg2P/xO4rxaG2IYwM69zvTxGfMFtkidjVD435n/sVL6k+1lt+647Zlu1q0YL
+ 8jAA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-GUP-fast must not grab secretmem folios, as they do not have a direct map.
-Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
-NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
-folio without a mapping as not being secretmem, assuming that secretmem
-folios always have a mapping.
+memfd_pin_folios() returns contiguous folios: each folio starts where
+the previous one ended. Existing callers (udmabuf and iommufd) require
+that we neither return holes nor overlaps.
 
-However, truncation clears folio->mapping while GUP-fast might already
-hold a folio reference, and secretmem only restores the direct map
-afterwards, in ->free_folio(). Consequently, GUP-fast can return a
-secretmem page that is not in the direct map, and the kernel can oops
-when accessing it. This only triggers if IPIs during TLB flush do not sync
-with GUP-fast.
+However, a racing truncation (e.g., hole punching) can remove folios we
+already pinned from the page cache, and a large folio can fill these
+holes. If we then also pin that large folio, we return overlapping
+folios.
 
-Let's fix it by detecting concurrent unmapping+truncation by looking at
-the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
-and fall back to the slow path.
+Consequently, udmabuf maps the wrong pages, and iommufd leaks pins.
 
-This has low urgency, as the race window is tiny. Still CC stable, as
-unprivileged users can trigger it and it is easy to backport.
+Let's fix it by failing with -EBUSY if a folio does not start where the
+previous one ended. Users that truncate the range while pinning it would
+already run into this bug today, and there is no reasonable use case.
 
-Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
+The alternative would be restarting, but that can just keep us
+restarting an unbounded number of times ... all to handle something that
+isn't relevant in practice.
+
+This has medium urgency, as iommufd users can leak unaccounted pins.
+It requires shmem large folios for memfds, though.
+
+Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/gup.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ mm/gup.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/mm/gup.c b/mm/gup.c
-index 86a9447d3ca91..b3a914ff041f0 100644
+index b3a914ff041f0..c7fa85a4e71df 100644
 --- a/mm/gup.c
 +++ b/mm/gup.c
-@@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
- 	 * determine whether the folio is file-backed, so a long-term writable
- 	 * pin must fall back to the slow path.
- 	 *
--	 * Otherwise, a NULL mapping proves this is not a secretmem folio
--	 * (secretmem folios always have a valid mapping to the secretmem
--	 * inode's address_space), so in that case, we can continue with the
--	 * fast path.
-+	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
-+	 * as truncation unmaps folios before clearing their mapping.
- 	 */
--	if (!mapping)
--		return !reject_file_backed;
-+	if (!mapping) {
-+		if (reject_file_backed)
-+			return false;
-+		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
-+		smp_rmb();
-+		return folio_mapped(folio);
-+	}
+@@ -3692,6 +3692,14 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 					break;
+ 				}
  
- 	/* Anonymous folios pose no problem. */
- 	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
++				/* Never return overlapping folios. */
++				if (unlikely(nr_folios && folio->index != retry_idx)) {
++					folio_unlock(folio);
++					folio_batch_release(&fbatch);
++					ret = -EBUSY;
++					goto err;
++				}
++
+ 				ret = try_grab_folio(folio, 1, FOLL_PIN);
+ 				if (ret) {
+ 					folio_unlock(folio);
 
 -- 
 2.56.1
