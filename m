@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797428833;
-	b=B4CpayqYt22uFUTiIKf5lLzZX3qYaUCy2YFmC1TMBbtOERptNxigqwJjg6vcKgJPM6Lr
-	 r/+ZCscmRiuc3sLEQqG8YEZjRjHDvFE1LZ2Nm0Uf6TcElh6hV7xSP+XLijaAxz3KSRsUC
-	 dkCkWP7h1govPJaIjdYp4dgMcIHP7UGwQu8FwPXusxHZuC7irvESj++oZaT07SJvsdVco
-	 cJ3fl0orPBcleFIr0PZnQqlcKQ6gMfD5Lg6GQpWeCb/pM6Vl2xYuANSt7WWInynP/EUXC
-	 L0So7hZVtXk71m1/uJtL7iYqtul/2eH7GAoRIxsjIX+SJLhe78kr0bA6mzdx1wiN5zg==
+	b=K5wOUcUkXnxRh4w5qu3UwYlqSZNBH75v8NlzMAldobr3XonVkcVTpJ1GX+A5VGzyrPd0
+	 s8GJL/flf6fpopUrLOzCBY0A4IN5xbs3Z0RH7A9UpC5breR4JdQWX6MwVBGLxdbfMwtKS
+	 bH4mcI+/iqJyD85mLr4XQNz9EUHvilpcpVLnI1FRlxqpua9JYvVljyJ8UEDphpwtnzVhO
+	 t0Vy2cBOTnEzJ6K0UoyHJeI4VfmO8DJ7Qp5kSZBP5/lszp0RGkq2ac2ZD1GUAZg3FEx8q
+	 B0nf57Ww6AMwKGxu1u8flxB/n0QujeaNxw9rs5dYGSKf3xEOOfr6XCU9GoS7ZWtwIOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797428833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=5QJjxSTOB2OkV1HLNVc2NYa9iBPDP+cXUU2kAaSwQW8=;
-	b=OAEy78OlELx13kp3tcx1lqgW52McajMq15C9KmESiX5datDldFYCINtOcYj1oV0nt8/B
-	 sS/IyXaAyUO8eUctZ/yRAmPGB9sIpM+8u6+Sa4sF45RqG/GJv5MrA+hL7HRUjQ6FuoWUf
-	 /W12CBI4fca4Mi57rRMS0XqTjhHftxZ4qlbRvCQ4EPE+AGAKKsc25QmCp7qlCX9F6sXeY
-	 JiqTI1IqOQA0CVHrhGLHA8YQivc383eph7wymZTqArJNBLtY060mmkWwn7zxYeRzzLJEH
-	 ty5d2ygCb/lzLGgSzrqn0EiCaDbn37u8WTxJsOYQo8lpqJN8njkjIO+d/u3gjZtUP8Q==
+	bh=oWwg7YGnDFST/y0cES1Maihfz1J9JqZifoXZBQVUclM=;
+	b=XAsk5eNNCBRZeoPaIWI8ap0SZr/dtHOPgfNbtZaT+zQxPlLePGq9hd3niVGLX7z4B3rW
+	 hlfIxgTKUPLB4uWW9XARoNyWG4QyI15TlOo5At+Xc05yrWg9HB6nz6D0N6ZjnOsXJbsS5
+	 9nUfJFKIAvQRIO0VlpObd3PwlOCiBQcNYm0VDvILeVHngkp/TTlVK4DICK5VMucVc3E5r
+	 mlToOtrQ1PV9zyjMVxGl/hep/JvHvB5O3WD8eenjs+kx81VR4ohwemFAKoXN9RCYVksLo
+	 PjpPNZV7SJAALxHw09+07StauAgbHe/E0aHwDM+/FDCRIOYs0KHEmcxu/MYhI8WGDdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jp40lCpX;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PBBoAfy5;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE57A606A337
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 13:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE57A606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA77606A33D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 13:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA77606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jp40lCpX
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1053485f8f.2
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PBBoAfy5
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so11800285e9.3
         for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 05:47:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1797428831; x=1798033631; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5QJjxSTOB2OkV1HLNVc2NYa9iBPDP+cXUU2kAaSwQW8=;
-        b=jp40lCpXa9Nxj8tz7uVXJL+WG/qvzLJrvsXHVV00ky0RJx0Atey6GgVp8wdfED3JDl
-         MdAyWAkevtHjcIJHT65Lat2DnL35dtaHqjJx6g0RJz6K1moLl/CCAFw8pbVMt0C/QN+9
-         9z7utBm1H/i0RHQatEP49CfmVB2vtEHpwrcFcOBIrZKU7cSm8aiMYhNASYApZ6pqQX5s
-         25qG6QHRLsGw5gVuFt13D7HG+xxKxDP4So2wKdfJLUzttZPoQJfUGQO+OgHHyKWi9tyD
-         QjnOl+IqcKBfNEN3sAMXTy/kCOiH7do/Fx6pOlXEViszDAGLWfiN1m5jVm+hQeBr6V8R
-         5SqA==
+        bh=oWwg7YGnDFST/y0cES1Maihfz1J9JqZifoXZBQVUclM=;
+        b=PBBoAfy5VYFzuqpgS9bj6/SdA61SCtPtjrPm85eRxZMlJkAw6cs6fAnJaciawRN2h2
+         W9aeU9SAFG/Wz0jLKDCE87RoG2u1x85/W+RxL5Dd0LsIj4cN4CxGFkJUaZYJ7FaPtAs1
+         FvWUyd0kfTq1gXNc3C+c+vx8py7UMHu7Xy+lpIXe3v8pHwnAKJ9yrOESvt7fSqv7f2UW
+         CLlB5razUiHuHkg52PXhFQagE9Vaa630UWSDKEmsoRlRJisV0dsBTUk7TpBe9D57pn/V
+         0/M62msfCzZngmbOLEc/JKSB027ekO/cjyN0uvsywwEM/7saF+RgGfy7YBRxf1nvqn2U
+         kTuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797428831; x=1798033631;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5QJjxSTOB2OkV1HLNVc2NYa9iBPDP+cXUU2kAaSwQW8=;
-        b=aDsX1RxKlfvcrYUHyFo3rgp9608JghB8W4dolrMQrYXmSTrp/fb4EW9dAmdB9+v146
-         4cMycNWoE5gADxbKrOTBJEYQR6TlkyJKoGyjnFm4nfbeLlMWv5KPN5CP3Vctx7P8WJAW
-         i11QkX+4ZqJvrrSkHKbpf3kUzycDXyEFIKxoMPAtqaAXK6RAjXkkbVWU6HkCE2gEACrz
-         nYq9mm/CypiELUA3gyDv6YnC4JZAlygAUNqWWvzfUApVxvoviFlFq4lqAWMM7Z5iVfBy
-         ov9aw2mRYiML073WeJ9eGrHs7T5KT8ZvK95n4FvXhyC72C+PKI0HnHKNzJJfN6rbCXxR
-         C3xw==
-X-Forwarded-Encrypted: i=1; AL+hErG35KPxn3VWsl3H8+9wqIgm0p/A418lWMblswtn4g6nW0hSkhWD9ZtU0vqMrBl6378tht8NY+DHg/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7JoUiDkMFETHsUdjw5DQINhhwM0gHKKR5JG3vY6DjQXXTZJTW
-	KshVWN5o/bf4lMeRgpB3bSoJhtGtD2fg615wf10965/o+Pc/zodEQROJvFe5daolyXE=
-X-Gm-Gg: AZFdTZfXXKsNO+gWSK9IfNAqeI8ag9MfAfNT0tzhxWwOVOP3aTQyxKyzNIl0/7k0XAC
-	TBSPyTn3ukh/EPE7bH0IwV/JsawejIyoV+5PppM+4zAgz4CvH1r34DmV8q/oKGjo5DvDYj7iRzV
-	CS+XlWuLRaYAqWRXX63v8Df0du3910MjYC+A6FIcIPP6JUTin4KVmDb+jbMPrsm65hvtBYJ7iBy
-	p7371muOwVrIHhF34eDlcHh12nq5yxP1uAjOthy+LgAzgDn24N8cwxmR02dj0OKsvhZeQulxcHZ
-	o1BOAmtr3xyzUWoTeQXeMzBemFDDxxmyXHBiSj4967AXo4ObE+FGmmmw/7G4PF+N4oAC6MUifDS
-	worKg+tO0u5MtMQUfkLqiCTbfqyDghTFI6gbOpIsyPR2FWXNxCWGCsCM2NgALZEQz4fU2y+y5S8
-	uxG4HvuAVkBDoCAl2lpdwgSH8x02uYlhqBhSblS/VA1cmMdK2cmyY9U4mRyiK4YVXdmr4jnaBV+
-	s7Np/A9EuzWHf+QAREM5cZn4w5EE1NInSldFSTL4QpwXJWvKAGTD44G1jax+4Pe0D4pTXewiseE
-	38/j4u/2HrCWVX20vdEes/5JLr9oduqrOuaOjvunXiTFdxMN02tvAg==
-X-Received: by 2002:a05:600c:3e08:b0:4bd:8354:6dc8 with SMTP id 5b1f17b1804b1-4bd92e5e396mr51214925e9.32.1797428830876;
-        Wed, 16 Dec 2026 05:47:10 -0800 (PST)
+        bh=oWwg7YGnDFST/y0cES1Maihfz1J9JqZifoXZBQVUclM=;
+        b=kOHjFXNZCT3vdO9A+r+nUTEZsbGPgwGi8eCouTH+FkevM5TTsPQxCGMY248hu9BtHV
+         4MOuC33Xg1+myqnC7q2csQSPe6WAGLVH5xLxAzBiwiMhfwDEbEdqCdGsaNbNaA25MwhU
+         eYkRrh+div9JkBKwRsP9Jg8NysOkfrDeNQHUsOZBpIkS45kJePYwMj7ydTrvz33tFugQ
+         gwzmKhRmlMoRCBGuSD8GA5mCDXPCW12jGcqZjTdwZIjs78Mls3FGJ0MQX5UP8jeDhMIz
+         Q54ZCKsUvvpWu1+4f5mXgXCMpGNkY6NCdCC5o+MIdDPs5vrwSEWZ/x9tqqGLO7IrjaEu
+         qkCw==
+X-Forwarded-Encrypted: i=1; AL+hErHtFJxQKlqQXGNA+CQrdC/gYiIGoFR5B7yNU2gQQ9pSQ6rohzQG3HaXYECRU8PYwW8vqRhhUOKyNPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmE5DMKOaxd6c3ZUmd5I7ay6gm6g56hoFRYZ+cw/kzUvQtFWDj
+	UKq76bDJJfOwthg2V4eWrHobssctCt3hpSzF5ZDuYc78ofoojyiB21Wd5+b++P8Tp+0=
+X-Gm-Gg: AZFdTZfHeszMNvkMFDSHIhSQIv56AWc0c3PiF+1klTUN3LVgqfR8UFruMATdvsUOXck
+	0X8x4yS0LJU1Jdrk7/RKg8VLyFztAzba5EV/Uz7bOJ1tlcGD3GC4yecbKaXOHqjYKS0cpyCfbOt
+	FeoSEv5xuod/sm82IINsG/fW+S9cOCkZQB41psm8bbCw7ImEx77PE9uafqAv9D625teNKZkd5qg
+	ZRx+wGiWkks1NLMIzM9SO8Nm0++TCD+sovGIlYkj/L77jPm1/bWTmFpugeXmxwwPrfHt9VW2PMw
+	3UOOm8Vpq3fSmY38+eK/nWSUrn56EpYdYZaZQjA6WP7AKrNGWzPCTll+SnS+lp/++AZW4aFwzSO
+	91R0sbHOqWJ0psH2eo7BQw+xtSf/o0AcQ/DS+ath0Iml8f7xWFUrgsQTQYbrRm3bX0ZzDN9TxJg
+	zHNDirzDju3He5ulRS6jkYziEmfFterzTpEPh/+EQ4eg4MNaqidJ9H24YDRnk1ZU4/ek7zRlr6B
+	1Eh/4OesiOzfLd+LuFxE4qRAjabos3b7OrVhDLrT6knJPmLgDOb9DHsyiRV7ahU0iqw7ESSMtm8
+	0B1V7260TDWjKqiVK29lqzxhghDBM63zLI8dGp1sVDFo32qVeHiZ4A==
+X-Received: by 2002:a05:600c:524a:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bd92c72b39mr53103855e9.1.1797428831528;
+        Wed, 16 Dec 2026 05:47:11 -0800 (PST)
 Received: from [127.0.1.1] ([2a10:d582:31e:0:a887:2811:1ec:97fa])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1e6csm106553005e9.6.2026.12.16.05.47.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:47:10 -0800 (PST)
+        Wed, 16 Dec 2026 05:47:11 -0800 (PST)
 From: Jim MacArthur <jim.macarthur@linaro.org>
-Date: Wed, 16 Dec 2026 13:46:57 +0000
-Subject: [PATCH v2 4/5] hw/pci: add IDE + TEE capability to PCIe root port
+Date: Wed, 16 Dec 2026 13:46:58 +0000
+Subject: [PATCH v2 5/5] hw/pci: Add some more comments in pcie.c
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -93,144 +93,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-jmac-pcie-rme-extensions-v2-4-1e16da9033a4@linaro.org>
+Message-Id: <20261216-jmac-pcie-rme-extensions-v2-5-1e16da9033a4@linaro.org>
 References: <20261216-jmac-pcie-rme-extensions-v2-0-1e16da9033a4@linaro.org>
 In-Reply-To: <20261216-jmac-pcie-rme-extensions-v2-0-1e16da9033a4@linaro.org>
 To: qemu-devel@nongnu.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
  Jonathan Cameron <jic23@kernel.org>, Junjie Cao <junjie.cao@linux.dev>, 
  Anisa Su <anisa.su@samsung.com>, linux-cxl@vger.kernel.org, 
- Jim MacArthur <jim.macarthur@linaro.org>, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+ Jim MacArthur <jim.macarthur@linaro.org>
 X-Mailer: b4 0.17-dev-6be7c
 
-Adds experimental support for adding the TEE-IO and IDE (Integrity and Data
-Encryption) capabilities to the root port. These are swiched on individually
-using the x-tee-cap and x-ide-cap flags for the device.
+I added these comments while working to try and make the distinction between
+PCI and PCIe capability spaces more clear, and thought they might be useful.
 
-These flags merely advertise the capability and do not provide any actual
-functionality, hence the x prefix for the flags. They will be used by later
-code to indicate the capability to provide RME Device Assignment for emulated
-Arm systems.
-
-Signed-off-by: Pierrick Bouvier <pierrick.bouvier@linaro.org>
 Signed-off-by: Jim MacArthur <jim.macarthur@linaro.org>
 ---
- hw/pci-bridge/gen_pcie_root_port.c | 25 +++++++++++++++++++++----
- hw/pci/pcie.c                      | 18 ++++++++++++++++++
- include/hw/pci/pcie.h              |  3 +++
- 3 files changed, 42 insertions(+), 4 deletions(-)
+ hw/pci/pcie.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/hw/pci-bridge/gen_pcie_root_port.c b/hw/pci-bridge/gen_pcie_root_port.c
-index 186a83228d..69e37f87c1 100644
---- a/hw/pci-bridge/gen_pcie_root_port.c
-+++ b/hw/pci-bridge/gen_pcie_root_port.c
-@@ -34,6 +34,8 @@ struct GenPCIERootPort {
-     /*< private >*/
-     PCIESlot parent_obj;
-     bool     rme_da; /* Arm-specific RME Device Assignment support */
-+    bool     ide_cap; /* Integrity & Data Encryption capability */
-+    bool     tee_cap; /* Trusted Execution Environments capability */
- 
-     /*< public >*/
- 
-@@ -140,13 +142,24 @@ static void gen_rp_realize(DeviceState *dev, Error **errp)
-      */
-     next_cap_offset = d->exp.acs_cap + PCI_ACS_SIZEOF;
- 
--    /*
--     * The final value of next_cap_offset is unused here, but will be used
--     * in a future patch for more capabilties.
--     */
-     if (grp->rme_da) {
-         next_cap_offset = add_rme_dvsec_capability(d, next_cap_offset);
-     }
-+
-+    if (grp->ide_cap) {
-+        pcie_ide_init(d, next_cap_offset);
-+
-+        /* Unused value, but may be useful for the next capability */
-+        next_cap_offset += PCI_IDE_SIZEOF;
-+    }
-+
-+    if (grp->tee_cap) {
-+        /*
-+         * Set up TEE (in the PCI config space, not an extended
-+         * capability)
-+         */
-+        pcie_cap_tee_init(d);
-+    }
- }
- 
- static const VMStateDescription vmstate_rp_dev = {
-@@ -182,6 +195,10 @@ static const Property gen_rp_props[] = {
-                                 width, PCIE_LINK_WIDTH_32),
-     DEFINE_PROP_BOOL("x-rme-da", GenPCIERootPort,
-                      rme_da, false),
-+    DEFINE_PROP_BOOL("x-ide-cap", GenPCIERootPort,
-+                     ide_cap, false),
-+    DEFINE_PROP_BOOL("x-tee-cap", GenPCIERootPort,
-+                     tee_cap, false),
- };
- 
- static void gen_rp_dev_class_init(ObjectClass *klass, const void *data)
 diff --git a/hw/pci/pcie.c b/hw/pci/pcie.c
-index 68b397d4bf..e7efa15788 100644
+index e7efa15788..83ac565139 100644
 --- a/hw/pci/pcie.c
 +++ b/hw/pci/pcie.c
-@@ -986,6 +986,16 @@ void pcie_cap_flr_write_config(PCIDevice *dev,
+@@ -1035,12 +1035,16 @@ bool pcie_cap_is_arifwd_enabled(const PCIDevice *dev)
+  * uint16_t ext_cap_size
+  */
+ 
+-/* Passing a cap_id value > 0xffff will return 0 and put end of list in prev */
++/*
++ * Looks through the capability list and finds one matching the cap_id.
++ * Passing a cap_id value > 0xffff will return 0 and put end of list in prev
++ */
+ static uint16_t pcie_find_capability_list(PCIDevice *dev, uint32_t cap_id,
+                                           uint16_t *prev_p)
+ {
+     uint16_t prev = 0;
+     uint16_t next;
++    /* Find the first extended capability header, after the PCI config space */
+     uint32_t header = pci_get_long(dev->config + PCI_CONFIG_SPACE_SIZE);
+ 
+     if (!header) {
+@@ -1048,6 +1052,8 @@ static uint16_t pcie_find_capability_list(PCIDevice *dev, uint32_t cap_id,
+         next = 0;
+         goto out;
      }
++
++    /* Iterate through the PCIe config space, using the next cap offset */
+     for (next = PCI_CONFIG_SPACE_SIZE; next;
+          prev = next, next = PCI_EXT_CAP_NEXT(header)) {
+ 
+@@ -1067,11 +1073,19 @@ out:
+     return next;
  }
  
 +/*
-+ * Set PCI_EXP_DEVCAP_TEE flag in the PCI Express Capability Structure
-+ * (in legacy config space) indicating that we support TEE-IO.
++ * As above, but ignoring the 'prev' parameter.
++ * Returns offset of that capability in the config space.
 + */
-+void pcie_cap_tee_init(PCIDevice *dev)
-+{
-+    pci_long_test_and_set_mask(dev->config + dev->exp.exp_cap + PCI_EXP_DEVCAP,
-+                               PCI_EXP_DEVCAP_TEE);
-+}
-+
- /* Alternative Routing-ID Interpretation (ARI)
-  * forwarding support for root and downstream ports
-  */
-@@ -1408,6 +1418,14 @@ uint32_t pcie_pri_get_req_alloc(const PCIDevice *dev)
-     return pci_get_long(dev->config + dev->exp.pri_cap + PCI_PRI_ALLOC_REQ);
+ uint16_t pcie_find_capability(PCIDevice *dev, uint16_t cap_id)
+ {
+     return pcie_find_capability_list(dev, cap_id, NULL);
  }
  
-+/* IDE (Integrity & Data Encryption) */
-+void pcie_ide_init(PCIDevice *dev, uint16_t offset)
-+{
-+    pcie_add_capability(dev, PCI_EXT_CAP_ID_IDE, PCI_IDE_VER,
-+                        offset, PCI_IDE_SIZEOF);
-+    pci_set_byte(dev->config + offset + PCI_IDE_CAP, PCI_IDE_CAP_SELECTIVE);
-+}
-+
- bool pcie_pri_enabled(const PCIDevice *dev)
++/*
++ * Given a capability at position pos, set that's capability's
++ * next capability offset to 'next'.
++ */
+ static void pcie_ext_cap_set_next(PCIDevice *dev, uint16_t pos, uint16_t next)
  {
-     if (!pci_is_express(dev) || !dev->exp.pri_cap) {
-diff --git a/include/hw/pci/pcie.h b/include/hw/pci/pcie.h
-index e19aa6973d..e7257a7b51 100644
---- a/include/hw/pci/pcie.h
-+++ b/include/hw/pci/pcie.h
-@@ -123,6 +123,8 @@ void pcie_cap_flr_init(PCIDevice *dev);
- void pcie_cap_flr_write_config(PCIDevice *dev,
-                            uint32_t addr, uint32_t val, int len);
+     uint32_t header = pci_get_long(dev->config + pos);
+@@ -1101,6 +1115,7 @@ static void pcie_ext_cap_set_next(PCIDevice *dev, uint16_t pos, uint16_t next)
+ bool pcie_insert_capability(PCIDevice *dev, uint16_t cap_id, uint8_t cap_ver,
+                             uint16_t offset, uint16_t size)
+ {
++    /* Start at the PCI Extended configuration space */
+     uint16_t pos = PCI_CONFIG_SPACE_SIZE, prev = 0;
+     uint32_t header;
  
-+void pcie_cap_tee_init(PCIDevice *dev);
-+
- /* ARI forwarding capability and control */
- void pcie_cap_arifwd_init(PCIDevice *dev);
- void pcie_cap_arifwd_reset(PCIDevice *dev);
-@@ -164,6 +166,7 @@ void pcie_pasid_init(PCIDevice *dev, uint16_t offset, uint8_t pasid_width,
-                      bool exec_perm, bool priv_mod);
- void pcie_pri_init(PCIDevice *dev, uint16_t offset, uint32_t outstanding_pr_cap,
-                    bool prg_response_pasid_req);
-+void pcie_ide_init(PCIDevice *dev, uint16_t offset);
- 
- uint32_t pcie_pri_get_req_alloc(const PCIDevice *dev);
- bool pcie_pri_enabled(const PCIDevice *dev);
 
 -- 
 2.43.0
