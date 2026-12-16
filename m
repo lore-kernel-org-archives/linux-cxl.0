@@ -1,125 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438576;
-	b=wcWBs8EU9H0GIz/8NWgWD/H5gn/tfMLnKW3bfuwEaK/MzX3h6kOBSvrbcMIygHbVvlzR
-	 FHjP5GOk+xly7JLxYhsfGDez66w6hkVEQJy+PODjhYsu6k++Gi6C83ie4zWAMLgHv4J91
-	 X4kJA9SqYo+rOXvgoUC8EKndCLW1Aw1UQ1ouGNihVjP5l4Q4kcK8y7ooD3ywpfWh53svA
-	 gsUSUALmMUw/gK7MSEdVxcee4RR2OJyK3OIkPDCeFo4WIpltHOfC7tc8TI0k8osN+agFM
-	 5ZIIx3tP4Vle/YihCiKSudrk/EQWLo1iGbKHdt+vIhMcRp8yLE3mWAMVj1FIGqe5uZw==
+	t=1797443820;
+	b=vdOeksg3dAzm11ZBHgDOCGBkGXDsYj4jX4IM8pVNjaMvZSvJmjRP/uvvfGnG4kr9m4w1
+	 30VT01ipMdlMYTRRMpF0UpRHz5ix5CY39/061aao+EtzVpNEKUjsH3COSXqWxX43BgUXh
+	 Y/bX7k95tjLOojr2sPMedSbbdJf+DMbZAaAa+8+9BEKs6C86Qdv2Lsh7QQaiB9AqS1e9m
+	 vToJyXcpCdUEoNaSkZz63ZsuItW77hRkYGLiI5o3fXlPIYyQRROUrObohZS5kAq8vha3k
+	 V/betpLsOg1x5zx98HL9AvLRttzfY28Sul1DZSOkhWGnKfg58r6qse1CZkMeDJAi7bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438576;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yS0vqt/xy+gTYbPQV7Bk/z7SfGsZKN3g7bFpBWVPjrA=;
-	b=mIMhLFyhAovsjaMHyb402MaafQBuDDj18Gy+hJlh9h3MqbTrtgPoKGtgGXFar+bIVoW0
-	 Q03jaSWGYu2QY1LoB7NqhP8wWowaIPpnaS6AOhGj+qXFq4x9gRR+pyN79otM5ZoT68Ra+
-	 Fv0Vb4xGGkL4oNL+s8RM0eV7nkdNlEYt7EwJuXWffWGU5sXwYuqMD5OBJVZRDM8gK74Lw
-	 4aLCUGUOzm14MeQrWbF2OSBemZPUV/LvuhquPc2ygsKIXQtiH3VsT/DtVrGBSLe1bIEYU
-	 uI1JBCwkKwB+m3P4Sc8cVoay1r8C7qVnJ1Z02zvTMTbKC6l2cIZgiqli2WTCdyoK5Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443820;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+	b=nynl1Y/AK+LN4sV5RVZkpyYFwNfVS40nwRGzlkf+/Kyknc/2a5b2QJ65XIh/a/Eg6EDg
+	 Mh3gt4aBW4PY6U7lk/KN/KX2m6S5sAVQ1c4Tl/QySX2euDPufZuIoYVbUtJUu+zFSDKMQ
+	 MiXPauUvpjdmQbaie8HJEIIcFDIc0qmTF9YSxW9sQSv9WaVTathpTjwHop9/XyJUvjlfO
+	 Nqw4sLtEZbeCFO3tL9yDqslSWrp0cmVla77dnXlFe1ckTg3hqg7wC6bnuLnWx4RpmvCKO
+	 dE+fAFK2StfynUd4mW/TVmmgglVGR0pNzSObLnU1BhIad/9pxwMUkJskRt4VW/a1YyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CJnYGTYp;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VY+T3x2z;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u90+xmNX;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F1606A31D
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 16:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 993F1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9845A606A339
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 17:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9845A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CJnYGTYp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VY+T3x2z
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id EDA8E1400238
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 11:29:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 11:29:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797438569;
-	 x=1797524969; bh=yS0vqt/xy+gTYbPQV7Bk/z7SfGsZKN3g7bFpBWVPjrA=; b=
-	CJnYGTYpUOm5BEO/eOQNvhmyhJqeuDdRJOJq38PC37+l7kQTULEIZZOyZy1dn4Ll
-	fcN7xe/4H7ZThLp+uu4xmOl162Cxe9mQ01wO4hf7SnX//vHggr1fsY6jt/t35eUv
-	QW7kkWFWwY/kT/5+bJWBHps41cOEj+Aq6S+R+A09FkHciXzEgBmgptnWPkHXIvBW
-	vCAuVSy76qX2iL/23Gy02JO9VSIBE5sUzDkXu3iFbvxmvW0Qkne6MQAa8h9o5smi
-	h4G+QsAOftftOE33CVOWYgutAljB0kbtwHmghTtt+dsRK8O47BGQ8Cs8+wky0zw3
-	j0uPeXXAu4hYZL749b9zNw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797438569; x=
-	1797524969; bh=yS0vqt/xy+gTYbPQV7Bk/z7SfGsZKN3g7bFpBWVPjrA=; b=V
-	Y+T3x2zJTcSzHT2RCrn65mZIfCVjr9wiEceL7gsNO+FeWL67U7JnWlJqewaRMh/r
-	K+h3DHQIK5bL1fU4hzqqt6zjW/BAqWwo5EI8H+gp0VnnxOx2JxC2A+OUyEDr2a3J
-	hh6AoH0wKJWPLBHLdc4FmbivxLdTigspfJmJfe+M3sSIJYIomiD34bu+mz0wHQBt
-	wW3K9GPvcL3yye3giXN2MEsOpaARZ9CKIvRow02PORyhMuo+FUeL9K7yU0wmtlvr
-	ZX+B0yoSSjV9RM6nG9b6mmnyf3UfulvsM4ftbKeSpdwvCWr7FNecNUGIC95f5hMt
-	EIbU6hxXQs1Osnd7UJWBA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797438569; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ex+50Q4PpfrKXcCDhrwIcWYpRiAphZIiyPOFoH1MjTttydY
-	A9M3I0GK9myevhOd5DNw+U2lxJsAMYHVjwQZsQEkX9Mjw7Rr13zohsNCPl7g6doP
-	6RjCPcIzGQwsvwrpJLVSuekjKO4+iSaqwHDTuZSlyeRJUmxgl9/9DsIarLZTo3O9
-	5syjokqzog7ErPaBCniyGZVgLd7jtU/OVj/01yTjelscMQc3WsMixNfl5QHnLwt2
-	Qw2Rz0R7cNjDxu/YJtZF17sS9WDEC8qtDuRXdP0UtArKWyV6ZDcSXl/5nmAyCTTI
-	YZzUGG+Cv901b2tBTH53ji4BgeUybOf3p02BaUg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SFgrTTamEPZ0p2CvCfODcdvYVbvW4BtHMaYnYMYHTsM=:M9bto0wLPt+fX+mXgcArojxCV+Q4T6/2quAX02l+T9Y=;
-X-ME-Sender: <xms:abwia6L3viUbEceaNGqhwVExZQEisBwQUUWT6RCnBCD6m7IABTV2Mw>
-    <xme:abwia-1HzXeXd5rNQMZEqq7UpiSKd_kPq1tWKgmc03XopVRCGRNINDwOdnj9Wi5PH
-    MHcHwFTmosWYKJVbd-bEqFHnLAgcDvHRLZ4nGUDlqrLYZIq-3V8rqs>
-X-ME-Received: <xmr:abwia-lwcL-W8Vfy3nCmPaaqeTUXgsk3ZWnXedPt28qUqUwkbqFn1yhGYppPvw>
-X-ME-Proxy-Cause: dmFkZTGb7l/2HpSKClfPR3UMFvQR/jEQi2ZIZiaLenTT6aEGl+PVH34sMWSBiWVelfMtaN
-    oE0m3WsFwEBSwOCCMmQ0+Dc69I0L/ngW3HUthbhRXXTYZO5rjQBMaPGwcJigYR+ijFRmsL
-    ylplO/PaqjELN61TSs+XKVaRZ8D471vQtvYNijuEnfUP6Bpk9u4UGsMlxZ5RPCHNZlKebC
-    +y5WvtomuYC/UuUPAHTBGXzJ84LaDtoRnlPXA5YsPQk6BxuzZDpyzNBQFDyvHIdFVWd1UT
-    eNp3WEKcwlQN/jTwHaLCp00t6nRCrHxbIAE+2e+zgp152bIP6Cs3BI6DlQ8QpQndkXdCO7
-    dtiQRWShD9HtTJc1m/1ncMcGkEvhCJIneJMjb3MB3hPajtdrp9oLeVlWt9AufwrsFwa7sv
-    THC1GNGWEQHcxoBUhVpMb9qKsWuYTHvayFaY/Ipyt6zxSm3uBzUDEmmnAmrZHRhx+D5hiY
-    epPnLk+awAjm0lHTngkOOOCwBt50s9v2rqljeaEFFodHK6A4psPvDvzKIXigpYhl2McqHx
-    Z6Hmn3oUk9lIXx7CtlZ2uZih2H6WueFNniDtTtGvPfNwN3kTeEeCQ1YjV0FgG/fb2Dko1r
-    A1ccWnpvVRWOoPxjTrBLH3b+/P3mvtkZvN8l5mFuI8KG7FBhUUjQb1YaGxqg
-X-ME-Proxy: <xmx:abwia5hc40ruBFOm_cDPqEM4KBnzsKuptKqwG7omJ5m-vibAPzf4Lw>
-    <xmx:abwia1RKlhtvbbQFfOd0-4D1Rwi39d3MVJVTxm50953TvuugBBzgNg>
-    <xmx:abwiaz9ltVOEMl6vz27Otbirlx2-ApvfqH-L7KNo8Gg7UyIZfyCtBg>
-    <xmx:abwia-M9sbSQuU_pwdDpWx79WyTGwDnrOsXMhXQWFbjykI8VKtX5yw>
-    <xmx:abwia8C2md0gxvmMltUsFbBsjsy5yhLNG7AEbWQZc2WCrtDTEaATSgft>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 11:29:28 -0500 (EST)
-Date: Wed, 16 Dec 2026 09:29:26 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Piotr =?UTF-8?B?UGnDs3Jrb3dza2k=?= <piotr.piorkowski@intel.com>
-Cc: <mhonap@nvidia.com>, <jgg@ziepe.ca>, <yishaih@nvidia.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216092926.2080a41c@shazbot.org>
-In-Reply-To: <20261216125123.zavmympscvn6slm6@intel.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-	<20261216125123.zavmympscvn6slm6@intel.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=u90+xmNX
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-930c0f9c1b1so245883485a.1
+        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 09:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797443817; x=1798048617; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=u90+xmNX52R6I4LS6FNsF+DPVPkqk5d5N/coEWQzJOF57rHV4Ip9fTFZ7cRWp3C+FG
+         kTe9OT9J8bFCRN37z673ybJrJBFbnhnQ4hC9oKG6cL5arpsIsrW+9INMJtx0bq/xEJJ1
+         oxMJtE8V+QLm2k6KVUuo5sk3HByO2JgrHK4PrUhfVxBESJu/81H1U87jLqWuKPUFj09f
+         f7BDkGDl1UupdG0Ac+FqCk5Hc88rrLD0deconjlWhsUUmDIyY6lb6iNRgRfP2UJ8I9wT
+         4Ptk459qAsaTSxDIRs+EFwvJinXt0lhU0GVXfO10d+sMkZvIGEaMRryslS0qq7TEmC75
+         q5vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443817; x=1798048617;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=sLeGqDqvP0AU26olkUM2HJPOffACv9AmHNMnrrFZowiCcFSa4Q+Z/922mRwDZGWgGD
+         fAVqC1Wr3HSFcDGlPyngW7DxzHqCzDSTVIgdpwSrdWmxl3i0gl0hAzzQpQVciRq4AdSu
+         PYRFe3IohMz9P1D4M1I9Nf0tDMp13epejcKrLV1n6JjWNoZMqDedM73mTyI3c7lT1lu3
+         jp4j+1eV9l9CHaDgxxbkJHIbR80GJrCiRVcqlLSWcRrp33jjCupjavAi/ddCds2kjLnp
+         OCOyOsci9kgyhigwyCowfhef/WCXoK5UsOMWXn0tZ9e1WG3596XWvSEWr/edChjs3lFM
+         uHLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvJ0OVe+mgTigBaqlsy9EFjNufbctNHcgltYD8Hk5+X837xNSP9olYRScdtJusUsluTOSi+z+zW+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPUolhae6gDR9UjxmGpQgO8ZaI8nFAu+D0GAxJBYbZchJMR4HI
+	Qk0FMV0od6KClLPCS7uzwML9bTZTdjC8kSq3bYi/vjFjcYS9XhWq8QlnMkZV8oP+x9I=
+X-Gm-Gg: AZFdTZcVjR6+92cJww4RjdU7OCZR/YOScSBO5DCa5ZuivHDm2xknVOnf0gnz8JOB3iW
+	EwUDC5sTGHCcGKt+93tD6K3UOn9J/efmqdtu9WhhCCmWW7IvFiajymhbB3w0ft31d8iekVZ9RnK
+	LIlE6ZUyxV9p9ToByjd1SsRq2lfv4V9Btw5usvg/bAGlLt7Z89lCnDpAcomyc9jn0/IEs/R3hZb
+	tmxo7I8BpFI2r8trG81/QcVDhzpCaNvE5HaQ2gxYTIiIEQ+NkxuLxRZid2RJ7v9TxoWaQnXMtM+
+	doogYgZ6nEpAy3nLInqF+wZWjR6hn6fp8UEg/0yvmcOZ+ynl6Zf511hr9yItduHKYMDoH7R6YqB
+	6Nmr6rSMq9elFWbgs6tMvXvDmbP5LwL+tjcKCl75YkylSyOtpOKVWuxILyn2v2J+qctSutzVTL6
+	KpZ1s292BRGDsT8CnPucol3cG5K4O9O2gN/M/MNmGJCEXEdfepjuzrzs6fF+fyPmYuH3J096x9a
+	wHO4Vl0SUKlQpgLBpoBaTAkEMOxw4VozibuTQRcWn+dL/6gAPwOiHfl+Vq5WutJh7BPrDXCQsoq
+	Q3BpqxBxI0VBAwH9EVF7wJsomFF7eas5s3urFFNWq42heaLqnj2Ec5ZnGKfPda2hS6LuQyXSgsP
+	8mKKgA6j9bu9tS3G7sqCUqJzJNG4=
+X-Received: by 2002:a05:620a:408c:b0:94b:5b51:c346 with SMTP id af79cd13be357-94d487a122cmr652929985a.24.1797443817397;
+        Wed, 16 Dec 2026 09:56:57 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f174353sm226176385a.41.2026.12.16.09.56.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:56:56 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -129,64 +89,85 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 1/2] mm/migrate: allow migration target allocation
+ to be capped at a zone
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+ linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
+ peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+ mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
+ linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
+ gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, 
+ rakie.kim@sk.com, ying.huang@linux.alibaba.com, matthew.brost@intel.com, 
+ byungchul@sk.com, apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
+ brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
+ baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+ axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
+ pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+In-Reply-To: <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+ <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:56:55 -0500
+Message-Id: <179744381594.1830275.737200575510357968.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, 16 Dec 2026 13:51:23 +0100
-Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com> wrote:
+On 2026-12-15 03:37 -0800, Georgi Djakov wrote:
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index ba7732389a84..64f515bcc00c 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -2336,9 +2336,35 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+>  		gfp_mask |= GFP_TRANSHUGE;
+>  		order = folio_order(src);
+>  	}
+> -	zidx = folio_zonenum(src);
+> -	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> -		gfp_mask |= __GFP_HIGHMEM;
+> +
+> +	if (mtc->zone_idx != MTC_NO_ZONE_CONSTRAINT) {
+> +		/*
+> +		 * The caller requested a specific destination zone ceiling.
+> +		 * Reselect the gfp zone bits so that gfp_zone() yields that
+> +		 * zone; the allocator still falls back to lower zones if the
+> +		 * ceiling zone is full.
+> +		 */
+> +		gfp_mask &= ~GFP_ZONEMASK;
+> +		if (mtc->zone_idx >= ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM | __GFP_MOVABLE;
+> +#ifdef CONFIG_HIGHMEM
+> +		else if (mtc->zone_idx == ZONE_HIGHMEM)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA32
+> +		else if (mtc->zone_idx == ZONE_DMA32)
+> +			gfp_mask |= __GFP_DMA32;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA
+> +		else if (mtc->zone_idx == ZONE_DMA)
+> +			gfp_mask |= __GFP_DMA;
+> +#endif
+> +		/* else: ZONE_NORMAL ceiling, no zone bits needed */
+> +	} else {
+> +		zidx = folio_zonenum(src);
+> +		if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +	}
+>  
+>  	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
+>  }
 
-> mhonap@nvidia.com <mhonap@nvidia.com> wrote on pon [2026-gru-14 00:25:48 =
-+0530]:
-> > From: Manish Honap <mhonap@nvidia.com>
-> >=20
-> > vfio-pci does not let the user access one range of a BAR, the MSI-X
-> > table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> > device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> > one generic interface [2]. This series adds it, with the MSI-X table as
-> > its first user. =20
->=20
-> Thanks for splitting this out. It works as a base for xe, and I'm
-> moving my xe changes on top of it.
->=20
-> >=20
-> > Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> > error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> > Sashiko found in v1.
-> >=20
-> > Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> > into a sorted list of ranges, each excluded from read, write or both.
-> > No functional change.
-> >=20
-> > Patch 8 adds a list for each standard BAR, fixed while the device is
-> > registered, and puts the MSI-X table on it. The table location is read
-> > once, at init, instead of at each open.
-> >=20
-> > Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> > MSI-X test.
-> >=20
-> > The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> > dma-buf exclusion with them.
-> >  =20
->=20
-> For xe, the read/write trap alone isn't enough, since QEMU mmaps the
-> BAR and the guest then never goes through vfio_pci_bar_rw().
->=20
-> I have patches on top of this series that:
->  - add a VFIO_PCI_EXCLUDE_MMAP flag: the pages holding such a range are
->    left out of the sparse mmap capability, and an mmap or dma-buf
->    covering them is refused,
->  - export vfio_pci_core_add_excluded_range(),
->  - use it in xe-vfio-pci.
->=20
-> A separate flag keeps the MSI-X table mmappable as it is today, while
-> xe can use READ | WRITE | MMAP, and vfio-cxl e.g. WRITE | MMAP.
->=20
-> I'll post them once this series is in, unless you'd rather carry the
-> mmap/dma-buf part in vfio-cxl. In that case, let's agree on the flag,
-> so both users can share it.
+Maybe i'm missing something, but i fail to see how this isn't solved by
+the caller just passing these gfp flags directly in the mtc rather than
+having the extra field which then just selects these gfp flags anyway.
 
-An mmap exclusion was always in-plan for the CXL HDM decoder range as
-well, there simply wasn't an in-kernel use case to preemptively include
-it in this series.  Agree on the naming and future export.  Thanks,
+If the issue is that core migration overrides certain values
+unexpectedly, we should fix that shouldn't we?
 
-Alex
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
