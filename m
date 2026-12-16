@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385946;
-	b=I2jWbOG37rTxYzsUxzPVtvw9MXMK57bETldFa3hvV5pBHMxYURH8TBnSnoOvt3BKj7BE
-	 yTT/NZwvPNXuDaLvi9FHUj3fkpcGoCw9WM8ZBSgC7NEgMkX1WLpC+YmWnORUvE0NdDcSc
-	 8Gqz5/m/xmrAQeCaw4itHiLwami/gYmXh2ZmY7A4xcUtIidCEoNXtr3shmQxYNbwiucp8
-	 ivltDsElHqvXoOzTlm1Fk3xV4Sn8Lj7aXssFgjZLouMIfOtPiP4TkJJuW62PN9GkWEAhY
-	 bEnD1iOjwo0udqgW0J0/UPlWzZFKOsZ4ORhJcMSB+g1Da8GsVuf8vc9LssuM3IKwXog==
+	t=1797386037;
+	b=t3Gw4JND7QPMzcoR/41CXGLQARlzpo2I9/Dc34Mc7gnG+9/5kVk5iJs3zbb0PrLYmq3K
+	 29yuvYxY1PEQ0SEmHuUUWS9aw9jA0m0wh021HUd8RCKjwWBt/Ofoo/c/v+UfS2ZUj19q4
+	 FOinHu2NZhM1DdxrBrI5kRaoWSKOeAA7PoMC0bspCVd5ORBKTRBIuYhAjhbda2O8Mx7aD
+	 5jzhoJoyjfz5G5FioCn6gmvsbCjVWkCL2PghPZN+tXCAqYIsECVEvSSksP9JjADTfIg39
+	 mrB+KA8XDvALHgHeHIku8bGNDkqjU7POVWg3LuKw2uE1emud8ckZkMgWnx1svLgSdVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386037;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RydXaLoGQ2+JWerioeCucE+znMe7Hrn3I7FRTXWHobs=;
-	b=m8HKWSkkqcdpQnwiUvXRPQSE+jqtAly9wnX6xqgozVnLk8M6jMQgLQpcYxguogFt2uFP
-	 WUdS0Hyoj9IpRkcUooz84xn5AY6PXZWyXtI37G1guDboA22Z89jKlTDm8lr2e8SFkfsg5
-	 /X4lV4BUcTU/OB2w0+h2Pkha0jLXz+WnG6Dt4Teku8v6C8fAuGGBbCXqIv4BARNJ55Xzm
-	 mIsGB9fEqKELhmDmfAsWM3rlIN5xtX+W8QSY85xDPVhvtqcB2W+9yuhREGqHdZ3b946UX
-	 G6y06L/UY8KJBV6atWbqfGj6mqhH231g0K9WZyfBgA+8b7xEGb20WJNfK4p0urnR6LQ==
+	bh=F+8b2gyYRJcATk1OJCMBJyheHovhpgxWr5d86I6W8Ok=;
+	b=UIPj+pqcbm7KNTxGxX/FlenzR4RFLzD0h5UaOVMxUyNrXiZbncmu6Cn70BTouSd+uBDR
+	 r7vjQKP0B1yC2lQGRr9YNnVrZth6YhBmz/Nb9y8CyMKJOlWHdUbfd0nArxMSTG+YmfDz4
+	 JlZbasllW7yIZviKYb701WB0WBwQYSc+oRgVt27BXkSmaMaM6pDwjyxJlQ1NW0hrybdwa
+	 3hbW0xenjR7hwq9r2l87MClYZmjiQLQrvVUuSk3dk+3MbCNasjcAyTGMBiV6gBdI+tebw
+	 xqG3OKe3s1nLIx+oQh9nUtUu6GXFthtJSKZL9famVy0VVgzXw1vrCXgomO3Nm1o9FKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGFzuIMN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQKbCvge;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B77606A31F
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBF6606A31D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGFzuIMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F831F00936;
-	Wed, 16 Dec 2026 01:52:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQKbCvge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236471F00936;
+	Wed, 16 Dec 2026 01:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385946;
-	bh=RydXaLoGQ2+JWerioeCucE+znMe7Hrn3I7FRTXWHobs=;
+	s=k20260515; t=1797386037;
+	bh=F+8b2gyYRJcATk1OJCMBJyheHovhpgxWr5d86I6W8Ok=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GGFzuIMNPCoCQDMaxM1IQv12BzgiEzI+nNi14+PyJF8Jmm3KtnxrPB9dltIbnuRwM
-	 W69P5WO3tAyVSx9e7jRDAffgLctTNKNOLFPToyW2LLfjg3jHHMwEqiS8U9CeYJc0ao
-	 uTmo19SF6eoMFd7sNawn6FJt0uhzLV8zF9H8c5HUy+VlWLja4ELwwJ3CW2l0QzhKyj
-	 PeFer+mR+saCL9RhH/he1o/0621AwYaV1C4U2brWVcBWKrsVleriwRXwKdR6ylqLr6
-	 urTRW9xg+2bre+dwMlnCcZkFIMws04fVoIPrBGyugHDysHQcP+u1rq42aiAVr2eiX0
-	 gIOS6fxwQpuDQ==
-Message-ID: <sashiko-outbox-271819@kernel.org>
+	b=RQKbCvgeDxddxUn6cW6cPS1sH4nmZSR7ZV9aJO3L0WmJErTtvwMMybruqj3yjIuD9
+	 8QRbBfQG0eq5UZ8Rp3dgWIxqcpPWlD3HN/NOKIBR+KKoMBvanW8vqKTcLb72C1n6Zs
+	 0c7zKY+BCvoyF/uQxKVl4tTeySvm2fdeG0/Hj+10IZq27p1nzVcjq3uKOx0hdmPaoC
+	 5bqGR2yA+CEuUxjjePeKCB9rb7dzD67xUgjBYxVaP5Foc4UanwetMo8uqkU1qABOIq
+	 nP9hq9Q4sOpfcECCZnEiL9nauG+90IV5rXKST+r96X7WU2MTCwqlqWGxxvUuTNlF+m
+	 VxFq++V2XHS1A==
+Message-ID: <sashiko-outbox-271822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/20] cxl/mem: Trace Dynamic capacity Event Record
+Subject: Re: [PATCH v2 02/20] cxl/port: Add dynamic capacity options to
+ endpoint decoder mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anisa Su" <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org
-In-Reply-To: <20261216014157.17959-13-anisa.su887@gmail.com>
+In-Reply-To: <20261216014157.17959-3-anisa.su887@gmail.com>
 References: <20261216014157.17959-1-anisa.su887@gmail.com>
- <20261216014157.17959-13-anisa.su887@gmail.com>
+ <20261216014157.17959-3-anisa.su887@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -59,60 +60,118 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:52:25 +0000
+Date: Wed, 16 Dec 2026 01:53:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] cxl/mem: cxl_dynamic_capacity tracepoint omits validity_flags
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] cxl/port: mode_show() and __cxl_dpa_alloc() ignore disabled
+  DCD state
+- [Medium] cxl/port: unsynchronized TOCTOU race on dcd_supported in
+  mode_store()
 --
 
-commit 63bb29d8f3c2607adc30ee06146e4ccb719f4142
-Author: Ira Weiny <iweiny@kernel.org>
+commit 2a2126facde8ad08b1dae3a24b8da01fa0c9b561
+Author: Anisa Su <anisa.su@samsung.com>
 
-cxl/mem: Trace Dynamic capacity Event Record
+cxl/port: Add dynamic capacity options to endpoint decoder mode
 
-This commit adds the cxl_dynamic_capacity tracepoint for CXL Dynamic
-Capacity Event Records and invokes it from __cxl_event_trace_record().
+This patch extends endpoint decoder mode reporting and selection to
+support dynamic capacity partitions qualified by their shareable and
+read-only properties, and rejects DC mode selection when DCD is disabled.
 
-> diff --git a/drivers/cxl/core/trace.h b/drivers/cxl/core/trace.h
-> index 64c6ce0878e28..b7aa08b2bb653 100644
-> --- a/drivers/cxl/core/trace.h
-> +++ b/drivers/cxl/core/trace.h
-> @@ -1108,6 +1108,81 @@ TRACE_EVENT(cxl_poison,
+> diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+> index f3705ea44db77..4d0cefb412856 100644
+> --- a/drivers/cxl/core/port.c
+> +++ b/drivers/cxl/core/port.c
 
 [ ... ]
 
-> +TRACE_EVENT(cxl_dynamic_capacity,
-> +
-> +	TP_PROTO(const struct cxl_memdev *cxlmd, enum cxl_event_log_type log,
-> +		 struct cxl_event_dcd *rec),
-> +
-> +	TP_ARGS(cxlmd, log, rec),
-> +
-> +	TP_STRUCT__entry(
-> +		CXL_EVT_TP_entry
-> +
-> +		/* Dynamic capacity Event */
-> +		__field(u8, event_type)
-> +		__field(u8, updated_region_index)
-> +		__field(u8, flags)
-> +		__field(u64, start_dpa)
-> +		__field(u64, length)
-> +		__array(u8, uuid, UUID_SIZE)
-> +		__field(u16, shared_extn_seq)
-> +	),
+> @@ -215,6 +249,9 @@ static ssize_t mode_show(struct device *dev, struct d=
+evice_attribute *attr,
+> =20
+>  	if (part < 0)
+>  		desc =3D "none";
+> +	else if (cxlds->part[part].mode =3D=3D CXL_PARTMODE_DYNAMIC_RAM)
+> +		desc =3D cxl_dc_mode_name(cxlds->part[part].shareable,
+> +					cxlds->part[part].read_only);
+>  	else
+>  		desc =3D cxlds->part[part].res.name;
 
-[Severity: Low]
-As reported by Alison Schofield on v1 [1], should cxl_dynamic_capacity also
-record and print validity_flags from struct cxl_event_dcd?
+[Severity: Medium]
+Should mode_show() check cxled_dcd_enabled(cxled) before emitting a
+dynamic capacity selector?
 
-All other CXL event record tracepoints in drivers/cxl/core/trace.h
-(cxl_general_media, cxl_dram, cxl_memory_module, and cxl_memory_sparing)
-record validity_flags.  Omitting it leaves the format inconsistent and hides
-the field from trace consumers unless the tracepoint is changed later.
+If CDAT DSMAS validation fails in cxl_endpoint_parse_cdat(),
+cxl_dcd_dsmas_missing() disables DCD while leaving the DC partition in
+cxlds->part[] with shareable and read_only still false.
 
-[1] https://lore.kernel.org/r/aw340jP4CUdEWisT@aschofie-mobl2.lan
+A pre-programmed committed decoder covering that range is still bound to
+the partition by __cxl_dpa_reserve(), so mode_show() emits dynamic_ram
+for a partition whose attributes are unknown and that mode_store()
+rejects with -ENXIO.
+
+Similarly, __cxl_dpa_alloc() does not check cxled_dcd_enabled(cxled), so
+writing dpa_size can still allocate DPA from a DC partition if
+cxled->part was assigned before cxl_event_config() disabled DCD.
+
+> @@ -225,17 +262,25 @@ static ssize_t mode_store(struct device *dev, struc=
+t device_attribute *attr,
+>  			  const char *buf, size_t len)
+>  {
+>  	struct cxl_endpoint_decoder *cxled =3D to_cxl_endpoint_decoder(dev);
+> +	bool shareable =3D false, read_only =3D false;
+>  	enum cxl_partition_mode mode;
+>  	ssize_t rc;
+> =20
+> -	if (sysfs_streq(buf, "pmem"))
+> +	if (sysfs_streq(buf, "pmem")) {
+>  		mode =3D CXL_PARTMODE_PMEM;
+> -	else if (sysfs_streq(buf, "ram"))
+> +	} else if (sysfs_streq(buf, "ram")) {
+>  		mode =3D CXL_PARTMODE_RAM;
+> -	else
+> -		return -EINVAL;
+> +	} else {
+> +		if (cxl_dc_mode_parse(buf, &shareable, &read_only))
+> +			return -EINVAL;
+> +		mode =3D CXL_PARTMODE_DYNAMIC_RAM;
+> +	}
+> +
+> +	/* The DC partition may outlive DCD support; refuse it when disabled */
+> +	if (mode =3D=3D CXL_PARTMODE_DYNAMIC_RAM && !cxled_dcd_enabled(cxled))
+> +		return -ENXIO;
+> =20
+> -	rc =3D cxl_dpa_set_part(cxled, mode);
+> +	rc =3D cxl_dpa_set_part(cxled, mode, shareable, read_only);
+
+[Severity: Medium]
+Can cxled_dcd_enabled(cxled) race with cxl_event_config() disabling DCD
+during cxl_pci_probe()?
+
+cxl_pci_probe() calls devm_cxl_add_classdev() before cxl_event_config().
+Because cxl_mem and cxl_port probe synchronously, decoderX.Y/mode is
+published in sysfs before cxl_event_config() finishes:
+
+CPU0                              CPU1
+cxl_pci_probe()
+  devm_cxl_add_classdev()
+    ...
+      devm_cxl_endpoint_decoders_setup()
+                                  mode_store()
+                                    cxled_dcd_enabled()  /* reads true */
+  cxl_event_config()
+    cxl_disable_dcd()  <-- data race on dcd_supported
+                                    cxl_dpa_set_part()  <-- binds DC part
+
+mode_store() reads mds->dcd_supported without locking outside
+cxl_rwsem.dpa, while cxl_disable_dcd() clears it with a plain write.
+This is a data race on mds->dcd_supported and lets mode_store() bind a
+decoder to a DC partition even after DCD is disabled without an IRQ.
+
+Checking cxled_dcd_enabled() inside cxl_dpa_set_part() under
+cxl_rwsem.dpa and synchronizing cxl_disable_dcd() with the same lock
+would close the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216014157.1795=
-9-1-anisa.su887@gmail.com?part=3D12
+9-1-anisa.su887@gmail.com?part=3D2
