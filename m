@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451510;
-	b=nargPgMIsTLZ4RdH5f8rwv4GYIGiBWN9AFnvzGn5uSFRJ5c80PRG9/6XpEW6hBfMEhVc
-	 mACzBWtRHpbX8tJEH7W145kr1fYe93Q+2/BP2nPzOwgnxk+t5UlYckc5ob/STm/7sF2l2
-	 DYevv0DXcmwtaD4PLvBnXOu2dwcOIwb1CKeJwP73+abAYqQCYAktt7tGdiQzGanmbc4dt
-	 ACaxZKbGkYP2FX1mfm0bmkD7oa20MnIygSFjlr/Gk+O2MgNxlYyYZtastYniPqK7YJP7c
-	 owFR9zMRYRYDqMg2dJz+Ywe5+thwcUasSRsy/g+/q/EPY96+KBV+nLEfquI/V7uFc8A==
+	t=1797451524;
+	b=OgLQdJg3Up+eQVPTi9lcSLq24vlFyKc4gkMKl/wzDDFRVAV5W0sF0vO8BrO9DL/Qv8wJ
+	 ys0qjjGjXHvtZbctE7NnMZJOXmSGR0cin9TymWAzMv5z8hMvJrlUVZwSw9s1Jzm3mcGF1
+	 6EKBqs1F4FN/ClN17Giw9TTzIgG+yXuiTXSYYAFIyyExZTU0pN9Fi1BpwL/EhMal3/xs0
+	 QWkXCELTOA10oEo62mGBLJsit9edskHL3LNkIj8xrAYtkdS4nYLz5Dfajt95QcImNgcms
+	 irjFsIuwK/zTQY0CBL3hW4GWUQKeGLKlf0Ef4O+Ow1aF3eAleddIRqrw9mCALxmbjBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451524;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
-	b=MuXILdH0xtOTzGOajY9GriAqOLgNXLhGcnao++TeFBVs0i5kpWGEpNY65PzevSTKVDwB
-	 If1F6UNznlhY6/5HctAXSrag/xaVyWSm5TtZ5DkrihlDbRqGk5KCAnSTr0+sHpupTU/QD
-	 GDAQJqmXVlmTFOwrjS5tznrtoSZjVFYvCFmsJwP1bmm62FijfB4a+QMYm4HRj+AgQU/dn
-	 dvdejvouEvi7Lp1ifgITJ9THzlfy89t+cH/BwVXHFuEUYsubFixKIt4Zkn3GXPXBmLNNE
-	 KBi2teJ5pwucCNLEwNkf4pkU7DOgQP4pFa35rUiCRqVTxZboyn9sR85CXX4+wLeor8A==
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
+	b=tiY1dn1bv9LBITkCEt1FMOf9xzUuv1gWnn1bqS1k5xoarhUdrLSlSAqEecE0ig5DFYPM
+	 Ev1tTBBRBItsiWQ+Ror9hwIDYsrTxDv+905+3YUif5pIkPvedO7xgbxxH/PvknZgEG1Kf
+	 32yor2CynH7xNinH0onk+690iggCMkAwUUDBmblurUdTnWHwxRC998KAjqqVA4ZLVg1i3
+	 BpLsjk71Un9k9u6S8anrHgFsbtjX1cObqRUmUMuytJ3mY3U3EN7IcljIGqNCZbUmOZaSR
+	 IvfS5TPmzn6TuIkTKopKfOc482fmtB56BsV9Z8WPTc9jXxoF5ZyfTDc+qcYesBHcYkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4A6606AC7B;
-	Wed, 16 Dec 2026 20:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0348606A6A6;
+	Wed, 16 Dec 2026 20:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEB31F01562;
-	Wed, 16 Dec 2026 20:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584031F00936;
+	Wed, 16 Dec 2026 20:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451509;
-	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
+	s=k20260515; t=1797451523;
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=f6H1zPQFCEliYsglj+ThwYq/IezEJsXg1/lZzZKyhmEyB81dpn8k2c3fTbdafgoFj
-	 MrXQMJO87muTMccor5h1TYcJFphNbGI36oBErlylXynTLU4/QZPU7eOwcXyhdbBvbS
-	 Fc+dgshi2xi7FU4OCUe52cwPU/cSHVXWio9iQH4II5I7uvsNFMGJ6pTXQsvS6EziYE
-	 rk1xC3Rq3k8fEElqtKZhZhQA0cGBHaNnnaaXFWO6R1de0mOFjE8CsJHWrJu95obAT7
-	 SoOYp4AeSKVwlj1h+tMYQaaMhPPec3hnSe0DB3RAmsLoM3DLFBWJs74mQSgC0PdhKz
-	 FcT4iI+90gBUA==
+	b=cW12GtwDawUKvjwoW9CeUWqPnzd5rf46Ca7mk0EPjPoYCnB7qZuQwsLBDuSftAbUs
+	 1uCrgLcXVvEC4GMmwzvds17dBdNBdaZqElwPdjIGZv5vc0b2yywyGZ/mBz/2BVLfij
+	 mwf2drIowyRNUHHITu8nm+rvXQ2t2eIWzyJvtBOAe0qBmZGt/rmxbICx220mjw9X2B
+	 6T070Chnz7ecZ9JnmjCqibyc6YDpQRIueNfpQwqi+A1SlgliiotQn0swCekTB2hv0Y
+	 trC4FnnwhCRBf/XgTyMkS4cN2WS19rONtCt5HWWqvd1VoFKJEHrcd7IT0qGqAmgvJO
+	 QGACSW+pcl/Iw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:07 +0100
-Subject: [PATCH 07/28] mm/memremap: remove the KASAN shadow under the
- hotplug lock on errors
+Date: Wed, 16 Dec 2026 21:03:08 +0100
+Subject: [PATCH 08/28] mm/userfaultfd: don't move KSM zero pages with
+ UFFDIO_MOVE
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-7-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-8-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -94,77 +94,56 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2076; i=david@kernel.org;
- h=from:subject:message-id; bh=jtL928N+Y3qTirtCiWCsu/tcA0ggF8WAqF0nsTxPwjI=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXfe8XSq9x1+WWxSsoyjrN1ArO/vL0lMTFq4baDi
- y6FROz+1FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBErNcwMiySijq9oSphV0pt
- juWbpoqLXeHPP6fe1bwrbDRv4qOe6fsZ/gq4rHzKdOuFpf/p6IVvvaPlTOdVdk/O/Xi7xtf9xD2
- ROTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=david@kernel.org;
+ h=from:subject:message-id; bh=whWbEvDdEXlzspfbOdlTXYdZZJas8aEQ3W2OQskx5ZM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tVz7Hvewhom3F5SN/P87NYs9/IJvwqvBedmZl8MC
+ hb+0G/dUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwETiPzAyfPuWY2KX6CGzrkRd
+ 8qv4+sn/nPee+b/ipej9DqaWXz9KlBn+aT1Yvzs52P35nOkCpwR+/LQumSL2qPGSzoxfu/2Nbbm
+ WsAAA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-pagemap_range() adds the KASAN zero shadow for the range under the
-memory hotplug lock, and pageunmap_range() removes it under that lock.
+move_zeropage_pte() installs a new zero page PTE at the destination. If
+KSM placed that zero page, we lose the KSM marker (dirty bit), so the KSM
+zero page counters never get decremented.
 
-However, if arch_add_memory() fails, pagemap_range() drops the hotplug
-lock before removing the shadow in the error path.
+UFFDIO_MOVE refuses to move KSM folios. Let's fix it by refusing to
+move KSM-placed zero pages as well.
 
-Consequently, kasan_remove_zero_shadow() can free page tables while ptdump
-walks them, or modify them concurrently with other users of the hotplug
-lock.
+This has very low urgency, as only statistics are affected. No need to
+CC stable.
 
-Let's fix it by removing the shadow right after arch_add_memory()
-failed, before dropping the hotplug lock.
-
-This has extremely low urgency and was not reproduced as the setup is
-pretty special. No need to CC stable.
-
-Fixes: 0207df4fa1a8 ("kernel/memremap, kasan: make ZONE_DEVICE with work with KASAN")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memremap.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ mm/userfaultfd.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/memremap.c b/mm/memremap.c
-index 96e61b93469fb..d5510b133a394 100644
---- a/mm/memremap.c
-+++ b/mm/memremap.c
-@@ -220,6 +220,12 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 
- 		error = arch_add_memory(nid, range->start, range_len(range),
- 					params);
-+		if (error) {
-+			kasan_remove_zero_shadow(__va(range->start),
-+						 range_len(range));
-+			mem_hotplug_done();
-+			goto err_kasan;
-+		}
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 4bcf18a2188b5..8f95f866311b1 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -19,6 +19,7 @@
+ #include <linux/userfaultfd_k.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/hugetlb.h>
++#include <linux/ksm.h>
+ #include <linux/list.h>
+ #include <linux/sched/mm.h>
+ #include <linux/mm_inline.h>
+@@ -1455,6 +1456,10 @@ static int move_zeropage_pte(struct mm_struct *mm,
+ 		double_pt_unlock(dst_ptl, src_ptl);
+ 		return -EFAULT;
  	}
++	if (is_ksm_zero_pte(orig_src_pte)) {
++		double_pt_unlock(dst_ptl, src_ptl);
++		return -EBUSY;
++	}
  
- 	if (!error) {
-@@ -233,7 +239,7 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 
- 	mem_hotplug_done();
- 	if (error)
--		goto err_add_memory;
-+		goto err_kasan;
- 
- 	/*
- 	 * Initialization of the pages has been deferred until now in order
-@@ -247,9 +253,6 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
- 		percpu_ref_get_many(&pgmap->ref, pfn_len(pgmap, range_id));
- 	return 0;
- 
--err_add_memory:
--	if (!is_private)
--		kasan_remove_zero_shadow(__va(range->start), range_len(range));
- err_kasan:
- 	pfnmap_untrack(PHYS_PFN(range->start), range_len(range));
- err_pfn_remap:
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
 
 -- 
 2.56.1
