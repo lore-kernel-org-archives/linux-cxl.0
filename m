@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386538;
-	b=xA1QP6nADEyeenfUUJ7sGX2mQ0YCHXDAW4Y9Z39mjogw/xJ3IxhcCNthzbIySFF0+gbV
-	 ZpR93bMeVmLSCUrtBH9suX7mVjV/ch+GzK9CNSdhoF2B0pUsgsuvgM8PoH5XaLVP6eMKR
-	 TlhNAJHzpuu0RqOqplmo8riY0ZwMUcOveeCipDfpkRRlY9FT2RfzGK11aLdF3c2NX4b5P
-	 XMfqUe/gvAjjHbDAwKToyzbbS+QgaeI/c1CbD2OKZUEutEkf+lTDKKmG6tPvLFppcjCfB
-	 jiKq1ISZwjAh4DGt4HNknImczfXuhSlguJUoWK8WeDOs1f2okPZfcxHWk3a4TlOVaUA==
+	t=1797386612;
+	b=IfJTgzI3e7XaonwkWfhQgDHYxoMUP0xnqs4ugkJyQdzT8v2suD7gFcjqFp/XR7dx+O24
+	 DXk2oMGmE+qzdGcKbQlkvsFcJm4hlYP7JDiDidfCfY272PhxKfJEYSdKbM6rvrcfQagZ2
+	 mYcSZbr19vTyYkDnIeDzDoRYgnLgPtEZvFOPiCP//jttnOxVrNToqLxHfifQYBEO60qo4
+	 vjsEcv/0ZoTOT8en2pg8R8Rby5kFy1NQPV9p0TmQzA1+638YW5rZBGOf1VYaWmXAwcFjK
+	 zNQBHNe4OmQ7iOUXUnOpW+hS8Aj/uZPkIjEVDuCRpMb/Ilyt8lmBjdLchJwFFkcX2yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386612;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c1q8pjUI5M2TX2EM8xJ8O8duVH76bphkZxryCY2vM4g=;
-	b=KJHO9BNOlmc90sj7/aw8oT0lFh8ahIesyq6i+YgZ1r3QnDRmw8zsP5brE0uz7FyvCXd1
-	 aQ6f0XQ8LrxzYGI9p78F5N8/ZEPYVVkj53UdxWU/eKYtxtehccU94VMmrLtjRsxuqfPBY
-	 mMljB2rigVnoTkxlIEGgZKxBRxFHWVOdB3+w5ArEVnnwgVQErjX8GRgFFE1K6V377Z6H3
-	 f1cjG5i+PrhTVZeUTosxT58KEDo1NvU22zd1LjlBRA1DZUGxnbQ+BEvDURSAXTOTpG/vB
-	 bFMggueGbRmGbgRa/FGkPUjvMjKJh5KJ0aTIejXqvjPBxOlcrI8RPMYObSCpMIVjWAw==
+	bh=h9ioFU0HjvaikFVfgf4ipPj6EfwaSO4LEX+hK9fDtQc=;
+	b=qoqJmTw8VtAZZujyicfDgiWpDhgpnkGcMu8dCa49XTd8b0CM2tUjc1+vKC6ncmIvUWk9
+	 CEqVZJ/lfXVHFQpttb17YDWXP7ByPLGKmejmpMHzh4PV6ikDMbwvYFNurbUi5ETKuGO0Y
+	 qZK3INIUYGhoDEnVx+/1BkvwU1Hxz444MszcRDHKbgQND/p0jWSRJCgx7M2Ggls7yVDO9
+	 CKIG2x/t4F6IUgC/lJQB5cD7NQvRzEkegb7KyxnikOGZzZZrZOura5X071vDlJVugofPg
+	 B9hmL1l8S66y2PPB8MdXRbO0zIf0udehsmkoY8ZKiHSa/oEgb7y46hACJt1YQv4i8dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iw53/goM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQVuNxuZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA64606A31D
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 02:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC96606A31D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 02:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iw53/goM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166A91F00936;
-	Wed, 16 Dec 2026 02:02:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQVuNxuZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD181F01562;
+	Wed, 16 Dec 2026 02:03:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386538;
-	bh=c1q8pjUI5M2TX2EM8xJ8O8duVH76bphkZxryCY2vM4g=;
+	s=k20260515; t=1797386612;
+	bh=h9ioFU0HjvaikFVfgf4ipPj6EfwaSO4LEX+hK9fDtQc=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iw53/goMj2ppnct/tw+P7f3W55PAvyYvLhtos2wlKUlLQ51FysXqKbUasRpi4G8mM
-	 tYzD3D41wYa21QYI7TIuSlieyIDzrYKXqVhn7Jz8kAFS7HJUMa7A0QEVsWYvTVU8rN
-	 nje00Rd2nCGsgU5wWdhZqNg2JigFbktZ5Um6PQPzGtG49DnLzvlKPYb6I3iSIQQeM+
-	 BeCbamN/VSfeQPi3p1DU4/zBxVnhjvVsGQ8PkJtE7V+7ZIHetky9p374PUwMwXWds+
-	 XI2jfrkLcNXSNSOK2q3CIEgKnFtitEP6n5mqDC96qC8KYdcIVgxqoAufmCrYkpqEpK
-	 QDTCTPmtGcZQQ==
-Message-ID: <sashiko-outbox-271846@kernel.org>
+	b=WQVuNxuZhn7ghghSeVYft2QihJiUWseYaZD5Fxedxt2F1qWq8iUmRmGRbKjcJm8QZ
+	 0iWL9T5SZo9xPlk8CkSKPlSFpG/lnk+7f7E0t9V4mgDCrmO6mA2tKysjgrAD3BcQzG
+	 gzL/3gnZYJ2HSDk+AoZ1LoJZJ0NOW/ogh8N+o4dNPZOE1k09BlZMb8xQiX2UjCSQgS
+	 ArRTDf+DrhA5V/r/saA8wf49lHwMQ+96STTxS/GEdm9dMDZV/gK1nm+T5OLBHtPhrW
+	 0d4dOpvKATZuoD19I84PdSdHH3iymgjcaKhZtiyU+mX/gmSl5Kix+FLV2nuQe5jKhH
+	 qODhd46jh1ywA==
+Message-ID: <sashiko-outbox-271848@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 13/20] cxl/mem: Read the extent list when the DC
- event log overflows
+Subject: Re: [PATCH v2 15/20] cxl/mem: Expose dynamic ram 1 partition in
+ sysfs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anisa Su" <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org
-In-Reply-To: <20261216014157.17959-14-anisa.su887@gmail.com>
+In-Reply-To: <20261216014157.17959-16-anisa.su887@gmail.com>
 References: <20261216014157.17959-1-anisa.su887@gmail.com>
- <20261216014157.17959-14-anisa.su887@gmail.com>
+ <20261216014157.17959-16-anisa.su887@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -60,270 +60,187 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:02:17 +0000
+Date: Wed, 16 Dec 2026 02:03:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] cxl: exact extent matching in cxl_unlisted_group() panics on
-  coalesced extents
-- [Medium] cxl: O(N * M) scan without cond_resched() in
-  cxl_unlisted_group() under locks
-- [Medium] cxl: cxl_dc_resync() silently skips forced-release check on
-  extent read error
-- [Medium] cxl: deferred chain abort in cxl_dc_resync() corrupts DCD
-  event chains
-- [Medium] cxl: log_lock dropped before cxl_dc_resync() races with DCD
-  event handlers
-- [Low] cxl/mem: unbounded extent count and u32 overflow in
-  cxl_read_extent_list()
-- [Low] cxl/mem: global region lock held across retry loop in
-  cxl_dc_resync()
+- [Medium] cxl/cdat: cxl_memdev_update_perf() creates ram/pmem sysfs on
+  Type 2 memdevs
+- [Medium] cxl: probe order leaves active DC regions after
+  cxl_event_config() disables DCD
+- [Medium] cxl: concurrent sysfs_update_group() race via
+  cxl_memdev_update_perf()
+- [Low] cxl: data race on mds->dcd_supported in
+  cxl_dynamic_ram_1_visible()
 --
 
-commit 2730bcf75d434e6cdc6901f3848efda4721bf434
-Author: Anisa Su <anisa.su@samsung.com>
+commit 9273983be9af30647456f83c01b23c214f45c661
+Author: Ira Weiny <iweiny@kernel.org>
 
-cxl/mem: Read the extent list when the DC event log overflows
+cxl/mem: Expose dynamic ram 1 partition in sysfs
 
-This commit reads the device's Dynamic Capacity extent list after a DC
-event log overflow and panics if any online host extent is missing from
-the list.
+This commit adds the memX/dynamic_ram_1/ sysfs attribute group (size,
+qos_class, shareable, read_only) for CXL memory devices and refreshes
+its visibility when CDAT parsing or event configuration updates DCD
+state.
 
-> diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> index da21db7c49369..1a722e3c2d16d 100644
-> --- a/drivers/cxl/core/extent.c
-> +++ b/drivers/cxl/core/extent.c
-> @@ -537,6 +537,38 @@ int cxl_resolve_extent(struct cxl_memdev_state *mds,=
- struct cxl_extent *extent,
->  	return -ENXIO;
->  }
-> =20
-> +/*
-> + * First online group of @mds with an extent missing from @listed, the
-> + * device's extent list, or NULL.
-> + */
-> +struct cxl_dc_tag_group *cxl_unlisted_group(struct cxl_memdev_state *mds,
-> +					    struct list_head *listed)
-> +{
+> diff --git a/drivers/cxl/core/cdat.c b/drivers/cxl/core/cdat.c
+> index f5f86b69c86d8..fc2a831546dca 100644
+> --- a/drivers/cxl/core/cdat.c
+> +++ b/drivers/cxl/core/cdat.c
 
 [ ... ]
 
-> +	lockdep_assert_held(&cxl_rwsem.region);
-> +
-> +	guard(mutex)(&cxl_dc_group_lock);
-> +	list_for_each_entry(group, &cxl_dc_groups, node) {
-> +		if (group->cxlr_dax->cxlmd !=3D mds->cxlds.cxlmd)
-> +			continue;
-> +		xa_for_each(&group->dc_extents, idx, dc_extent) {
-> +			struct range *r =3D &dc_extent->dpa_range;
-> +
-> +			list_for_each_entry(pos, listed, list)
-> +				if (le64_to_cpu(pos->extent.start_dpa) =3D=3D r->start &&
-> +				    le64_to_cpu(pos->extent.length) =3D=3D range_len(r))
-> +					break;
-> +			if (list_entry_is_head(pos, listed, list))
-> +				return group;
+> @@ -496,6 +499,8 @@ void cxl_endpoint_parse_cdat(struct cxl_port *port)
+>  	if (rc) {
+>  		dev_dbg(&port->dev, "Failed to do perf coord calculations.\n");
+>  		cxl_memdev_apply_dsmas(cxlds, dsmas_xa, CXL_DSMAS_APPLY_FLAGS);
+> +		/* The DC partition's flags are known now; show them */
+> +		cxl_memdev_update_perf(cxlmd);
+>  		return;
+>  	}
 
 [Severity: Medium]
-Will this strict equality check panic on coalesced or split extents?
+Can this call to cxl_memdev_update_perf() create spurious ram/ and pmem/
+sysfs groups on Type 2 (CXL_DEVTYPE_DEVMEM) memdevs?
 
-The host stores each Add Capacity extent individually in group->dc_extents,
-while a spec-compliant DCD device may coalesce contiguous DC blocks or
-report them split at DC block boundaries in Get Dynamic Capacity Extent
-List.  When that happens, cxl_unlisted_group() returns a non-NULL group and
-cxl_dc_resync() calls panic() on a healthy host.
+cxl_memdev_alloc() gives CXL_DEVTYPE_DEVMEM devices cxl_memdev_type,
+which intentionally has no .groups, whereas cxl_memdev_update_perf()
+unconditionally calls sysfs_update_group() on the ram, pmem, and
+dynamic_ram_1 groups.  In fs/sysfs/group.c:internal_create_group(),
+updating a named group that does not exist yet falls back to creating it
+unless is_visible() returns SYSFS_GROUP_INVISIBLE.  Unlike
+cxl_dynamic_ram_1_visible(), neither cxl_ram_visible() nor
+cxl_pmem_visible() returns SYSFS_GROUP_INVISIBLE, so a Type 2 device
+such as efx_cxl with CDAT but no perf coordinates will now get ram/ and
+pmem/ directories.
 
-Unlike cxl_resolve_extent() above, this also skips comparing
-pos->extent.uuid against group->uuid, so an extent at the same DPA with a
-different tag UUID would go unnoticed.  Checking full range coverage
-(rejecting zero-length or wrapped ranges) along with the tag UUID would
-handle both.
+Guarding cxl_memdev_update_perf() on CXL_DEVTYPE_CLASSMEM (or
+cxl_class_memdev_type) would avoid this on both the error and success
+paths.
 
-> +		}
+> diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+> index e9ff842ebfd2d..08cfc64aa7424 100644
+> --- a/drivers/cxl/core/memdev.c
+> +++ b/drivers/cxl/core/memdev.c
+
+[ ... ]
+
+> @@ -521,6 +593,35 @@ static struct attribute_group cxl_memdev_pmem_attrib=
+ute_group =3D {
+>  	.is_visible =3D cxl_pmem_visible,
+>  };
+> =20
+> +static umode_t cxl_dynamic_ram_1_visible(struct kobject *kobj, struct at=
+tribute *a, int n)
+> +{
+> +	struct device *dev =3D kobj_to_dev(kobj);
+> +	struct cxl_memdev *cxlmd =3D to_cxl_memdev(dev);
+> +	struct cxl_dev_state *cxlds =3D cxlmd->cxlds;
+> +	struct cxl_memdev_state *mds =3D to_cxl_memdev_state(cxlds);
+> +	struct cxl_dpa_partition *part =3D cxl_dc_partition(cxlds, 0);
+> +
+> +	if (!mds || !cxl_dcd_supported(mds) || !part)
+> +		return SYSFS_GROUP_INVISIBLE;
+
+[Severity: Low]
+Is there a data race on mds->dcd_supported between this visibility check
+and cxl_event_config()?
+
+After devm_cxl_add_classdev() publishes memX on cxl_bus_type (which does
+not set need_parent_lock), an asynchronous cxl_mem load or bus rescan
+can run cxl_mem_probe() concurrently with the rest of cxl_pci_probe():
+
+CPU0                                CPU1
+cxl_pci_probe()
+  devm_cxl_add_classdev()
+                                    cxl_mem_probe()
+                                      ...
+                                      cxl_memdev_update_perf()
+                                        sysfs_update_group()
+  cxl_event_config()
+    cxl_disable_dcd()
+      mds->dcd_supported =3D false
+                                          cxl_dynamic_ram_1_visible()
+                                            read mds->dcd_supported
+                                            <-- data race
+
+cxl_event_config() clears mds->dcd_supported outside
+device_lock(&cxlmd->dev), so the unlocked plain reads across
+cxl_dynamic_ram_1_visible() trigger a KCSAN data race and can leave a
+transient half-populated dynamic_ram_1 directory until cxl_pci_probe()
+refreshes the group.
+
+> diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+> index c2673f2f7923a..8fff35e88e4f3 100644
+> --- a/drivers/cxl/pci.c
+> +++ b/drivers/cxl/pci.c
+
+[ ... ]
+
+> @@ -1029,10 +1029,21 @@ static int cxl_pci_probe(struct pci_dev *pdev, co=
+nst struct pci_device_id *id)
+>  	if (rc)
+>  		dev_dbg(&pdev->dev, "No CXL FWCTL setup\n");
+> =20
+> +	dcd_supported =3D cxl_dcd_supported(mds);
+>  	rc =3D cxl_event_config(host_bridge, mds, irq_avail);
+>  	if (rc)
+>  		return rc;
+> =20
+> +	/*
+> +	 * cxl_event_config() may have disabled DCD; dynamic_ram_1 is keyed on
+> +	 * it.  The memdev lock serializes the refresh with the one the endpoint
+> +	 * port probe makes under cxl_mem_probe(), which holds it.
+> +	 */
+> +	if (dcd_supported && !cxl_dcd_supported(mds)) {
+> +		scoped_guard(device, &cxlmd->dev)
+> +			cxl_memdev_update_perf(cxlmd);
 > +	}
 
 [Severity: Medium]
-Can this O(N * M) scan stall the CPU and block CXL operations host-wide?
+Does hiding dynamic_ram_1 here leave already-assembled DC regions active
+after cxl_event_config() disables DCD?
 
-cxl_unlisted_group() walks the linked list of kmalloc-allocated nodes in
-listed for every online extent in group->dc_extents without cond_resched(),
-while holding device_lock(&cxlmd->dev), mds->dc_chain.lock, host-wide
-cxl_rwsem.region, and host-wide cxl_dc_group_lock.  It runs synchronously
-from cxl_event_thread() (registered with IRQF_SHARED | IRQF_ONESHOT).
-
-With extent lengths down to PMD_SIZE (2 MiB), a large DCD device can hold
-tens of thousands of extents, causing long CPU stalls (risking soft lockups
-on non-preemptible kernels), blocking CXL region writers and DCD handling
-across unrelated devices, and delaying other event logs sharing the IRQ.
-Sorting the listed extents or indexing them by DPA would avoid the
-quadratic scan.
-
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> index 08e741a27aa98..56a891233a358 100644
-> --- a/drivers/cxl/core/mbox.c
-> +++ b/drivers/cxl/core/mbox.c
-
-[ ... ]
-
-> @@ -1937,8 +1940,10 @@ static void cxl_mem_get_records_log(struct cxl_mem=
-dev_state *mds,
->  				cxl_handle_dcd_event_records(mds, &payload->records[i]);
->  		}
-> =20
-> -		if (payload->flags & CXL_GET_EVENT_FLAG_OVERFLOW)
-> +		if (payload->flags & CXL_GET_EVENT_FLAG_OVERFLOW) {
->  			trace_cxl_overflow(cxlmd, type, payload);
-> +			resync |=3D type =3D=3D CXL_EVENT_TYPE_DCD;
-> +		}
-> =20
->  		rc =3D cxl_clear_event_record(mds, type, payload);
+Because devm_cxl_add_classdev() runs earlier in cxl_pci_probe() and both
+cxl_mem_driver and cxl_port_driver use PROBE_FORCE_SYNCHRONOUS, a
+firmware-committed endpoint decoder covering the DC partition is
+discovered and auto-assembled by construct_region() while
+mds->dcd_supported is still true.  If cxl_event_config() then disables
+DCD and returns 0 (for example when !irq_avail or the interrupt policy
+is too short), this path only hides memX/dynamic_ram_1/ and leaves the
+DC region and its cxl_dax_region active without DCD event handling.
 
 [Severity: Medium]
-Can deferring cxl_dc_chain_abort() until after the drain loop corrupt DCD
-event chains?
+Does device_lock(&cxlmd->dev) actually serialize this
+cxl_memdev_update_perf() call with cxl_endpoint_port_probe()?
 
-When a batch sets CXL_GET_EVENT_FLAG_OVERFLOW, cxl_clear_event_record()
-immediately frees log slots while the do-while loop keeps draining.  If the
-overflow truncated an open More-chain and the device enqueues a new DCD
-record of the same event_type into the freed slots, handle_dcd_chain_event()
-only checks chain->event_type !=3D event->event_type, so it splices the
-post-overflow record onto the truncated pending_extents and commits it
-before cxl_dc_resync() runs.
+An endpoint port's parent is &parent_port->dev rather than &cxlmd->dev,
+and cxl_port_driver leaves sysfs unbind/bind enabled.  After
+devm_cxl_add_classdev() returns and while cxl_pci_probe() sleeps in
+cxl_event_config(), unbinding and rebinding endpointX invokes
+cxl_endpoint_port_probe() without holding device_lock(&cxlmd->dev):
 
-Conversely, if a valid new More-chain opens (MORE=3D1) in a later drain-loop
-iteration, cxl_dc_resync() aborts it once the loop ends, causing its later
-MORE=3D0 closing record to be accepted alone as a partial tag group.  If an
-open chain already had mds->dc_chain.discard set and its closing MORE=3D0
-record arrives after draining, cxl_dc_chain_abort() clears discard
-prematurely so that trailing record is processed as a standalone chain.
+CPU0                                CPU1
+cxl_pci_probe()
+  devm_cxl_add_classdev()
+  cxl_event_config()
+    cxl_disable_dcd()
+                                    sysfs unbind/bind endpointX
+                                      cxl_endpoint_port_probe()
+                                        cxl_endpoint_parse_cdat()
+  scoped_guard(device, &cxlmd->dev)
+    cxl_memdev_update_perf()
+      sysfs_update_group()
+                                          cxl_memdev_update_perf()
+                                            sysfs_update_group()
+                                            <-- -EEXIST / attrs removed
 
-[ ... ]
-
-> @@ -1950,6 +1955,8 @@ static void cxl_mem_get_records_log(struct cxl_memd=
-ev_state *mds,
->  	} while (nr_rec);
-> =20
->  	mutex_unlock(&mds->event.log_lock);
-> +	if (resync)
-> +		cxl_dc_resync(mds);
->  }
-
-[Severity: Medium]
-Does releasing mds->event.log_lock before cxl_dc_resync() race with
-concurrent DCD event handlers?
-
-handle_dcd_chain_event() drops device_lock and mds->dc_chain.lock after
-each MORE=3D1 record, so mds->event.log_lock is the only lock serializing
-multi-record chains across concurrent callers (such as multiple
-cxl_event_thread() IRQ handlers or cxl_event_config() during probe):
-
-CPU0 (cxl_event_thread)           CPU1 (cxl_event_thread)
-cxl_mem_get_records_log()
-  mutex_unlock(&event.log_lock)
-                                  cxl_mem_get_records_log()
-                                    mutex_lock(&event.log_lock)
-                                    handle_dcd_chain_event() (MORE=3D1)
-                                      lock(cxlmd, dc_chain)
-                                      stage record 0
-                                      unlock(dc_chain, cxlmd)
-cxl_dc_resync()
-  lock(cxlmd, dc_chain)
-  cxl_dc_chain_abort()  <-- aborts CPU1's active chain
-  unlock(dc_chain, cxlmd)
-                                    handle_dcd_chain_event() (MORE=3D0)
-                                      accepts record 1 standalone
-
-This sends a spurious empty Add response (or drops a Release prefix) and
-then accepts record 1 as a standalone partial tag group; in the opposite
-order, CPU1 can splice new records onto CPU0's stale pre-overflow chain
-before cxl_dc_chain_abort() runs.  Calling cxl_dc_resync() while still
-holding mds->event.log_lock keeps the same lock order already used by
-handle_dcd_chain_event().
-
-[ ... ]
-
-> @@ -2604,6 +2611,43 @@ int cxl_process_extent_list(struct cxl_dax_region =
-*cxlr_dax)
->  	return rc;
->  }
-> =20
-> +/*
-> + * Records were lost to a DC event log overflow (CXL r4.0 9.13.3).  A lo=
-st
-> + * add is still pending on the device and a lost release is still listed=
-, so
-> + * only a forced removal changes what the host may use: capacity the host
-> + * holds that the device no longer lists.
-> + */
-> +static void cxl_dc_resync(struct cxl_memdev_state *mds)
-> +{
-
-[ ... ]
-
-> +	guard(device)(&mds->cxlds.cxlmd->dev);
-> +	guard(mutex)(&mds->dc_chain.lock);
-> +
-> +	/* The lost records may be the rest of an open chain: drop it too */
-> +	if (!list_empty(&mds->dc_chain.pending_extents) ||
-> +	    mds->dc_chain.discard)
-> +		cxl_dc_chain_abort(mds);
-> +
-> +	guard(rwsem_read)(&cxl_rwsem.region);
-> +
-> +	do {
-> +		drop_extent_group(&listed);
-> +		rc =3D cxl_read_extent_list(mds, &all, &listed, &unused);
-
-[Severity: Low]
-Can a buggy device cause unbounded slab allocation or a u32 wraparound in
-cxl_read_extent_list()?
-
-drivers/cxl/core/mbox.c:cxl_read_extent_list() {
-    ...
-			total_expected =3D le32_to_cpu(extents->total_extent_count);
-    ...
-		total_read +=3D nr_returned;
-    ...
-		current_index +=3D nr_returned;
-	} while (total_expected > total_read);
-}
-
-cxl_read_extent_list() places no upper bound on total_expected and
-kmallocs a struct cxl_extent_list_node for every extent while holding
-cxl_rwsem.region, mds->dc_chain.lock, and device_lock(&cxlmd->dev).  A
-device reporting total_expected near U32_MAX can drive unbounded slab
-allocation until OOM or wrap total_read and current_index past U32_MAX so
-the loop never terminates.
-
-> +	} while (rc =3D=3D -EAGAIN && --retry);
-
-[Severity: Low]
-Should cxl_dc_resync() drop cxl_rwsem.region, mds->dc_chain.lock, and
-device_lock between -EAGAIN retries?
-
-Holding all three locks across up to CXL_READ_EXTENT_LIST_RETRY full
-multi-command mailbox reads starves concurrent CXL region writers
-host-wide as well as device operations on cxlmd, whereas
-cxl_process_extent_list() above releases the locks on every -EAGAIN
-attempt in __cxl_process_extent_list().
-
-> +
-> +	if (rc)
-> +		dev_err(dev, "DC extent list not read after log overflow: %d\n", rc);
-> +	else if (cxl_unlisted_group(mds, &listed))
-> +		panic("%s: DC capacity forcibly released\n", dev_name(dev));
-
-[Severity: Medium]
-Is it safe to skip the forced-release check when cxl_read_extent_list()
-fails?
-
-cxl_mem_get_records_log() has already called cxl_clear_event_record() on
-the overflowed batch, so the device will not re-notify the host.  During
-the extent-churn burst that caused the overflow, ten immediate retries with
-no delay can easily exhaust -EAGAIN (or hit -ENOMEM), leaving online DC
-extents mapped without scheduling a retry or fencing capacity that the
-Fabric Manager may have forcibly released and reassigned to another host.
+Because internal_create_group() and create_files() in fs/sysfs/group.c
+perform an unsynchronized remove-then-add, concurrent calls can hit
+-EEXIST with a sysfs_warn_dup() splat and drop the group's attributes in
+the error path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216014157.1795=
-9-1-anisa.su887@gmail.com?part=3D13
+9-1-anisa.su887@gmail.com?part=3D15
