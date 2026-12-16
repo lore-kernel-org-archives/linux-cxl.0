@@ -1,63 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454366;
-	b=s7EDtoNVVQFEjeVx++mQSs5+brUS7niFAlIYUJ9StoweeNfBgVh62IE20txzGcDx9Cx8
-	 7xHcsdGj31ISag1+5kfSaQaBpyOMTbw9Xi1dQRGzrHB6/mocuctd0IMp3rYo4ysxgmPt7
-	 KnN0gdxMW/jm+GmYpMoOURXpAsHBJctRTLwYzgktEfxGgfYhvRzH10QXiUDG9c8K/i7Mm
-	 Bmf6kpF8u9ZVeAYg00OkE+Ss8pquXDiOS/wMkbE/pblG7Oxkw7/Sr7B4G+swdVuRGWiTg
-	 Mlxs5zJ3fczmqdJJwWXfUGYsc+Cw0XOVNXwFazC5IroEIMrFJ8cOFoPi/7ezrsTDhow==
+	t=1797455125;
+	b=1H+L0AaZt/OnHPbw+FndXvwDH8UokjqHYIZzUfzxZEInLg/VZ6Wyapdo2Fiib/Xst15J
+	 gj5aH/3MWJXnNO6xxTT72DkBcKhy6FB8Z/Db7wStlha36bIyy/RS2hQ5E6LYemF1mfLph
+	 Tz7fLNeG9UqOHawKuYRQxH/hGtux6jQbR21ZOEclDhxAq+DNveOz3xCKRzNazAZh0Xg+r
+	 NhvF6Nr3CLks/gE6Z6cK/NQVgyKRLVv/s8k0P4cMDjACZ/06//hzxrNXGy9q+ZvG9V/gU
+	 iRkGrI1+uVDLkLDjGQwPEPbXyjRNTK7fIEKshdsrAoTc30esal9fGusaQF96XgaZx/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454366;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yyQprxfobOsiJsHlVkpaqhDqjv3IC1TIcb4wAh/WDK8=;
-	b=TvRoQobSkZosmSSnIklNO0yMZntJfHHbgRXNAhGiz5IJ9KOCaOXzGfsHHkpIrBsEEYFK
-	 OMrf74UOE/NOK6vFaCAv+Zxfevzh5cu1MUXAvM4Nu8Gne1GPVmn41L4aN5Um5Xe+3PDoo
-	 fgdglXwMZnB7d1eUZi+N/J3Wlx8F7nk6bWYbMru/Km68Wy685OvXayTsBdZD20qR3DEwX
-	 H5MxtXIBmQFF1lND5tOvRvhJPnZ3NklxvjhpE5m6/z8Q3tkDzHlDRw5uma+uHfa+SU0FX
-	 LCfsYZ5W1VIeZET3mKtpab1e+jB322Dk+RgOHKzHFV5hjitTq9McRxDZe1XUXQOhM5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455125;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
+	b=hS0giJT1F0JgyavkVg5JtLt5KAyYS24aFKI93e66QLS3Ooe7Lvpn1VG/TkKQUo1e+S0O
+	 Qiwe7igVAXKZwTrPXslnq/A0HuIapbfyBma6hPxtScqE47oZGCd+aRZz6GUJrJnZmSmvx
+	 gkqCZVEuY/AT+QHTCa4WL7cM4sYEKefzesP6NdG5QmnlIpYzaiF3nzhpVBUpAKICDXlFG
+	 nVRZgYNNuQctA1OT2H+jLlZCcWjCzdw8gcYxeRXo6vlh7XO6ei0uwUwDXZLNDqQKKzLTf
+	 +PDlrC+gaXPSnCmOB8IRNQAEWzwEkboOKQKAslKXwxBf5GRZIjSkc7EROawjiYFDsEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwJh6Jts;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB4960A2611;
-	Wed, 16 Dec 2026 20:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F49606D9DE
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 21:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F49606D9DE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwJh6Jts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE881F01573;
-	Wed, 16 Dec 2026 20:52:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454365;
-	bh=yyQprxfobOsiJsHlVkpaqhDqjv3IC1TIcb4wAh/WDK8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fwJh6JtsQ+jsmjSxQ+hwQaNEe6w5luflSUnmZUVKoB5dasQwxJt8rKwDG/sKSMfBE
-	 VGX19HcMIWFDNmgWy7If9rJpuS5beLwfJZ+ZG8zaRJ9odkNwF/y7zuBroKN60lmxZu
-	 f7gxER/b0xNE4Np8o9DN32Arf0MTH3Sku8lZbrmEjV9dTVneNBA6Bdgt6WTOZme6IV
-	 uTgInq1miIMxXWDZYfsBrQ+pCrQUxKJV54cO2xHCW40PrYbFlKkMRXpfr+v1lwbZrL
-	 RzDvi7cb89UVk/UrEEufSonMRDSX6ygcsEDZwdtFQdY3zJQtgHSZg/+DGh7Vl4Q9+K
-	 v6MwxvUDSwaew==
-From: PJ Waskiewicz <ppwaskie@kernel.org>
-To: linux-cxl@vger.kernel.org,
-	dave.jiang@intel.com,
-	jic23@kernel.org
-Cc: dave@stgolabs.net,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	iweiny@kernel.org,
-	ming.li@zohomail.com,
-	benjamin.cheatham@amd.com,
-	icheng@nvidia.com,
-	alejandro.lucero-palau@amd.com,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 6/6] cxl/test: Exercise Type-2 release and recreation
-Date: Wed, 16 Dec 2026 12:52:34 -0800
-Message-ID: <20261216205237.499403-7-ppwaskie@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216205237.499403-1-ppwaskie@kernel.org>
-References: <20261216205237.499403-1-ppwaskie@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id B6C601D0014E
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
+	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
+	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
+	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
+	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
+	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
+	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
+	XPACQHjlQyanP6PrBa7Lqg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
+	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
+	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
+	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
+	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
+	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
+	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
+	OoZXUGrCKw7N4a0TTOhmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWN4bEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:fuo2ekXC7+mjpgALAyrjmOyXNrLzRX6fEJNowBMTZduesDH
+	F7jqGawCvqr63T01V/0pTt5kiXLzlqkoCf9bmK3kaWvgU3kioRHQpHjxkuj3pwkp
+	cv+cpUBWEsIMXHkF20dy3V2XkIHARjP/I+I5eKYRpmh0NyLpcTX9HAwrOCQciZgB
+	ItjTHvHVsMyIox5nLydThIllgB0PEFLEEYo3S9nUGnwE0hTWZFQSpe+ri88JaTMt
+	9J5wVpzCdx7pE4BmDWbAarSf1j6UfZEjzJaeKRjokZm4usd3pmE4rwwy1e+c6t80
+	Wl4V3/kM90b9tKcgC2018IoutXzpVBYbW9GnzUg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
+X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
+    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
+    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
+X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
+X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
+    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
+    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
+    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
+    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
+    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
+    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
+    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
+    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
+    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
+X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
+    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
+    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
+    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
+    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 16:05:21 -0500 (EST)
+Date: Wed, 16 Dec 2026 14:04:38 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
+ <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
+ <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
+ <linux-cxl@vger.kernel.org>, alex@shazbot.org
+Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
+Message-ID: <20261216140438.6ea20fc8@shazbot.org>
+In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
+References: <20261213185557.4160807-1-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -67,271 +128,104 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Exercise release and recreation on the firmware-adopted and explicitly
-registered mock accelerators without detaching their memdevs.
+On Mon, 14 Dec 2026 00:25:48 +0530
+<mhonap@nvidia.com> wrote:
 
-Check that attachment reports no region after release, that recreation
-allocates the requested size, and that the DPA pool survives the cycles.
-Test a 256 MiB mapping and leave each accelerator with the size that its
-probe expects. For the accelerator that registers separately, validate an
-existing mapping if present and create one only when the endpoint is
-empty.
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio-pci does not let the user access one range of a BAR, the MSI-X
+> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
+> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
+> one generic interface [2]. This series adds it, with the MSI-X table as
+> its first user.
+> 
+> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
+> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
+> Sashiko found in v1.
+> 
+> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+> into a sorted list of ranges, each excluded from read, write or both.
+> No functional change.
+> 
+> Patch 8 adds a list for each standard BAR, fixed while the device is
+> registered, and puts the MSI-X table on it. The table location is read
+> once, at init, instead of at each open.
+> 
+> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+> MSI-X test.
+> 
+> The vfio-cxl series adds the HDM decoder registers, and the mmap and
+> dma-buf exclusion with them.
+> 
+> Changes since v2 [3]:
+> - 1/9, 2/9:
+>   - Fixes tags dropped
+>   - Reviewed-by added; the messages name the later users of the error
+>     paths (Yishai, Jonathan).
+> - 3/9:
+>   - simpler fix (Alex).
+> - 4/9:
+>   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
+>     and the one-dword limit of an I/O Request (Richard).
+> - 7/9:
+>   - size_t loop variable
+>   - the loop runs under a NULL check of the list instead of after an
+>     early return (Jonathan)
+>   - the MSI-X block moves into the non-ROM branch, so patch 8 only
+>     replaces it (Alex).
+> - 8/9:
+>   - the message says why the ROM BAR keeps its list on the stack
+>   - kernel-doc wording
+>   - the registration helpers instead of refcount_read()
+>   - u8 bar
+>   - a comment on the clip of the table (Alex, Sashiko)
+>   - the insertion point in its own variable
+>   - the message says that a config read returning all ones also fails
+>     the init (Richard).
+>   - Blank line before the trailers (Jonathan).
+>   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
+> 
+> Changes since v1 [5]:
+> - Patches 1 to 7 reworked after review, with Fixes tags added.
+> - Patch 8 reads the MSI-X table location once, at init, and a config
+>   read error fails the init with -EIO; patch 9 removes msix_offset and
+>   msix_size. A range added after registration gets -EBUSY.
+> 
+> Testing:
+>  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
+>    running CUDA/UVM workloads in guest.
+> 
+> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
+> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
+> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+> 
+> Manish Honap (9):
+>   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+>   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+>   vfio/nvgrace-gpu: Return 0 for a successful resmem access
+>   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+>   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+>     range
+>   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+>   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+>   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+>   vfio/pci: Refuse ioeventfds over write-excluded ranges
+> 
+>  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
+>  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
+>  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
+>  drivers/vfio/pci/virtio/main.c      |   6 +-
+>  include/linux/vfio_pci_core.h       |  18 ++-
+>  5 files changed, 269 insertions(+), 77 deletions(-)
+> 
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
-The first accelerator now releases its firmware mapping. Let the mock
-firmware program it again ahead of each enumeration, unless preserved
-programming is replayed. Key the saved decoders of a provider's endpoint
-by the provider device, because its memdev does not survive a rebind.
+Applied to vfio next branch for v7.5.  Thanks,
 
-Signed-off-by: PJ Waskiewicz <ppwaskie@kernel.org>
----
- tools/testing/cxl/test/accel.c | 133 ++++++++++++++++++++++++++-------
- tools/testing/cxl/test/cxl.c   |  34 +++++++--
- 2 files changed, 135 insertions(+), 32 deletions(-)
-
-diff --git a/tools/testing/cxl/test/accel.c b/tools/testing/cxl/test/accel.c
-index ee2f0edec4c4..ff342406728d 100644
---- a/tools/testing/cxl/test/accel.c
-+++ b/tools/testing/cxl/test/accel.c
-@@ -9,6 +9,8 @@
- #include <cxl/mailbox.h>
- #include <cxlmem.h>
- 
-+#define MOCK_ACCEL_DPA_CAPACITY SZ_1G
-+
- struct mock_cxl_accel {
- 	struct cxl_dev_state cxlds;
- 	struct cxl_memdev *cxlmd;
-@@ -20,6 +22,103 @@ struct mock_cxl_accel {
-  */
- static DEFINE_MUTEX(mock_accel_region_lock);
- 
-+static int mock_accel_check_range(struct cxl_memdev *cxlmd,
-+				  struct range *range, u64 size)
-+{
-+	if (range->start > range->end || range_len(range) != size) {
-+		dev_err(&cxlmd->dev, "invalid HPA range %pra (expected %llu bytes)\n",
-+			range, size);
-+		return -ERANGE;
-+	}
-+	return 0;
-+}
-+
-+static int mock_accel_expect_empty(struct cxl_memdev *cxlmd)
-+{
-+	struct range range = { };
-+	int rc;
-+
-+	rc = devm_cxl_attach_mem_region(cxlmd, &range);
-+	if (rc != -ENXIO) {
-+		dev_err(&cxlmd->dev, "empty attach returned %d (expected -ENXIO)\n", rc);
-+		return -EINVAL;
-+	}
-+	if (range_len(&range)) {
-+		dev_err(&cxlmd->dev, "empty attach returned nonempty range %pra\n", &range);
-+		return -ERANGE;
-+	}
-+	return 0;
-+}
-+
-+static int mock_accel_create_region(struct cxl_memdev *cxlmd, u64 size,
-+				    struct range *range)
-+{
-+	int rc;
-+
-+	rc = devm_cxl_create_ram_region(cxlmd, size);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region creation failed\n");
-+	rc = devm_cxl_attach_mem_region(cxlmd, range);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region attach failed\n");
-+	return mock_accel_check_range(cxlmd, range, size);
-+}
-+
-+static int mock_accel_release_region(struct cxl_memdev *cxlmd)
-+{
-+	struct cxl_dev_state *cxlds = cxlmd->cxlds;
-+	int rc;
-+
-+	rc = cxl_release_mem_region(cxlmd);
-+	if (rc)
-+		return dev_err_probe(&cxlmd->dev, rc, "region release failed\n");
-+	if (!device_is_registered(&cxlmd->dev) || cxlmd->cxlds != cxlds ||
-+	    resource_size(&cxlds->dpa_res) != MOCK_ACCEL_DPA_CAPACITY ||
-+	    cxl_part_size(cxlds, CXL_PARTMODE_RAM) != MOCK_ACCEL_DPA_CAPACITY) {
-+		dev_err(&cxlmd->dev, "region release changed memdev or capacity pool\n");
-+		return -EINVAL;
-+	}
-+	return mock_accel_expect_empty(cxlmd);
-+}
-+
-+static int mock_accel_cycle_regions(struct cxl_memdev *cxlmd, u64 size,
-+				    struct range *range)
-+{
-+	int rc;
-+
-+	for (int i = 0; i < 2; i++) {
-+		rc = mock_accel_release_region(cxlmd);
-+		if (rc)
-+			return rc;
-+		/* Test a partial mapping, then restore the size used on reprobe. */
-+		rc = mock_accel_create_region(cxlmd, i ? size : SZ_256M, range);
-+		if (rc)
-+			return rc;
-+	}
-+	return 0;
-+}
-+
-+static struct cxl_memdev *mock_accel_register(struct cxl_dev_state *cxlds,
-+					      int id, u64 size, struct range *range)
-+{
-+	struct cxl_memdev *cxlmd;
-+	int rc;
-+
-+	/* Keep the firmware-configured accelerator on the legacy API. */
-+	if (id == 0)
-+		return devm_cxl_probe_mem(cxlds, range);
-+	cxlmd = devm_cxl_register_mem(cxlds);
-+	if (IS_ERR(cxlmd))
-+		return cxlmd;
-+	rc = devm_cxl_attach_mem_region(cxlmd, range);
-+	if (rc == -ENXIO) {
-+		if (range_len(range))
-+			return ERR_PTR(-ERANGE);
-+		rc = mock_accel_create_region(cxlmd, size, range);
-+	}
-+	return rc ? ERR_PTR(rc) : cxlmd;
-+}
-+
- static int cxl_mock_accel_probe(struct platform_device *pdev)
- {
- 	struct mock_cxl_accel *cxl_accel;
-@@ -39,39 +138,21 @@ static int cxl_mock_accel_probe(struct platform_device *pdev)
- 
- 	cxlds = &cxl_accel->cxlds;
- 	cxlds->media_ready = true;
--	rc = cxl_set_capacity(cxlds, SZ_1G);
-+	rc = cxl_set_capacity(cxlds, MOCK_ACCEL_DPA_CAPACITY);
- 	if (rc)
- 		return rc;
- 
- 	guard(mutex)(&mock_accel_region_lock);
--	/* Keep the firmware-configured accelerator on the legacy API. */
--	if (pdev->id == 0)
--		cxlmd = devm_cxl_probe_mem(cxlds, &mock_range);
--	else
--		cxlmd = devm_cxl_register_mem(cxlds);
-+	cxlmd = mock_accel_register(cxlds, pdev->id, region_size, &mock_range);
- 	if (IS_ERR(cxlmd))
- 		return PTR_ERR(cxlmd);
- 
--	if (pdev->id != 0) {
--		rc = devm_cxl_attach_mem_region(cxlmd, &mock_range);
--		if (rc == -ENXIO) {
--			/* The provider chooses to map half its volatile capacity. */
--			rc = devm_cxl_create_ram_region(cxlmd, region_size);
--			if (rc)
--				return rc;
--			rc = devm_cxl_attach_mem_region(cxlmd, &mock_range);
--		}
--		if (rc)
--			return rc;
--	}
--
--	if (mock_range.start > mock_range.end ||
--	    range_len(&mock_range) != region_size) {
--		dev_err(dev,
--			"accelerator%d returned invalid HPA range %pra (expected %llu bytes)\n",
--			pdev->id, &mock_range, region_size);
--		return -ERANGE;
--	}
-+	rc = mock_accel_check_range(cxlmd, &mock_range, region_size);
-+	if (rc)
-+		return rc;
-+	rc = mock_accel_cycle_regions(cxlmd, region_size, &mock_range);
-+	if (rc)
-+		return rc;
- 	cxl_accel->cxlmd = cxlmd;
- 
- 	dev_dbg(dev, "Probed mock accelerator with range %pra\n", &mock_range);
-diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
-index e1f7252c745a..113a27dacbe9 100644
---- a/tools/testing/cxl/test/cxl.c
-+++ b/tools/testing/cxl/test/cxl.c
-@@ -94,9 +94,9 @@ static struct platform_device *cxl_mem_finer_gran[NR_CXL_FINER_GRAN_DPORTS];
-  * to be replayed as if firmware had provided the region at enumeration
-  * time.
-  *
-- * Entries are keyed by a stable port identity (port->uport_dev) combined
-- * with the decoder id. Decoder state is saved at initialization and
-- * updated on commit and reset.
-+ * Entries are keyed by a stable port identity combined with the decoder
-+ * id, see cxld_registry_index(). Decoder state is saved at initialization
-+ * and updated on commit and reset.
-  *
-  * On re-enumeration mock_init_hdm_decoder() consults this registry to
-  * restore enabled decoders. Disabled decoders are reinitialized to a
-@@ -1127,8 +1127,12 @@ static int map_targets(struct device *dev, void *data)
-  * in cxl_test, so use that as the port identity and pack the local decoder
-  * id into the low bits.
-  *
-+ * The exception is an endpoint whose memdev belongs to a provider driver.
-+ * Detaching that memdev unbinds the provider, and the next bind allocates a
-+ * new memdev. Identify those endpoints by the provider's device instead.
-+ *
-  * The key is formed as:
-- *     ((unsigned long)port->uport_dev << 4) | cxld->id
-+ *     ((unsigned long)identity << 4) | cxld->id
-  *
-  * The low bits hold the decoder id (which must fit in 4 bits) while
-  * the remaining bits identify the upstream port. This key is only used
-@@ -1137,10 +1141,14 @@ static int map_targets(struct device *dev, void *data)
- static unsigned long cxld_registry_index(struct cxl_decoder *cxld)
- {
- 	struct cxl_port *port = to_cxl_port(cxld->dev.parent);
-+	struct device *dev = port->uport_dev;
-+
-+	if (is_cxl_endpoint(port) && to_cxl_memdev(dev)->attach)
-+		dev = dev->parent;
- 
- 	dev_WARN_ONCE(&port->dev, cxld->id >= 16,
- 		      "decoder id:%d out of range\n", cxld->id);
--	return (((unsigned long)port->uport_dev) << 4) | cxld->id;
-+	return (((unsigned long)dev) << 4) | cxld->id;
- }
- 
- struct cxl_test_decoder {
-@@ -1508,6 +1516,16 @@ static enum cxld_init_type get_decoder_init_type(struct cxl_decoder *cxld,
- 	    cxld->id == 0)
- 		return MOCK_DECODER_INIT_TYPE2_MANUAL;
- 
-+	/*
-+	 * Firmware configures the first accelerator ahead of every enumeration,
-+	 * so a mapping released by an earlier bind does not stay released. Only
-+	 * preserved programming takes precedence over the firmware mapping.
-+	 */
-+	if (found_td && type2_test && is_endpoint_decoder(&cxld->dev) &&
-+	    pdev->id == 0 && cxld->id == 0 &&
-+	    !(found_td->cxled.cxld.flags & CXL_DECODER_F_ENABLE))
-+		found_td = NULL;
-+
- 	if (found_td)
- 		return MOCK_DECODER_INIT_SAVED;
- 
-@@ -1604,7 +1622,11 @@ static void mock_init_hdm_type2_cxled(struct cxl_endpoint_decoder *cxled,
- 	cxld->reset_prepare = mock_decoder_reset_prepare;
- 	cxld->reset = mock_decoder_reset;
- 
--	WARN_ON_ONCE(!cxld_registry_new(cxld));
-+	/* An entry already exists when firmware replaces a released mapping. */
-+	if (cxld_registry_find(cxld))
-+		cxld_registry_update(cxld);
-+	else
-+		WARN_ON_ONCE(!cxld_registry_new(cxld));
- 	/*
- 	 * Now that endpoint decoder is set up, walk up the hierarchy
- 	 * and setup the root port decoder targeting @cxlmd.
--- 
-2.56.1
-
+Alex
