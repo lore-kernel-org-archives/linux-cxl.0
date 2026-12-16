@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386120;
-	b=bWxjVBO7tsAcWYJjNKbiFH9ss3+VspBj5ndx58canYAvLAJuyVDdXtowtEm+wtSiTYcL
-	 CfNI9CY3nnHlNX0VeU8T5NRXUUdim+sWWAPGVcJxVO6Xm6EvaagmEtnCY79QNY+lRA9CF
-	 QK5WTDXPm4fUBZG6GQPyVinQBxAHitvq9LuGkzGFzVFse3WvvG1ixtPjT2BhAqyPok+W4
-	 qZALC3YSioK8a9sLSR/K7PJcfCgK9O9eVT6nG4BzzKRttE2JODRXJHagSR1r0tLOrOxzd
-	 AfVXsSMlSUG1sVgH1pU++t31WegMCbzHHdvZNrwG/3NsfsGgU+slCqGw+mwVDeut3Rw==
+	t=1797386189;
+	b=CbPTnuLP9R4VMUf+zmuAkO712GZNFs1t5M9f+hVZ3DhaD5pBE37mCZ5MMrIBqw5EM1+l
+	 PN54jznIQ6QoLF2/zkojsK82Q8GpXS6FZxNqLuir6b6cJsBxGXOQwpfpIxVVnHiVu80cp
+	 5QYjteLUso4qY8OHhvI0b1Tst6ccE7rq5QXj1bY4Nnx7tfu4LGR9roDzthpjBbHBFU6/H
+	 xu0q2kYctN0JHlvwX8CAU90oSu8pd31apJn7frpNtJNiMnlwLwZrgRFahwWBf/3G7FN37
+	 c4LcXtmwlKvHIu+igiS2LesWv6rYmDq34T5SygwJpsdzoo8fp5Mkaelko2jxoNATqFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386189;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GMHlrbwfXYuKslxetRnpXvnVUYHj0gWRGZ6NW9yZYFc=;
-	b=q9ti+i79nhFemPgpDtFOKEgGjuGLU8NfVbp+Ej3B9g0aRaQaL+O39bP4TvnFcfNl+S4a
-	 SUuEyXzhX1ea01cdAAbPnPjd4BSo0EY0TJeEYCY6OmqU2UofSyNty/TVvWWnb4+lcrnTH
-	 dTrSMHMCUUt4E/9ml1hvSi2R8EUYQBZ59Gx3nV6MrYINBGqZ2n5rPfd8BWN7Am94DyEa1
-	 wX7zcm+2BAG0RD+u/tqG//7bPsJ143QfaTJBfwWswBXLgmK1CPpIqfKfeaB8CTJfnoms1
-	 JP7UPfmiXdovZzesc+sPP+otDFq3FNysEwH5JfXwEGM20oqkAB558SMThnvXOW7R91w==
+	bh=4/VdajJweFMkerhaoM/KgLjpulicKbTi6bJim6nj/gY=;
+	b=kNLiHAUwawGlDigqiCJIO/HDyfz4EoJ75Z2x+/cLvvKlM12zImSFj6FjHWNom9Qh8bQu
+	 Ama9CEXgQddaBHwQGBYOM5qHpzHMpZM3BkilOH5fjg4s/G5kpJMZwESKkLfAIahqmYaoD
+	 PkzWupuPR5PINHh/KECvl0G6qcN1k0w2Ng/4qtLbm9jwpV2lRta4WHj7Ve3gi0JTO+luy
+	 XCroObSjcc/lQxI5p/tBusBeNs5HxcSYiT4LywzLFe8xBt5XRvQHM5HBfvH3D+9aKsQRc
+	 RnrgtlW2zWRmsEcpl7VVghR9FQNCVWe7TTsIfgbtR26t5izvtBhmK3zH2hdXCmeslJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUVU5HJC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RerwQmWZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23A4606A31D
-	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE84606A31D
+	for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 01:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUVU5HJC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531F71F00936;
-	Wed, 16 Dec 2026 01:55:20 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RerwQmWZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC2A1F00936;
+	Wed, 16 Dec 2026 01:56:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386120;
-	bh=GMHlrbwfXYuKslxetRnpXvnVUYHj0gWRGZ6NW9yZYFc=;
+	s=k20260515; t=1797386188;
+	bh=4/VdajJweFMkerhaoM/KgLjpulicKbTi6bJim6nj/gY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=FUVU5HJC9PRwO1ouuRr2ieGyHApeSqB0v5QTNvMH8587VMTZUgum9WpfRl3F9X3DS
-	 BjK9OYfJn6hVG7NNX9n97n5HwcmlA2AAelAqEXFECFhExFb4dUCFqLQ5dk28mk4DAR
-	 Ry0IDbHnDzU7BodHQyur9WFjghSPx1QdyUMVDyC5HQeRL3qdZUzahAzyiMm79xVg9J
-	 iEDe2qok0knYnRElnI3GElokO2hNIb4J7MHClakoZQsGy8aQaMgfFpHAm8J6sXmLUr
-	 BK/0JyxLddu4XFMJsSKyOEa9x8d41KCFlxsSnf9HC9QUUjUZ+FeS1cXS9i35OeaN8m
-	 NotAf+XKLJ4qg==
-Message-ID: <sashiko-outbox-271828@kernel.org>
+	b=RerwQmWZ0oandE64JQRvi8ZWegNyz7Pg1onjr9OxyhbmyUk5bHg44ZvUWFfZXbita
+	 FPZeuCW6A/UXpvuRfDfOozYHVcEBCYjWP9MFzl5d6yKKyC8b6fjWMxL+iwNHeO9l7o
+	 9Pk4bt94KfLSdCexbM8nEiMMaf0e9RRiGWKwl1+qMLJuwEifbvp8A5trShmOtrkJun
+	 H/eFWNhrSVoPUC9yyH3MjXCrsYHJz7TjCBVU8SjVzZcnRnIt39E/gg4UOQ4CmIb7yO
+	 X/h9dJZVHkVM9rSwFH5tv9F/NEbSg+GUCRO44eJJOnW19VIx4tf1O4jBrTijPS41Zv
+	 vfSGEZpojaf8Q==
+Message-ID: <sashiko-outbox-271830@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/20] cxl/extent: Validate DC extents against their
- partition
+Subject: Re: [PATCH v2 03/20] cxl/region: Add dynamic DAX region support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anisa Su" <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org
-In-Reply-To: <20261216014157.17959-8-anisa.su887@gmail.com>
+In-Reply-To: <20261216014157.17959-4-anisa.su887@gmail.com>
 References: <20261216014157.17959-1-anisa.su887@gmail.com>
- <20261216014157.17959-8-anisa.su887@gmail.com>
+ <20261216014157.17959-4-anisa.su887@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -60,70 +59,105 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:55:19 +0000
+Date: Wed, 16 Dec 2026 01:56:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cxl/extent: cxl_validate_extent() reads mutable cxled->part
-  shareability
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] cxl/region: poison_efault_forgiven() omits
+  CXL_PARTMODE_DYNAMIC_RAM
+- [Medium] cxl/region: cxled_dcd_enabled() races with and precedes
+  cxl_event_config()
 --
 
-commit b0396c15aea7933ee8e5d8bdfff647bc93188dab
+commit b1b36284056816100d628ffbf2fe29091e9e6958
 Author: Ira Weiny <iweiny@kernel.org>
 
-cxl/extent: Validate DC extents against their partition
+cxl/region: Add dynamic DAX region support
 
-This commit extends cxl_validate_extent() to check shareability rules
-for incoming Dynamic Capacity extents using the endpoint decoder's
-partition, rejecting null tags on shareable partitions and non-zero
-shared_extn_seq on non-shareable partitions.
+This commit adds dynamic capacity (DC) region support to the CXL region
+and DAX bus layers, enforcing matching partition properties, disabling
+interleaving and range mapping, and creating zero-sized seed DAX devices
+under IORESOURCE_DAX_DCD.
 
-> diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> index ed638b94267e6..33e34d0bc0a4c 100644
-> --- a/drivers/cxl/core/extent.c
-> +++ b/drivers/cxl/core/extent.c
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index 58ed0735fcc20..0c393bc103950 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+
 [ ... ]
-> @@ -199,6 +201,22 @@ static int cxl_validate_extent(struct cxl_memdev_sta=
-te *mds,
->  		return -ENXIO;
+
+> @@ -2085,6 +2092,24 @@ static int cxl_region_attach(struct cxl_region *cx=
+lr,
+>  		return -EINVAL;
 >  	}
 > =20
-> +	/* The decoder's partition says what its extents carry (Table 8-230) */
-> +	import_uuid(&uuid, extent->uuid);
-> +	if (mds->cxlds.part[cxled->part].shareable) {
-> +		if (uuid_is_null(&uuid)) {
-> +			dev_err_ratelimited(dev,
-> +					    "DC extent DPA %pra: shareable-partition extent has null tag (f=
-irmware bug)\n",
-> +					    &ext_range);
+> +	/* A DC region's flavor is fixed; every member partition must match */
+> +	if (cxlr->mode =3D=3D CXL_PARTMODE_DYNAMIC_RAM) {
+> +		struct cxl_dpa_partition *part =3D &cxlds->part[cxled->part];
+> +
+> +		if (!cxled_dcd_enabled(cxled)) {
+> +			dev_dbg(&cxled->cxld.dev, "DCD not enabled\n");
 > +			return -ENXIO;
 > +		}
-> +	} else if (le16_to_cpu(extent->shared_extn_seq)) {
-> +		dev_err_ratelimited(dev,
-> +				    "DC extent DPA %pra (%pU): non-shareable partition but shared_ex=
-tn_seq=3D%u (firmware bug)\n",
-> +				    &ext_range, &uuid, le16_to_cpu(extent->shared_extn_seq));
-> +		return -ENXIO;
+> +		if (part->shareable !=3D cxlr->shareable ||
+> +		    part->read_only !=3D cxlr->read_only) {
+> +			dev_dbg(&cxlr->dev, "%s: partition is %s, region is %s\n",
+> +				dev_name(&cxled->cxld.dev),
+> +				cxl_dc_mode_name(part->shareable, part->read_only),
+> +				cxl_dc_mode_name(cxlr->shareable, cxlr->read_only));
+> +			return -EINVAL;
+> +		}
 > +	}
 
 [Severity: Medium]
-Can cxled->part diverge from the partition backing cxlr here?
+Can cxled_dcd_enabled() here (and in construct_region()) run before
+cxl_event_config() disables DCD, or race with it?
 
-mode_store() -> cxl_dpa_set_part() only checks CXL_DECODER_F_ENABLE, not
-cxled->cxld.region.  Writing decoderX.Y/mode after cxl_region_attach()
-and before commit_store() overwrites cxled->part, and __commit() never
-revalidates it against cxlr or cxled->dpa_res.
+In cxl_pci_probe(), devm_cxl_add_classdev() publishes the memdev and
+runs endpoint port probing before cxl_event_config() is called:
 
-When that happens, cxl_validate_extent() applies the inverted
-shareability rules: on a shareable region whose cxled->part was switched
-to a non-shareable partition, null-tag extents are not rejected and
-valid shared extents with a non-zero shared_extn_seq fail with -ENXIO.
+CPU0                                CPU1
+cxl_pci_probe()
+  devm_cxl_add_classdev()
+    ... -> construct_region()
+      cxled_dcd_enabled()  <-- runs before cxl_event_config()
+                                    store_targetN() -> cxl_region_attach()
+                                      cxled_dcd_enabled()  <-- data race
+  cxl_event_config()
+    cxl_disable_dcd(mds)
 
-Checking cxlr->shareable here (matching the cxlr->mode check earlier in
-the function) avoids depending on the mutable cxled->part, and having
-cxl_dpa_set_part() reject decoders with cxled->cxld.region set would
-prevent the divergence.
+Autodiscovery checks cxled_dcd_enabled() before cxl_event_config() can
+call cxl_disable_dcd(), and concurrent sysfs targetN writes read
+mds->dcd_supported without locking or READ_ONCE()/WRITE_ONCE().  A DC
+region can therefore be assembled and probed into a live DAX device even
+when cxl_event_config() disables DCD and leaves no interrupt handler
+servicing DC events.
+
+[ ... ]
+
+> @@ -4267,6 +4312,7 @@ static int cxl_region_probe(struct device *dev)
+> =20
+>  		return devm_cxl_add_pmem_region(cxlr);
+>  	case CXL_PARTMODE_RAM:
+> +	case CXL_PARTMODE_DYNAMIC_RAM:
+>  		rc =3D devm_cxl_region_edac_register(cxlr);
+>  		if (rc)
+>  			dev_dbg(&cxlr->dev, "CXL EDAC registration for region_id=3D%d failed\=
+n",
+
+[Severity: Medium]
+Should poison_efault_forgiven() and cxl_get_poison_by_memdev() also
+forgive -EFAULT for CXL_PARTMODE_DYNAMIC_RAM?
+
+Newly created DC regions start with no backed extents, and
+cxl_dc_check() sizes the partition to decode_len * 256M, so
+cxl_trigger_poison_list() querying the full decoder or partition DPA
+range can receive CXL_MBOX_CMD_RC_PADDR (-EFAULT).  Because
+poison_efault_forgiven() in drivers/cxl/core/region.c and
+cxl_get_poison_by_memdev() in drivers/cxl/core/memdev.c only forgive
+CXL_PARTMODE_RAM, poison_by_decoder() aborts the walk and fails
+trigger_poison_list with -EFAULT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216014157.1795=
-9-1-anisa.su887@gmail.com?part=3D7
+9-1-anisa.su887@gmail.com?part=3D3
