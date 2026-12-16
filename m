@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451554;
-	b=QtSmLtOKkYwLqAgTAk6KzBSp1nOGn9hgf/w2nMR7JUw1hsP1+DBFbfPReoaL9wGYBqn4
-	 aIkaW7BqgoOf/sOQhKH1+vEXO/4aiVpRrU9tJyr+VDB1dYinZwYb/MJJpHtlaxx+WuuOq
-	 oDdFLIWwCR/pQ2cVwTKeCx4xIf5MOwz34kS5MAp4sO+TMaOrvdWVohKWjGS9xpybkrKqU
-	 eiJSkLMmT8ZJKctvX+EN7PeUt6dRaX6Lr4y9ywZGgqkEuwNWZ9Hx7AcaZVvdFZcAyfKBH
-	 Ny9sFYHOpKuTMjD8sm6+aiWWJCmy4Ih0Dwj+XJquRgT0oMjm5LOeSsHtfBETf/E1mrA==
+	t=1797451570;
+	b=LKqNHxt9fhI2b7BRQwMMTkD+RkvSrqidB1LYFsJ4IfZEoro+JkLZ53E7H9vGsSQKsgh6
+	 QryN9wd20j+mihgucwlBy2i276gSqtFNJqlOpeP1ReaTjZlSJSQhCYFNN+JtjZX99pMOS
+	 pqTChQtCunSqv6lqqikv0ReYgu6ESUEXG1sZlxTlmFTZaF3OGduBfdJYbbwzrPM4IgE8P
+	 N3Uh11iVOXeAg3VtpXOcSS/5uIRlgKog4YaprsyBxckB24xCPOfsmqoHjuNWK0KGYMOhu
+	 CjxL3W3JuW/pXXCz1WhA/+J7II49p1m2MLN452znewXekUoWl8+cd4QlYCfCUShs8pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451570;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WlifPOE7hEeatsqS4iogGQFp3U/Q1j0+03dB+gH2hyY=;
-	b=zMKv2TNhdFS12pYW06i4sNxIsJQgWUttAXUckD1kMqMXTR+T8VCKEdENC+LsFDWqMFzO
-	 +bwNGSRqcPb7ybdvKTIVR9yMN58UKNi4PHBzdTQHiEpoyht474ofolrPbEdnpNOqt3M2G
-	 1vnORA6r9QIkIBwY77bz1OOIat+vsx7Pd+KfMUbYl50rsSX+7SMUzyE0GqEF16cCiR+S6
-	 yY8TNRnmdDPwRa54188Nym7GBIEMniA5be45Llc2RaKE6k0ZmpIdwLGWuXSNsFd4NFpUb
-	 9FpnUcyXDX2YcmAtr2lS351ecc72TdTNb/TK7N5daUwPkRZu90cEWN2pdElQ4QKiitA==
+	bh=6nl08th6fzj2d24IGQanUNx0fFwJxzTItIfgBLGSn0s=;
+	b=Nu2OZT9edoT8nLwn0aKv/cKZjwDh3BdAgYSBsiJyJtilDmU7D8bZLn72Gs1Ok2Ry9Sdt
+	 ZR6oWJX4vqb7/iOUzA96dBckCXFFebpxghFNeChL8hJwYpbt4YUei8QTaNyYn9xcqcRXp
+	 a1thFuLT//vZ7Lu2ZMIKMfrRuVSyW8/pOQyggKbsmBNlsyf3ef6BPvSA9n5Zu0poOYPHx
+	 eRHH5LeqbadaZfJgX41jikpaAPsXNL7smkFSMpESVTRBGeDQcJvluQx+gnXu4GQ44ljA9
+	 OcZLslqoJjHRn9m0YaKq+Mc/BF9ib9mIJdlFiIOUInH361tBeFsSGd14b3ddos8r6Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QehKivZR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsVBvufo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E8F606AC59;
-	Wed, 16 Dec 2026 20:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E12606AC55;
+	Wed, 16 Dec 2026 20:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QehKivZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABBA1F01562;
-	Wed, 16 Dec 2026 20:05:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsVBvufo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655351F01565;
+	Wed, 16 Dec 2026 20:05:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451553;
-	bh=WlifPOE7hEeatsqS4iogGQFp3U/Q1j0+03dB+gH2hyY=;
+	s=k20260515; t=1797451569;
+	bh=6nl08th6fzj2d24IGQanUNx0fFwJxzTItIfgBLGSn0s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QehKivZRE269ab3wHPH5PPoyH71Mu1Krw68Oc029bKbfKfffnmI5vtfd8q3IAgHqz
-	 BvPUofyUjkkP9v88w/BY/wiOcXOQ+BtgbxdU8CJEP1Vd7tAN4C5khkzVzT6E+WSKfs
-	 8WUSRt6qC3bHEBHYfoAWh4hzCTmTAo/lVVfmgMnNay/9328aNrMJZzfk51pjwwQgdI
-	 UJe06rjbw/Vl0jwwjYGSKzC6M7fNMQFRs8hODJwq3xpOY+zH5NLjwT98y0++9CmhcF
-	 ORcgtSCQGpkKH24BuGKSxSO8xY+/8eccqmhKLDh9GMiUnus/HZNFwc/+lqceeWts3c
-	 81C/KfAM25grg==
+	b=SsVBvufoDREvhcv8ykQwS2z2Zlr868xYzzOKvh4yCcKrf5TObnfN1ObiNtQhpXtki
+	 OLB6QZOvsLmpEsAdz9o1gBmhbwiaVCAHiGdhQgSQKJLSTNc1ckF84MLu+CTCWr/ron
+	 5UKoHIzjfJO+FLt8zqvkCm7fuE9LHnWesqynfDDF3R33Vygn2y6HHRSJYWA+zz/BPq
+	 cwhdf8DATZmNrQDDmGk5oVaMN4YgYbjW329igb5rKACYjndi+awqGm8mXfhT4hLsS2
+	 aQrHaXdKXyGQE8JKqKOWYKklrdQkryYGExse04BEWUmC6nEhLb9zBOvMMBcYW0zqd0
+	 RE0G3A9PNQi1A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:10 +0100
-Subject: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
+Date: Wed, 16 Dec 2026 21:03:11 +0100
+Subject: [PATCH 11/28] mm/gup: don't treat truncated folios as
+ non-secretmem in GUP-fast
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -94,97 +95,72 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2975; i=david@kernel.org;
- h=from:subject:message-id; bh=SMP2VRccmODtUGVu779bbuJlcl9lrc7G7nLhRoZ0qXs=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jV8CT418VNYo330tN695yZPtq///vbCyq6Cbz53l
- jULOPB4d5SyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRXcsYGf7tOGc/VTjm9SPP
- nd3764pqr797e+M7w976U9KlXG8ji9sZGRqe7baLcEw9uVC54VKSqFKLwZsNrTYPX1/KtOuucbP
- WYgYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2389; i=david@kernel.org;
+ h=from:subject:message-id; bh=CmYDqx3DxGtoEJVfGsilCsQAhCoWbSqdsOZiaT7mjkU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jWIvLJ2+rlQtUXyTdqsgISq5S7BK84c5G14KviHq
+ UnzStrrjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACYiqMLwv1x9F8MG5mdvTb6z
+ tm812jZT9FfBooViSh5JQcsEPFXuPGRkeHWrQTHk/eJUWU+HsmWtffrSW4SWXdZne3U5nOdHz7t
+ dHAA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-follow_huge_pmd() and follow_huge_pud() are so far not aware of special
-mappings that don't map a normal folio; they only handle the huge zero
-folio correctly. vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() can
-install such special mappings.
+GUP-fast must not grab secretmem folios, as they do not have a direct map.
+Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
+NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
+folio without a mapping as not being secretmem, assuming that secretmem
+folios always have a mapping.
 
-GUP-fast rejects such entries (special PTE/PMD/PUD bit set), but ordinary
-GUP only rejects VM_PFNMAP, not VM_MIXEDMAP.
+However, truncation clears folio->mapping while GUP-fast might already
+hold a folio reference, and secretmem only restores the direct map
+afterwards, in ->free_folio(). Consequently, GUP-fast can return a
+secretmem page that is not in the direct map, and the kernel can oops
+when accessing it. This only triggers if IPIs during TLB flush do not sync
+with GUP-fast.
 
-With VM_MIXEDMAP, as used by /dev/mshv_vtl_low with large PMD/PUD,
-GUP can end up grabbing a reference on whatever pfn_to_page() returns.
-If the PFN has no memmap, we can crash. Otherwise, we might grab
-references on free or frozen folios. If the PMD/PUD spans multiple
-folios, we take all references on the first folio, but unpinning drops
-references of the other folios: we leak references on the first folio
-and underflow the refcounts of the others.
+Let's fix it by detecting concurrent unmapping+truncation by looking at
+the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
+and fall back to the slow path.
 
-Let's fix it by using vm_normal_page_pmd() and vm_normal_page_pud(), and
-handling special entries just like follow_page_pte(): fail with -EFAULT
-for FOLL_DUMP, keep allowing the huge zero folio, and return -EEXIST
-otherwise.
+This has low urgency, as the race window is tiny. Still CC stable, as
+unprivileged users can trigger it and it is easy to backport.
 
-This has medium urgency, as it can corrupt folio refcounts, but only
-privileged user space on OpenHCL can trigger it through
-/dev/mshv_vtl_low.
-
-Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/gup.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ mm/gup.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/mm/gup.c b/mm/gup.c
-index 00e61a5aebcf7..86a9447d3ca91 100644
+index 86a9447d3ca91..b3a914ff041f0 100644
 --- a/mm/gup.c
 +++ b/mm/gup.c
-@@ -746,10 +746,14 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
- 
- 	assert_spin_locked(pud_lockptr(mm, pudp));
- 
-+	page = vm_normal_page_pud(vma, addr, pud);
- 	if ((flags & FOLL_WRITE) &&
--	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
-+	    !can_follow_write_pud(pud, page, vma, flags))
- 		return NULL;
- 
-+	if (!page)
-+		return ERR_PTR((flags & FOLL_DUMP) ? -EFAULT : -EEXIST);
-+
- 	pfn += (addr & ~PUD_MASK) >> PAGE_SHIFT;
- 	page = pfn_to_page(pfn);
- 	folio = page_folio(page);
-@@ -797,16 +801,20 @@ static struct page *follow_huge_pmd(struct vm_area_struct *vma,
- 
- 	assert_spin_locked(pmd_lockptr(mm, pmd));
- 
--	page = pmd_page(pmdval);
--	folio = page_folio(page);
--
-+	page = vm_normal_page_pmd(vma, addr, pmdval);
- 	if ((flags & FOLL_WRITE) &&
- 	    !can_follow_write_pmd(pmdval, page, vma, flags))
- 		return NULL;
- 
--	/* Avoid dumping huge zero page */
--	if ((flags & FOLL_DUMP) && is_huge_zero_pmd(pmdval))
--		return ERR_PTR(-EFAULT);
-+	if (!page) {
-+		/* Avoid dumping the huge zero folio. */
-+		if (flags & FOLL_DUMP)
-+			return ERR_PTR(-EFAULT);
-+		if (!is_huge_zero_pmd(pmdval))
-+			return ERR_PTR(-EEXIST);
-+		page = pmd_page(pmdval);
+@@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
+ 	 * determine whether the folio is file-backed, so a long-term writable
+ 	 * pin must fall back to the slow path.
+ 	 *
+-	 * Otherwise, a NULL mapping proves this is not a secretmem folio
+-	 * (secretmem folios always have a valid mapping to the secretmem
+-	 * inode's address_space), so in that case, we can continue with the
+-	 * fast path.
++	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
++	 * as truncation unmaps folios before clearing their mapping.
+ 	 */
+-	if (!mapping)
+-		return !reject_file_backed;
++	if (!mapping) {
++		if (reject_file_backed)
++			return false;
++		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
++		smp_rmb();
++		return folio_mapped(folio);
 +	}
-+	folio = page_folio(page);
  
- 	if (pmd_protnone(*pmd) && !gup_can_follow_protnone(vma, flags))
- 		return NULL;
+ 	/* Anonymous folios pose no problem. */
+ 	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
 
 -- 
 2.56.1
