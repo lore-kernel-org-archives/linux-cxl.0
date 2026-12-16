@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451689;
-	b=QCdE73WtI+smU3FjG5bLzFd9QD7M0bVuJE7EpYxlrJ8y5mMt8Z6a1oS4w11Wb1F6Woim
-	 67/ArDh323scm9Dbbf9mIhIZlflpBm7DcP4I71cSMBHXZ6WzCxzVzJ8a14BwKij75rKi3
-	 xReA0cEqj9+jmCB8Pl+SpkTJTVWQQbJseAxGv0uyny8v5RA+/Qq5pQD8j3yiQiuGCI/DR
-	 rn5GjCXXAX1D2hs/gbc/ArVyB2m8hUBQZoPByDV2OpQJ0pvutd1y2/rZJpe8AFYfZ57a8
-	 ep4Ff/jahrSOx0oMbECM8/sKN+1miR83PbwX/dYl2hCt3X0aK1rixH3ckEy3OZRagtg==
+	t=1797451704;
+	b=KyuLl7RSf/NGNTnLU/xloSYCOIrm9gPrRKqWOO8FIWTEiVu4zzLWm8W6UESMVgniVwVP
+	 Avg4ZLm1OIHSNH7DlL41XodJ35bj/VwALy/RLXFjIXs0UDDtxEnlHCCONd06T5fpdYLKQ
+	 CiboUrgwJut5BH3Xmv4LSs2u8vky4xDVdv043TU0XcVMG3r18MKhqFuPo6XJatiG5rv5a
+	 lpebYSMS+6RYoegq3PDWomjTeQnou0DRZd1ZyQZgQtVNQllvvOZ2SthiV4qzOamosTNCU
+	 A2HkUGKWmB3VL6vjZUWCX7LS0w9Lm2ruGInW23oHg3TkkS/V8yqO7YMipFaWkgEmyDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451704;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
-	b=Pivbxa3QSEcEgaNrRhqzVG5ngAT9JW3AR8im8Dk5QEC0Kr7E9ZA+bI+GnMv82ndWOFiG
-	 RZnZ02V1vnoC7fqCKslrY97h3RTru1D1EY/nmLeCFEUUCzwrrBbakRTGyPNGKp7Yzdp3q
-	 BB4raT6ze/zfoCO7IcikGIHK8b0y+2tQqLny63i4Saa5sRoTITZbo3yEhZ3L8573MpTDX
-	 PWcPE4J8JT+22W3Rz6bwDu1HD+NFHLEfHmjFoqyO2LSZZwejRnaSgC4/1f4BaXsWHNnk5
-	 DM1j/7AtZWLO9ilGl1QwypIAF+i+y8+QIous5s11Ke6hvPxNXz+DHrGN08aHWkAQXfg==
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
+	b=WbaxiNyvIWQdhR30F6LcIawaF/7fM6HIEZzaObPCp36+1FN/a7vEXdy0dcX8yC5Kd1pN
+	 1qer1gswfurbIpxonsPT20yNm40EFjL/712WtXzGlTXasN79jQXEaKt1A6wSsPD0ulNIT
+	 q+AebXf4jYeb8ui8Thm/OMycnH3y1+5+94mGM5XFffHqUADLU+sKU/dTb/OSX/J/uWF1v
+	 09DLpJrlFWO7UAZrg2cJ1w8i0ABFsmx7X3apy2B2k/p089OhZqxLAAeKKIwZkEfPKfyhH
+	 aAdq2jN3ETYDpunbTIB7ZymVOPsvh/XpZWJQjcuwAYsB1rXVByrbSXj+OW4ybZDeYhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NZKNqbw/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACAB606A682;
-	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EBA606A691;
+	Wed, 16 Dec 2026 20:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZKNqbw/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1230A1F00936;
-	Wed, 16 Dec 2026 20:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AAC1F00936;
+	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451689;
-	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
+	s=k20260515; t=1797451704;
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NZKNqbw/vfBPtIrJDn3xwazPQ10Fm3YiJ5+RYOTTIzNc7UBKC2QYAIiU1lUsRBrrN
-	 j+7bYk0oChT6YajxEa6mTvDbfR2nYBA6xwal2SPlj+n3kB9RegDNK7zAwiOjs39d/2
-	 lcs4h5XeIO6GbX7E9HTlALvyyKNLA6e/U/o0RZzkbKeivwD5BjP2yzqoKInJeFNsFR
-	 iqHEokwYnbRFZQZ7cpmNdUb66FYnqCrjKteZ2A/m/L4TKlY1cVXznmPHbP8PeRD2dS
-	 MG3Ge66hW7pPTdEJ22PHMvOizZy5D5EJsD6owW6zcbbhsvzXhcEy5ydYyHR5+Djb18
-	 bRP4rq6thGm3g==
+	b=a9c46crmTYrnzWah/ZlXJDtLYA2rUtXtUCUaFnu1YavHMMAv5WUaLusc5lhlkZ7U9
+	 HkE3eM6LLk0+wEeok9U62URFI/Jb673EbEBaAPvhBuwWPxm+tadi4j0SVCN5871xjD
+	 c9RfDoOsX0tiBiWA1HudwxHvd++gsiVCbImbSeD4zopz0oo/+LRQhdMfay/ik4F7eY
+	 7D/6MnSY0jkpim/QEJRsK4kQ1+ADKbmMBysEJbfD+18fKyjqV7JlIq1btaP8upRbm2
+	 C8jCb8sKoCmjfpm8wEQmOanCtTXGtf2wbDLB4OJVd8nfJgvG0Wo0SrUdJyD4iJH/yH
+	 A1Wurp7KjS/yg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:19 +0100
-Subject: [PATCH 19/28] mm/shmem: don't splice zeros for a hole filled by a
+Date: Wed, 16 Dec 2026 21:03:20 +0100
+Subject: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by a
  racing write
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-19-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -97,22 +97,22 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2565; i=david@kernel.org;
- h=from:subject:message-id; bh=ERIA2uyjSjLE0/HOTBXYPi/L4c0TJVmYWSm8QcNKhQ4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUuFS184y/2QoEjcWff5S1d7I0iBlbfekJb26YIL
- AzdeTKwo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIksUGFkOLhjceBZ+Q+yf8PY
- Ghcend40rzk7z+aV8gQJ2xUZB/beO87wv+Ksat+xiRZL+A5fm3pm3TYb51uLN8zr8F929HhcU4G
- BBz8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=david@kernel.org;
+ h=from:subject:message-id; bh=1xLmD7S3/uY+larLCh8HdlhwZqOy6+KWUwOShUCxziU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jU2n79/ceW5XrEbFm/vb+YPn5/Heuro/n/TC+tq9
+ KXerxL/0FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8gMZ/ooueiW0dWaUfk7L
+ jUNZHyYxPT2asXX2jRV2qXwe7iab3csYGf6mBl3U4vHnaYnaf/nK1iVaL7x5/7C/OftIKuKt48b
+ pJlwA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-When shmem_file_splice_read() finds a hole, it splices the zero page up
-to i_size. It runs without i_rwsem; therefore, it re-reads i_size after
+When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
+i_size. It runs without i_rwsem; therefore, it re-reads i_size after
 looking up the folio. If the file was truncated concurrently, it will
 not return zeros beyond EOF.
 
 However, a concurrent write can fill the hole and grow the file after
-the folio lookup. Consequently, we splice zeros up to the new i_size,
+the folio lookup. Consequently, we return zeros up to the new i_size,
 within the hole's page, instead of the data that was just written,
 although these bytes were never zero: they were either beyond EOF or
 contained the new data.
@@ -122,60 +122,31 @@ with a write that crosses the old end of the file can end up with zeros
 instead of the written data.
 
 Let's fix it by limiting the zeros for a hole to the i_size we read
-before the lookup.
+before the lookup, using shmem_reread_isize() like splice does.
 
 This has low urgency, as it requires racing with a write that both
 fills a hole and grows the file. No need to CC stable.
 
-Fixes: bd194b187115 ("shmem: Implement splice-read")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ mm/shmem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 44311de947be5..be722b480f7ed 100644
+index be722b480f7ed..8b0bd5ae8804c 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -3728,6 +3728,18 @@ shmem_write_end(const struct kiocb *iocb, struct address_space *mapping,
- 	return copied;
- }
- 
-+static loff_t shmem_reread_isize(struct inode *inode, struct folio *folio,
-+		loff_t isize)
-+{
-+	if (folio)
-+		return i_size_read(inode);
-+	/*
-+	 * Without a folio, a write might have filled the hole and grown the
-+	 * file since the lookup: don't return zeros beyond the old i_size.
-+	 */
-+	return min(isize, i_size_read(inode));
-+}
-+
- static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -3931,7 +3943,8 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 		pgoff_t index;
- 		size_t size;
- 
--		if (*ppos >= i_size_read(inode))
-+		isize = i_size_read(inode);
-+		if (*ppos >= isize)
- 			break;
- 
- 		index = *ppos >> PAGE_SHIFT;
-@@ -3963,7 +3976,7 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 		 * part of the page is not copied back to userspace (unless
- 		 * another truncate extends the file - this is desired though).
+@@ -3787,7 +3787,7 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 		 * We must evaluate after, since reads (unlike writes)
+ 		 * are called without i_rwsem protection against truncate
  		 */
--		isize = i_size_read(inode);
-+		isize = shmem_reread_isize(inode, folio, isize);
- 		if (unlikely(*ppos >= isize))
- 			break;
- 		/*
+-		i_size = i_size_read(inode);
++		i_size = shmem_reread_isize(inode, folio, i_size);
+ 		if (unlikely(iocb->ki_pos >= i_size)) {
+ 			if (folio)
+ 				folio_put(folio);
 
 -- 
 2.56.1
