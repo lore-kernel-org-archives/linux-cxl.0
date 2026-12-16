@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451814;
-	b=LODJi78CXaJIe37FLaggZBq/MwVDbWyndvOu+BbTTOYbtzDg20MTwOTDfyJAXHY3/449
-	 0BhqLZ5sl/9NY4c2QKQtocofOGQO+ccsclc9U38Oo4jt7Kw928UV5jieoTfxq/RtJblv7
-	 Zbk567fK/+hnqydI3vxS0RUJgDP72LuiV5W3IL7eauaz8XuO9KEmrhVXhRhb2wA1zwAiV
-	 LO9f9Iyoh2YVc9CMWNZspNOr/lyK1kuvyOmGvEWiqJfPGtCYs8YZAEl8kfFbp//CmMfXO
-	 FWz06eRS7aTjnDHUIAquK1sfrdeddcuXGeGrgrGUHvQlKkGTiDyyJsJ2/n6o0nyuLqg==
+	t=1797451832;
+	b=Pp2Jg0rCDvrbnxfKPmIyM6ukpLBM2laSzY3/90y4LDItDfDu7Ue0jjH87JLkMf90vHnD
+	 /ij0qBhlJT/o35BZ6b0CshSMXfzoY5sas+vKfYQzZebki7jJ0n70ywOs04yYjiCMDBp3F
+	 /RKhtmRzQBtC3ZUu09hYWKvh3/22J52Qccm2dsEuzsmfMSWmM4YI4qHBm3AsbmS2uvwy3
+	 LO6gXWOENdjxXp85j6FgxroXGWJ0s/73iNzp03JuuiqGSN4LJ6KCP5uegHDPRtinmA9QH
+	 ngJgvYc6KYTKFbLBcjo/1MnQZzeJXhSqEa/xCe3QijPCp1nn0h8UoZjV2BGj2CGzxAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451832;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pnQIgzijB13IuQoY8wbcsgqRQ1NHz1PR3lNd7uDfTZ4=;
-	b=Q/Z4GxNvTguDLVEdqmKQ1zaQzT1MxlcGm99tw9viOA42IBRx4AwAhYf6lC5kuQ9VKvKA
-	 MONNa4eSfhFm9077S+lX32VFszm7Jq9bb9da+c+dSVlUnpfJFi2/rRpZsNB6ejO0suMt3
-	 R33/jU9I0GUBIGCIxTX0HmFPvDop901Ou9++gk/b4E0SPDfi2icMfAXTrsr+x2g7ldip1
-	 vV8Ies1d0Qcg8LlbXuIAkUDhhiS+/SwtzFhgaDEeKTX5yKFPc3g0VrM7hwgaqXjCBiaSq
-	 M1+HLOG3n1ZKMgsUUSDBg+ko34wJ1ywTxZO42XYdFG+SDGf43WGk+1UP1jELrSWw3PA==
+	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
+	b=zdSnU+L7dAMCyyCrnD+nGZ8xM/2cMirpX6+9+fSAgU+kfUlB6bpKP92Su9nXXDooBJXl
+	 gtV1waZPSYARq506ma5XcnPBssC81yjxsqBVERSto3i8r4KyM+l315uyyRzfvWnG4oDGu
+	 Avoz3IArz7loDmtRgk/pTnkPCTCjUPyytDxRUW7NTkVwQtwQPonHtccYLQgrE2e/hnQQM
+	 fDbsleEXGC14nR2Zi/JGKErfLNp3VQlVV0Qu0O175rnI9CmWIlAX6GaohkPOS1+OkPfRt
+	 1SZQr9MhJNF0ft8XgmEiCB3MNRuf2S/QMfgNTvvM7PfgJ/WPye8qHCMHpRlH+DnRfbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALtIXTb7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbwV7mDj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DAEA606A338;
-	Wed, 16 Dec 2026 20:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC7D606A6A5;
+	Wed, 16 Dec 2026 20:10:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALtIXTb7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C251F01567;
-	Wed, 16 Dec 2026 20:09:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbwV7mDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FF71F00936;
+	Wed, 16 Dec 2026 20:10:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451814;
-	bh=pnQIgzijB13IuQoY8wbcsgqRQ1NHz1PR3lNd7uDfTZ4=;
+	s=k20260515; t=1797451832;
+	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ALtIXTb7CBVIjru8yOBd1A9J9gWfAZb+F8EG//qM7SX+h1G/NQmiHPFTHSHlOs3My
-	 BgaqSLUeCVAtu7s/+5cw9hQ5UCJ/9HaBIwxzwslGdlA/c5asrBTfYHWx6lj1CmyFN+
-	 hljoEiRxhtA6RNx+kgiZpodv6zEybnqyfpzHpcvpIhggv0xWFZZwzXwzKAhsOiof48
-	 CU8BWe1dkQ4H5swIgqpb+qbMI5u0EorSdCrYiJqsToKRcsTGdnKSVRhfoVTrt8f8bM
-	 /ABkmX5h/dWCJLHWSafMoebAREuCOJ8v7sYpSdg2EHZjg4VzeWpSABmyKqHytAHNAD
-	 ecoO3nQSHfUbw==
+	b=FbwV7mDjV7JTuVw60jz1G/N58uPQTNG/Kd4RfIDhd+AEiPpq13gtREy+aYKOF/6eU
+	 UC9/4fJ4SJUcyZTrwAktG25Zt4U132jGKgajOwsa1Za5Ae2UOJiR+KRK397NtJIpuI
+	 uboF/RntH9XYaxSOXAT24k7hsUMCgINQW4npcVY+ddwGWaR6kSvWFTL52kXhdgJJk0
+	 3YfDZeqtN1WRdJJFMhUi5WvyGcawIJXOnXzaGgzn8na8Ha8eo4S3s5rEdm8gnuKeI4
+	 YdTclIK2d7YDWr0GBukFQKnM5kmnrMgVq0gBMksZDXMjU36cr/txvIotpP9LJ3CT/n
+	 BedqV6ooyvpPg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:27 +0100
-Subject: [PATCH 27/28] mm/migrate: reject move_pages() of more than INT_MAX
- pages
+Date: Wed, 16 Dec 2026 21:03:28 +0100
+Subject: [PATCH 28/28] mm/backing-dev: remove debugfs files before shutting
+ down wbs
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-28-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -94,52 +94,61 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1233; i=david@kernel.org;
- h=from:subject:message-id; bh=TDuwN7RH+3JMIGzSLzzuHn9x77Ng7G0G82Udx5JTAf0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jVtbY5atnyv6IxjhWsvsaV/Ng1ZpuTwq2dlyDJxJ
- YMrjNaeHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykfz7D/3DW1oqkhQa65j8q
- PBquLTa8u1A66xQXa4qz51nzcgubbYwMF6/pna60bXhyo+rW4gyBiVWhxprvdRYHfTj3+O+puV8
- f8wMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1678; i=david@kernel.org;
+ h=from:subject:message-id; bh=3WIkgxBbEwUjMHzn4ylnjrD65BfcEgbnon35DAZN894=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jW5xRSJ1rWm1L6rV5ctFtt7OSHVXOmMypxzGcmXz
+ +nPNZ/eUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwES41zAyrGD72Vd9pOLsgsks
+ exi9jJY8/N4bfajg6WHeLyvfXvsuzc/IMDu+i5Up1qB358d+84sbfcLvGubp1mz4lf/njRzX8Zu
+ H+AE=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-move_pages(2) accepts nr_pages as unsigned long, but do_pages_move() uses
-int for the page indices and for the number of non-migrated pages.
+cgwb_debug_stats_show() drops the RCU read lock while iterating
+bdi->wb_list, relying on a reference to keep the current wb on the list.
 
-However, we never check nr_pages. Consequently, with nr_pages > INT_MAX,
-move_pages(2) can return bogus values without updating the status array.
+However, cgwb_bdi_unregister() removes all wbs from the list before
+bdi_unregister() removes the debugfs files. Consequently, the next wb can
+get freed while the reader dropped the RCU read lock, and the reader
+continues with that freed wb: it modifies its reference count and reads
+its stats, which can corrupt memory or crash.
 
-As we only access user memory through get_user() and put_user(), this
-only causes trouble for the caller.
+Let's fix it by removing the debugfs files first, which waits for running
+readers and blocks new ones.
 
-Let's fix it by failing with -E2BIG for nr_pages > INT_MAX when moving
-pages, as documented in the man page.
+This has low urgency, as it requires root reading the debugfs wb_stats
+file with cgroup writeback while the bdi gets unregistered. Still CC
+stable, as it is a use-after-free.
 
-This has low urgency, as it requires an absurd nr_pages. No need to CC
-stable.
-
-Fixes: a49bd4d71637 ("mm, numa: rework do_pages_move")
+Fixes: 4b5bbc39d7a6 ("writeback: support retrieving per group debug writeback stats of bdi")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/backing-dev.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 05372c7ced352..0c6dd7ddad721 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2729,6 +2729,9 @@ static int kernel_move_pages(pid_t pid, unsigned long nr_pages,
- 	if ((flags & MPOL_MF_MOVE_ALL) && !capable(CAP_SYS_NICE))
- 		return -EPERM;
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b200..1a9c9b815fdc9 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -1159,11 +1159,13 @@ void bdi_unregister(struct backing_dev_info *bdi)
+ {
+ 	/* make sure nobody finds us on the bdi_list anymore */
+ 	bdi_remove_from_list(bdi);
++	/* debugfs readers expect all wbs to stay on the wb_list */
++	if (bdi->dev)
++		bdi_debug_unregister(bdi);
+ 	wb_shutdown(&bdi->wb);
+ 	cgwb_bdi_unregister(bdi);
  
-+	if (nodes && nr_pages > INT_MAX)
-+		return -E2BIG;
-+
- 	mm = find_mm_struct(pid, &task_nodes);
- 	if (IS_ERR(mm))
- 		return PTR_ERR(mm);
+ 	if (bdi->dev) {
+-		bdi_debug_unregister(bdi);
+ 		device_unregister(bdi->dev);
+ 		bdi->dev = NULL;
+ 	}
 
 -- 
 2.56.1
