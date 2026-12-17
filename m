@@ -1,121 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504990;
-	b=n3oeE3G98ctLvG3JX9r/dZGGg2D4MZqwygg28oes57rgTz3s2zBfXpJpPNfQjknOmuw2
-	 CK7Uz2jzFmEvEijMfLAcvOk7N0ySgOVLF+uKHvOnVxW2qDiAVBeIYmj2uFCAajlBM5cXz
-	 kn94sMJbxYgKyLEFf3l/BWi7zum9pTuRU40IfVVO7zxymoaq9dx9cUL92SDP9v1yNWgKF
-	 hDqmwhyE8U/0Xp3ZZOMDjtkYO3k4N+OILmcZ++15U5yRDXTCOe0EaAVLS/Fi+cOt4VNQ7
-	 NCU9tun28qY3COp97aPMFlmjY+fRJ6JOsMEz8717vioN3UTj1lzE/B7lVDYi2OaPxvw==
+	t=1797511683;
+	b=un7QzZ0dDQvwJpH1Ef/oWJGaDfsY4uv/4Q0wo8wtzqZtMXDO6ag2zn1ABOTOYrFPN5pE
+	 zS7FHvBuW1N6D4VZ4Uo/uIvkZ9zV92xX9q0LbBZalcQhqLZkodBsDPgQYcIwbO1J/Ngdu
+	 6pqcY+0xfYkgTg21dKcWbWMQtIkPPxqUW9aemB8KWgU+nBNlg5SZkCDneOyj7hl0+96zb
+	 sL7ESrxjhemVSPK+eVK76VxnCTsaZEORR1G7PibX9pM5ExiIuec23M97OK07QDde9zWEB
+	 8U3sAynN5h/w0tnZYufN3fb8FAgV9VveXUTHkHu/pqF66VNGYVHJAp8fTbrVAoxNytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
-	b=d9rrEJJpsJt7khD1z7wWWnXs7hBLbdcmNycOpKya+BGBWgSSg3e5V9WHb6/EpLLPN8R2
-	 CVBhO0WaeptfH8H9YAvRXdGqovCZZlgbrDQp8SElhbnSRXm4snTtGWABdRCB+9yRJvKSc
-	 nEv2GyMXX1m7Z661nA/pDj2ldHC+CEqvqpKuMp/5Sug85jlnqvz0NqeYfwZbL+KbViQpt
-	 MxVY8gByTWrwhu09SutuFmLlHeowT6vPDftPeilNF/GvCuBDE5VKYrCNZaHCS5VIF0NWP
-	 j898M1hvLExyAaWRuhth/F5JAdCnJbfvhh9whEBsh4/c4IdS6KQNm3sJEqXQ4HrFWvQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9IJrtWIaZuxjrN9RnCfVgkkG0gIioYqvDVFtFYdYmjg=;
+	b=tzex+XGSpPYa/ZrsrWzye/Dx8Vf9kOvmGqe2sTwhC5s4XswGbrZaQEh1DK3HWsSDS7CE
+	 qIdWYlgre44JjZUCVcfmIpsD+4oP0G91Y+zA5boHaqRbZQB/E/gxrQKjLItBgNV+2pNFN
+	 T330zw0abxieW7qBUtjfpUD0/Uw6j6kO8nz9gCUECpJlaBWW93OZoKQRavUCPTOZagdyM
+	 sXr/KIcfvNh+CE+M1x1O0ihzjQyKm850hAbh6goV0apjSIsl/AaCWiX0eeUySma4Qu1zi
+	 kn0mIPg1YUVnB9FmuGpNMi+3oLucO6lpFvA4faT0uCzG77xKtRfMisNbvqREDOrx7eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQbsUe2J;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBou4nob;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B9C606A31D
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B9C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA720606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 12:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA720606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQbsUe2J
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92134c4592dso5523556d6.0
-        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 02:56:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBou4nob
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a456f1491so1835083eec.1
+        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 04:48:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797504989; x=1798109789; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
-        b=aQbsUe2J73Dm2RO78N5wD32jE3Zcgfo9iHhHaj3uFP5q/tg/j8h+JSyaOT/yXZU6UY
-         nQ5vJOrhEwQM5gOiYVT/pMW8ITktyKKiKEW5PZdlhgiMedlBdBjFDgJP0RATOWQi1yAu
-         bvMSyranwnmPAoXF1yQItQH1BIgxQyDwM5KtGYAdbOQ+nJgkYLGq7vVJdia9W5oACAAj
-         WuqDIw5Fu0iq0LwwjNyskUr/Z0Tclex6s7P05C+U0aVlS2wOcv3opUzekKRkgLfHo9Dd
-         Gc4vqBJGhwnH/JOj7pobicswfAXImn6r3KNVGsHL4Z4R40AGnegsJk09OYGmGdAHvPHs
-         eGZg==
+        d=gmail.com; s=20260707; t=1797511682; x=1798116482; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9IJrtWIaZuxjrN9RnCfVgkkG0gIioYqvDVFtFYdYmjg=;
+        b=uBou4nob5fu2An3bfIWMZfRpihdrbZbEVdjlZ4uS3IodSPFHv76XxaVGzt7q0/W3md
+         gcO1dLDpze6fpNfV5ebZPc5zoJKuPUU6x9TOvLhG3JczNOXKkbK8pvGu0h3/Fv322uZI
+         2fy1UHZ872jqoH5ch/TkyCLjDC/hX5CVXEi1C+eUcAE8acV46mpNQsUhEPhmaFWDcyDK
+         gqk4+FPi6ZMAXWx61TfPm4cCiyKoeZr7OD0xOP9pc5a0rthnIxQ+FWPvE3QNl1jnkK4e
+         rXCLdK4v99scGC5WgxoVzmmJeK3dm92FWgQ9K7F2RECGzkjFfvof/2Fcx+NCjL5RHZRu
+         qw2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504989; x=1798109789;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
-        b=T/vfQV7x2CTpHM179u7Udy6OHhqqgjQ9DeWS5AF6GQ7SrAAl3IL1PKZzQZ6jBzw9dX
-         AfvqoCbdjUxCFfXs98Ag0TXPJ/ivSSWeQqv8/pETg2VkdyzIU8dSf6E98msxfG3u4UVi
-         Tfxqu5ZKQxIi1Fto5BSoYMAGLNgJaB7q5ctHhsND3me8X2nj8kt1DjfRVtyWOap3Do3U
-         kvCoW2pH516PzJAWX5ZMD4/GYi1aYHtGObLJlJjnz+Eu1OxBeP/7Zskz6L4NowokQJZ8
-         aws4XzNFv5nqt9j+Gn9ukpjW5umcECfseh72tbRNA5FOg5YHo0+zgZ24waV+nwYRjqfi
-         z1iQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrZADoN0Oh6WC+vUaNRxfz49omv1AGNLFW91cCeq3uChrcsLnegsDLw6S2JNBCRgsIkBWU8qE9w6k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE12b6X5QCXeC6JQ4TRqvEKK2Hk7eNBI/RXDCLyL/goKOHHQC0m
-	I1sYkKeFedCvHh4hjkwp200u5zHvk9380/lR+xR2dPEVr+VXlKTJ3ZdV
-X-Gm-Gg: AZFdTZdCdKJ8n/gMtbWnWj1I7EbO7Kss1SSd3+0bMWt0EkUpnsW3brQuVKpNiNyBza0
-	q2WOXwqkoerx1m0r2SUESRM2cg7syUu2hONaVe/s04yhFKVAsn3QGJ7NYuWl18waYpdxz9mFXv/
-	I8EYIKsEFsAXMcjOXJLZZ4kZjsfQTb8IHkmWTWZjVaWWOH0VwyDv3KTe+kmZh2cQAf2wjWax5h4
-	qupP3cCL2oohgfvBVxSSyVFSH5uiBz5VXI4PHCNWNBw9gnSTSAWCE2m2/0PP/D0U3H2dbOjlYe6
-	9ixABGCWctTX+1HrjnqNmMLbXBqLET4EU7d/nA095ARbK4Kw+5ZiQ7kxjmwAQcmP7yZcbA6WWN2
-	xyjBqrj9ebJBvieQ+NkwPZg1WqTCu1Tibi4hTjR6dYiNMon6ul9Za/PeECB5K7CqxEfinPBmija
-	Rwu9XKFB32O/+LdeoEXO6crWydfekwykBRbzHYMGW8y1IId/75KhG1PY5Ax/0VLtzlnj3d8qLTm
-	PH7SVLeU5u2J8p9YitBAfCKkxcwWRnN0sit6J+J28UeBVOJ88ALD7K48APS4Wa/IqPVXkyhG1qm
-	KTpwiYxbJ8cPZw1+PSImw7xlLuJGldZpfDxaoTHBfscLd44PQcV9iEVDEi9Rb3FixS2e+vwUZzJ
-	Uv7aUUTy9kuAcxY3IYi+6ARrbhJ0=
-X-Received: by 2002:a05:6214:1c45:b0:921:7897:493f with SMTP id 6a1803df08f44-92453347810mr27021186d6.20.1797504988812;
-        Thu, 17 Dec 2026 02:56:28 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:40::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm41777566d6.15.2026.12.17.02.56.28
+        d=1e100.net; s=20260707; t=1797511682; x=1798116482;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9IJrtWIaZuxjrN9RnCfVgkkG0gIioYqvDVFtFYdYmjg=;
+        b=kCo7UL5lG15+2qXvzVXMj9+hGT04tGi7zVuzdzPvJOyHxEzDBmY+qxmVZJx7fuiNHq
+         RS9zg/8Wu6UnrYP64R0056blRs0koDFytEvbwbjK8f9rOlgcvVLe00jIQ37NsFC+rF/N
+         TaYXWIL9iJNKb3A6suh/i7Ws+z5aUCZlWnQL6LeuJ/m8kVby2084p/tYLJVwxKJRL+tI
+         WCKDwm49wuZ0cC0wWf4yYKUSi6PcRfYT4ibJBP/1anD49Nm+emJv6D/xZEX2/B5oYvKi
+         5agwUzmpmNxgVkX7USlGlZZuCS81U/RALyO9I4GNf9usuZqV3MUm55ooDwW1tgbSGZ/6
+         06KA==
+X-Forwarded-Encrypted: i=1; AL+hErHkTNNj7JXkvnL6yTMKc0+sF0FOtRqit35azold6+gXRoCBgcdAtvzcVuz1sobvDkfR75oy/UiWAyM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUZ/0OiXpndXW/11bNj5L7904l9f6h0BvuwU6M0CuEybMxg5/U
+	RTEMjl2HF0WK0jJQLRVhhGQKGvhiEXXQdgCnxB8NcuJGWamENvzhNlbop0RhVeQg
+X-Gm-Gg: AZFdTZd27g2XJXTxGxjFK4uxDSYxJlo4HaKyjgrUdW/S7+RLXRWLnD5rlxCZqWJcYl9
+	XtWqC8yTj9g34XN645REBFWHidk2UPWtv8kAGjJebhOYwbx2tTCDOktzJOwFXKPUEQAiw1rD8Eg
+	1DeWd7kSIIozdZbb2ZdeMCfFDv1qTS7xTFrN/XDNX11xuMLvDMOzNej2ePGuIFCyVbLrPyhsjVF
+	X1DzU8+1MKK5qxlfma2rEPgWExgVJKxMSDRtPMICO0yBSdOTg1yIcWVl31Evpdk99HHmeI2i6ew
+	gmJHP7ulSHcJN9QllA8iCiVgUWlxUwMcqgvNN0dC88cT0ZKhKIdvPTZETZtX9tzoQVzBgP9jw0s
+	3YqoGKiAckYILPVfaefBdZMjvWHP0gLqLCDAoFL5leA+6AqHJxXjDM3zoUOxkbXaZdyoOXqk5i6
+	ajQeIa5NugzdIedgV46norLIQ0HEcHD5UR+MLQAxIBz3LQZb65mQwYSyE4ZilooEP3jjnyY2bq5
+	rb1MziZVz/fZVuD1IOSVuy8KO4lKSGKw2bb3Z/nUJAJIMZV4yhWJSNXtxtmorJ/GRh7Qfg0hhzy
+	AaX1KGIBmvnNXabln57fIC/3p+/+Rqw+A08QNnCwIcC2416hhzBuqq3HpzF5+CUvVLS4MEjldAv
+	Cr4q+TA==
+X-Received: by 2002:a05:7300:f690:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38a721e81afmr2002819eec.2.1797511681639;
+        Thu, 17 Dec 2026 04:48:01 -0800 (PST)
+Received: from mrlim.localdomain ([220.118.50.121])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm19506583eec.11.2026.12.17.04.47.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:56:28 -0800 (PST)
-Date: Thu, 17 Dec 2026 02:56:27 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Balbir Singh <balbirs@nvidia.com>, 
-	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
-	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
-	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
-	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 26/28] mm/mempolicy: make mmap_lock waits for write
- killable
-Message-ID: <20261217105606.500509-7-joshua.hahnjy@gmail.com>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
+        Thu, 17 Dec 2026 04:48:00 -0800 (PST)
+From: Mirae Lim <lovemirae94@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: jic23@kernel.org,
+	linux-cxl@vger.kernel.org,
+	junjie.cao@linux.dev,
+	anisa.su@samsung.com
+Subject: 
+Date: Thu, 17 Dec 2026 21:47:57 +0900
+Message-Id: <20261217124757.3023-1-lovemirae94@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201115128.597068-1-lovemirae94@gmail.com>
+References: <20261201115128.597068-1-lovemirae94@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -125,75 +100,11 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 09:03:26PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> The OOM reaper reaps the mm of an OOM victim after grabbing the mmap_lock
-> for read using mmap_read_trylock(). With a writer waiting for the
-> mmap_lock, mmap_read_trylock() fails.
-> 
-> However, mbind() and set_mempolicy_home_node() wait for the mmap_lock
-> for write using mmap_write_lock(), so killing the OOM victim does not
-> stop such a wait. Consequently, if an OOM victim waits there while
-> another thread holds the mmap_lock for read, the OOM reaper fails to
-> grab the mmap_lock, and eventually gives up without reaping the mm.
-> 
-> Let's fix it by using mmap_write_lock_killable() instead, like most other
-> syscalls already do.
-> 
-> This has low urgency, as it requires an OOM victim waiting in these
-> syscalls while another thread holds the mmap_lock for read. No need to
-> CC stable.
-> 
-> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
-> Fixes: c6018b4b2549 ("mm/mempolicy: add set_mempolicy_home_node syscall")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Subject: Re: [PATCH] hw/cxl: reset the CXL Device DVSEC on Conventional Reset
 
-Looks good to me, thanks!
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Ping. This still applies cleanly to current master.
 
-> ---
->  mm/mempolicy.c | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
-> 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 8d1f9cec580bc..cce6875c06531 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -1591,10 +1591,12 @@ static long do_mbind(unsigned long start, unsigned long len,
->  	{
->  		NODEMASK_SCRATCH(scratch);
->  		if (scratch) {
-> -			mmap_write_lock(mm);
-> -			err = mpol_set_nodemask(new, nmask, scratch);
-> -			if (err)
-> -				mmap_write_unlock(mm);
-> +			err = mmap_write_lock_killable(mm);
-> +			if (!err) {
-> +				err = mpol_set_nodemask(new, nmask, scratch);
-> +				if (err)
-> +					mmap_write_unlock(mm);
-> +			}
->  		} else
->  			err = -ENOMEM;
->  		NODEMASK_SCRATCH_FREE(scratch);
-> @@ -1860,7 +1862,8 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
->  		return -EINVAL;
->  	if (end == start)
->  		return 0;
-> -	mmap_write_lock(mm);
-> +	if (mmap_write_lock_killable(mm))
-> +		return -EINTR;
->  	vma_iter_init(&vmi, mm, start);
->  	prev = vma_prev(&vmi);
->  	for_each_vma_range(vmi, vma, end) {
-> 
-> -- 
-> 2.56.1
-> 
+https://lore.kernel.org/qemu-devel/20261201115128.597068-1-lovemirae94@gmail.com/
+
