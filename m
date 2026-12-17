@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486320;
-	b=L0sA9NXstE7R6R7CC6td1JkZrDAdI60HX4Z5/fNOwHTIw0bwyGZ7IwCVrJJ+dEqWnFHp
-	 v4m2Ps6JAyCwfPT/1hiTX8Os7xNCoE4df/ngFGcI5IOVk8VbAlWIY5IOPy0GiacU5bERt
-	 nM/xAtplkeuk3GIH+/WFTqdE0sJ9n2RZtkt5QUz1P9dkSvL89et8/yjaYCt81DCEM+AZd
-	 qwSJ8ao1an7Kg0karaz6qifZx4En/WqsjyFGwYtVmddwnTCfNNQB50qrFo2pXd+21GkQw
-	 11CWUAhOnkkguglgU4ecGuo/Vk8ssiBdjOIdEq33vG9cPhx7ddIOShZBq9xeZQmKa/A==
+	t=1797486428;
+	b=FmzsACb+AONsMrgZddHmnqQTqH0HAIWxTT3jbh+w7Zj1gOqc/NFESRV3nN+K4jsjuGNS
+	 jJSHHVzJ/WkRkV/mgb+/WCEEdt2k9DPZ+esca8U0O8DUIpmx6qpEQXsiGnixIuzlIRJrG
+	 WAuL3OddLr2iQUG/ZJWpYVymNffjdVW+tv8vjcfMvePO2D0pRC9BOWRiAqrl5RPrSxD71
+	 gZ1i/ra23tQOH5nHBxzH92L0dYjPQCQ10GP6EnDX6W5wFWFtmvk6yzTrZitSNtqIBV15W
+	 ouRp9ESIoRa1Yq03jhwlneqtvUUn17uAMfCW0W8/Iig64MCzqIbrEV6deoNn8OrkVSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=eHnsVAPD9NZTk8F445KoF2SrXWZTG5EqnbEmmoXExb0=;
-	b=rD5eWFJuCiqDwxPBQkfnjskwkvapvrdrteUIyZU/fL4uhi+ny62yULAbzlMkpvm9lR7N
-	 Ek0uy5BeNmAWrB7ozqxr/LFQbEnzf1ZjrXLyCybxKxfSnos4Zij6YFWw9R4+NpQhgBgfX
-	 +M58WDpF9IUavJ8hrSd12D86oSxfqoIkKl7HAXEJYoM8CBN7O0CHeOFGJKe4E2G90Lqu5
-	 yRcWqDCoy7+6fCO+bynqL9dV5LyTU3AISsoUn9KMkinlWJxR00bnVJ7IGYtjOiTitXz4b
-	 6M3cCRtROPkxBy79f/DJTCvSdBy6KorIiJT/CbTb5DzoGrYe7Nxq3YKVoSP4QupP49g==
+	bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
+	b=iXzixiy3hph3TSzN5/kjeDpkoUf0qk3+zMh+RS5MSlIee1ww6X8lsYvFNuZxHi9SA43m
+	 K8u/tzhuBWWy/hBVvip2hdBrqv3/e2qOT4YVgO5tN+07/elFKRcQ/FTY2fRKGLLilsrDr
+	 bNKxrWM8E4M+pklgeY5y9Sd0I2qmSH7Wnj6kobd2zfppGopuVU1vVgSd5PxkUCARo3Q/S
+	 Iob8fx28WWt8dNeawlpD8z2F6qQWHUjZqSRGVrgKKmeTdIflrIwRg65p9XkjsWfXBlzSs
+	 OwAoH41BQwUeqrpJGihqIaN0puHaAW/mexynonPnGXdoEFv0YESBjkwoNqlYnzHps1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="bf/jgkrE";
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="nE5/bIFP";
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FE1606A321
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 05:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2FE1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74628606A326
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 05:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74628606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bf/jgkrE
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-930c0f9c1b1so48332885a.1
-        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 21:45:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=nE5/bIFP
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949dcf80821so44529085a.0
+        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 21:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797486319; x=1798091119; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797486427; x=1798091227; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=eHnsVAPD9NZTk8F445KoF2SrXWZTG5EqnbEmmoXExb0=;
-        b=bf/jgkrEmjreufuIRKDAZ2SxE71Zse7ZG7xQfzs6sgr/hVI1kD9cV2Elp7C554nkcj
-         6BTsj/yEycJU80r2GtP/h6RgTGmxyII5Y5J/NdGqXwhxPbYmv3jEEdKRkfuUMSXVCgrp
-         QTIxYXZAZxvOgdbVuDeXiA1YKj/P69Ck0X8SncYo2m16vlqWNN5WcuS0nmXf6a0iS390
-         0WTK4B+xcFSPjrpaBIfCl+tff7gaTfCRHQRFPZDDkhrv45HA//qtdvCJJX5aMYIQ2Kc1
-         Bs1UbRtERD4g5+srWjUU791C4iGL9FPh2a59/jKm5hVYhYXcRzDTsy0bX7MQI9Uyhoyj
-         KkbQ==
+        bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
+        b=nE5/bIFPLMUFfrjhcofCwIfN0e3x+ei319Wxc1UGjSby1kNW9IUbwkYh8jt3M9R3V9
+         Jr0RNqa+q/QDnD0kZxIkfwjaBrBsJ4lMdsMybmJbWuv4pAwOnAaqp4sH+DpF52jxugom
+         bpVKAJlgq5fVoAf/W+JwPmo/zicrXg4jItK1r6euqoPcJorYLuGiTjMjyJCGUnQNmxDC
+         y3W55ImSBE4DqJiCKGBbig2opWm65WllQpKqB+jo2NM/w1T9h6DdNWafnW9LKgO6afml
+         tk5OMbtbZJRTDpNt0toEB6ZNqEh3Z5xHLRuxUGHIkR9Te9PZXoP7AZ9/dX0cniOyarJh
+         j3ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486319; x=1798091119;
+        d=1e100.net; s=20260707; t=1797486427; x=1798091227;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eHnsVAPD9NZTk8F445KoF2SrXWZTG5EqnbEmmoXExb0=;
-        b=0EvOgcdN56omdewPN8N1Q1Ck3xFUELA7H5eQMzQhaMfhlJEn1o1Bk8S573bDc1Tj4r
-         lk6vqXvYwGb9MjRwf6I4ICCOFYHPDVAhQ6OQSWyefuuCOFZtuEfiyv9l/A85U0OAEQBh
-         sni0sejv1LP1XEgk+zAlUW3/yLAOd+pBAWlXZ/4J36hnqrANES+A0CsLd6IJZceWKRPT
-         vvvaVXxP6Jwhs9QVmOgXrBNAKNQp+r0JcLvIK9nmBpJcxANOqvs+k6jqJiWanHU2Z17v
-         jhSPqOVfkrRbEZXHcm1YuYy0qXvhc99qsfnyXGPEQhGJvqBFfIYJIQEZ1nghz3d4RhqK
-         CXxg==
-X-Forwarded-Encrypted: i=1; AL+hErEKD/GDo6q/qmLeyKjVR1VCgVw/SNT6SaU1esb2D6z1XEzG4wneLrTL34+ulRck+cOonxk10e0pEU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDmJ0Xtg0o8I9n6otoVqwcsY0t9Zlt/ZLK1wiBDLZxhAVdKvUX
-	yA6qyv9O9C4Fe/zQ3uWPiz2vY1syqYjlyBsgBIyN6KcDSsYeSMpYzurvFyX8DqYztzY=
-X-Gm-Gg: AZFdTZfU96qlihPYk5l+uG+RHsgSfYc/5Xa0ksUiPDaaBnIWScCR0fGiBWE8YqhLGtv
-	o5u9g6jrf9zfK++DG6PBrrBCkqj2HM33jqv5foX7t5RK4TXAU0CpzD+Dq3dV6hvHo3c6YlPYAP4
-	P/rwxjKE70GXK1cFW+j1SgUIjw6yQNaVdVb2ImBUa18TKqIArt8ucFf5EiIhnLMCB9rpKCicjlT
-	InEUxVIeyxW2wyU8BYx+vuJy2ZwJ1XrT3/Yxd/nNVaCX4x94oGv9NOi8E4mjMZPf7y5wvSi8Yle
-	Kyc0gKBdkR0NCkTS+XipiX5C95klY3+QWaXpE3XYW0R2Dt3SOE0Lr0X2qgUNAHGgRozzmQAJYbT
-	qvCtXkUplKqGqT9wFKqelIFT6zqrqsBk5ECR4/tAt35x9ZVAYvhAsqWZXNGFqMwD131GtnIvguP
-	qSBWYAvW+6wNVO0NZxh+KEE8xWBMWwVvpC/GtKedf7BOvu/COaSWpC9slssZRpnPJObpT90kDcP
-	TcMScTM5PboXjBx9e8jT6N5JrNX9hSuYAe7eAiDZGnDB3XvIkD1S/r7O5g+AcLCBODI0U4nPDDx
-	62LfyBAuo3wT1idTPHhCHP4SF71bKrI0WdaGGx2Oc7nRN3cF8rLwQoUYlXwNq9qUm3K598NtVmc
-	2i2aXnXMo8WhoIQf8O2iMTg5Ykywi
-X-Received: by 2002:a05:620a:440c:b0:949:b9db:f736 with SMTP id af79cd13be357-94f11c0e532mr114988885a.25.1797486318648;
-        Wed, 16 Dec 2026 21:45:18 -0800 (PST)
+        bh=exWge0Cxo8kzFelAuqNHrvEqzqTx/A0PwgXRYhOOiPU=;
+        b=eTqdp3Dl/fypfW9cEWi3R6rgE8dNWaJYPvb4sC0PRJK2Aabe/p0aZmzqvXQ3znys+9
+         pbIKAJhKhR2DQlXQD9p3a5Sl5EeGFFVyUfH6Gdbqv6kkqeJAXwbl1e0pkSOQLYaStaP6
+         rZ+R+uP2x7xko5l3BVH3bzJc5SnDA0l9SKV2hQZ7Ecg4XQWyBmFkX7S5ZPLvQLRRi+qB
+         GQ5QxCBkB1Cuw11vmqcZmAJK8hdQg5IJaOmbtl1TH3zUZiV2CeqiR62GhoZt+JIIiPCK
+         mMR+dqHHT3Pqf9r1f35d2MIhoTPE4DAVEamflXeKjPw7sEgkDMRDJwJAswevbzAomXKo
+         QMIw==
+X-Forwarded-Encrypted: i=1; AL+hErElaVukrYh4YMg/DvaypCLKNRQ1CyKAqWAGRgbkr3e+VHunr2HwPUl5wauWIG5OnZKlZCyTuIC+HHs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpz/4ZULM39Lr215vZ4GnE60c+vB/sW4/9seXcIstRwNsQQ+8W
+	l8KYhK4VfqMGWozU9AxIo8q2tIkQlvMMMyKPGBfRyVMiUCFLNp84WTVAAlt/9SfitFg=
+X-Gm-Gg: AZFdTZfXGciwbFh7hf1FfMWYu1RRlvFm6iC8n3LjDfRWdOVQRrF54KuoV7E2XtdBUHO
+	1C5HhsIeQm6CtIZ7hoBiXzxCXDLJEz/y7xV/E/43EjNdVb+cT7eT27RAY3RALGV7NYTfyeVC+5p
+	JYRLb10WocB1PeVCQApz/6db7CvTAXqPpDhefy39wuFExs3nfo2S+NflzkyqRhpcd+OYY+YfFKG
+	Sxb07mBOIBaoowEeSTFckdiXk4J2vGS8Hj10We8EaDFpH4dUYYFMeipRvH0NncWvVMWSwHFd9I0
+	7LYlFVP6X9TzXrx4DkUezi99+k+Eg/N9roC5NtR8RdQfS0VjxV5mHbMMeiZN+ET72LqUeOSezBA
+	dx8IIJ4xKogPAAzhT7VNS/v5kPMitTCUynjmFBEO0TJAT1Led4/H3EX9HPhfN5B75AnZHQEs+kK
+	Q4HM1AuaSLIIQ5PAaDKU05R54zufmUi20Dj+vcg7edsU/EtSYrljqxwG80PomYaQsFPsqhwoHdZ
+	1w/eO7mFkfZsysajow8hRERDR0rCVDDG0zabCV1zt/qGRevJuTYZ5HaXo7XSzCs8ELwan7tAsfB
+	EuXUTEuCKalr0q1llUE/Jhv2QsY8+sz7Bt5cfYNdGGCjg9AV1PprtenS0Qb+w3wjP4zxH6hpd+9
+	2ovBZwtx24hJNbq5W6Otj08faYWttcovUsM2R1em7KlAcRyjI
+X-Received: by 2002:a05:620a:4544:b0:949:75de:b22b with SMTP id af79cd13be357-94f0f3280bfmr118339285a.2.1797486427284;
+        Wed, 16 Dec 2026 21:47:07 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e9290be89sm134552385a.0.2026.12.16.21.45.17
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3de6aec5sm343984685a.10.2026.12.16.21.47.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:45:18 -0800 (PST)
+        Wed, 16 Dec 2026 21:47:06 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -91,13 +91,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 05/28] mm/migrate_device: account KSM zero pages that
- get replaced
+Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
+ another KSM folio
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
  Ying Huang <ying.huang@linux.alibaba.com>, 
  Alistair Popple <apopple@nvidia.com>, 
  Andrew Morton <akpm@linux-foundation.org>, 
@@ -130,34 +130,31 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <179748524767.2329398.3161392343075495502.b4-reply@b4>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 00:45:17 -0500
-Message-Id: <179748631706.2329398.2388310753287058594.b4-reply@b4>
+ <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+ <179748524767.2329398.3161392343075495502.b4-reply@b4>
+Date: Thu, 17 Dec 2026 00:47:05 -0500
+Message-Id: <179748642568.2329398.9929616419284630670.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> migrate_vma_insert_page() can replace a PTE that maps the shared
-> zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
-> page counters.
+On 2026-12-17 00:27 -0500, Gregory Price (Meta) wrote:
+> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> > Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> Let's fix it by calling ksm_might_unmap_zero_page(), like other code
-> unmapping / replacing such PTEs does.
 > 
-> It's a shame that migrate_device code duplicates core-mm code in broken
-> ways ...
+> bit of cleanup below, but 
 > 
-> This has very low urgency, as only statistics are affected. No need to
-> CC stable.
-> 
-> Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+>
+
+after another attempt - reproduced and validated as well
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
 Gregory Price (Meta) <gourry@gourry.net>
