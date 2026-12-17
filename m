@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493157;
-	b=XefzJVxvU5B9q6SjydXxGT3m2XmGvxGvbnJtpxHZDpeBega1CapCA5xndNjGcBx1DZQu
-	 qC0BQ2IH05gdUDwEjUI4Du5Z4gUWfNP5KhjsjFSQ/T1zYcRKy/DvtCMRI9ssD4mPtTlY1
-	 vDgObP7+ztz2bKM0yJhLJbhPucqmFeChqAZJqa/xaFHz75hrtV7p1b+vj1vAA94QsmJQK
-	 OPFVjuo2Ra59c2j5ByvPbAzpAnagkLae4cJSPR1W9jRNmctUs0Cf1DyjdwMbwJez4N1rI
-	 LTJOz8i9CEsH/m97F5fAAsL4t67khxVZPNeUu87FkhFa3/uucqqK9A5vNoHuzOmUTCw==
+	t=1797493160;
+	b=4b244Eh9ah2RQUj+xOSkbMIol+slmt78c0bWguwsWqlNGhjyBJvuzlUIG8fDrEED79Z9
+	 XdNPhE1G3G9PYs0YRwAwduJp55ap8Yp3/k1Bu1SIBqa9ST+fX/VUAei3LPbwKa7VViuyO
+	 GA38+t717YvCtRPruXZapxBOdYF7CiYPJ7hhqcvhr5LxLBGz6tUyjPkSqtrgGbmxb1gHg
+	 3m5glLBwNHhEK90uyQPsJlBdHMBW6QUdU7Je9BV3fZMJk/joc728uqaRDx8tqO/uv1LPA
+	 VJwjPSAvG7OxRBf4r9MAEtxhlzJred2drZ57uAD76Z6QY4MlTB3ZbWYHkjxZiVaVhoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493160;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=E7n35/fXaAtsVlJq69L2fe/aED2OVol8yutqnMahNbA=;
-	b=eW+swHbZxy+54NUnokU7xGk4AbKkFHztkxsizFboVfU/J6XRYB/nXS9n8zlPm2geFsP6
-	 aFI9cyK5P8fA2o5kPTg3Wxaf9utHnxQTLRcY0a1CCIWjd/PmysQHtBO9BB2PsoQu/PnLU
-	 HKo/rbh8tybzn0TaKkEmhAjx9AnyQUl1+TMvmQOluWmVSsfIxQOzclTpIIOxSCB35Zi8f
-	 0qn/ey2/sAIhwy5+0POP0TNJ9ckmH6/RtiH8Kzmp3P8kdHjQeYQ9jeEtWT769w9MzKY+4
-	 YjZwrfmItzfRO/MBAQa+K21Gz1Wlsr6kGxtU6vZ2Y2iIHHv+i8PF8momfnFSl5FrXow==
+	bh=JCxhyxCHhBHRdDcriR/F6Fd+nj9VyRBAaWd8qQUydYo=;
+	b=LfWvopF2GEcJdJCg793CRdbE4trF4dmehxnaqNbGxpKWxH7aH43QwYkkltcHM5YAo8u/
+	 K46g5c0LmOhZLbPyD748/r3nU9amqjSBFPYI1B0iX43uT+RSe3NJuomWPml0hPLeqGu4f
+	 kRqWvuPsOaZBxlQwF3ybRuonUXW59KLZEiyowFgcBGHbpDO7OHj6Ckc5+XbdzVlafqBAc
+	 Y2lqdUDvTrkNVe1FGNL+UtZ4S35iXR+Br52W7h8tJmQax53+3rqqCY3rZWqq69FeXlUtZ
+	 OBJ6QLceCNlfltxJ/dYmU7GtUPbEZmxx2nyvjeuHlUB1weguKMJA94/JdChpBFT8HXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ekt2FRYi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0TWM4rr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1017606A31D
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 07:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB812606A329
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 07:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ekt2FRYi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A22A1F00936;
-	Thu, 17 Dec 2026 07:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0TWM4rr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4E61F01564;
+	Thu, 17 Dec 2026 07:39:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493156;
-	bh=E7n35/fXaAtsVlJq69L2fe/aED2OVol8yutqnMahNbA=;
+	s=k20260515; t=1797493159;
+	bh=JCxhyxCHhBHRdDcriR/F6Fd+nj9VyRBAaWd8qQUydYo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ekt2FRYiO/8TJpri4JqJ1XttUXrgz+CV8BqKfqhe3vP6Xae2/+4mOsT5NQBdT01F1
-	 Rx9IP1OeyBVmCXTpncr5l+DYvF8sO949W2rAooeEhCnNjmxOrubnQBAFWGQm+ikFSX
-	 rEzcPno3OJxpqHLJdkAv2p1eba6Q+ysX0EXoFIOfKexc6CX9iiaw5/bcK9eGldZVZq
-	 YQ8e3gG++ZvWKOcV08g9DzdWie7XyGwoqAgUpU65RHHIvtK06zGV8ELNZ0L8Yskjgk
-	 y6zzSGiftEL/PJcxifbwfIQRYBYSkk8fYYuU1yGOM0KYVCnv87CIv3cAcGiTH9cKdY
-	 JLHzySAj8LR1w==
-Message-ID: <sashiko-outbox-274715@kernel.org>
+	b=R0TWM4rrTmo7WJGLeqGefMhOGbmAxg8mBjBzj0HcQz7gipRyiRip8FJpv8eZcsRNe
+	 +nTT4Z8kHKs9hljAhvVDVFvFJ15D5DcmqMMcqfwjGCpVqok5PLRyCtkbvqMvnkAFLz
+	 WFyaAaOmBNbSd0D8fM2+cpeHPFSifqOASdKR9UXlwv/h8Js2wD70piAaJT9cbmmGNn
+	 cel0ezv4q/g8P2pi/cTLlOhLxoq0munyIkDZ90wPOMasqmwDEDGrNafxMtzo9GOY1c
+	 41J35UwuF9kgBAwUJxc36lnPiVpVFM8E9an3nqKex2QESF6WRxnB8nr+9U1hRLxPgW
+	 Y5ajcEwKC2UDA==
+Message-ID: <sashiko-outbox-274716@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the
- system goes down
+Subject: Re: [PATCH 24/28] mm/memory: compute vmf.pmd after checking the PUD
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <ziy@nvidia.com>, "Matthew
  Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
@@ -73,9 +72,9 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <z
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Lorenzo
  Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>, "Chris
  Mason" <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -87,57 +86,66 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:39:14 +0000
+Date: Thu, 17 Dec 2026 07:39:16 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: late shutdown check in offline_pages() repeats per-block
-  global drains
+- [Medium] mm: pmd_offset() can reuse stale PUD load in
+  __handle_mm_fault()
 --
 
-commit 9a91a0919512e278a0c798429b823ab906caaf66
+commit 5d7531d1b7d17566129b2c88b0ee7669bca0307a
 Author: Chris Mason <mason@kernel.org>
 
-mm/memory_hotplug: abort offlining when the system goes down
+mm/memory: compute vmf.pmd after checking the PUD
 
-This commit adds a system_state > SYSTEM_RUNNING check inside the
-migration retry loop of offline_pages() so memory offlining aborts with
--EBUSY when the system is shutting down.
+This commit moves the vmf.pmd calculation in __handle_mm_fault() after the
+pud_trans_unstable() check so that vmf.pmd is computed only after confirming
+the PUD entry points to a PMD table.
 
-> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-> index 2db2df0e70fe0..a1c4cc48e2176 100644
-> --- a/mm/memory_hotplug.c
-> +++ b/mm/memory_hotplug.c
-> @@ -2079,6 +2079,13 @@ int offline_pages(unsigned long start_pfn, unsigne=
-d long nr_pages,
->  				goto failed_removal_isolated;
->  			}
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 94d9ef5135690..917dfcd041132 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -6886,14 +6886,15 @@ static vm_fault_t __handle_mm_fault(struct vm_are=
+a_struct *vma,
+>  		}
+>  	}
 > =20
-> +			/* shutdown may be waiting for device locks. */
-> +			if (system_state > SYSTEM_RUNNING) {
-> +				ret =3D -EBUSY;
-> +				reason =3D "system shutdown";
-> +				goto failed_removal_isolated;
-> +			}
-> +
->  			cond_resched();
+> -	vmf.pmd =3D pmd_alloc(mm, vmf.pud, address);
+> -	if (!vmf.pmd)
+> +	if (!pmd_alloc(mm, vmf.pud, address))
+>  		return VM_FAULT_OOM;
 > =20
->  			ret =3D scan_movable_pages(pfn, end_pfn, &pfn);
+>  	/* Huge pud page fault raced with pmd_alloc? */
+>  	if (pud_trans_unstable(vmf.pud))
+>  		goto retry_pud;
+> =20
+> +	vmf.pmd =3D pmd_offset(vmf.pud, address);
 
 [Severity: Medium]
-Should offline_pages() also check system_state > SYSTEM_RUNNING before
-zone_pcp_disable() and lru_cache_disable()?
+Can the compiler still reuse the stale *vmf.pud load from pmd_alloc() when
+computing pmd_offset(vmf.pud, address)?
 
-Multi-block kernel callers like dlpar_memory_remove_by_count() ignore
--EBUSY and keep calling offline_pages() for every remaining block.
-Because the check only runs inside the migration loop, each block still
-performs global page and LRU drains, pageblock isolation, and notifiers.
+When *vmf.pud holds a huge PUD leaf, pmd_alloc() skips __pmd_alloc() and
+reads *vmf.pud via plain non-volatile loads in pud_none() and pmd_offset().
+If a concurrent MADV_DONTNEED and racing fault replace the leaf with a PMD
+table, pud_trans_unstable() sees the new PMD table and returns 0.
 
-In particular, lru_cache_disable() runs synchronize_rcu_expedited() and
-drains every CPU before offline_pages() immediately aborts and unwinds
-the state, slowing down shutdown on large systems.  Adding an early
-system_state check before disabling per-CPU lists would avoid this work.
+However, on x86_64, powerpc64, and riscv64, pud_trans_unstable() reads
+*vmf.pud via pudp_get() (READ_ONCE()), which is a volatile load without a
+compiler memory barrier.  pmd_offset() then performs another plain
+non-volatile load of *vmf.pud.
+
+Because a volatile load does not prevent reusing an earlier non-volatile
+load, the compiler can reuse the stale PUD leaf value from pmd_alloc().
+That defeats this fix and causes handle_pte_fault() to treat the leaf
+backing memory as a PMD table, leading to an oops or memory corruption.
+
+Computing vmf.pmd from a single pudp_get(vmf.pud) snapshot using
+pmd_offset_lockless(), or adding a barrier() before pmd_offset(), would
+prevent the compiler from reusing the pre-check load.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fixes_core=
-_4-v1-0-294d43c772ab@kernel.org?part=3D23
+_4-v1-0-294d43c772ab@kernel.org?part=3D24
