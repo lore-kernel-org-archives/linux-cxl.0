@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493630;
-	b=wkcM5/FnAS+CjD9bgjqrNdIw8AcMMNq/oMWLQRjTeck/ShgdEq+nSjYWDYOv6BJe5IZR
-	 iOxCn4B3QXLb+PZmDZqsZerSq8hfn39Uxt8zIqbi16XhtBAVwVchlY7aRyU6rNy3OQeK5
-	 riPpRiVGdZN4rGsxa/+Vg9ue9mu54RLvksCwvxv8G4gw61s4Gm9O1jj6AEYD5/fMpNven
-	 yozKWZVXGu0Kv/Z9OxPner6uFfE82XoNhDVA0jR6erzirzrTqAx6OUjtiJL768+Ld2+Q/
-	 1yhS2lWk8Stq2wGP7chDNxKPSx80ou/A9OFQ+PvIrVAp/BPgZsvALM1yCCULCckDvbw==
+	t=1797493698;
+	b=pqpV8PTCElWJIM5m+qpSizxmBZKMsX1SqeQc+su4606o77XSsumHBOXCBQJe8IHewKgD
+	 pfm/GCdEh1X6jWhEqCEK94Wx9OWr01pAGq61L26lW+9q1pdhOrlgO5bX3NheSCCgoNRW2
+	 5//gQSrXAsZSc0wmcP2ogI7M6K0penSW+2JCOsQXBYdbMDVQf4Qi6DkNRVgUBpB6s7PEv
+	 7Ufm6ZzSCQB1RfuK6CH14F+8tVnzgEXK4P0NNF7DuKvdEurquor6H6BFlENahaYIq4fT5
+	 BjgPQC5Ch2PoL01AausNc8KPVO3t8leiG63Qtvo+MX4q0wW1glsANSXG5Ca6TeByB4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493698;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
-	b=bTsa0rwvY1o84LKJ05MMQlw9clwx3yUNDLuCrWa6F1c4q33qqCPz4WU31TnhRn7iD8Mb
-	 kWqOAfbPQeRGeOHH4kGsFXTMVpE1JFyqSUfEs8MvQ5RMPshuM18AggADiiQa6QMxZbDye
-	 sfu/C8hNiL9WCxggN9T5Qa1tQnF6KtgmJ3yXaUNk7EddH3seOSY3QqNdD4nP1FYQSd3yh
-	 fChkY+x6YVj1m6WB0kCWfsZg+gDI9almgO6SEno8iT3N6lj/mW2RPFiY47U2f48BfaJbe
-	 Le6e4EMhUoAHCZXpxbzr3AeSSa3CYBOv3DXlKpwknyoZ9qDhp287HZzJBTjY+XwayOg==
+	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
+	b=O1QDca7XRyoFzvD6TYq3SJCLEjlEpVF9t9st4xDxoYecLRljuz5ANBCHcKLBpS7AGa9W
+	 l1bXugZSRfVPx7b4t9fDOZZImeB2lVBWoxJGj80MK/J/r1li13aHZ+Wt1kliJPw/Z+0lE
+	 0HkpYIInwJHIjxtq5TP/x4zX3TahJ3aXEtYL1RSZf0NrLvR0edlinzUdCiITUOg5ePdFA
+	 ZkbzcDCrhN9/BDlsAT8EbFu0aci83tA/u2QTgl3r1+xoG7cqjMlDGmp8YFo60BsqLBW1N
+	 XTqrErAi0Zs1PBuFILYxFYyD4DGXIzfJg9Og+5qejsByAVH315+ufrs4HxL8rhNKOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCGx8iei;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEvK4os;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A60606A339;
-	Thu, 17 Dec 2026 07:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B787F606A31D;
+	Thu, 17 Dec 2026 07:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCGx8iei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949811F01569;
-	Thu, 17 Dec 2026 07:46:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEvK4os
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C011F00936;
+	Thu, 17 Dec 2026 07:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493630;
-	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
+	s=k20260515; t=1797493698;
+	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cCGx8ieisVomOVoRCtaftwQ+HulD66xehLJVrAy6y4vhA+zRdCGJGDIiNsQQycCQg
-	 9CcRAFLrfk57VkzI8GeqBwHU6hpD2x9zYmKqccDfsVfREwq30QzXjmGdbYILm2NKuD
-	 /fdnfX2mT4gTpRyvj2lFQ9WkGxoCFjog//dCTPhHTJNd4Ax0NRTMC3vlh5GkrG4xO3
-	 WGunOTVyxKGYoHsbbFPUDqZYzvAjnN6w8nwZCZrDlGT6tkViLIwatH5kLmoztMDT+b
-	 aKCY5U7z4VM1ep5+sJVeFluWbj507QheGPTbiL3ITRAJ/Bee9ajLhGbMmLGMAub2cK
-	 Wtw/VmzdFN4aA==
-Message-ID: <1d2cce68-7037-4210-a17e-58889cd979d0@kernel.org>
-Date: Thu, 17 Dec 2026 08:46:48 +0100
+	b=YUEvK4oshHrOOuIx2eXlS2/8PxmacLFr+/aWDvY2Wl0cwNQk1+sY9Af1XFZ8hpDja
+	 DZBJVa3sft5hBOjHlSFWYMYxrkK8Y03/UrVVeNlvOyyoOX/w66FWpbnVzeqianseT2
+	 INCZDKQ/kE8JHLSnXxeJwh9BI+Jk1MmvKgTgvqPE8yCeH7TYben6DgysUfgKFVrlsF
+	 phbMKjfmkk3g8cPk8IWEbLvxvhzNNlwKIJzckgbVmqbYn5gvqYuBgYCu40PSxs4g7U
+	 2yrlWsypfAlA4Ny0WvKG7vHC9KNcSZlsUD859QiiCzKkSjfs7bJTcMqYnFORWRieC/
+	 g2sxsCkvUz+bw==
+Message-ID: <c398a184-a224-4a83-89ae-10dd7c883012@kernel.org>
+Date: Thu, 17 Dec 2026 08:47:55 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
- folio in snapshot_page()
+Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -88,10 +88,11 @@ To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Kemeng Shi <shikemeng@huaweicloud.com>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
- <sashiko-outbox-274709@kernel.org>
+ <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+ <sashiko-outbox-274710@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -138,47 +139,70 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274709@kernel.org>
+In-Reply-To: <sashiko-outbox-274710@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm: snapshot_page() skips retry when unaligned folio fails
->   nr_pages > 2 check
+> - [Medium] mm/shmem: shmem_unused_huge_shrink() walks shrinklist even
+>   without __GFP_FS
 > --
 > 
-> commit c542510f3862cb6a0f67100e7b8656c83b667398
+> commit d2254c7eae8b4c3ef58ad5fe6fdfee29c5e96242
 > Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/util: don't copy a third page of an unaligned folio in snapshot_page()
+> mm/shmem: don't pin inodes in the huge shrinker without __GFP_FS
 > 
-> This commit avoids copying the third struct page in snapshot_page() when the
-> folio's head PFN is not aligned to four pages, preventing an out-of-bounds
-> read during a concurrent split of an order-1 folio.
+> This commit passes the gfp mask into shmem_unused_huge_shrink() and skips
+> grabbing temporary inode references in shmem_unused_huge_isolate() when
+> __GFP_FS is not set.
 > 
->> diff --git a/mm/util.c b/mm/util.c
->> index 8073af6708fbc..ef572bdff4a1c 100644
->> --- a/mm/util.c
->> +++ b/mm/util.c
->> @@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
->>  		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
->>  		/* On races, or when freeing pages, we can read 0. */
->>  		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
->> -		if (nr_pages > 2)
->> +		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
->>  			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
->>  			       sizeof(struct page));
->>  		set_ps_flags(ps, foliop, page);
+>> diff --git a/mm/shmem.c b/mm/shmem.c
+>> index 52d061d054562..44311de947be5 100644
+>> --- a/mm/shmem.c
+>> +++ b/mm/shmem.c
 > 
-> [Severity: Low]
-> Should snapshot_page() also retry when nr_pages > 2 fails the 4-page
-> alignment check?
+> [ ... ]
+> 
+>> @@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+>>  		return LRU_SKIP;
+>>  
+>>  	/*
+>> -	 * Do not grab temporary inode references if eviction is disallowed, as
+>> -	 * we might later put the last remaining one and deadlock (e.g.,
+>> -	 * swapoff).
+>> +	 * Do not grab temporary inode references if we might not be able to
+>> +	 * put the last remaining one: without __GFP_FS, or if eviction is
+>> +	 * disallowed (e.g., swapoff).
+>>  	 */
+>> -	if (atomic_read(&info->stop_eviction)) {
+>> +	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
+>>  		spin_unlock(&info->lock);
+>>  		return LRU_SKIP;
+>>  	}
+> 
+> [ ... ]
+> 
+>> @@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+>>  
+>>  	INIT_LIST_HEAD(&scan.list);
+>>  	scan.sc = sc;
+>> +	scan.gfp = current_gfp_context(gfp);
+>>  	if (sc)
+>>  		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
+>>  				     shmem_unused_huge_isolate, &scan);
+> 
+> [Severity: Medium]
+> Should shmem_unused_huge_shrink() return 0 early when !(scan.gfp & __GFP_FS)
+> instead of walking sbinfo->shrinklist?
+> 
+> Because scan.gfp is invariant across the walk,
 
-We really don't care. In particular, we will not make this code a horrible mess
-because of some corner case that is just hard to handle, and likely will go away
-once we can pack things again more tightly.
+No, I deliberately moved this close to the actual inode pinning side, because
+otherwise we start creating an unmaintainable mess with random __GFP_FS checks
+all voer the place.
 
 -- 
 Cheers,
