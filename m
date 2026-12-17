@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493754;
-	b=P2STvfGYFHbjTIMuAX6QofQOrPDLYX5FNVjuBGKb2/6Nzh4scdL9MokPP3EONjXCLFjQ
-	 5L0EvmcTHkJ01nvpGwkMVO4bFnSNrYoc94slCAcXOUPs17304Jdc/fwORz98fcAEu8aOp
-	 0pauUw8+ZnqNp8zrHDD7pWdeX5pLysS8i56JyMlklSyC5oLC3rH0mfzCUW3eiLaXsJa+3
-	 4GqbkaIWLVat4IKlZ5PypGouuciu7/6UoCkbgenOJw9SMUMTPU75EcZoBglVvP3SqIZAl
-	 M7q0YEyCAfxfnMDu+kvOft0mN6wlqDIn6ZwpDs4m/qVAbmxnV0X3bMXeKP9cIqL6PBw==
+	t=1797493903;
+	b=bDSal8SSPQvIFA/IgF6FJZZNMGze2m+350zY9U2OCxvV51PN3PCYFWZeSuEpBwu0ve4k
+	 jWvPxnTB6fjUppf2BcP4Hpy7pGfBKbR+BQKtIvOc57WASqRF9J2YklcrJgWL9vXcDUfpZ
+	 P/fIm/VebbVGGtyUGMnGTBtPerhXjO5J7+Fo6tVsDfO4vdd/Pq67mbFUHEYFNA5F6Kn2t
+	 TI8MuaW/BsqBxEeMlLHAsnf6RmP0at4/0RGK9kdshXDDJ+NncHrn9iGC6XSmkH+Hyz047
+	 BkIzJSPaboOrgN45IAZp/eZ+CdClbfHfX1IiYyt16fDBEDOcdEDWMXbuFEFU+gwOVHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493903;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
-	b=U65MdTq6xbGBbXKVJNlTkLLjZN6wj6xnKAlA6C/TkDV/abC1I7upJ6L+Jr8r+zOMgVk7
-	 Xqnp8+aglsVliKc4VpZPwisnBiQMC1pTTUrvkswhubszX4saKkDPoDxLi0a8O457JR5Ys
-	 0v8b2hSigcQ2rR0Ub77S9gIAwYrNPB4czB36DuFuAj4onTvhfbVHRmSR2mf7CsdK80JUy
-	 Y2T3KIOBFUw3kMQZV2TQNNn5o4TT0Le67zbPQjTMnVm8UIuRmR7SuWk8EJO+pUxMm//Hi
-	 nhZGLA1em1lm5CPsUajh9bQ7b6c2iHRtB5cxGIa2FwN4XQp+G1xByDJ567VbcZLobOA==
+	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
+	b=c9elxMiIJD+fsEKfYFCFyuYGMKvhezHDcpcQnxxDmPpi6HKx8cAjbFkwQzQNxGFMv1HC
+	 UzQDAquk0DgF23J03JfCr/BZMarvfyoI8SEkKaSOHI0NrccTxVQIWjFitF5yzec63Akdh
+	 8HjIOfVUL5P2UohkqkGOi+gOSchUDUQSf63L54qqv3D3YOo+WBvblh5XVxOBsL+lvKklc
+	 nofTZC3KlCGRD1y9e0T3w/ByVYcOOrdk3kLBzgu3wlpqNFRlI65Ynf1FIVdR7WaDuwX5U
+	 /NbcLoWqcMo/CCZ614jqir1lVoFwqCVcLhv0sN7Y1EiAP23lJHK92hg3sviHzglBa9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S3IICI/C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD14606A31D;
-	Thu, 17 Dec 2026 07:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D71606A329;
+	Thu, 17 Dec 2026 07:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3IICI/C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC0C1F01566;
-	Thu, 17 Dec 2026 07:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65161F00936;
+	Thu, 17 Dec 2026 07:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493753;
-	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
+	s=k20260515; t=1797493903;
+	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S3IICI/Cl/Ykk8ifwfQliqj7fAvsheDa8Mdnm6xjh6EBaepPtvB2rkDApgZEvbpc4
-	 y1a8Hj1HSavtVS2BxAH2zfacyyuDLJLtRCg5QmeTqdg6s7iomRkSMXOk//vRqEPG2Q
-	 t0fwDYQ/P+NPRu3UIIUH13apxtVyV3GtI39VQYNr7rZvTv3/RKvjXZk2gOyM4Aitq5
-	 CUcP9S8eSeh5gMjzzkJxyDqn4ehBHnSXkDO2pEOXPcI9BTqS5aIBkBTVMa0zsPYfdf
-	 ddB4+0nFVN95hKMjy1N6P8i0ACob6RDLWmhirP6jstHpIqWMhXjDKcN4kyRznOg4N9
-	 r4JQ5giJxMBnw==
-Message-ID: <7d68ef44-9c1b-4ad9-96e3-1e6a8381a356@kernel.org>
-Date: Thu, 17 Dec 2026 08:48:52 +0100
+	b=Qrv7prsWJPvTJA9RAX6qhTFGhZFKwJP4PNxKYfNiDN4o3Ikk6se0IIsFpAcawTcYH
+	 YWLHSmkPPsKwu4Cqb6q1sv1LjhPCBe2gUTOxIfSteEXB2UAo6vQGosZzL3mUUm+0lk
+	 Hs6OIssPoRBtoLiNvohjji9YJSYPWyKVUmG2XvbPC/85LQbYIOb1+NeNYfm+7ueSKy
+	 Tj+16vN6KGTUMMOQdunYWgWd+3QJBc2aarYn1/k6UrwpyXKiqZ2ux0vi6gIk9EKc5C
+	 0vOA1WrebNfgB2ichOGV+QSREABqLDZDhHPPKN3e11HehGTmkyJnhhqx+iOydTD6V4
+	 q8ApA5YFFFvSA==
+Message-ID: <887ede06-ae72-48aa-9928-7e9b0287093c@kernel.org>
+Date: Thu, 17 Dec 2026 08:51:16 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the system
- goes down
+Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
+ splits
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -91,8 +91,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
  Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
- <sashiko-outbox-274715@kernel.org>
+ <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+ <sashiko-outbox-274708@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,50 +139,80 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274715@kernel.org>
+In-Reply-To: <sashiko-outbox-274708@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: late shutdown check in offline_pages() repeats per-block
->   global drains
+> - [Medium] mm: __folio_freeze_split_file() freezes folio before
+>   acquiring xa_lock
 > --
 > 
-> commit 9a91a0919512e278a0c798429b823ab906caaf66
+> commit 87742be97cdec0982a7a293620d842cb7d93906f
 > Author: Chris Mason <mason@kernel.org>
 > 
-> mm/memory_hotplug: abort offlining when the system goes down
+> mm/huge_memory: read i_size after unmap in file splits
 > 
-> This commit adds a system_state > SYSTEM_RUNNING check inside the
-> migration retry loop of offline_pages() so memory offlining aborts with
-> -EBUSY when the system is shutting down.
+> This commit moves i_size_read() after unmap_folio() and folio_ref_freeze()
+> in __folio_freeze_split_file() so that EOF trimming cannot drop pages
+> written after an ftruncate() growth.
 > 
->> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
->> index 2db2df0e70fe0..a1c4cc48e2176 100644
->> --- a/mm/memory_hotplug.c
->> +++ b/mm/memory_hotplug.c
->> @@ -2079,6 +2079,13 @@ int offline_pages(unsigned long start_pfn, unsigned long nr_pages,
->>  				goto failed_removal_isolated;
->>  			}
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index 49660d86b7df2..cd79003e8e7b8 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
+>>  	/* Currently device private folios can only back anonymous memory. */
+>>  	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
 >>  
->> +			/* shutdown may be waiting for device locks. */
->> +			if (system_state > SYSTEM_RUNNING) {
->> +				ret = -EBUSY;
->> +				reason = "system shutdown";
->> +				goto failed_removal_isolated;
->> +			}
+>> +	ret = unmap_folio(folio);
+>> +	if (ret)
+>> +		goto fail_mmap_unlock;
 >> +
->>  			cond_resched();
+>> +	/*
+>> +	 * Page cache lookups spin on a frozen folio, so we must not get
+>> +	 * preempted while the folio is frozen. Disable IRQs, which the
+>> +	 * i_pages lock below keeps disabled until we unfreeze the folio.
+>> +	 */
+>> +	local_irq_disable();
+>> +
+>> +	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
+>> +		local_irq_enable();
+>> +		ret = -EAGAIN;
+>> +		goto fail_mmap_unlock;
+>> +	}
+>> +
+>>  	/*
+>> -	 * The loop below may need to trim off pages beyond
+>> -	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
+>> -	 * seqlock, which cannot be nested inside the page tree lock.
+>> -	 * So note end now: i_size itself may be changed at any moment,
+>> -	 * but folio lock is good enough to serialize the trimming.
+>> +	 * Read i_size only once nobody can write to the folio anymore, as
+>> +	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
+>> +	 * i_size_read() cannot nest inside the i_pages lock, so read it
+>> +	 * before taking the i_pages lock.
+>>  	 */
+>>  	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
+>>  	if (shmem_mapping(mapping))
+>>  		end = shmem_fallocend(mapping->host, end);
 >>  
->>  			ret = scan_movable_pages(pfn, end_pfn, &pfn);
+>> -	ret = unmap_folio(folio);
+>> -	if (ret)
+>> -		goto fail_mmap_unlock;
+>> -
+>> -	xas_lock_irq(&xas);
+>> +	xas_lock(&xas);
 > 
 > [Severity: Medium]
-> Should offline_pages() also check system_state > SYSTEM_RUNNING before
-> zone_pcp_disable() and lru_cache_disable()?
+> Can freezing the folio before taking xas_lock(&xas) cause lockless
+> page-cache lookups to spin while splitters queue on
+> mapping->i_pages.xa_lock?
 
-Lol no
+We indeed want to minimze the time we freeze folios. Let me see if we can
+improve that without making the code a mess.
 
 -- 
 Cheers,
