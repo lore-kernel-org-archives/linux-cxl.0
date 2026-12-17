@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493439;
-	b=WhcMGuxpYrFe7wq87YM4tZA4R6pFSwS7u1fwgllI8hkAOi6Ue3lcmVs0h8VperHcIvv1
-	 zI2L3Mm4+KuFXSxpFaAtSjZMmPYWrA8PLQDaTjdTufBz+7QMjcCUK8moXFeeWrM2jRZzs
-	 faxiOifzeU4cgj0LZsR9YbIJBJRbb9lVyQ7Q8lYiquPIquXKzQqu+f2NOo/HI1m27/jlX
-	 GZxyNLwguyN1c1RFxAXGDN5eV6gQZnW/X9fJEU+wjvESlYKMcuWsTHgrEV5kgFrz1Aoef
-	 Nqhde1VYnG0goPDkU2UANJMeun+8Q1rzmu0SoRbz7RR1qn25h0kMCHfisXatTuLsdhQ==
+	t=1797493513;
+	b=4W82teAcNlWtBPLX5+bh13fpqHQ1QJ/sSlWFqJwijBoGf+03VwGc/lWVLuJAwvcIYylQ
+	 VgUp0vWvhsiimg11VoBRsdTdzlY9pID+w5V5/ARYcg9KOa9ox18QlhPoreayXqPB6zoL9
+	 o7a4ZPPLrJQzCx7x/7JaGeP/zTUQdUPwTQvrKHq4VIAK+HVj0Nay5nqxgofIgx8oT0O7a
+	 i1RPVc0p3Akhe1NUsgI4fSYpk5e+w48XrEkqEoe0f9ahYEegR44MmgbLiR3DGdrgeaenC
+	 ZU+ujXY6N4Udh6OVrVNiC8ocsJP/XjDhioS02u86Ux5eep2uPjoCQE04Yn1So6mR/Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493439;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-	b=HNS+XaGkhLHIi7xshXsJkJDM6W2jcfjBREslQ7o+dTppNUhYK77bavOXZ2L5VZ0fwDh6
-	 UpoMF/qb5zMY9QhCAEKspbjbWmpRia1P9CIzcCSr/tmaA/4cijTca0MtpgCCelXeQo3ux
-	 5zNEWVQAqG2HBxiXqqupdLud+lOVNDFLRpG607gdpVoajuatcp2Hop9RkdD77uTXewLbi
-	 my2EwM4yw9Gm6rkTmmP4be3PQPR1AA40/u0Wt0qXn6KNCio4pig0smtxaC7BfWwgEYggY
-	 IsOjRteyNa0qAiAiL7JSkTTk/x8n61mBGAVzFIS2MswCqPUYXgpQpnf5qdD3ZDWtwGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493513;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
+	b=d65tMneTdCwhQJBvpvvkfxIpOq7QSf1lZ/hkKKuPRiogXgkXaMEhkdNVr3YRMf679CHf
+	 NeaAA17gLmEpGaGbklLtQPttTCHXWUsNa/Hkd6joMrJ7ZaL+hvPRTJeqYDLD2zP/JGZrf
+	 vLmJX8Ze4hLSaBBG4GIsX3BgPg+ZZWRcLWb921TdpJ1m2fsgO7ZO70MWJgWH6vzLf+noG
+	 H6elqOT5WnFyIaSogwGMiKNynwhhbzgqo5z1IASVHkphh6a/bWe2sta1S2wI0MtLH5pj3
+	 yyB22dzEVxwBb3LSA0Vvnegsy99ijZW/Q1KCbTJmRacur4a61gUm6aFkhn5tQN/52xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fymwlKDZ;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6yP5F0x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF4D606A329
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 07:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF4D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFD8606A32F;
+	Thu, 17 Dec 2026 07:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fymwlKDZ
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56031b4d70eso4059191cf.1
-        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 23:43:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797493437; x=1798098237; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-        b=fymwlKDZs0EB6UqThTOWINGFeJr2w0Nl0my2TsoiUUlb5IET7nwIu6Z4rqPvn4QMFV
-         zJAAyLP6a0OiczazoAeVvK8PE5GqsAoD9fS0ym3kka2nS0xI67If7KtX02Kv4nM22OXW
-         og6EgJOUJU2IcnDn2xLMHilnqrw8fx5xFIqMK2Qc5N88e9lYlBxPfne2xA2TZ/3+4sif
-         JpkCVyvxDLwPRqCL/H8V2AqIUZtJZyJUDpjr5WrKuZ4ewwyRN0xy6gvgLu4kyg0g0RuZ
-         dEXikp7yLirfrMi776TkI723Qjlp7C7F7qOh6CQeLLPR8Xu+VwAJOdTNiEBsVmDZR05D
-         qXdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493437; x=1798098237;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6BIpc5ppcs3sEkr28F9NDgVZvjbakQtqwULzDmvfECI=;
-        b=VkSerrVivFUIik9XX5RXz35ePuFWF4X0UMCA/pK8AutqbZdwceLVEuO1gWWZcWayum
-         FXnqIgbfltgLlxZmeK5LTGKI+HxzqghhrqBA//DWfCNLDDsk0N+rB18ddupN64gg9lSQ
-         dZv7j6D2oEOJY3S5uWRK8ZZKXag4UY7uYG89+RtwtRc2dH8DTP0XnUfhd0kNqEkmUZ/U
-         yXFi2ejAkN+mZKZxifIFzpevHRfENrjDwptpAlRu4MBsOLrbN6BGcrpUfebGFBMQ3AgR
-         KKaV2J8ozkCJ847K7qCp0c695s6MpLKy64Q/vd3ovlMHJG/IKZuxUX3ir87rT7UAapnf
-         hZQg==
-X-Forwarded-Encrypted: i=1; AL+hErH7u0E9nmWrTbsOVhHiOjWngxqShgdii77RR3NKGhSIOOU8qpKjLLXzzLd+6FEmvCVHeYwI2BHThhY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoUq9yh2FhLs5Wc+5qiI5VtdY0o+XIJ9a/0aknUtccgMZeQxPe
-	X+0s4KKjDJ6Y0KoYAACVhKyn94PmO10Afpj26YoAD0kKm8fCQWjoqrhzfz/JQIDgrpA=
-X-Gm-Gg: AZFdTZf9ThMGVo8DMkW2ulQbO+UFl4J40Nq5S0mV5ldysY0GF5yp/rnI2Xc3y9Q1OjH
-	8lYI1mp46WdbCN+q6owGjSuKaJlq76j2RRgU4V/huHc6VMPhXr+Xt3m0irBXOQxHu4n7Z7TKwH9
-	exBacAhb/pwKKF41EP6YKq6swRWE6GBDjK6ywhuGVEwPV5xmpEKFL+aqswFSEpOtcqKDz36wuAV
-	rKKMpF1GbyZcJi5i02+AQqGlQ5Xp+TmXMa3Mu0AQYLndID08oT7Mx7OapvB7r56pnMQ18yhj+/x
-	lFKInfcT3FCto1dDA32t8qU7WYYL74WMbZK3CD0MtS8zvWKUseSPhwgLqLt0oi5vLUhaQ0mw8qk
-	QW8ErfS3K/FF7o2g3Rqiaedbg43rclhakaTrHww+HBcDbmSQUWEtXQgZW126PS9pmURXcz8KPoN
-	+/IKibHvBfTsGAuiN4ZtOu1gEmsGyu94JZdX88ve2jSk31upMgk6Hui8p5nwtNRBPhc2w0RgTbH
-	O10uN+nKYkMmQal7YnTU313hefgW9UV8k9MveCdRIDbJJZvt5mtYt3aiTYbfhGGyTf9HbihXNbz
-	wRtQE/z8O9LDujOpi3dK0jTsukWCtplxAkea7GTEhWbHt7Nm1aNwB6ykoqMyn4cgrdMhTeOE2NQ
-	Zy6M607X049oPFj3YiOuUhUFSpKw=
-X-Received: by 2002:a05:622a:7e09:b0:55d:2e72:1a03 with SMTP id d75a77b69052e-56050aad391mr10350591cf.27.1797493437321;
-        Wed, 16 Dec 2026 23:43:57 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08702fsm39016331cf.7.2026.12.16.23.43.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:43:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6yP5F0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634161F00936;
+	Thu, 17 Dec 2026 07:44:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797493513;
+	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=O6yP5F0xma8OMpzAnACU3slr4PAwoHMVBQFRovtCWDK+gh/s1fidgQafvJe2VIku0
+	 3CR17bga8YmfW8mMR2Xh80t5xZ8ZcBDVufIDoFdayTgcU+hSm0ybKFD+G2SgsFo+RC
+	 Wi8djSwk/yC1JeA0bHbB8hPDAUIs0qNkf/teoxRJzElDwHUppwz/hqortz0mrwHaYh
+	 cSYC8KFhPq/SkfwMYJ0dFQC/zayHB0IsS6ERt9/GTwyY6SSeNk6aGnc3DkHPCC+nID
+	 T8100SOt5HxjLQ1O2b8HGFsiIDx1vYxMeAMbp6DrYbwwNDQJXALCgUerUdFHT0op5O
+	 Bdl38MSOjbRJQ==
+Message-ID: <9a09d2a3-180e-4163-9f96-f255089feb93@kernel.org>
+Date: Thu, 17 Dec 2026 08:44:52 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -89,194 +51,180 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by
- a racing write
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
+To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 02:43:55 -0500
-Message-Id: <179749343573.2329398.12160304307245022865.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+ <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
+ <sashiko-outbox-274702@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-274702@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
-> i_size. It runs without i_rwsem; therefore, it re-reads i_size after
-> looking up the folio. If the file was truncated concurrently, it will
-> not return zeros beyond EOF.
+On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/gup: follow_huge_pud()/pmd() leave page_mask unset on
+>   -EEXIST
+> --
 > 
-> However, a concurrent write can fill the hole and grow the file after
-> the folio lookup. Consequently, we return zeros up to the new i_size,
-> within the hole's page, instead of the data that was just written,
-> although these bytes were never zero: they were either beyond EOF or
-> contained the new data.
+> commit 3d974c35cc6e540dfddc49433f22d2abdffc3cbc
+> Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> For example, if a file was grown using ftruncate(), a reader racing
-> with a write that crosses the old end of the file can end up with zeros
-> instead of the written data.
+> mm/gup: don't follow special PMDs and PUDs
 > 
-> Let's fix it by limiting the zeros for a hole to the i_size we read
-> before the lookup, using shmem_reread_isize() like splice does.
+> This commit updates follow_huge_pud() and follow_huge_pmd() to look up
+> normal pages via vm_normal_page_pud() and vm_normal_page_pmd(), returning
+> -EFAULT on FOLL_DUMP or -EEXIST for special entries other than the huge
+> zero folio.
 > 
-> This has low urgency, as it requires racing with a write that both
-> fills a hole and grows the file. No need to CC stable.
+>> diff --git a/mm/gup.c b/mm/gup.c
+>> index 00e61a5aebcf7..86a9447d3ca91 100644
+>> --- a/mm/gup.c
+>> +++ b/mm/gup.c
+>> @@ -746,10 +746,14 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
+>>  
+>>  	assert_spin_locked(pud_lockptr(mm, pudp));
+>>  
+>> +	page = vm_normal_page_pud(vma, addr, pud);
+>>  	if ((flags & FOLL_WRITE) &&
+>> -	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
+>> +	    !can_follow_write_pud(pud, page, vma, flags))
+>>  		return NULL;
+>>  
+>> +	if (!page)
+>> +		return ERR_PTR((flags & FOLL_DUMP) ? -EFAULT : -EEXIST);
+>> +
+>>  	pfn += (addr & ~PUD_MASK) >> PAGE_SHIFT;
+>>  	page = pfn_to_page(pfn);
+>>  	folio = page_folio(page);
+>> @@ -797,16 +801,20 @@ static struct page *follow_huge_pmd(struct vm_area_struct *vma,
+>>  
+>>  	assert_spin_locked(pmd_lockptr(mm, pmd));
+>>  
+>> -	page = pmd_page(pmdval);
+>> -	folio = page_folio(page);
+>> -
+>> +	page = vm_normal_page_pmd(vma, addr, pmdval);
+>>  	if ((flags & FOLL_WRITE) &&
+>>  	    !can_follow_write_pmd(pmdval, page, vma, flags))
+>>  		return NULL;
+>>  
+>> -	/* Avoid dumping huge zero page */
+>> -	if ((flags & FOLL_DUMP) && is_huge_zero_pmd(pmdval))
+>> -		return ERR_PTR(-EFAULT);
+>> +	if (!page) {
+>> +		/* Avoid dumping the huge zero folio. */
+>> +		if (flags & FOLL_DUMP)
+>> +			return ERR_PTR(-EFAULT);
+>> +		if (!is_huge_zero_pmd(pmdval))
+>> +			return ERR_PTR(-EEXIST);
+>> +		page = pmd_page(pmdval);
+>> +	}
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/shmem.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> [Severity: Medium]
+> Should follow_huge_pud() and follow_huge_pmd() still set *page_mask before
+> returning ERR_PTR(-EEXIST)?
 > 
+> In __get_user_pages(), when pages is NULL (for example during MAP_POPULATE
+> on a VM_MIXEDMAP mapping such as /dev/mshv_vtl_low), an -EEXIST return
+> falls through to next_page and advances start using page_mask.
+> 
+> Because follow_page_mask() initializes *page_mask to 0, leaving it unset
+> forces __get_user_pages() to step one page at a time across the entire huge
+> entry, repeating the page-table walk and page-table lock acquisition
+> 262,144 times per 1 GiB PUD or 512 times per 2 MiB PMD on x86_64.
+> 
+> Setting *page_mask to HPAGE_PUD_NR - 1 or HPAGE_PMD_NR - 1 before returning
+> -EEXIST restores huge-page stepping while leaving callers with pages != NULL
+> unaffected.
 
-to make it easy - auto-generated by my testing harness
+It's hard for me to see why we care about optimizing some corner case. Can
+always be done alter, if we really care.
 
-the comments are slop but the code is straight forward.
-It just deconstructs shmem_reread_isize() into the two relevant spots
-
-this passes all the reproducers (patch 19, patch 20, and the race i
-mentioned in my last email)
-
--- >8 --
-
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 8b0bd5ae8804..f6c1c18f5bdb 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -3728,18 +3728,6 @@ shmem_write_end(const struct kiocb *iocb, struct address_space *mapping,
- 	return copied;
- }
- 
--static loff_t shmem_reread_isize(struct inode *inode, struct folio *folio,
--		loff_t isize)
--{
--	if (folio)
--		return i_size_read(inode);
--	/*
--	 * Without a folio, a write might have filled the hole and grown the
--	 * file since the lookup: don't return zeros beyond the old i_size.
--	 */
--	return min(isize, i_size_read(inode));
--}
--
- static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -3769,6 +3757,15 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			break;
- 		}
- 		if (folio) {
-+			/*
-+			 * Re-evaluate i_size after shmem_get_folio(), since
-+			 * reads (unlike writes) are called without i_rwsem
-+			 * protection against truncate. Do this while folio is
-+			 * still locked so a concurrent truncate + extending
-+			 * write cannot detach this folio and grow i_size past
-+			 * its valid data.
-+			 */
-+			i_size = i_size_read(inode);
- 			folio_unlock(folio);
- 
- 			page = folio_file_page(folio, index);
-@@ -3781,13 +3778,15 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			if (folio_test_large(folio) &&
- 			    folio_test_has_hwpoisoned(folio))
- 				fallback_page_copy = true;
-+		} else {
-+			/*
-+			 * Without a folio, a write might have filled the hole
-+			 * and grown the file since the lookup: don't return
-+			 * zeros beyond the old i_size.
-+			 */
-+			i_size = min(i_size, i_size_read(inode));
- 		}
- 
--		/*
--		 * We must evaluate after, since reads (unlike writes)
--		 * are called without i_rwsem protection against truncate
--		 */
--		i_size = shmem_reread_isize(inode, folio, i_size);
- 		if (unlikely(iocb->ki_pos >= i_size)) {
- 			if (folio)
- 				folio_put(folio);
-@@ -3955,6 +3954,13 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 			break;
- 		}
- 		if (folio) {
-+			/*
-+			 * i_size must be checked after we know the folio is
-+			 * Uptodate, and while it is still locked so a
-+			 * concurrent truncate + extending write cannot detach
-+			 * this folio and grow i_size past its valid data.
-+			 */
-+			isize = i_size_read(inode);
- 			folio_unlock(folio);
- 
- 			page = folio_file_page(folio, index);
-@@ -3966,17 +3972,15 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 			if (folio_test_large(folio) &&
- 			    folio_test_has_hwpoisoned(folio))
- 				fallback_page_splice = true;
-+		} else {
-+			/*
-+			 * Without a folio, a write might have filled the hole
-+			 * and grown the file since the lookup: don't return
-+			 * zeros beyond the old i_size.
-+			 */
-+			isize = min(isize, i_size_read(inode));
- 		}
- 
--		/*
--		 * i_size must be checked after we know the pages are Uptodate.
--		 *
--		 * Checking i_size after the check allows us to calculate
--		 * the correct value for "nr", which means the zero-filled
--		 * part of the page is not copied back to userspace (unless
--		 * another truncate extends the file - this is desired though).
--		 */
--		isize = shmem_reread_isize(inode, folio, isize);
- 		if (unlikely(*ppos >= isize))
- 			break;
- 		/*
+(but all of this is getting reworked by Rik soon either way I think)
 
 -- 
-Gregory Price (Meta) <gourry@gourry.net>
+Cheers,
+
+David
