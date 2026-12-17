@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484253;
-	b=xf1pGJkwKUr43r4K8ISoz/D/qSRwXNhN7t4C+GBhyYLumROHpd1OjdYYTgH3INFhCpyd
-	 Cf4nwPV5rZYKzKT2C4CgDUXZ/9LqemjAlh/J0R1H1ZC+04+pmC4rNJfJK59Fjtai45yrd
-	 5+JOh4WdKAC+z5J6JkZ2xp6gbPXRx6JCw9GJAD/RkBqGHhd5TJauwdrPdh8FvgrIvAFp9
-	 /NE1StVzrkQzP4Gzy0omCJ5aDRShnuu6qeFTLIOusF0vmc6/8stf8ut6hAk1Iy45nIdtV
-	 M9t+D0bFoJcCEbatqa2aBtowOLfmSH4jkHbkb27on5oBWDxD+nuBTI9GlR2atbHpRkg==
+	t=1797484403;
+	b=H6BtIPUSH+FpjkkVvcXLhgOC63RzyIl761GtGQPNhUknvorLl+3o7g4QevlXeUNQPqz3
+	 mt8x3sN9/DfwVIPLHJVP38uATzbvbRG7frVNw0H8+3JZT1CmBPq+eEwM1pEMDxLvRoRj+
+	 +dHS+oPWlt9H4v5vEumHENRljPQX+WiX8VUe2X/M2HBkTLe1FTFK0rSywCi33TzJg1rfN
+	 OEWv0OPXww78LCXFMTKw5ZozoCGjGUVDEvakaIT4xfFEYtUVgpN7VNyw4b/egpvOYCutr
+	 4pvjotl7v3M96S0EG+19HYAnrWcsUe/2hIRBNMJ/haKKkY7Y6nntbni9DundW3fVh9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
-	b=Q5o++cJUgbXN/PhfEGKRuUh25aKfRaTci6lHD+zoTd7h3pVcCTF2rCIkI/IlY4Vx2f13
-	 bwWNSEhRM3OKiLJAEEVc2l3f0ZDyVZiIWjZpR5GPdX2e2tmmcVAAqsKfHPNqn6qYz56ZC
-	 T3u9GBwU7u6fnlKPxJqrG2A/Vk+mvAaq1z3yHSkf7RrSj5gTbnqB+2ddbuRIQhPi2CjFi
-	 X+Zkfowi7jzbvBPKEN6bqJWU5EQXBuN8Rqma9VDKIFsRKTaveHJULdJZHOfY1tvHmyIpD
-	 5FEzhmGV/Ih0cWiNGl8NOEGOLYhP8OsELuE+on4EMaDBU3ATZ6ddiAI7qo7ryA/xztA==
+	bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
+	b=Zmj/Sme6vllOdFkb/IsJ5ZPilD0UbE6Y3UkbZnoBJeo+qviqPkadA/tc0PpeoEr2kwSy
+	 W3Yx5UxpZaKNsAh9Xuxsyn25Pq1uiKqNuKg0JHNkseff+OWjfrBP9kad9DCLL729/Piy0
+	 xJRTlmoS4Oexz+OwCrlKDu8TU4joe3AW5Xv3ALW6EHf+TSPZj72qkRW+c0MIR3m0wAXcC
+	 EYFvFnPoB4nvABXlvnDqsUDFtNuJUCo/CPL041WVVIR4l5KrBD2ulMFHH1GkUtTmu/SRS
+	 3N3sEVjllFOwSo+4ffUGxjDjunA5mOD8SqfqPBIKWm8itsD/MTEuLeCtT+ERrvCjhSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=L3TqYGOo;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="UgBPG/4H";
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65934606A334
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 05:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65934606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DDD606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 05:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DDD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=L3TqYGOo
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55eafee7931so5391891cf.3
-        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 21:10:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=UgBPG/4H
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5604077255bso4415421cf.0
+        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 21:13:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797484252; x=1798089052; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797484402; x=1798089202; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
-        b=L3TqYGOobPpTjiJ1gz4VqKPfkYPQf3f9Adxam/Umoiow2cyaA8FWze2gLlgKtiQp+t
-         nqKZo0ekZdygLIJuXG3UpGWEJRQI1+FbhFdctbLK0DvL7+XRnnK0sBpSG/spdHtaEoZQ
-         nCmxgtaoXDjkc8K8KGI+j4LF2k+4Lzv3TbotW8Nzz2+aa4Dc6pDHsxhBMdmJI8yioQdp
-         OOr87yMBAcuavdbBVfTcmrkt5es3bFnGJGexKOslDCmQ2dUH46WSLSSpVUjn3vjDobTG
-         /u1QSgbPIVt3zICXJKi2cPvMViJoTgsJoUduJZg5tRqKmWPLlhn4BfinOsu6nqS4UsKv
-         PwRg==
+        bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
+        b=UgBPG/4HKMB62smoHQloP2lOwQpIMPo+OFFCeAUR7p7h6JJDPj/AlDRjD5pGI7xisQ
+         bkDaud7V5HGLrKYcAuAUU2ByHXoAtNAbvtv9gIFgDGymmm/g4q4mZNNQZQYp4kK3knN+
+         rJl5Y9Cgv1FE9vjdwprjEysE4nGGrnSRCZOkOaPlgiz3Nh38bxyb1KMl3So9THD+u3VP
+         kbOdCiPSp3hFtRmHmSOyuvnmqlO06bNB4Lf0diKfYoAQcUaB8RWDiTCCItkfp6rNUT0z
+         ifgXWrPg4sajxVAO/xBII8ATAOL6pCZtBH/vRS6SH7HwMd3nYyhbiSGm1L8QxzO/Y3+d
+         K0nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484252; x=1798089052;
+        d=1e100.net; s=20260707; t=1797484402; x=1798089202;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xIUlQ2UOE1XsMLhtm1GHQjMEWfBsIe4RaCJioinGJTw=;
-        b=TMUNGg9/KhouTTtEbCDpUGbUVwLmD2VDw3e0aznX72yNfIWE0yyTthz64CdI0zvTgz
-         tz8QXDrK1XCyLQ2R3fuqH1ak6q63LxwrJd/NS5lYYL6lU7DBqjPEbjHGIuDqxPgKOEQf
-         jrf68h0kMRYzyM2RTEX7uXPhBbuS4hlzhW+rI1q+wCKYcfVSqusihe+tgWUgK+omUwQS
-         bEtKrqH6DhAEzvtfG05+OFmJSs421FHvHFclkTird4Dyp02CePN85fL4dVS749nl/G5X
-         4s7zpk9sL30eEmW+ZBbHsihwNo1Lyuh+yCOE/29Sz2F6aMiN6e4pIpBDACRGLevb7ZKA
-         RCYg==
-X-Forwarded-Encrypted: i=1; AL+hErGa8S0UlR7hIjkP5K8sHEUo7NfFBZb6Wu3m1z4KJFAgytR7HiOaaORKOQI+eMtLLPrbABdvxoA9hfs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKnPRxsr+5PGrXRNcJhZnhq2P6KILZf6n/jwXIRe85WpFrzZBB
-	8BNSi5K9Mr7jGcmuNYLQg6JVXrmgRQTYWRL/NL1LUQUtasJiY2PfYAWD+g52A3BKsog=
-X-Gm-Gg: AZFdTZcXqe76eKhmIsTwDW4SLgdnMAHeQR3nD3DCXxY8c/60PG4uCraQsADz3wtdwA1
-	OpbZ10NeQS7IetoAOa/CqbNgdjfEHs6kimzTQiKg4QX4EhYWIp6qdTPjy9Z9HAIHg54M5BXdDDF
-	OaQ714VE4ZbuZ86ncmYvsrGMkLlbMmVGcpuN/Dn3i2ygaKzmAGVEaZRjW9P3hl98JwuYMoSfs7t
-	c1pCrozClAJyiZTPoq4m5/PrQ1i74FVUSgav6ShsqQo554leLQ4HMTtvHSJksQr8NWueQKpjkME
-	1di79N3UngbZdQWbZ45TBFx0cUfk1cEvejaP9xwgtOajlG30igbduk+LAllu0ib0cYYzEADMeDC
-	JM0QeWQ7WgqnCJg+vGwysGezUBJkUGD+M+kXOgIqSH1Lk5r0n3dWKSavIucIaBN99TPPw/TIPp+
-	uvfRSIXdJzQlzUSHyUGSZTP1AS6WLmKkSl8YFlPchTkh39wBVoRMw731H2Y95APbiC8yUTC4uvd
-	ZkIh4zaQwoRL9f/CayfPhvenua1wiUj++n4gy108oY2RZgulXzGvae9agZjynfNec6hlvXQBjwQ
-	GrcZbYlD4yzl6PyMJEVicqY0neGvSDowP2zMagnymEtHE5HV7A7jwwp26G8nt2CuDMm2+iXWfYD
-	ZyvXyVbIEcxob1DEMmAPua57IRi8=
-X-Received: by 2002:a05:622a:350:b0:560:4001:cc1 with SMTP id d75a77b69052e-56050afb590mr9030511cf.29.1797484252066;
-        Wed, 16 Dec 2026 21:10:52 -0800 (PST)
+        bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
+        b=aQYZRv+0tU1aVMdMUgEfK1WCF+dfbuH6M1xjRHLCJfeh0rKLyTWKvmpHrRPimLlAPR
+         MIaun/uwdM6v5Y53v7OoRqfe8ySdXBtOZr7gsVYL8cP/QsX17+4aBQ8lPhR0y/XVmWr/
+         JyVFXVNVyLF1T+XDJUjMvxSPS2DLgsQZFndvlDovQFJuRCZoW4IGftV14jmTlvVs09RM
+         K7h9m8aM+T4nzmqz54jV0HHunYQ6+TjUSmJSFbYJ/3TkA6pkpjxypRMIPQberrlZkgtG
+         NPuYeVgkFJ1WsXNTJBHm6x7Mrtky5S4JooqCj638FJqf09fzQLrN8Oc3d+9CyoUVXVmJ
+         aTjw==
+X-Forwarded-Encrypted: i=1; AL+hErGb3GJIoZM2RIbQxxEPyAearncSJ5BVUqwnxgh0tMw+C3DW+9jj8oG8okjWZVKHQLi3aI8uDccITz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhjVaXMrkn/qll+yBuBQeRzAkVc8Y4tmuuLNkrjEs//8aLCDjY
+	8HlOg1G5UkxnqgE+i7M0BT06aTBjQusOiUdnUlPrhsHLD2FWzLkJIneeetaDYVmv2vM=
+X-Gm-Gg: AZFdTZfMM3N375pVl4lSaz+79j5w00hsU/4ugCefPPWgEuF7mTzC2H/imrNoJ1uM6zT
+	prZx4O0Eg7qQi/67yS1ffuRJAqGWHPc3T9laSEaZkyTQ86ErPUs662XLL2J09JSS1k92XqbGjFh
+	wW1UbN9DzBpFqXmf2m+/QNEBVKqPPewev4lmFOphlOwqXkhbvUdPrWxmH1mS831IEmZzS880k3J
+	YJ2FrTHNEDTgzCOfLvT5njUcTvilXnMOTyPNqCEgXZ3QqFvvc9tZNcecc9R5sxB+iqWgCJzNtet
+	B4hJ9nix8/zV2OnsdHDMvYNg/DDuLv44O8nMcM/wgXgFrRXfCjAXZN+oudU8z4vmazevaGUbjVf
+	yFz+23HLTj3sv14TaBd3+NxsA0b1nfcBx04CLp8e1B0+vOxgN3wS5dfnoIkWhzkPfSxAOMJQNpF
+	DNtrwovAeq/1gEqROOtw8cbzvLi0r/A3CPVQMcvcsH/Ff6Oq0ESdARmnbMa/oIoCmJ9osrFbNDm
+	7nh+tloYR+zgSDun9qSlJoELxBoNB0TZNInCD56xkGqpPHshfl0XzzLMXTHhrIIbTmG6Fm6uL/7
+	fMXOact+zT3vjfvy360Kdey7Wiz3yKsklpM8RvBUR+UVLCEc0/fZmT9Ea7rg/ZN3yOKuI/8hJGC
+	CGcKLj9RLyNNi9jeS/ws/h4yqBeIe6QlsexKrSLXInHTOkfrj
+X-Received: by 2002:a05:622a:1a95:b0:560:2999:ed49 with SMTP id d75a77b69052e-56050acb4b7mr8490871cf.38.1797484402437;
+        Wed, 16 Dec 2026 21:13:22 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0d0a31sm36946591cf.26.2026.12.16.21.10.50
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244fc4d319sm10673036d6.37.2026.12.16.21.13.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:10:51 -0800 (PST)
+        Wed, 16 Dec 2026 21:13:22 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the
- system goes down
+Subject: Re: [PATCH 27/28] mm/migrate: reject move_pages() of more than
+ INT_MAX pages
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -129,43 +129,34 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
  linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 00:10:50 -0500
-Message-Id: <179748425053.2329398.16556641939539473639.b4-reply@b4>
+ <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 00:13:20 -0500
+Message-Id: <179748440089.2329398.10969677620995808648.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+> move_pages(2) accepts nr_pages as unsigned long, but do_pages_move() uses
+> int for the page indices and for the number of non-migrated pages.
 > 
-> offline_pages() runs under the device lock of the memory block, and can
-> take an unbounded time trying to migrate pages, until a signal arrives.
-> A concurrent reboot, power-off, halt or kexec can therefore hang waiting
-> for that device lock in device_shutdown().
+> However, we never check nr_pages. Consequently, with nr_pages > INT_MAX,
+> move_pages(2) can return bogus values without updating the status array.
 > 
-> Offlining triggered by user space is usually not affected, as user space
-> gets killed first, and virtio-mem is not affected either, as it
-> fake-offlines all memory before offlining it. However, ACPI eject and
-> pseries DLPAR hotplug events offline memory from kernel workers, which
-> are not killed.
+> As we only access user memory through get_user() and put_user(), this
+> only causes trouble for the caller.
 > 
-> Let's fix it by just aborting offline_pages() when we detect a system
-> shutdown.
+> Let's fix it by failing with -E2BIG for nr_pages > INT_MAX when moving
+> pages, as documented in the man page.
 > 
-> This has low urgency, as we haven't hit it in practice yet. No need to
-> CC stable.
+> This has low urgency, as it requires an absurd nr_pages. No need to CC
+> stable.
 > 
-> Fixes: ecde0f3e7f9e ("mm, memory_hotplug: remove timeout from __offline_memory")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
+> Fixes: a49bd4d71637 ("mm, numa: rework do_pages_move")
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-
-This bug made me chuckle. Didn't bother trying to reproduce.
-
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
