@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489316;
-	b=Q6Fl1Fkrg9tWmEou7DABPSQ6gLf2/X06HRQb3kwvmofCY4UHpmZCt2B0STIhL76SJSsk
-	 OhW1oEgU+3qOlGENuXIAcEAM7yGKigshH3VBi4wZM7Py2eL2xQUU3S5cWtLuOSxXP1pow
-	 rdOd8FEJrgCihkwIhiFX2T4Av4BfJyYh2gRq1zYNtaPsKZ7aIwFVq/m3noPxNtRWeI46T
-	 CTijgaa4t/ApaQgAcnSiGpODamNpdkGmE1Xt+QdYrYV8q5Axs0exx9KLqxw+e7Yy3sBXv
-	 PAjqFL2AWoGeTlnRtNirOU7B1GYexdqKFxKhtyjogSxr8jk5X+gOtHnAU3pI1DESzbg==
+	t=1797489673;
+	b=zowailveWYKBgIxuDyhwzj0l5KVgVIINPCVzKaca3o0qKXvsV3xUUfrzu1K/cxLwZz8/
+	 2OQP2lg90lywM+RLHjMSEv/FAeVxVEBGp/J6LIzsUW54E8vOEvEw1peDe45ShusXuHEye
+	 ipIVJN7cc3AjGeJyE1KLChqdV6u51ILFKuw07piP7jmvle5nquzRuk4su4HFxTkd+5prl
+	 ssrkEBR6MLa1v1LgiI2Yd4ofF7fFG38CKoFJZilQAG7azPMvDecK2ZP9aZs3ySLwrCn1I
+	 7T1l+OydmK2774yQ9u/PCVI93PtNh/pz6c5RZN3N+tW7cvIzRv2Zg+Iz0eLCPdoKxew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489316;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
-	b=EEzg0yHPUGhnxMzD88McQzjoLsNM5ZwHPidw4NVp9olzmT7p5ynC5yq0pZN/0T34fAyN
-	 SIjHYTn5osDRWV7aj6hIFTRMJebLnmfO1lrPwDVvu9mPGNuH5cGPb5tidf8ICBbopOsDg
-	 Gmpuwr22HwgQb3BBE1OZGdZsWjcpaA8VH5Nz3M5Y36HSVXh0W3QQRU8nSwk9ElI0n1KSg
-	 RziOJ2n4IlXIFVztPwcrjIv40r8+s1wcMmsarMlyzusfzpdrtKqSPI4hR5kn+21DGUeNH
-	 9bqH8S6N/lshIZMFFIh9iMWiT25jg4KTbzbNGmbWRaQO00zzu6T82qSgG5hHimUGL3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EgGoOwQcjqS+jWSSOYIqz3wbsEJv2Uu89x/agHcNJJw=;
+	b=DM438UnSyeC+QpGTFMsuFE7ou8fkkrO4WKW2tDUhDK2psn1ndrCWUrnMxWKwxgwzeoup
+	 q3N7QSQv+8+fCfprtOJfqrK8X23Sf+gM6NA+PByhU/3nHnz/ILhWTkrhMPTk5y5rgcKZE
+	 /7Y5fpYmoGWlx2KPxGHxsfwgV0ox0A0lCqGlaZnMU2Ui4hFCRNHhAZQXyrBt9mjCV37gC
+	 NAT5lhHr3nZ71Dqoxy4b54tijyys6aWz0TEGw9c0r724kisRIQYVHVFuAY2ckKW7ADi0a
+	 VkjdpB3wa9nyfeBScN3wplu0EHtQfAFJcKpsVyIeNl0QLCunhVZAGT1vFvlvzWd9yAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18;
-	arc=none smtp.remote-ip=95.215.58.104
-Received: from mta1.migadu.com (out-104.mta1.migadu.com [95.215.58.104])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gcpifb66;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F438606A31D
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 06:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F438606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA7B606A320
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 06:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA7B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18
-X-Envelope-To: linux-cxl@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797489313; v=1; x=1798094113;
- b=ddXKRF18o/6arP0PyW7xWqRVpOObJP0nySc98LQrl3+q4bc/EJJ3OPM08UM6gwYPyUdjMjJ+
- vlP2JwJ1yEbaEh4wsWGFilK2vA4OxDQyB1/5xtZp+BbIg2rOP5rn3TrJk3a6qK68LiNuz45/kYX
- Yx1Er5qv/g6OUlvM9TAr33Co=
-X-Envelope-To: linux-cxl@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e951989d497cf85f;
-	Thu, 17 Dec 2026 06:35:12 +0000
-X-Mizu-Trace-ID: e951989d497cf85f
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gcpifb66
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55f19d45cf4so5730731cf.0
+        for <linux-cxl@vger.kernel.org>; Wed, 16 Dec 2026 22:41:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797489671; x=1798094471; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EgGoOwQcjqS+jWSSOYIqz3wbsEJv2Uu89x/agHcNJJw=;
+        b=gcpifb66KvrD4RiyXRZwTanuxH08+hwadbo6G//0/wIsihRJ1mRj8ylPoQ66ceyoKL
+         uWwyS72ubfcvYAwavOp0TppqnJ3O/9a5nCGiBu1NWfgsHuIYkxFnF3HTC3AqFQ1qtZbW
+         HgZxQ/vZwcMZYVXUC6Fbq4vKLbEl0IqYX9AuQLAIiEhL8i2C9JNs4XEVY4bZV2t8BzRH
+         GQe4QmGMgd1oecP0yZ1mGjwCYXuMM6NJhrLnhfyLF+Rzhpbmr3WH823ntRvFL0LDXMjn
+         wTm9vSfoGsB74mppyfEXLiCMnCAeYbfPJi1NNkdKEzPDfpLhiY3f+uuQqxy7i8Y5iYDR
+         TcBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489671; x=1798094471;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EgGoOwQcjqS+jWSSOYIqz3wbsEJv2Uu89x/agHcNJJw=;
+        b=fIFrn3vmkwLkwOJ9SIuWG0XXNHdWyPOtlBHf1jbYmC3Ih8gfMdL1wVxGCb65nhgR+W
+         Rcl2Wbsjll4T88aofIZjj2rWTDod7vJxNHKZiWYguqlgRTdp9KDMM0whryhC5HTXTop8
+         YYY5uTHMknCa2zfNJRrs1Av+D2EcHRDEWvuWaV9wI5SwXt2l78o84uARPm6OJFflQNta
+         po3Pu5KXx6gGE1TJ7Aze6ACIDQvedD50NKv/zhUXYzdOmYD7wBqlg33d6IsrS4J4OcyL
+         Pz/DGqKM/vGFpyT+1wuiweMDayNk7ff8/e3WlbUECZasNOl/nXWSosjwZyByeqQSssTp
+         xBlw==
+X-Forwarded-Encrypted: i=1; AL+hErEOIRfhWyFWM6y6K5dyWiSUz5DKZIaPdYfJPEsDJZmJ8MHt5FJUVjqvBe7k+KRaQ5HyCkXmdl5NDSg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTrlSYOLQG0RMN3aSRQu1v0KiH1V5XH6iD0dA1vtIZX9gSk5Ir
+	mvXSIRVW0n2/Somk44hMcL6732dco49CNnSTSUunxZzO5WLb4HjK9vxxYnzRMNB5cnw=
+X-Gm-Gg: AZFdTZcQZgZgeAuxDqJcupYG7iVS/GR4KBp2vJPJ6Y8jibuAah2lTH+3bBjTeaDkANE
+	csytYLZ0P7qlaCou39p/Ul6b/6TqgKIvKc+Zc9TFUSCmNj9Y7c0q2RtDc5KEelxR7WiP/2+gqYj
+	8O0/EPyKV5X/ajYH80w4L9h/tTudFgM8dRbXHdeVSEzK4yujSdi7CVT+hmeR7H3uDX0TEA1w+UC
+	G1yBwCpxubhiyKhLlJ7B5g/MjAvFUepWmJVyrdrULZUC7NZaIcXtDS1KIcUf6ztS+xyNtZudJpK
+	bZkTV9sCHUvLf0VbLk5fCgkEsjdcjIsuO5/sCJvN5vjT2bDvhoMBj8ELnSi2Rt4tH/JJqumDB0B
+	t75ALk9hptp/W97KZML2BCTMxRM/ucVrK5T+CctqXck2cV9jnBZh2vKyLRxnPTBaR8H0G08QMf9
+	pCvlEloZVbZ7j2zrj6TxQJcpBILlTqnCzy2ew3o5LZOflaF8Kk2x3ZoAIlJuOc0zaOPcnOwTO7K
+	4+QU10Ql6DdQ6ChKrn/DiE0Jm/QgJiygp/fLIIyUlBopII7i1Jq/YQUwbgY7z1k5YHegLqqAkOh
+	AMM9k9Y7QtLOsCE61ioi59h6YziNe0Nh662mZNdE1xe4pj4WxVURrBMzNVZEba+Iv0A6EgaBsuK
+	bkiVyx+TnyrJYYyIfFsZaq0RW7tY=
+X-Received: by 2002:a05:622b:307:b0:560:44f0:a902 with SMTP id d75a77b69052e-56050ad2684mr8927321cf.60.1797489671500;
+        Wed, 16 Dec 2026 22:41:11 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm37479981cf.19.2026.12.16.22.41.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:41:11 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -57,52 +88,92 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 2/3] dax/bus: fix device name leak in
- __devm_create_dev_dax() error paths
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
-Date: Thu, 17 Dec 2026 14:34:58 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- nvdimm@lists.linux.dev,
- linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pavithra Prakash <pavrampu@linux.ibm.com>,
- linuxppc-dev@lists.ozlabs.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D3CEC3AF-C5D9-422A-9952-768D03817352@linux.dev>
-References: <cover.1797170921.git.ritesh.list@gmail.com>
- <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 26/28] mm/mempolicy: make mmap_lock waits for write
+ killable
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 01:41:09 -0500
+Message-Id: <179748966985.2329398.7316982823145222031.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> The OOM reaper reaps the mm of an OOM victim after grabbing the mmap_lock
+> for read using mmap_read_trylock(). With a writer waiting for the
+> mmap_lock, mmap_read_trylock() fails.
+> 
+> However, mbind() and set_mempolicy_home_node() wait for the mmap_lock
+> for write using mmap_write_lock(), so killing the OOM victim does not
+> stop such a wait. Consequently, if an OOM victim waits there while
+> another thread holds the mmap_lock for read, the OOM reaper fails to
+> grab the mmap_lock, and eventually gives up without reaping the mm.
+> 
+> Let's fix it by using mmap_write_lock_killable() instead, like most other
+> syscalls already do.
+> 
+> This has low urgency, as it requires an OOM victim waiting in these
+> syscalls while another thread holds the mmap_lock for read. No need to
+> CC stable.
+> 
+> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
+> Fixes: c6018b4b2549 ("mm/mempolicy: add set_mempolicy_home_node syscall")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
+was trying to figure out whether we could make this exit even more
+cleanly because do_mbind() is already kind of a mess, but i think this
+will do for now.  Not a big fan of `if (!err)` but it's good enough.
 
-> On Dec 13, 2026, at 23:07, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> __devm_create_dev_dax() calls device_initialize() and dev_set_name()
-> before it allocates the initial range, the pgmap copy and the =
-dax_device.
-> When one of those three steps fails, the err_range, err_pgmap and
-> err_alloc_dax exits free the dev_dax with kfree(). The name that
-> dev_set_name() allocated belongs to the embedded kobject and is only
-> freed when the last reference is dropped with put_device(), so it is
-> leaked.
->=20
-> While at it, let's improve the error handling and route every failure =
-to
-> err_put, after the device_initialize() is called.
->=20
-> Fixes: c2f3011ee697 ("device-dax: add an allocation interface for =
-device-dax instances")
-> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+fwiw i was able to reproduce this pretty cleanly with
+set_mempolicy_home_node and SIGKILL, but it's very narrow so yeah no
+point in stable here.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Thanks.
-
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
