@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504573;
-	b=XmnVPdzVw8PAEgoLGb7hqcbObYeU18t+W7Ozwm3+ekeb77W9/jY8h4S81JWSPdHo5W9d
-	 MSImHMJtEHzWO3Y0DGPo6DEovb0uzAuHuK+CE7Ara2jjZRWCL4pX2fFz/vCEhueGZo3I9
-	 PSFm4D+RRF5uuW/XKpjJFoEje9Qb7Co72264sqRwyLVsHBg/VVeulzipyIlReI7zc3nvB
-	 +0qc9bZFBuXK4eCNNjiQ73u/PdfdTBvBShqLhK+WlXAQz4p9evMXvbJImPOFV3QEqv6FI
-	 YeG0BkkGXIF2bSGyTMJ+rhE7IilQkdWSIIlDHw0ZAeOkNwE/O8wytV5yL63hTyL1siQ==
+	t=1797504575;
+	b=xjewLQKXV5t4X4eC8ghoT94tygwfii2mtDLxcJ3DCe2JTHmVuWK76QwTPMl8+acJrUr4
+	 jP9gTlmQafPLK7JpO2TLwnp6uACWGSUr/EF0l047AoxvjdGbbPYT4XFr9+ps2hfvMuvcj
+	 EtT4rpuaBkvwEkshN64cmwWeoOBSrg2X19Esx39QDoBhfj83pdUTcUN1douhYvEmaapWZ
+	 vDx08DVF41RAV7MjTCL8+pITEKoLC1zoBzoO8DQu8UIMyFGgdVkglO+jx2tJbhcgCRk/6
+	 PUtM7+/KAAeURWPP3DuTmIs0TlHLTjCQteTrqBZCIDEAlBv3l+SwF8WwgQf9hqfF9gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504575;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=ca0aeLB1G2bcryup4zYr87XDx/Bcy7/LAEeuUqD0D64=;
-	b=PgW1TMrqqQt8eyiesBr0UoEkXBVyeKbVuunhG9M4H2csJSQT2OnNDqHnKOEFPWK8vhmI
-	 XZqdZiJNjHymp8Q995YQo04w9pYuV8iJI7/mCWxiAWF61dw8AgdMY5W2P7oMYgGhOPJKU
-	 beoC5ypt23aYQg8F/QD2cWvHHHGBjvsQ11/KjZ2uuRzgiLZAucOGnc13EbFa9EOElEo6W
-	 AVSa/b0OomViMWG1XWxs7epyG1orR5TdTYmwojOFQXchGFWp03fGzzvP9BvkCnHthrgFa
-	 vVpB7UQfwR4wFazwGIyOo289YphGPPd5BkTlKkyHnKI/LRlLsbc4QP6JINyeAY7pJPA==
+	bh=ka/cxW0jdHiO6yMdck4T/SGk2li5e7K3FHPWxXBtKLc=;
+	b=n2XpcT+dyzQdxr7lvZzsnYdvb9Nl3/9IT/LPLmA0zUJdA9Ia2H+kF2EPJakkbtqacahB
+	 /U0BlUa3VxQd0pHnNvJug6mJBFiAQoYOmMFvABYisxmHuq+TGioSZP356r+oqh3l86/6m
+	 IxGrOEmQxIj0anLbvxRXmAe25fs2Uv3ZUR7vrIi5lmhSW3kLHFsIVZfKI+KIy0EWlFrH3
+	 I/Z+7pIgHI66oI+9wS8wKZDKdTe9SzVsFvTcRp4uvG6291moDDI5fimkdm1pyWE7157zw
+	 WxK0LMBbdo1zD8A0XckADdz2JfMCqY6xvUjWoOqc+nZrzQeObN2d1rLX+KMbz6/P+ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=CKtH6tBl;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FRWfkbL8;
 	arc=none smtp.remote-ip=203.254.224.24
 Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F05606A329
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F05606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B86F606A33E
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B86F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=CKtH6tBl
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261217104924epoutp01795796daaf708b9a8273ac1b3e754be4~yBODQvuCn0056400564epoutp01Y
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261217104924epoutp01795796daaf708b9a8273ac1b3e754be4~yBODQvuCn0056400564epoutp01Y
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FRWfkbL8
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261217104928epoutp010c46fef31082679c62d56695c75aec62~yBOGQTD7i3106431064epoutp01j
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:28 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261217104928epoutp010c46fef31082679c62d56695c75aec62~yBOGQTD7i3106431064epoutp01j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797504564;
-	bh=ca0aeLB1G2bcryup4zYr87XDx/Bcy7/LAEeuUqD0D64=;
+	s=mail20170921; t=1797504568;
+	bh=ka/cxW0jdHiO6yMdck4T/SGk2li5e7K3FHPWxXBtKLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CKtH6tBlavbpJa0CSJVvtHlhaapSDfydbGCCr2Q0cHCDhSbgKFuVIgc2jxMEG03+W
-	 dhMvV1Be/1Hw56QmMlEzAFGt41icxReyEkgJ5VrB+j1ilrbS8nVPvjeNVKFnR7Eg+C
-	 P9K8gq4yf7JAL8aadUVNgdia2nsvDpRlWl1bTPyU=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+	b=FRWfkbL8E3bRPPlrVbYj+9pIfJRYajD6C3Y0Td9puWEbNfRgApbYW0Nj2BRnn8XG0
+	 78VSIwPU4L1iTY0Y58AxAhS6HavJit1XT9pVUYVr6kpWmWhup/AKNo19kvogwzDFpw
+	 hiyYDcR2Ifid2/BtbHvpBOI+a5uIkPyHKnHQZHgc=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
 	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261217104924epcas5p2d5d84fad93b939565b0dbf11c4b20514~yBOCnKVJ-0448104481epcas5p2o;
-	Thu, 17 Dec 2026 10:49:24 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.95]) by
-	epsnrtp01.localdomain (Postfix) with ESMTP id 4jqnbR3DwLz6B9m9; Thu, 17 Dec
-	2026 10:49:23 +0000 (GMT)
+	20261217104927epcas5p2fd659c567c93194186b3c77000668a35~yBOF1zPv_0448104481epcas5p2x;
+	Thu, 17 Dec 2026 10:49:27 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.90]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jqnbV56Bdz3hhT3; Thu, 17 Dec
+	2026 10:49:26 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100654epcas5p4671349c352cc2d1a14af755f04e2c595~yAo70BK7x0268302683epcas5p4L;
-	Thu, 17 Dec 2026 10:06:54 +0000 (GMT)
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261217100656epcas5p30b6350eead3ef55f17a76ed37bca4009~yAo9lp18s0823608236epcas5p3i;
+	Thu, 17 Dec 2026 10:06:56 +0000 (GMT)
 Received: from arun-B560M-DS3H-V2.samsungds.net (unknown [107.99.41.170]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100652epsmtip13d52b586a26cdc835824ab1fbe3e8075~yAo5wUMH_2727027270epsmtip1Y;
-	Thu, 17 Dec 2026 10:06:51 +0000 (GMT)
+	20261217100654epsmtip1325959f35bea0d5ae1bd24356c687384~yAo8Ab0yA2944729447epsmtip1V;
+	Thu, 17 Dec 2026 10:06:54 +0000 (GMT)
 From: Arun George <arun.george@samsung.com>
 To: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net,
 	jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org
 Cc: arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com,
 	Arun George <arun.george@samsung.com>, Vikash Kumar <vikash.k5@samsung.com>
-Subject: [RFC PATCH 04/14] cxl/cram: use credits for private-node demotion
- admission
-Date: Thu, 17 Dec 2026 23:23:43 +0530
-Message-Id: <20261217175353.3734845-5-arun.george@samsung.com>
+Subject: [RFC PATCH 05/14] cxl/cram: add trim batching to the vendor
+ interface
+Date: Thu, 17 Dec 2026 23:23:44 +0530
+Message-Id: <20261217175353.3734845-6-arun.george@samsung.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217175353.3734845-1-arun.george@samsung.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -81,354 +81,263 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217100654epcas5p4671349c352cc2d1a14af755f04e2c595
+X-CMS-MailID: 20261217100656epcas5p30b6350eead3ef55f17a76ed37bca4009
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261217100654epcas5p4671349c352cc2d1a14af755f04e2c595
+X-CMS-RootMailID: 20261217100656epcas5p30b6350eead3ef55f17a76ed37bca4009
 References: <20261217175353.3734845-1-arun.george@samsung.com>
-	<CGME20261217100654epcas5p4671349c352cc2d1a14af755f04e2c595@epcas5p4.samsung.com>
+	<CGME20261217100656epcas5p30b6350eead3ef55f17a76ed37bca4009@epcas5p3.samsung.com>
 
-Add allow_placement() and placement_done() callbacks to node_private so
-the node owner can admit and retire a demotion batch.  Keep the generic
-memory-tier target selection unchanged: demote_folio_list() dispatches
-private targets to a private-node helper, which asks the owner to admit
-the batch and falls back to another allowed target when admission is
-refused.
+Publish the trim interface in cram_vendor.h and add the helpers to
+vendor.c. Vendors can describe trim spans with
+struct cram_trim_range, install device limits with
+cxl_cram_set_trim_limits(), and submit a batch with
+cxl_cram_std_trim_batch().
 
-The helper admits up to the requested page count, moves only whole
-folios that fit within a partial grant, and leaves larger folios for a
-later attempt.  It retires the whole grant through placement_done()
-after migration, including pages that failed to migrate, so the owner
-can reconcile unused backing against its own capacity telemetry.
+Add trim_batch() and trim_status() to the vendor operations,
+along with query_zratio() and query_zratio_configured() for
+compression-ratio telemetry.
 
-Wire CRAM to this interface: allow_placement() books credits from the
-demotion client and placement_done() retires the admitted batch.  This
-prevents demotion from overrunning thin-provisioned backing while
-letting the mm demotion path fall back to another target when CRAM
-refuses.
+The CRAM core does not call the trim path yet; subsequent changes use
+this interface.
 
-Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
 Signed-off-by: Arun George <arun.george@samsung.com>
+Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
 ---
- drivers/cxl/cram/cram.c      |  3 ++
- drivers/cxl/cram/cram.h      |  2 +
- drivers/cxl/cram/node.c      | 30 +++++++++++
- include/linux/node_private.h | 63 +++++++++++++++++++++++
- mm/vmscan.c                  | 98 ++++++++++++++++++++++++++++++++++++
- 5 files changed, 196 insertions(+)
+ drivers/cxl/cram/cram.h   |   8 +++
+ drivers/cxl/cram/vendor.c | 120 ++++++++++++++++++++++++++++++++++++++
+ include/cxl/cram_vendor.h |  33 +++++++++++
+ 3 files changed, 161 insertions(+)
 
-diff --git a/drivers/cxl/cram/cram.c b/drivers/cxl/cram/cram.c
-index bc1a1d8ad6d1..0ba4a145f5c2 100644
---- a/drivers/cxl/cram/cram.c
-+++ b/drivers/cxl/cram/cram.c
-@@ -121,6 +121,8 @@ static int cxl_cram_probe(struct auxiliary_device *auxdev,
- 
- 	mem_credit_pool_init(&ctx->credits, MEM_CREDIT_THIN, 1,
- 			     &cxl_cram_credit_ops, ctx);
-+	mem_credit_client_register(&ctx->credits, &ctx->demotion_client,
-+				   MEM_CREDIT_UNLIMITED);
- 
- 	rc = cxl_cram_node_register(ctx);
- 	if (rc) {
-@@ -135,6 +137,7 @@ static int cxl_cram_probe(struct auxiliary_device *auxdev,
- 	return 0;
- 
- err_credit:
-+	mem_credit_client_unregister(&ctx->demotion_client);
- 	mem_credit_close(&ctx->credits);
- 	mem_credit_pool_destroy(&ctx->credits);
- err_vendor:
 diff --git a/drivers/cxl/cram/cram.h b/drivers/cxl/cram/cram.h
-index 82cec626924d..d752c8fb3e8e 100644
+index d752c8fb3e8e..453874314227 100644
 --- a/drivers/cxl/cram/cram.h
 +++ b/drivers/cxl/cram/cram.h
-@@ -34,6 +34,8 @@ struct cxl_cram_ctx {
+@@ -28,6 +28,14 @@ struct cxl_cram_ctx {
+ 	int			nid;
+ 	struct range		range;
  
- 	/* Credit pool to manage memory overcommitment */
- 	struct mem_credit_pool	credits;
-+	/* demotion client management */
-+	struct mem_credit_client demotion_client;
- };
++	/* trim scheduling limits, installed by the vendor at probe */
++	unsigned int		max_batch_ranges;
++	unsigned int		max_trim_pages_per_range;
++
++	/* trim-buffer indices as of the last submitted batch */
++	u32			last_trim_rd;
++	u32			last_trim_wr;
++
+ 	/* node lifecycle */
+ 	struct node_private	np;
+ 	struct memory_dev_type	*mtype;
+diff --git a/drivers/cxl/cram/vendor.c b/drivers/cxl/cram/vendor.c
+index de16f5252348..680463c8b267 100644
+--- a/drivers/cxl/cram/vendor.c
++++ b/drivers/cxl/cram/vendor.c
+@@ -5,6 +5,9 @@
  
- /* vendor lookup */
-diff --git a/drivers/cxl/cram/node.c b/drivers/cxl/cram/node.c
-index b861cb2f2447..ded99997c2ff 100644
---- a/drivers/cxl/cram/node.c
-+++ b/drivers/cxl/cram/node.c
-@@ -31,6 +31,32 @@
- 
- static LIST_HEAD(cram_memory_types);
- 
-+/*
-+ * Admission fn for node_private.allow_placement. Book the batch from
-+ * the credit pool; the completion hook retires it.
+ #include <linux/module.h>
+ #include <linux/device.h>
++#include <linux/slab.h>
++#include <linux/mm.h>
++#include <linux/minmax.h>
+ #include <linux/xarray.h>
+ #include <cxl/mailbox.h>
+ #include <cxl/cram_vendor.h>
+@@ -102,3 +105,120 @@ int cxl_cram_mbox(struct cxl_cram_ctx *ctx, u16 opcode,
+ 	return cxl_internal_send_cmd(ctx->cxl_mbox, &mbox_cmd);
+ }
+ EXPORT_SYMBOL_NS_GPL(cxl_cram_mbox, "CXL_CRAM");
++
++/**
++ * cxl_cram_dev() - the endpoint device backing this CRAM context
++ * @ctx: device context, valid for the lifetime of a vendor binding
++ *
++ * Vendors use this for logging and capability probing.
 + */
-+static unsigned long cram_np_allow_placement(struct node_private *np,
-+					     unsigned long nr_pages)
++struct device *cxl_cram_dev(struct cxl_cram_ctx *ctx)
 +{
-+	struct cxl_cram_ctx *ctx =
-+		container_of(np, struct cxl_cram_ctx, np);
++	return ctx->cxlds->dev;
++}
++EXPORT_SYMBOL_NS_GPL(cxl_cram_dev, "CXL_CRAM");
 +
-+	return mem_credit_begin(&ctx->demotion_client, MEM_CREDIT_THIN,
-+				nr_pages);
++/*
++ * Standard trim wire format: a 16-bit count header followed by
++ * {HPA, opcode echo, page count} entries.  Vendors whose devices speak
++ * this layout pass their trim opcode to cxl_cram_std_trim_batch() and
++ * never build the payload themselves.
++ */
++struct cxl_cram_trim_entry {
++	__le64 page_addr;
++	__le32 opcode;
++	__le32 num_pages;
++} __packed;
++
++struct cxl_cram_trim_in {
++	__le16 num_trims;
++	struct cxl_cram_trim_entry ranges[];
++} __packed;
++
++struct cxl_cram_trim_out {
++	__le32 trim_buffer_rd;
++	__le32 trim_buffer_wr;
++} __packed;
++
++static unsigned int cxl_cram_trim_max_batch(const struct cxl_cram_ctx *ctx)
++{
++	unsigned int per_payload;
++
++	per_payload = (ctx->cxl_mbox->payload_size -
++		       sizeof(struct cxl_cram_trim_in)) /
++		      sizeof(struct cxl_cram_trim_entry);
++
++	return max_t(unsigned int, per_payload, 1);
 +}
 +
-+static void cram_np_placement_done(struct node_private *np,
-+				   unsigned long nr_granted,
-+				   unsigned long nr_succeeded)
++/**
++ * cxl_cram_set_trim_limits() - install the device's trim limits
++ * @ctx: device context
++ * @max_ranges: device's maximum entries per trim command (0 = unknown)
++ * @max_pages_per_range: device's maximum pages per entry (0 = unknown)
++ *
++ * Further capped by the mailbox payload size.
++ */
++void cxl_cram_set_trim_limits(struct cxl_cram_ctx *ctx,
++			      unsigned int max_ranges,
++			      unsigned int max_pages_per_range)
 +{
-+	struct cxl_cram_ctx *ctx =
-+		container_of(np, struct cxl_cram_ctx, np);
++	unsigned int batch = max_ranges ?: 1;
 +
-+	/* Need to cover the admitted batch, not just the pages that landed */
-+	(void)nr_succeeded;
-+	mem_credit_end(&ctx->demotion_client, MEM_CREDIT_THIN, nr_granted);
++	batch = min(batch, cxl_cram_trim_max_batch(ctx));
++
++	ctx->max_batch_ranges = max(batch, 1);
++	ctx->max_trim_pages_per_range = max_pages_per_range;
 +}
++EXPORT_SYMBOL_NS_GPL(cxl_cram_set_trim_limits, "CXL_CRAM");
 +
- /**
-  * cxl_cram_node_register() - hotplug the region as a private NUMA node
-  * @ctx: device context
-@@ -61,6 +87,8 @@ int cxl_cram_node_register(struct cxl_cram_ctx *ctx)
- 
- 	ctx->np.owner = ctx;
- 	ctx->np.caps = CRAM_NP_CAPS;
-+	ctx->np.allow_placement = cram_np_allow_placement;
-+	ctx->np.placement_done = cram_np_placement_done;
- 
- 	rc = add_private_memory_driver_managed(ctx->nid, ctx->range.start,
- 					       range_len(&ctx->range),
-@@ -111,6 +139,8 @@ int cxl_cram_node_unregister(struct cxl_cram_ctx *ctx)
- 	if (rc)
- 		return rc;
- 
-+	mem_credit_client_unregister(&ctx->demotion_client);
++/**
++ * cxl_cram_std_trim_batch() - submit one batch for trim
++ * @ctx: device context
++ * @opcode: the vendor's trim command opcode
++ * @ranges: trim spans
++ * @nr_ranges: number of entries; must be within the installed limits
++ */
++int cxl_cram_std_trim_batch(struct cxl_cram_ctx *ctx, u16 opcode,
++			    const struct cram_trim_range *ranges,
++			    unsigned int nr_ranges)
++{
++	struct cxl_cram_trim_in *hdr;
++	struct cxl_cram_trim_out out;
++	size_t payload_len;
++	unsigned int i;
++	int rc;
 +
- 	kswapd_stop(ctx->nid);
- 	clear_node_memory_type(ctx->nid, ctx->mtype);
- 	module_put(THIS_MODULE);
-diff --git a/include/linux/node_private.h b/include/linux/node_private.h
-index 6f568bc0d46c..3b7b127fb27f 100644
---- a/include/linux/node_private.h
-+++ b/include/linux/node_private.h
-@@ -6,6 +6,8 @@
- #include <linux/nodemask.h>
- 
- struct page;
-+struct list_head;
-+struct pglist_data;
- 
- /*
-  * Per-node service opt-ins (node_private.caps).  A private node is isolated
-@@ -29,10 +31,17 @@ struct page;
-  * @owner: Opaque driver identifier
-  * @caps: NODE_PRIVATE_CAP_* service opt-ins for the node (zero by default;
-  *	  individual capabilities are defined and consumed by later changes)
-+ * @allow_placement: optional batch admission for demotion
-+ * @placement_done: optional completion hook for @allow_placement
++	if (!nr_ranges || nr_ranges > ctx->max_batch_ranges)
++		return -EINVAL;
++
++	if (ctx->max_trim_pages_per_range)
++		for (i = 0; i < nr_ranges; i++)
++			if (ranges[i].nr_pages >
++			    ctx->max_trim_pages_per_range)
++				return -EINVAL;
++
++	payload_len = sizeof(*hdr) + nr_ranges * sizeof(hdr->ranges[0]);
++	hdr = kzalloc(payload_len, GFP_KERNEL);
++	if (!hdr)
++		return -ENOMEM;
++
++	hdr->num_trims = cpu_to_le16(nr_ranges);
++	for (i = 0; i < nr_ranges; i++) {
++		hdr->ranges[i].page_addr =
++			cpu_to_le64((u64)ranges[i].start_pfn << PAGE_SHIFT);
++		hdr->ranges[i].opcode = cpu_to_le32(opcode);
++		hdr->ranges[i].num_pages = cpu_to_le32(ranges[i].nr_pages);
++	}
++
++	rc = cxl_cram_mbox(ctx, opcode, hdr, payload_len, &out,
++			   sizeof(out), sizeof(out));
++	kfree(hdr);
++	if (!rc) {
++		WRITE_ONCE(ctx->last_trim_rd, le32_to_cpu(out.trim_buffer_rd));
++		WRITE_ONCE(ctx->last_trim_wr, le32_to_cpu(out.trim_buffer_wr));
++	}
++
++	return rc;
++}
++EXPORT_SYMBOL_NS_GPL(cxl_cram_std_trim_batch, "CXL_CRAM");
+diff --git a/include/cxl/cram_vendor.h b/include/cxl/cram_vendor.h
+index 51dbcf4e4f21..daffb88d9102 100644
+--- a/include/cxl/cram_vendor.h
++++ b/include/cxl/cram_vendor.h
+@@ -3,6 +3,8 @@
+  * Registration API for CRAM device vendor drivers.
+  *
+  * A vendor registers device-specific callbacks by PCI vendor:device ID.
++ * The core creates the per-device context and dispatches to the callbacks.
++ * Vendor code uses only this header, not the core's private header.
   */
- struct node_private {
- 	void *owner;
- 	unsigned long caps;
-+	unsigned long (*allow_placement)(struct node_private *np,
-+					 unsigned long nr_pages);
-+	void (*placement_done)(struct node_private *np,
-+			       unsigned long nr_granted,
-+			       unsigned long nr_succeeded);
- };
  
- #ifdef CONFIG_NUMA
-@@ -145,6 +154,54 @@ static inline bool node_allows_demotion(int nid)
- 	return ret;
- }
+ #ifndef _CXL_CRAM_VENDOR_H
+@@ -11,8 +13,19 @@
+ #include <linux/types.h>
  
-+/* Finish an admitted demotion batch. */
-+static inline void node_private_placement_done(int nid,
-+					       unsigned long nr_granted,
-+					       unsigned long nr_succeeded)
-+{
-+	struct node_private *np;
-+
-+	if (!nr_granted)
-+		return;
-+	rcu_read_lock();
-+	np = rcu_dereference(NODE_DATA(nid)->node_private);
-+	if (np && np->placement_done)
-+		np->placement_done(np, nr_granted, nr_succeeded);
-+	rcu_read_unlock();
-+}
-+
-+/*
-+ * Ask a private target's owner to admit a demotion batch.  A node
-+ * that is not private, or an owner without an admission hook, admits
-+ * everything; an owner without demotion capability refuses.
+ struct cxl_cram_ctx;
++struct device;
+ struct module;
+ 
++/**
++ * struct cram_trim_range - one contiguous span to trim, in kernel pfns
++ * @start_pfn: first pfn of the span
++ * @nr_pages: length of the span in pages
 + */
-+static inline bool node_private_admit_demotion(int nid, unsigned long nr_pages,
-+					       unsigned long *granted)
-+{
-+	struct node_private *np;
-+
-+	if (!node_state(nid, N_MEMORY_PRIVATE)) {
-+		*granted = nr_pages;
-+		return true;
-+	}
-+
-+	np = rcu_dereference(NODE_DATA(nid)->node_private);
-+	if (!np || !(np->caps & NODE_PRIVATE_CAP_DEMOTION))
-+		return false;
-+	if (!np->allow_placement) {
-+		*granted = nr_pages;
-+		return true;
-+	}
-+
-+	*granted = np->allow_placement(np, nr_pages);
-+	if (unlikely(*granted > nr_pages)) {
-+		WARN_ON_ONCE(1);
-+		*granted = nr_pages;
-+	}
-+
-+	return *granted > 0;
-+}
++struct cram_trim_range {
++	unsigned long	start_pfn;
++	unsigned int	nr_pages;
++};
 +
  /**
-  * node_allows_numa_balancing - may NUMA balancing scan/migrate this node?
-  * @nid: the node to test
-@@ -228,6 +285,12 @@ static inline bool node_allows_demotion(int nid)
- 	return true;
- }
+  * struct cxl_cram_vendor_ops - vendor callbacks for one device
+  * @owner: module owning these ops
+@@ -21,7 +34,11 @@ struct module;
+  * @device_id: PCI device ID of the endpoint
+  * @probe: bind to the device and return a vendor cookie
+  * @remove: optional; free the vendor cookie
++ * @trim_batch: optional; submit one trim command for @nr_ranges spans
++ * @trim_status: optional; report trim-buffer read/write indices
+  * @query_capacity: required; free backing in 4KB pages, 0 if unknown
++ * @query_zratio: optional; runtime compression ratio, 0 if unknown
++ * @query_zratio_configured: optional; configured compression ratio
+  */
+ struct cxl_cram_vendor_ops {
+ 	struct module *owner;
+@@ -31,7 +48,15 @@ struct cxl_cram_vendor_ops {
  
-+static inline void node_private_placement_done(int nid,
-+					       unsigned long nr_granted,
-+					       unsigned long nr_succeeded)
-+{
-+}
+ 	int (*probe)(struct cxl_cram_ctx *ctx, void **vendor_data);
+ 	void (*remove)(void *vendor_data);
 +
- static inline bool node_allows_numa_balancing(int nid)
- {
- 	return true;
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 57b6b1766dca..a3109f82fc17 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -43,6 +43,7 @@
- #include <linux/delayacct.h>
- #include <linux/sysctl.h>
- #include <linux/memory-tiers.h>
-+#include <linux/node_private.h>
- #include <linux/oom.h>
- #include <linux/folio_batch.h>
- #include <linux/prefetch.h>
-@@ -996,6 +997,99 @@ static struct folio *alloc_demote_folio(struct folio *src,
- 	return alloc_migration_target(src, (unsigned long)mtc);
- }
++	int (*trim_batch)(void *vendor_data,
++			  const struct cram_trim_range *ranges,
++			  unsigned int nr_ranges);
++	int (*trim_status)(void *vendor_data, u32 *rd, u32 *wr);
++
+ 	u64 (*query_capacity)(void *vendor_data);
++	u64 (*query_zratio)(void *vendor_data);
++	u64 (*query_zratio_configured)(void *vendor_data);
+ };
  
-+/*
-+ * Demote to an owner-managed private target, based on what the owner
-+ * admits.  allow_placement() grants the pages one attempt may place;
-+ * a refusing owner falls back to another allowed target, the same way
-+ * target selection skips nodes the caller does not allow.
-+ * placement_done() retires the grant even when every migration failed;
-+ * the owner reconciles unconsumed backing with its own capacity telemetry.
-+ */
-+static unsigned int demote_folio_list_private(struct list_head *demote_folios,
-+					      struct pglist_data *pgdat,
-+					      int target_nid,
-+					      nodemask_t *allowed_mask)
-+{
-+	struct migration_target_control mtc = {
-+		/*
-+		 * Allocate from 'node', or fail quickly and quietly.
-+		 * When this happens, 'page' will likely just be discarded
-+		 * instead of migrated.
-+		 */
-+		.gfp_mask = (GFP_HIGHUSER_MOVABLE & ~__GFP_RECLAIM) |
-+			__GFP_NOMEMALLOC | GFP_NOWAIT,
-+		.nmask = allowed_mask,
-+		.reason = MR_DEMOTION,
-+	};
-+	unsigned int nr_succeeded = 0;
-+	unsigned long nr_pages = 0, nr_granted = 0, nr_batch = 0;
-+	nodemask_t tried = NODE_MASK_NONE;
-+	struct folio *folio, *next;
-+
-+	list_for_each_entry(folio, demote_folios, lru)
-+		nr_pages += folio_nr_pages(folio);
-+	if (!nr_pages)
-+		return 0;
-+
-+	rcu_read_lock();
-+	for (;;) {
-+		if (node_private_admit_demotion(target_nid, nr_pages,
-+						&nr_granted))
-+			break;
-+		/* The owner refused; try another allowed target. */
-+		node_set(target_nid, tried);
-+		node_clear(target_nid, *allowed_mask);
-+		target_nid = next_demotion_node(pgdat->node_id,
-+						allowed_mask);
-+		if (target_nid == NUMA_NO_NODE ||
-+		    node_isset(target_nid, tried)) {
-+			rcu_read_unlock();
-+			return 0;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	if (WARN_ON_ONCE(nr_granted > nr_pages))
-+		nr_granted = nr_pages;
-+	if (!nr_granted)
-+		return 0;
-+
-+	mtc.nid = target_nid;
-+
-+	/* Demotion ignores all cpuset and mempolicy settings */
-+	if (nr_granted < nr_pages) {
-+		LIST_HEAD(batch);
-+
-+		list_for_each_entry_safe(folio, next, demote_folios, lru) {
-+			unsigned long pages = folio_nr_pages(folio);
-+
-+			if (pages > nr_granted - nr_batch)
-+				continue;
-+			list_move_tail(&folio->lru, &batch);
-+			nr_batch += pages;
-+			if (nr_batch == nr_granted)
-+				break;
-+		}
-+
-+		migrate_pages(&batch, alloc_demote_folio, NULL,
-+			      (unsigned long)&mtc, MIGRATE_ASYNC, MR_DEMOTION,
-+			      &nr_succeeded);
-+
-+		/* Failures stay on @batch; restore them before the
-+		 * unattempted tail.
-+		 */
-+		list_splice_init(&batch, demote_folios);
-+	} else {
-+		migrate_pages(demote_folios, alloc_demote_folio, NULL,
-+			      (unsigned long)&mtc, MIGRATE_ASYNC, MR_DEMOTION,
-+			      &nr_succeeded);
-+	}
-+
-+	node_private_placement_done(target_nid, nr_granted, nr_succeeded);
-+
-+	return nr_succeeded;
-+}
-+
- /*
-  * Take folios on @demote_folios and attempt to demote them to another node.
-  * Folios which are not demoted are left on @demote_folios.
-@@ -1033,6 +1127,10 @@ static unsigned int demote_folio_list(struct list_head *demote_folios,
- 		/* No lower-tier nodes or nodes were hot-unplugged. */
- 		return 0;
+ int cxl_cram_vendor_register(const struct cxl_cram_vendor_ops *ops);
+@@ -42,4 +67,12 @@ int cxl_cram_mbox(struct cxl_cram_ctx *ctx, u16 opcode,
+ 		  const void *in, size_t size_in,
+ 		  void *out, size_t size_out, size_t min_out);
  
-+	if (node_is_private(target_nid))
-+		return demote_folio_list_private(demote_folios, pgdat,
-+						 target_nid, &allowed_mask);
++struct device *cxl_cram_dev(struct cxl_cram_ctx *ctx);
++void cxl_cram_set_trim_limits(struct cxl_cram_ctx *ctx,
++			      unsigned int max_ranges,
++			      unsigned int max_pages_per_range);
++int cxl_cram_std_trim_batch(struct cxl_cram_ctx *ctx, u16 opcode,
++			    const struct cram_trim_range *ranges,
++			    unsigned int nr_ranges);
 +
- 	mtc.nid = target_nid;
- 
- 	/* Demotion ignores all cpuset and mempolicy settings */
+ #endif /* _CXL_CRAM_VENDOR_H */
