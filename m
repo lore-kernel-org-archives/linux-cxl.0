@@ -1,121 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542259;
-	b=OkcNYKVG1AonA6dcfYzQHcwW3X1xrvJInTlqBF2zdMVSLmq1ZVEXOXUi0CnclK0WZZ6Q
-	 stXjNaJ+5T4O1Jyrs6RDVv2+Gijcp5byF+8Pes/57MEyHCi1bpB3FYrTMpQ8jgbrc7y8D
-	 uyF9lu06NnBQm1H9U3qfBFKYd/RBstQbUxs48sSJuV7kGEXumXXwuH3/tVrqLJDtC7yqu
-	 E617Y9MAskUIWEN5R+AFdGxbPlDAU064xkd68UpnoRg3wCqV0KKhRZEv6apVGO6C73gCd
-	 /xPh34N+ScCTG4vCmAWCqF3FLicjHntpnu8Wup/zSsu0nOlYkmOLrmZ31eNsMdqqvlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542259;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XjiwLBZUxHt9pg3O9baeLvpBqejbJ0XD/GZEqcRCEk8=;
-	b=n7BKmvoCcZAonZxLHQaySB9mJHhNsmyqzhy74SgPCTXUgq5g2df7O4JVLzyBa57i5XyI
-	 h6yh9sQmRKM/d+HGoDAxqAx+TM9rGSc1kpaz2BbOq8ZKISvhYI1jCkV8KuMTYn1T3+0Er
-	 rMRX70qx5P6Xsr/eLwb9MQBOxyKvTeCs2QsXxrOUmi+CzQcmHJhpVd7CwDsd4LlUNd9yZ
-	 Wd7ScXh7esYYOgQ1ux+SEbDTAMRkgRVJFe41OWKisEEcK4dXxOJ7lmMliDEVXL5CAOYfe
-	 pjbje5oq1eLB/yeMi9PVcCjVYBMaqkFVcLObd5zC46JOCWmBC71xm3moiyItRNRRmDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WrhCg40L;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JGPrD5k+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797544499;
+	b=1uLDaSmcfg9LM5cbZUtzaWZNE+ajIUTrWzL3BLP/MpNpSUMUy1z/hM/BO5xadUEWWBjX
+	 JHcHplyjD1ViHcXo68LzLcEGTl+rZ1n9faAjcbVk/TOG/hvZBSVWVv0iM/lcN27ay7HuJ
+	 BwY3Xh1ZbNo3w812jAU6hM3AyQpmimUTJD+eqx8QCJ9KFlITNOSJ7RuhZDd3w/7De5lA4
+	 kZ7QJsIYblRujZsH9fMKcsRw4BlOQBRdI7MIizarcrqMDQYbC8wq6XgoxWYbdAzix9YwN
+	 L319RFuircAz9U4Nu0bSc2e3uZUbsSSZqdFiuKxGoGzcjK0zk5ec902kqV0Gq2PLU5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544499;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+	b=TR1ULFjnthR19U4NsQ0mTZ3a2HbRxBG4xIn/9wR1Ey95vnmM690i65c0tdI3RibhFpPJ
+	 kikIPKMi2U3pvj82owgdwxrufpK+wwKE4ts/p2HKCzQHz6sa0FzVSkjZXLaaKOdU+PRXg
+	 qgoEnkvX/yh4PtPEyDnE6uhOEbK2ueGO6s5hTzdOdaRv+6G93ygFi2uzU6Aw73IXUOd7q
+	 /FBbbeKSlaCAk29JQ4bYBkOalpQbdaoPvnQkusnHXTPXDzwyVUjRiBym9oF/e7MeilgRL
+	 wy5JaB3h1bZ1QWST84L92PKXReWHmVzkHVejyyyxVkAN6SyyrLcPmeW05d+BmPE8CZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dP6vDPzQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.60
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010060.outbound.protection.outlook.com [40.93.198.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAACD606A323
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 21:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAACD606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E48606A31D;
+	Thu, 17 Dec 2026 21:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E48606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WrhCg40L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JGPrD5k+
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHJakig1236808
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 21:17:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	XjiwLBZUxHt9pg3O9baeLvpBqejbJ0XD/GZEqcRCEk8=; b=WrhCg40LKVr19ovl
-	0iQP6eOSnJiGgAEmUM0wTmbD1i/1DHfAl9O/ahUD3D4dYVnvjnRx26E7i5eBQNOS
-	+UOMQjRsahW1N1RFmpGkSfyTgn99o7iBiW7yqpmrfhleqZo0qVUxAjSO0/jXfyjQ
-	VBPO20vPc6z5DhhSFQ6jDA/w8dWdANP4AlwClXrFI4idMXqJ4w/D+z/zvnpEp3jM
-	OJkn09stZuLUPJBcuxjHjMKUcv6rqlretD3nDuyKAIwB9XvCq07IV8gdcJX8cli3
-	MIiHdxvCpjGJKKrub8erw7TRl13EorOK0wN2TIt7ajLqyCSZ8uwWqeaRdK376ZoB
-	DvaWuw==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s2qbp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 21:17:37 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a12a8e371bso208900241.3
-        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 13:17:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797542257; x=1798147057; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XjiwLBZUxHt9pg3O9baeLvpBqejbJ0XD/GZEqcRCEk8=;
-        b=JGPrD5k+IPQjeYYazy2eKZS95n76KSJKpYKqtIX6yL4Epf1xYrem/z7JSRg4XbH0Ij
-         RChKdhMaRr9kc+AVGdrJfP9b+E6BwppfgIFqydhF4c/irNfdrrKC70n3p1TowMhn0F7e
-         cJn5ctsYz3RDjEggKhICO+aMTvd+lVq/yEj87PWSTGpAwfAubmlwpfZRfvGtKyGxPFri
-         bmiqCRl8HLXvFP/5u4zgU69WRSFfpRpjdAmjaCXDYP86kqVKGa8IfqUoda2OjiFhslVM
-         OaaBzHyOjBNYUgKDahydjBpXG2U6SolZxuxLYzN0MNimqhx90D6wkLF8OKdARibjtuPx
-         ToqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542257; x=1798147057;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XjiwLBZUxHt9pg3O9baeLvpBqejbJ0XD/GZEqcRCEk8=;
-        b=SiioyKEU30muSqeTuPve3CGLQE2fNkqIsuVJXyeIX+8Ssuc/+jmj+u6MftfF3eG2/1
-         XHbsW+O2JhdzgBl84pUHbJAhtdjs0HTMvcMiU/KuG57BfMX4qbuiR+Cnygg/Lhw3Evxn
-         VMvJdq070ncdjlelH4gEFNTqhMMsOYa7ali+T9GhPTjBCsAtLv6J5ygaAQ41nRCky4Ig
-         Muel0m9Y1v13XLb3GhdxAq/Ls4LgV0VZ5cUZWgwHuC6Qn3EW4KVplhy5si0lfMP3bJc+
-         H6zi49YapNDDdpLQoKEr+MAAmvIik/E2BbhugOYqYUYdergmtnGzTbG1XiVArlK0JLaN
-         7ElA==
-X-Gm-Message-State: AB4q+uGWVDY0p3ld3aoMqbyhEwLYQOcGl9xHtPDnOyoT22wC/Hop574l
-	Qp1E0yy0+gq6DzNNyA9LmJsoKFP9v68Kg6ZRjyPFPRH+ITfhQndSARwbqaQbcoPIACZyHq80Qrx
-	W3JpfQcafVzoIqq+YbC1uTTczZFBrWQkgEa2+Dwp81KGT26kFPtf24uaIAg54/1c=
-X-Gm-Gg: AZFdTZfIN1OGcOG7kE4Fu7GHNqWzwqzW+7A0LdVDsWvX7R5HEUrg9Z1VKFv2GUvbRDw
-	muXfp9H69wHzOQMltiR7XEgawJw1u9foVfwTz4amSg4MZr78jfuVIkdDhXCIYotD8pKg1HDLHeF
-	zzrgdYoEhQ+93mlQin/BFB+YAFk5xKashq+CUlyAFagIDAgQgCZYm5ZVSGF2Rg0oIcfN7FOhl0M
-	v+KP9VJsAps2fZasg/Cipt+VVwdOOQRcHMI+yPnitidq14dX8dPL+86Mc8b5sa3Z0snnR6aalj3
-	JmhGkaWERTQXIuysWB+odAOeP6UiseGM0onuneuCj8XrZWrCZIe5ooYIcO5l5O1BIfHeuQgXlq0
-	O7273TXFTuK0vuFJaC9SmZFB+UICs7pRMXCRxfZrgs8yL4WL+PTRk2t1bAJPxS/m2qMlG66qHmR
-	Ui/VChSJMAb1Q0t9/EwQGNj88t
-X-Received: by 2002:a05:6122:e250:b0:5f0:4c5c:7608 with SMTP id 71dfb90a1353d-5f1bfb74bdfmr1877364e0c.21.1797542256837;
-        Thu, 17 Dec 2026 13:17:36 -0800 (PST)
-X-Received: by 2002:a05:6122:e250:b0:5f0:4c5c:7608 with SMTP id 71dfb90a1353d-5f1bfb74bdfmr1877334e0c.21.1797542256273;
-        Thu, 17 Dec 2026 13:17:36 -0800 (PST)
-Received: from localhost.localdomain (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm14781305f8f.52.2026.12.17.13.17.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 13:17:35 -0800 (PST)
-From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-To: qemu-devel@nongnu.org,
-        Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: linux-cxl@vger.kernel.org, Anisa Su <anisa.su@samsung.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Junjie Cao <junjie.cao@linux.dev>,
-        =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Subject: [PATCH 3/3] hw/pci-bridge/cxl: Add a vmsd to the switch upstream and downstream ports
-Date: Thu, 17 Dec 2026 22:17:11 +0100
-Message-ID: <20261217211711.70009-4-philmd@oss.qualcomm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217211711.70009-1-philmd@oss.qualcomm.com>
-References: <20261217211711.70009-1-philmd@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dP6vDPzQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v/honD6mhOoCklMUJmBA+DhV06vVMWNH0lBRmfwDYld/LoPJcEafhp6D8Z6/niatBQtv6TUeY0idDMAQAiq/hW8z9+GkgkaaerMQ+Jr6Nvkl7aMB1rfdBnaDquzRi0bowE2Z18udpj88+pvN8lu7wEY1SpyRfvuQyjTyuCBlS3ZTVFlsCA6AmpnOQe6TnsTedTNBe2Ep9e05LVZCbIWaw/TW4m8WTFHSI9WU5DRiCMKhoj+tyX3crKKmUxJPLe2OvengeIPkTxDpZ0DB7tscGYjhJ649AhPTN0iFt8ahNNkx8c8ze+iMzMfV1w2TpRIbTeCPhwNWHtAm+BYtwswF4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+ b=UUULRE0rBm/9boueLUVKaBp9lqnXYa0gkPqALiFJDJp+TJZAQcPdU4fdbyP9eZLVEs+qWtKCkQwnRjKE1U3Dw62nL8dZLsWwPAJGJD7FcTIk8f5TtH2PNZvGBlgVzytTEtLvpxYVRrr5nuYps/8fG4MEYFcmm6YC/F+k6P3ibt4pYG6HQjqOQ//DMP6c0m3Yj8yuI7KPVybfIFQB0MJQSwHT+lJgUG6igZpUhBgtkFLvKuepBDUtR3yQU7SK9WYJeTf99yXoxvlFMDB58afBkOjZQnm/l77sQ4JqWVQ6hnN4yf50MufaNXDnaLDW6aWLjbSShEx+Rl3ntnzBsX1hDQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+ b=dP6vDPzQ/UsC/1l1JuYiTB5BmOadiSWBIvwkCNRurjQebSRm5Htk0XZOPhux+etQd3TnsaLueRhIRdOPXNicfuQPpYUX1HKfQqitsVc76n9qw4ZTu2YfiFJbo8lD4QWwYGmXolmxqiKfoIhxkPW9ieVkkOpUAoqac0XJkuuXAJ3wDgPgUEyoz6fV7cw1DLhiDScjOv4WPAOXhZ61h4wJArF/P+a0lkUUUyLGUznTjDqxPyaz4IZwXhBC6QqaE86wHtAcwAeN87Jo0499goP71rt74JcAigN8MDk1LxPPZEE8m2qB7IX42BFO/b1AkBDfr4YWCAxv16/rmC68m24qOw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com (2603:10b6:208:465::9)
+ by IA0PR12MB8350.namprd12.prod.outlook.com (2603:10b6:208:40d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 21:54:52 +0000
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7]) by IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 21:54:52 +0000
+Message-ID: <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+Date: Fri, 18 Dec 2026 08:54:29 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+To: Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
+ Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>,
+ Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ME3P282CA0006.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:80::16) To IA1PR12MB9739.namprd12.prod.outlook.com
+ (2603:10b6:208:465::9)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -125,167 +133,208 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 2XHUEJlX2cX00QUfmovaUBgXnJwWfBj4
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b245171 cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=4AuksXGLV8R_qIu-nxkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-GUID: 2XHUEJlX2cX00QUfmovaUBgXnJwWfBj4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4NCBTYWx0ZWRfXy4vKUwdNSrff
- jtwDaMYbeDcYSrFtIbJVsOiDecZO8D1zSr4p/3jbVR+IdBTU0VeHxKqJD+R0CRKYrCkFxONEJIY
- PxX5vhslgv/nLPa5oMumBoGkW7+BWxLKLix99X2NymYoqATCG0/oFsgFX7LWDQsPz9GjUoyem/E
- 9GgucEx1Af5/htTy+WDEgH6PApR8TKpBedSfOWycJIKfU+JGSEOM9KMnCQvhp2Ny5ZLw+M/m2ZF
- fem1tGfWkqxSPzpB9tZ0PxuzYdFrLaWWEqxexzA4sEQrBvpdUhBIa1NizQDIE4KdjScLIzRT1jR
- yswYx/qsVY6SD7iEPI071DNkaLeksJcsc1+ZIH718bPDNnKIUXChAcr6IblurWfWXiTFmNxD7ew
- UYKkdNFDPBjyD4U38c6/6TxUBs1+e21MbTJLjXb1oMkUkrlsKu8GXqRcrKAJcPTatSbMYegMbmy
- qZN4ukowsutjD/UufsA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4NCBTYWx0ZWRfX6eOUUThz+EkR
- glTxtRC0pefc5cxTofjJ/6InglFBFj4WRNuB46zx9ltggjTMf7+m+5xAP0GTppYkLzHedBez7PU
- xm+FUe6NATVll7+EMyC73/41nbF+9oQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- clxscore=1011 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170084
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR12MB9739:EE_|IA0PR12MB8350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1577d3ab-bf2c-4141-e804-08df5c886145
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|18002099003|22082099003|10067099003|261022115727099003|260925021311599003|260925021911599003|260925022911599003|261009223027099003|261102123227099003|261021130227099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022075727099003|261021121427099003|261022105027099003|6133799003|11063799006|4143699003|5023799004|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	UnZtlKU+i4af1LfWiLfyaMpfEdxTdxD/cRZh5YkhWnoEKt8eVOypWqaUB13Hxb19oMG3jwpxZCbre8zVF9tHFLLaaV4HAu5W/r0a0oSqCvfCeMPiPEKZjUsml5swoLxrLxXbUE0hgS/Oo+tuXer1Bwm3Z6PsnU0Pj7wTknIINCf8btMIPVwHGdiGS0sKwM0vHzUQ8XWFd/j9l5JvVSlEshdVY2TTAz7UuxEAp9VSLMmxbdpRWwM35r7+fK3cE6erQZqSlJpvJZMTWWZ4k3lqIIQe/c1R4tPij/pmidIYetX7JGRSogwZrVO8dZK3Io+tyOdG2I5rIUj4tTg4qN/z1scbmoNRw09lgFuBiHScfhJjYXf9xTgA33K2PVpmGfgRsBQTXuuWwXcHolxAnlZtv/6ATp97XwwxNaPDT5KGDCGZbQjJsxzNKGtR4XaDaYlLFYcfCYcOSuNoz6jhQwuMcBhjFMPFoWJ22co4QLEEMo84N0GfHR7Yjw4h/ZU9fCmAGEe3ivlZc4Oj0bfFI8JJzXn/hDPR5H1Qg+uyGK89+Yi+WCvG1Aoyi0QffVUeyUG7naw/zL/nF41fJwPkxceokrHd7FE8mc+1xaDMCNgZ5wXcqfN/FjpXrwgcbwha2aRTwr9WuUtYBasW0nX5BZ4GVwGXSBFnOJdbQZUBby9Qf5I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9739.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261022115727099003)(260925021311599003)(260925021911599003)(260925022911599003)(261009223027099003)(261102123227099003)(261021130227099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022075727099003)(261021121427099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NkpqNjBZenFSbWNBRU5EMWUvdTd0RDRicDVIdDhHL1JvOEc1QS9qMFRWUVZy?=
+ =?utf-8?B?NFRXVTFCbFF6VklUWitWd2dTYTBOQnZtM1dQdjU3cEsrVktrOFhlYW1ILyto?=
+ =?utf-8?B?b0ViT1dHSmVmK3RRVW1iYzZ0TDNvSjBXb2paVVdHY3pqdlJEOVRXeVNiMnhZ?=
+ =?utf-8?B?bjc2ejZiTk5BNFZRUXUrOTBVMGxIK3NDcnVETE5XY2VwMm04MDdQaUt3OHZi?=
+ =?utf-8?B?ejhrY3ZmblEyY0FYR0RqMTBmRkxxelRIbVFrVm91V2tFYjBoWXhadWN2ZTZ4?=
+ =?utf-8?B?M0psZEcyQmNwOHplc2FSQXNqL2xveTBkbGt0QjV5b21GMjRBYmVReC9OQXg4?=
+ =?utf-8?B?R2lsSTBhOHY0YnB3eEw3SDVxOXh3Q1RBcURDWkJjK3dDQWZPc0M5MitGWjBm?=
+ =?utf-8?B?Sm54QXoyRG5kelV6N2J2dTR2MGpMU0dDdkc0SzQwVGpzVkVTN1dlZ0NZUHEr?=
+ =?utf-8?B?a290VzFQYmxaVXY0TnJKRU0rMWoxZDdjYTNlR0FocDBiQjYrMU1KSWxkTmVJ?=
+ =?utf-8?B?dUFUVEx2dy9Semt3amEyaVNWdjFkUkNNbmdjbEliWjBUaHhyM3VQeE0rNWNL?=
+ =?utf-8?B?eGdtU1lkRU12VHBiYmxZa1A3TnJLRmRyUGs1QUhPeVFYU3ppRWcrUGhOaGxH?=
+ =?utf-8?B?TmM5STBHM3BmckM4bG9qVjhlakl5Uk9XMzNxbmlBRmkzUXVjd2lkeVh1ck9O?=
+ =?utf-8?B?ZUhVbmpKeCs2cUFuWnBSUWVZMDBXbzBhNUM2SnNLTzVueVlRT0dKaFRoaks4?=
+ =?utf-8?B?NDA1d1Y2TEg1Q2cySWk0Z0NtZWlGS21qcUZNR1d0b1djSXJ3SU1id2ZOaEcv?=
+ =?utf-8?B?S05tNjE0L2dEM0FWVTdWdkV1QzU5eHVxMzdIYkNVNjdxLzMvVm03aDBPaG1F?=
+ =?utf-8?B?djBwRXRXRmsycEM0ZEJCcUFPSEZuSkdCdnlnamZ5bmU4WmhiTXcyWkw3NzRm?=
+ =?utf-8?B?aUd2U05PQVozQlhzTW4xb2FuS2pwNzVmSDhFYmc4SkVldDByeStQeTZJR25Q?=
+ =?utf-8?B?R2pBeUdlRFIrSktWbHRqYjFSS1hVQjVXODVxaktLNTI0SE8reWRmZFNxbkN2?=
+ =?utf-8?B?TVluc0IxZFhXdVVrU2ZRTFcwemVYQ3IzMk4rZFU5NnphY1FWMlN5aTRQWVJ1?=
+ =?utf-8?B?U1pnWHE3TURwVDVBR3Q3V0Jlc0JQRU9XK01oa1Y4eDZPVlYrSmVscmxUSC81?=
+ =?utf-8?B?RVlETCtNeTZURjBnLzU4OXg2ODRHd0VHK1c5YzUrK2hZM2NldXFLVTRrQ0ZK?=
+ =?utf-8?B?b1AwK0V1bklVTmpyQ2VPd1R1VlcrU0tpMVFOUUU0SFMreVlyVU8zL3ZnbVBy?=
+ =?utf-8?B?dDgzQ29OeGF4MlAyTUhRM0d0UE5kS1RCOHBhWXFCRmkxYnRNay81bmpra3dL?=
+ =?utf-8?B?ZFRpaEM1Z0ZpMjhpMHdTdTg1R1NHVHlTakFaK3RmeVNsdjZNY1pTQ1hTQWtS?=
+ =?utf-8?B?RU1VaHE2S0F0c09LR2pJMElpSkN2cHE0MUw5d2M3aFovemJJMThGQ09DVGht?=
+ =?utf-8?B?NEpzb3FndmUwVzRBcE83K2dHbTVUVU1RMkZQY2ZlS05NcW02b0lBY2FRaTY3?=
+ =?utf-8?B?WmVydGVXMlV4R2Y4QVFTRmE0S01WenkyVGZyc1RMR3IrMXQ3QzhXTXNxSUNz?=
+ =?utf-8?B?dFNMWkdIOXZRamdZZjdxaUxPNWpBL1BkZDNJeFhpb3BnNzJRWXZmeVI4ODJa?=
+ =?utf-8?B?SFJ1NzlZRzN2SnVCQXlKWEVSL3BLdTU1bkJhV2pONHJSQjFib0htOU5hS0Jw?=
+ =?utf-8?B?MzJjSC9kK3RHRE5ycjVYR2c0QkRhRmhUWWUwSVhtUlhFSFRvc1o2OXlwL2JE?=
+ =?utf-8?B?d2t3RHpmWStvRjl4ZTR5elI4UHdRbGw5RS9nSld4ZWpBTHh2RUl1ZHlGd2tl?=
+ =?utf-8?B?T3hRcEJlYVNmTTFSb21JQnRTSmJyRzdYcDQwYWJsUmFwUHRUWWlSYWhxaUU5?=
+ =?utf-8?B?cVIrbnBLdEpnM2E2akxzWldhbnBWYUxJeit4ZlU4VExpK0RSZkhzb0ZvQjNZ?=
+ =?utf-8?B?dXRhU01FSFI2WUIyY25aUUJRWVpVSXpUL3lObER6OERuMDhqMVZxU3BSakNH?=
+ =?utf-8?B?WitsMlQvMisySWtSeWI5WENJQzlJUllLWjAvdjBhR1BoOVoreFBQd0xXSXhZ?=
+ =?utf-8?B?cmhsUzBjdnd4SW80SW4zRHdlZFo4ZXh3MTBEeWNqVDdoWFpuRWV0aUpwL21r?=
+ =?utf-8?B?WjRPbmVNbzFGNUpoY3kvSUh5YmpSVkU1MW05UTZIODlXRGk2NWZnY2ZyR1Qr?=
+ =?utf-8?B?YmlzNEpub1RwcU1qREVsYktta0pSR1UrekZoK0lELzd3bWVtSDdybEZuY3Z3?=
+ =?utf-8?B?aGl0ZXI2Z2E5UHhjUUF0TEZXVTdDbHdHb1BJZkFZLzNpRmVlYWpWSmRrMG94?=
+ =?utf-8?Q?9YaiV7FAE8FF1LCZW/QEuO8/rdtD5607MT8htHD0GcjE+?=
+X-MS-Exchange-AntiSpam-MessageData-1: 60fcWZPqPuoP7A==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1577d3ab-bf2c-4141-e804-08df5c886145
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9739.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 21:54:52.8561
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: b2aIsczoqHG4sZ6XZnevLLGJotzhN8Yv+0S5I/QNEs4PZsfXzeETRmhom4IT6D9UALZBQIF112ElMevGND03TQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8350
 
-The CXL switch upstream and downstream ports set no dc->vmsd,
-so none of their state, including PCI config space, is migrated.
+On 12/17/26 6:04 PM, Andrew Morton wrote:
+> On Wed, 16 Dec 2026 21:03:00 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+> 
+>> here is another set of fixes for core MM that I will pick up once
+>> ready. Nothing really urgent, mostly just low-priority things we should
+>> be fixing.
+>>
+>> Primarily fixes for AI-reported issues, with some fixes found while
+>> redoing some of them properly. I include 3 patches that I rather consider
+>> improvements than real fixes.
+>>
+>> There are some nasty migrate_device issues, but they either need OOT
+>> drivers or are harder to trigger with selected devices:
+>>
+>> - "mm/migrate_device: don't block on folio locks when splitting"
+>> - "mm/migrate_device: split PMD migration entries of all processes"
+>>
+>> And some nasty GUP corner cases:
+>>
+>> - "mm/gup: don't follow special PMDs and PUDs"
+>> - "mm/gup: fail memfd_pin_folios() if folios overlap"
+>>
+>> I did a bunch of testing (selftests, some targeted reproducers/tests).
+>> More testing is always appreciated.
+> 
+> I fed the whole series to testbot.  Seven hours, oh my tokens.
+> 
+> Rock solid.  22 of 28 bugs were reproduced and confirmed fixed.  No
+> functional regressions detected, no performance regressions measured. 
+> And it was just brutal - check the first couple of paras of the below
+> report.  Please add
+> 
+> 	Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> 	  Link: <this email>
+> 
+> to all 28.
+> 
+> As usual it found a bunch of unrelated, pre-existing bugs along the
+> way:
+> 
+> - mm/kasan/init.c: zero_p4d_populate(), zero_pud_populate() and
+>   kasan_populate_early_shadow() drop -ENOMEM from the level below, so
+>   kasan_add_zero_shadow() returns 0 and memremap_pages() proceeds with
+>   no shadow for part of the range.
+> - debugfs split_huge_pages with new_order=1 on anon THP hits
+>   VM_WARN_ONCE "Tried to split an unsplittable folio".
+> - lib/test_hmm.c: two lockdep splats, from memremap_pages() called
+>   under mmap_lock and devmem_lock in dmirror_allocate_chunk().
+> - KSM, max_page_sharing=2: a migrated two-mapping KSM folio ended up
+>   with three mappings.
+> 
+> I'll prepare, review and test patches for these, toss them onto my
+> bewilderingly large pile of drive-by bugfixes.
+> 
+> 
+> 
+> Six x86_64 kernels were built (KASAN, lockdep and CONFIG_DEBUG_VM; the
+> same plus race-widening instrumentation; and a non-debug performance
+> build), plus a pair of powerpc64le hash-MMU kernels for the one patch
+> whose bug only shows there.  Tests ran in 64-CPU, 32G guests with
+> slab_debug.  Each patch's claimed failure was attacked on the unpatched
+> kernel and checked again with the series.  That took 21 targeted
+> reproducers and 15 race tests in which the race window was widened by
+> delays scoped to the test's own tasks, with counters proving that both
+> sides met.  Nine uninstrumented race runs followed as controls.  Every
+> KASAN route got a fresh boot.  The guests were set up to reach each
+> changed path: device-private memory through test_hmm, an emulated
+> NVDIMM placed high in the physical address space with 1G-aligned
+> devdax, ACPI DIMM hot-add and eject, iommufd, udmabuf, memfd_secret,
+> AF_PACKET rings, KSM, UFFDIO_MOVE and uffd-wp markers, 1G hugetlb, swap
+> on a loop device over tmpfs under memcg pressure, and the kernel page
+> table dump.
+> 
+> With the series applied, 28 adversarial tests tried to break each fix:
+> opposing race orders, partial progress, teardown and bounds.  Thirteen
+> fault-injection runs used failslab, fail_page_alloc and staged one-shot
+> fault points to fail the added and changed error paths at their real
+> boundaries.  Each run checked the caller's recovery, not only that the
+> fault fired.  The mm selftests (run_vmtests.sh, including hmm-tests,
+> ksm, userfaultfd, hugetlb and THP) ran with and without the series. 
+> Thirteen performance suites (25 measurements) ran on CPU-pinned guests
+> with the host idle: GUP-fast and pin-fast, slow GUP of THP and 1G
+> devdax, blkdiscard and O_DIRECT over mapped pages, HVO, ptdump, device
+> migration, shmem read and splice, file THP split with reader latency,
+> anon fault rate, MADV_COLLAPSE, udmabuf, kpageflags, move_pages and
+> populate.  Each was measured over at least two boots per kernel and
+> five trials per boot.
+> 
+> Result: no defect found in any of the 28 patches.
+> 
+> Claimed failures reproduced without the series and gone with it:
+>   [1/28]  ioctl blocked 1.8-11.9 s on a folio lock; 0.4 ms with it
+>   [2/28]  kernel BUG in remove_migration_pte() after fork
+>   [3/28]  fault folio split (instrumented); uninstrumented not seen
+>   [4/28]  unaligned range accepted; -EINVAL with it
+>   [5/28]  ksm_zero_pages leaked 1024
+>   [6/28]  stale page flags on device page reuse
+>   [7/28]  KASAN use-after-free in walk_pgd_range(), then a GPF
+>   [8/28]  UFFDIO_MOVE moved a KSM zero page; -EBUSY with it
+>   [9/28]  migrated KSM folio merged into another
+>   [10/28] GUP followed a special PMD/PUD, refcounts corrupted
+>   [11/28] vmsplice of memfd_secret pages: 5073 of 14553 succeeded;
+>           all rejected with it (the oops itself was not reproduced)
+>   [13/28] populate kept going after SIGKILL: 50005 -EINTR vs 1
+>   [14/28] khugepaged collapsed memory in a reaped mm
+>   [16/28] 256 pages of data lost past old EOF in a racing file split
+>   [17/28] snapshot_page() copied a third page
+>   [19/28] [20/28] splice and read returned zeros for a filled hole
+>   [21/28] guard marker dropped
+>   [23/28] poweroff hung behind offlining; aborted cleanly with it
+>   [24/28] GPF, KASAN null-ptr-deref in the PUD fault path
+>   [25/28] page table walk race (instrumented)
+>   [26/28] mmap_lock write wait not killable
+>   [27/28] move_pages() of 2^31 pages returned -2147483648; -E2BIG
+>   [28/28] KASAN slab-use-after-free in cgwb_debug_stats_show()
+> 
+> Not reproduced without the series (tested with it, no problem):
+>   [12/28] overlap is unreachable through udmabuf (inode lock); the
+>           iommufd route gave -EBUSY with the series
+>   [15/28] 120 s UFFDIO_MOVE on powerpc64le hash MMU, 88k moves, clean
+>           on both
+>   [18/28] no deadlock in 165 s on either kernel
+>   [22/28] needs a folio of 4G or more; a hugetlb control passed
+> 
+> Performance: no change beyond noise (within about 3%) in 24 of the 25
+> measurements.  GUP-fast over a packet ring, whose folios have no
+> mapping and so hit the check added by [11/28], took about 405 us per
+> 512 pages with the series against 190 or 370 us without (bimodal
+> without it, cause unknown).  mm selftests: identical results with and
+> without the series.
 
-Follow xio3130_upstream.c, xio3130_downstream.c and
-gen_pcie_root_port.c: reach the PCIDevice through the PCIEPort /
-PCIBridge (and PCIESlot) chain, save the AER log, and run
-pcie_cap_slot_post_load() on the downstream port. DVSECs, MSI and
-the PCIe capability live in config space.
+Andrew,
 
-Migrate the guest-writable component state: cache_mem_registers
-(HDM decoder and BI registers) and bi_state[].last_commit
-(BI COMMITTED is derived from it).
+Thanks! I am wondering if it is worth converting any of your lib/test_hmm
+changes and other tests into a permanent fixture, do we need a new security test
+suite for mm or should we get a new updated skill?
 
-Not migrated:
-
- - cache_mem_regs_write_mask,
- - dvsecs[],
- - cdat (rebuilt at realize/reset)
- - io_registers (never written)
- - doe_cdat and swcci (no DOE or mailbox CCI vmstate exists)
- - perst
-
-Migrating between builds with and without this vmsd is not supported.
-
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
----
-VMSTATE_PCI_DEVICE(parent_obj.parent_obj.parent_obj.parent_obj)
-is CXLDownstreamPort -> PCIESlot -> PCIEPort -> PCIBridge -> PCIDevice
-Ugly but funny. Nothing in the parent chain registers vmstate.
----
- hw/pci-bridge/cxl_downstream.c | 25 +++++++++++++++++++++++++
- hw/pci-bridge/cxl_upstream.c   | 22 ++++++++++++++++++++++
- 2 files changed, 47 insertions(+)
-
-diff --git a/hw/pci-bridge/cxl_downstream.c b/hw/pci-bridge/cxl_downstream.c
-index ec450d1aa09e..6b1a6ee34b77 100644
---- a/hw/pci-bridge/cxl_downstream.c
-+++ b/hw/pci-bridge/cxl_downstream.c
-@@ -18,6 +18,7 @@
- #include "hw/core/qdev-properties-system.h"
- #include "hw/cxl/cxl.h"
- #include "hw/cxl/cxl_port.h"
-+#include "migration/vmstate.h"
- #include "qapi/error.h"
- 
- typedef struct CXLDownstreamPort {
-@@ -230,6 +231,29 @@ static const Property cxl_dsp_props[] = {
-     DEFINE_PROP_BOOL("x-256b-flit", PCIESlot, flitmode, true),
- };
- 
-+static const VMStateDescription vmstate_cxl_dsp = {
-+    .name = "cxl-downstream-port",
-+    .priority = MIG_PRI_PCI_BUS,
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .post_load = pcie_cap_slot_post_load,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_PCI_DEVICE(parent_obj.parent_obj.parent_obj.parent_obj,
-+                           CXLDownstreamPort),
-+        VMSTATE_STRUCT(parent_obj.parent_obj.parent_obj.parent_obj.exp.aer_log,
-+                       CXLDownstreamPort, 0, vmstate_pcie_aer_log,
-+                       PCIEAERLog),
-+        VMSTATE_UINT32_ARRAY(cxl_cstate.crb.cache_mem_registers,
-+                             CXLDownstreamPort,
-+                             CXL2_COMPONENT_CM_REGION_SIZE >> 2),
-+        VMSTATE_UINT64(cxl_cstate.bi_state[CXL_BISTATE_RT].last_commit,
-+                       CXLDownstreamPort),
-+        VMSTATE_UINT64(cxl_cstate.bi_state[CXL_BISTATE_DECODER].last_commit,
-+                       CXLDownstreamPort),
-+        VMSTATE_END_OF_LIST()
-+    }
-+};
-+
- static void cxl_dsp_class_init(ObjectClass *oc, const void *data)
- {
-     DeviceClass *dc = DEVICE_CLASS(oc);
-@@ -245,6 +269,7 @@ static void cxl_dsp_class_init(ObjectClass *oc, const void *data)
-     set_bit(DEVICE_CATEGORY_BRIDGE, dc->categories);
-     dc->desc = "CXL Switch Downstream Port";
-     device_class_set_legacy_reset(dc, cxl_dsp_reset);
-+    dc->vmsd = &vmstate_cxl_dsp;
- }
- 
- static const TypeInfo cxl_dsp_info = {
-diff --git a/hw/pci-bridge/cxl_upstream.c b/hw/pci-bridge/cxl_upstream.c
-index 69773ff1638d..29bd33508707 100644
---- a/hw/pci-bridge/cxl_upstream.c
-+++ b/hw/pci-bridge/cxl_upstream.c
-@@ -16,6 +16,7 @@
- #include "hw/pci/pcie.h"
- #include "hw/pci/pcie_port.h"
- #include "hw/pci-bridge/cxl_upstream_port.h"
-+#include "migration/vmstate.h"
- /*
-  * Null value of all Fs suggested by IEEE RA guidelines for use of
-  * EU, OUI and CID
-@@ -367,6 +368,26 @@ static void cxl_usp_exitfn(PCIDevice *d)
-     pci_bridge_exitfn(d);
- }
- 
-+static const VMStateDescription vmstate_cxl_usp = {
-+    .name = "cxl-upstream-port",
-+    .priority = MIG_PRI_PCI_BUS,
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_PCI_DEVICE(parent_obj.parent_obj.parent_obj, CXLUpstreamPort),
-+        VMSTATE_STRUCT(parent_obj.parent_obj.parent_obj.exp.aer_log,
-+                       CXLUpstreamPort, 0, vmstate_pcie_aer_log, PCIEAERLog),
-+        VMSTATE_UINT32_ARRAY(cxl_cstate.crb.cache_mem_registers,
-+                             CXLUpstreamPort,
-+                             CXL2_COMPONENT_CM_REGION_SIZE >> 2),
-+        VMSTATE_UINT64(cxl_cstate.bi_state[CXL_BISTATE_RT].last_commit,
-+                       CXLUpstreamPort),
-+        VMSTATE_UINT64(cxl_cstate.bi_state[CXL_BISTATE_DECODER].last_commit,
-+                       CXLUpstreamPort),
-+        VMSTATE_END_OF_LIST()
-+    }
-+};
-+
- static const Property cxl_upstream_props[] = {
-     DEFINE_PROP_UINT64("sn", CXLUpstreamPort, sn, UI64_NULL),
-     DEFINE_PROP_STRING("cdat", CXLUpstreamPort, cxl_cstate.cdat.filename),
-@@ -393,6 +414,7 @@ static void cxl_upstream_class_init(ObjectClass *oc, const void *data)
-     dc->desc = "CXL Switch Upstream Port";
-     device_class_set_legacy_reset(dc, cxl_usp_reset);
-     device_class_set_props(dc, cxl_upstream_props);
-+    dc->vmsd = &vmstate_cxl_usp;
- }
- 
- static const TypeInfo cxl_usp_info = {
--- 
-2.55.0
+Balbir
 
