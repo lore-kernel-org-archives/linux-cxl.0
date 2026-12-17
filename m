@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493151;
-	b=1zOKjFtzAhaVNs3IeC7iB3D5jB6HzvGT3aNfbXBuinaKHxmIbx+2vC8spdPdhqicd1Qm
-	 ZJyexbVUzJ89NOvuzg+ENm628g6KfZfK7iGRO+QpZXXj/Y5vA0TBz+DYTd65YDKH6i9Bd
-	 6dGfgwHw107v884M1OyqPVJIBmS6dyvSQTNb+GCa/nNPA/ZNf080NJO2HuK6lcSlCOwvT
-	 Dp6VGiXN1yjYcRrhxRLHL8N3d2cYman/ouE0fR9HpnFHR2cQibzZoaITJcOgxq5UE8mFK
-	 UcUzcfWL5qcGG1dhtc8Ja0PtcgH7PMRE/zKtvQm3GTRLJViLrrnc01GLuMCdYSEY5DQ==
+	t=1797493154;
+	b=SGtrmihdSCi7L6iNyT8zD0joeDdrehkBw1TCk8FktngoK+XaB1XiJXJlLkeUzxsOqEGu
+	 EVYC9kMxrRbb8MOHZa++S40HOJ5eqnBWffOTfw/RqwbTXAELzRLqd4B6bsjGT/4PCLAb2
+	 rz2g9M+9XJFDS1AL8JZQJWgkZeJwqc1Tmy4/JrgPyN3BLfcu/s3ho3oA/x6xChzi29ADV
+	 uza62o0bdk1CgH87NZZ+WcDXmVLgnd+ul+CHkwkuyuTeKHx2+Q1NeiO8Mtbkr7xBBPh0L
+	 RGOn9dxrNLc16qUP64AhmpcdUdA8FaB1eQvrU3nohdpmsMW7mM7vUmg0cnRjSYeYTFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493154;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qv37EgpV8S15kJrx+I2zstVsXno9hbiQwtaxWC9WdqU=;
-	b=iuoRFzx4hKP5sO9KRpA1Nyzz4GB/5EsqDvplGP7hj3uhpHDMIzk7RL+87UeMJf6yKbUe
-	 3HE7ooOfMyPdX2Q/aQcyLeS/Ow4JCVjtYv+0Hw405ueA57yzqiQ2TqZWguEPjFdsvO9t0
-	 LhlJmCOpffv5Zdf8nCY1PjyKtWOWrCU4h62mpPI0EYNTWVvUhrJAqUO0XRWuSgJlppEgP
-	 CKdvbOnglXG1dZoUXVhFTnwdlhzZVmsWeXNEgbczeGgPGc77o7sQY8clCLT8QYgFCLOOF
-	 KoFtMMwXcgF3hqkhi8VgGsQYGLlHD4QRhc1wiXjm+2OBc0zCXYFlCY+IDuahcAjtOzg==
+	bh=81Z6inRAc67+wMmwB1EuR5usZ7yVlV6DN+TIhVbmwhU=;
+	b=Ag5MRLrHlkKLIaC5isnslDwwh7hb2xiR4o/D75HmcnevVZMcF8Fo9UahWDUWkHu/qa49
+	 nMtGwr07KK+HqrzyPIa7H2thtjV/F3w+br/Bs3uiKowYrJzsZNvho8XoxQL83XcLRypq5
+	 xRWFOpp2DuQgM4rLC3EZH/muutKJ4JDMZG1yLwKjVKQgwGwyP1USuwWHjwxylxkqvT7WD
+	 ClqFVrXspJpJn5Jxg4w1Nf+ynhvskSrHVE0RmwQB+96NXqi3o4EiSDrIqMidCIK8Iu4Bz
+	 Bo7WJMkq7wfd4GU31fupVyP50/s0ZiyeO/n0W0FLgR0x4NuuZXowWu/dgTPG7y4DJRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcyTIwCy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHlisB+Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2382606A32C
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 07:39:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680E4606A329
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 07:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcyTIwCy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC501F01564;
-	Thu, 17 Dec 2026 07:39:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHlisB+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081961F01565;
+	Thu, 17 Dec 2026 07:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493150;
-	bh=qv37EgpV8S15kJrx+I2zstVsXno9hbiQwtaxWC9WdqU=;
+	s=k20260515; t=1797493154;
+	bh=81Z6inRAc67+wMmwB1EuR5usZ7yVlV6DN+TIhVbmwhU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZcyTIwCyr/F1j8ETJQvMvns5esoJtigRTjvyAUoGyWW9+ry25wXEfiRiiQDuV23+K
-	 bqmmrTrNnq4FiCW2wqMLCNybhtt5jVzIsdAnY8cfH7hPLiG7hA58rxZzGLY6HfzS3m
-	 elvZ7hbHy38a5UZQ419ZyR7cMI5/E5WJU3odPlZweeFv3eA0XI2B1V7khRp6xYfPIA
-	 gtIKt4OvCF4sdXegiOCZ2EU8249Y7H5fqnPvrdxbi+TtEy+EdS0/vXiF0hpkZZ924G
-	 62iWUe4/87xu8ro+lJO72gKtAvXXLG7SdnIC7whRIKc76Jx+wJ7jLFhIQB0cchJxt6
-	 rOBQjM/uijJJQ==
-Message-ID: <sashiko-outbox-274709@kernel.org>
+	b=VHlisB+YwBzpuZ2mY+BZeopN20eij+EwJpfmZbG/AgVcsv+uKebc5hVGxAx6Ywhd5
+	 zOHWonSF2O7/0GQQSDOkwIr+WpNzRgbMTarVKJcLAw0ZtGYMOEDHZ65d7bK2nyrtzv
+	 ntPTH7pG7a21UfsXQaXG6ZMF+zb/OvuwV+IduaR5PPgQRHcXdC9CHQWVTEaet8wWof
+	 PNoil1E14dcX7K66u7rLKaYAALUX4w+0p4jEjQaGZyv6lTGmqtlnxD9RD7KflH9rHY
+	 6o+l2MDdBPqWsnxjtFhCu7HrsXc1Wg3pFiZaIYZxOFt380DjpJ9bOG1N7jv3mJ4+ee
+	 ENo/+JzaUAr7w==
+Message-ID: <sashiko-outbox-274710@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
- folio in snapshot_page()
+Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <ziy@nvidia.com>, "Matthew
  Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul
@@ -71,10 +71,11 @@ To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Zi Yan" <z
  Rientjes" <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, "Kemeng
  Shi" <shikemeng@huaweicloud.com>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>
-In-Reply-To: <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
+ Stoakes" <ljs@kernel.org>, "Wei Yang" <richard.weiyang@gmail.com>, "Chris
+ Mason" <mason@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -86,52 +87,74 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:39:07 +0000
+Date: Thu, 17 Dec 2026 07:39:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: snapshot_page() skips retry when unaligned folio fails
-  nr_pages > 2 check
+- [Medium] mm/shmem: shmem_unused_huge_shrink() walks shrinklist even
+  without __GFP_FS
 --
 
-commit c542510f3862cb6a0f67100e7b8656c83b667398
+commit d2254c7eae8b4c3ef58ad5fe6fdfee29c5e96242
 Author: David Hildenbrand (Arm) <david@kernel.org>
 
-mm/util: don't copy a third page of an unaligned folio in snapshot_page()
+mm/shmem: don't pin inodes in the huge shrinker without __GFP_FS
 
-This commit avoids copying the third struct page in snapshot_page() when the
-folio's head PFN is not aligned to four pages, preventing an out-of-bounds
-read during a concurrent split of an order-1 folio.
+This commit passes the gfp mask into shmem_unused_huge_shrink() and skips
+grabbing temporary inode references in shmem_unused_huge_isolate() when
+__GFP_FS is not set.
 
-> diff --git a/mm/util.c b/mm/util.c
-> index 8073af6708fbc..ef572bdff4a1c 100644
-> --- a/mm/util.c
-> +++ b/mm/util.c
-> @@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const =
-struct page *page)
->  		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
->  		/* On races, or when freeing pages, we can read 0. */
->  		nr_pages =3D folio_nr_pages(&ps->folio_snapshot) ?: 1;
-> -		if (nr_pages > 2)
-> +		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
->  			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
->  			       sizeof(struct page));
->  		set_ps_flags(ps, foliop, page);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index 52d061d054562..44311de947be5 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
 
-[Severity: Low]
-Should snapshot_page() also retry when nr_pages > 2 fails the 4-page
-alignment check?
+[ ... ]
 
-When nr_pages > 2 and !IS_ALIGNED(ps->pfn - ps->idx, 4), the second page
-was already overwritten by a concurrent split, so leaving nr_pages > 2
-skips the ps->idx >=3D nr_pages retry check (for an order-1 folio, ps->idx
-is 0 or 1).
+> @@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(st=
+ruct list_head *item,
+>  		return LRU_SKIP;
+> =20
+>  	/*
+> -	 * Do not grab temporary inode references if eviction is disallowed, as
+> -	 * we might later put the last remaining one and deadlock (e.g.,
+> -	 * swapoff).
+> +	 * Do not grab temporary inode references if we might not be able to
+> +	 * put the last remaining one: without __GFP_FS, or if eviction is
+> +	 * disallowed (e.g., swapoff).
+>  	 */
+> -	if (atomic_read(&info->stop_eviction)) {
+> +	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
+>  		spin_unlock(&info->lock);
+>  		return LRU_SKIP;
+>  	}
 
-snapshot_page() then returns the torn snapshot with PAGE_SNAPSHOT_FAITHFUL
-set and __page_2 still zeroed.  On 32-bit kernels, folio_entire_mapcount()
-reads atomic_read(&folio->_entire_mapcount) + 1 from that zeroed __page_2
-and reports 1 instead of 0 for /proc/kpagecount and dump_page().
+[ ... ]
+
+> @@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struc=
+t shmem_sb_info *sbinfo,
+> =20
+>  	INIT_LIST_HEAD(&scan.list);
+>  	scan.sc =3D sc;
+> +	scan.gfp =3D current_gfp_context(gfp);
+>  	if (sc)
+>  		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
+>  				     shmem_unused_huge_isolate, &scan);
+
+[Severity: Medium]
+Should shmem_unused_huge_shrink() return 0 early when !(scan.gfp & __GFP_FS)
+instead of walking sbinfo->shrinklist?
+
+Because scan.gfp is invariant across the walk, shmem_unused_huge_isolate()
+skips every entry and isolates nothing.  When shmem_alloc_and_add_folio()
+calls it with sc =3D=3D NULL, list_lru_walk() still walks all online NUMA n=
+odes
+and memcgs, taking memcg refs, bucket locks, and up to 128 info->lock locks.
+
+Once a tmpfs mount hits its block or quota limit in a !__GFP_FS context
+(such as a tmpfs-backed loop device), every failed allocation repeats this
+futile walk and lock contention while reclaiming nothing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-fixes_core=
-_4-v1-0-294d43c772ab@kernel.org?part=3D17
+_4-v1-0-294d43c772ab@kernel.org?part=3D18
