@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493924;
-	b=YRI5XbO+BrzvI6LCwFIy5BEKU3/R+7zlG5fj7l/F/5YMgxN+2pPyFJi14tEOPypdlhuV
-	 OMcxYM+WjCdzH7fyyoxjbrt/TKt63FJTK+i64SIoLgEdVydcKKwqkYXQckDWiyLKytpaR
-	 MUWJqoQUGWVbYp310dn1C+/1hXlKkVOE9Ce2FqE6/Aybf6lkX2rkY5jgCzLlg3yF1ahQf
-	 ML1IIR6gk4mke9XMaWbz5l/SoMA7LQ7f9reqZIu3zecUaakteAh/NHvxNXY3sfXUtN29o
-	 Bxhp7HY1TJwAxOLQGg31eafd1uVn8KJUYrRP15Mlz4VKWb27XJFaEpvxrFQOX7VMUTA==
+	t=1797493999;
+	b=MnMuwhscXqAK1oVE6k6M98Xi5JMQ2nqzxpuZW90ypsG/68F+MOGRj8tYFmNL4QyXT0vU
+	 mkROVOzCZeTXaq0NhfZJCYYuVZVpr1hqprlWzFIuyHZX/ctarybigN+AzT7iOuxbxAwbi
+	 eiJADTLikGoeYt5FxH87Ouura2G9oZBBBFb8eA9EHVhiMd+T+CJ22nOtJ5jnO/d6LQX4B
+	 3qjYhGJy5vgoYftX8vJL/now3RIHw8C0gCTuctUSjHDIXoOLrxUjTDXJ8jRRkN6O2DZWa
+	 37257iNwHROydwXCHyWvjJRgMc9s6XmkWGBGGqoVp2wkBCALauLhM4WH4XEYs3USy7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493999;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
-	b=dIRmBxuUotO88OuOQngfjzs9sf/DRqvSBoRXz7KSUDlXyw2CpeiD197l+klFxz8AtDzG
-	 ddV2HmFYg4ilk1AYSAYdtPcBary/GkQkyPgcJAR2A5KqVY9PSc+uw6XimGCZ2+xEd0oJU
-	 SQ858m+szuqWQfQRKGQNeXPRJECJVTpdL0Xu2CB9QU7uSZFf11/QslZ9ONIxWy0zsDLaJ
-	 PJWAGVORmOLQo+VcrOp4GbrJLxeoyLtGhFqUnFCPAsELm3YgrtVDne5nofSeVwxsZOsDv
-	 8TWmpLdE+JKBxySfq6t5ACPm6xrRE6ENRUjEKoFhcXedY9LJtJIfzBCuUZasGr0ovng==
+	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
+	b=hEcaPhxHUnOoQK4xlPLzg0ZCOXZ4nOG137gMm+BeUMqlQ77x1+TA+mRWJylqMy43Ess+
+	 8yA2b6U3nQhrAE1ua02scleo9gTuKCZmfiL0WtskayHH3LmHDDXTo6DCX8gjVLlLEUzyo
+	 IBbuFceZfat8OVGajqCZ93pMBPUxH8fTdjPCoUOR4i8elIIIkcSg0Se/S+/8vln8HwjzH
+	 DOTMvKigmRne+aNtWUT5cIQuB43tStXAI897QXKgxze3QKhtjrLI0EqZFIGp5ZWQ9LTLc
+	 j8YrQY0+jtOmdYepU4AKY7dYNvh1gJPOVcPa9xiZb1IYkoEGekYe5IJuyKfEUV5Qecg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSbWNTM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF8606A32D;
-	Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0617606A329;
+	Thu, 17 Dec 2026 07:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSbWNTM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427361F01564;
-	Thu, 17 Dec 2026 07:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFC191F00936;
+	Thu, 17 Dec 2026 07:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493924;
-	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
+	s=k20260515; t=1797493998;
+	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RbSbWNTMmKJz6EdI5HytzPEmRB6tZBFRyamnJpHO2TyAEBbx+/QltiX1zik9lT9pL
-	 GIXdngOpIsiX83crUsyvPOhmxnwgJsC6M1qKmR7VaQhY6MrzXgQek0Hty3PcifyrCy
-	 Nz0lYhVLp5LWLOlOjfho37lqOSV28LRB+PA0u27WjzLZJPG8hcJXrox9UeNFndPhzD
-	 bKCbIv2kjCy3yWcdsqSOw72wldU17g7VcOSK0nOFEH7Zt0HDKk88M6jD04mTDzYYBN
-	 RQjq8pBOjmQmwn1K37aKoov0mw9behU6StB09qHKmHT8a4eGEP3MAKYBkohYTejHqi
-	 Slfp+uqXD6K1A==
-Message-ID: <a9d48838-9f3d-4005-8e56-0b99190f1131@kernel.org>
-Date: Thu, 17 Dec 2026 08:51:41 +0100
+	b=IoiCB4KN51t2YMJFFCfzI5mxH0+MH24bPdo9uVHfkzOnvqD7DZ3UjFmBGu6EGOnyX
+	 TygL0PX11YuinIHgij5+p8k+Xr6/Leqse4D7DrufVY7NNqgcvEa6Cvg/zZgmhG64TZ
+	 j3bieik9vvs+DUx1McF4nsbkmYsFwFE0LPNIggXFu1nqRqo4VMayYAykFZMBOXRSXQ
+	 TnC35wwwV7utT1teTv+7DS4TfvoIcA3Ldl5eD+IQotfeuvPmjzRXRXIv3zdIUnM5Rf
+	 HbxltqZGdu8ctysauaqnJcND3/dL4fH7033l6uFUckZIJk6BzJtijxCdZf2um3OHA4
+	 YE26V5c+ztFUg==
+Message-ID: <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
+Date: Thu, 17 Dec 2026 08:52:56 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,13 +52,12 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
- another KSM folio
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
+To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
  <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
  Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
@@ -85,14 +84,13 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
  Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
  "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
- <179748524767.2329398.3161392343075495502.b4-reply@b4>
+ <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
+ <sashiko-outbox-274695@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,114 +137,63 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179748524767.2329398.3161392343075495502.b4-reply@b4>
+In-Reply-To: <sashiko-outbox-274695@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 06:27, Gregory Price (Meta) wrote:
-> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
->> With merge_across_nodes disabled, stable_tree_search() inserts the stable
->> node of a KSM folio that was migrated to another NUMA node into the
->> stable tree of the new node.
->>
->> If it finds an identical KSM folio and the migrated folio is mapped at
->> most once, it returns that KSM folio, so the caller will try merging
->> the migrated folio into it.
->>
->> However, that never worked as intended: try_to_merge_one_page() always
->> fails for a KSM folio, because it has no anon_vma. While that wouldn't
->> be the end of the world, cmp_and_merge_page() already removed the rmap_item
->> from our stable node.
->>
->> Consequently, the folio stays mapped without the stable node tracking
->> it, so rmap walks no longer find the mapping; it can no longer get
->> reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
->>
->> Reproduce in a VM with two NUMA nodes: merge two identical folios on node
->> 0 and two on node 1, zap one of the mappings on node 1 and migrate the
->> remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
->> it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
->> fails.
->>
->> Let's fix it by always adding the stable node of a migrated KSM folio to
->> the chain, like we already do if it is mapped more than once.
->>
->> This has low urgency, but let's CC stable.
->>
->> Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
->> Reported-by: Sashiko <sashiko-bot@kernel.org>
->> Cc: stable@vger.kernel.org
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: unnecessary folio unlock-trylock in
+>   migrate_vma_collect_huge_pmd()
+> --
 > 
+> commit 265b7eda9660bdf5ef14986ae1d2616c35813527
+> Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> bit of cleanup below, but 
+> mm/migrate_device: fix splitting the fault folio
 > 
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> This commit fixes splitting the fault folio during device migration by
+> using migrate_vma_split_folio() in migrate_vma_collect_huge_pmd() and
+> temporarily dropping the extra reference in
+> migrate_vma_split_unmapped_folio().  It also factors out
+> fault_page_folio() for looking up the fault folio.
 > 
->>  		else {
->>  			if (page_node) {
-> ... snip ...
->> -				if (folio_mapcount(folio) > 1)
->> -					goto chain_append;
->> +				goto chain_append;
->>  			}
+>> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+>> index c7c7752657298..4f2f9f5576005 100644
+>> --- a/mm/migrate_device.c
+>> +++ b/mm/migrate_device.c
 > 
-> since `goto chain_append` is unconditional now, this kills two
-> checks in the later `replace:` label.
+> [ ... ]
 > 
-> basically if you make it to replace: now, page_node is always
-> NULL.  It's a bit non-obviously because of the out: guarding the exit
+>> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
+>>  	spin_unlock(ptl);
+>>  	if (!folio_test_large(folio))
+>>  		goto done;
+>> -	ret = split_folio(folio);
+>> -	if (fault_folio != folio)
+>> +	/*
+>> +	 * migrate_vma_split_folio() expects folios other than the fault folio
+>> +	 * to be referenced and unlocked.
+>> +	 */
+>> +	if (folio == fault_folio)
+>> +		folio_put(folio);
+>> +	else
+>>  		folio_unlock(folio);
+>> -	folio_put(folio);
+>> -	if (ret)
+>> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
+>>  		return migrate_vma_collect_skip(start, end, walk);
+>> -	if (pmd_none(pmdp_get_lockless(pmdp)))
+>> -		return migrate_vma_collect_hole(start, end, -1, walk);
+>> +	return -EAGAIN;
 > 
-> tl;dr: i think you can delete more code here
-> 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index d24b129932bf..3b211e58bba5 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2004,36 +2004,12 @@ static struct folio *stable_tree_search(struct page *page)
->                 VM_BUG_ON(is_stable_node_chain(stable_node_dup));
->                 VM_BUG_ON(is_stable_node_dup(stable_node_dup));
->                 /* there is no chain */
-> -               if (page_node) {
-> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
-> -                       list_del(&page_node->list);
-> -                       DO_NUMA(page_node->nid = nid);
-> -                       rb_replace_node(&stable_node_dup->node,
-> -                                       &page_node->node,
-> -                                       root);
-> -                       if (is_page_sharing_candidate(page_node))
-> -                               folio_get(folio);
-> -                       else
-> -                               folio = NULL;
-> -               } else {
-> -                       rb_erase(&stable_node_dup->node, root);
-> -                       folio = NULL;
-> -               }
-> +               rb_erase(&stable_node_dup->node, root);
-> +               folio = NULL;
->         } else {
->                 VM_BUG_ON(!is_stable_node_chain(stable_node));
->                 __stable_node_dup_del(stable_node_dup);
-> -               if (page_node) {
-> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
-> -                       list_del(&page_node->list);
-> -                       DO_NUMA(page_node->nid = nid);
-> -                       stable_node_chain_add_dup(page_node, stable_node);
-> -                       if (is_page_sharing_candidate(page_node))
-> -                               folio_get(folio);
-> -                       else
-> -                               folio = NULL;
-> -               } else {
-> -                       folio = NULL;
-> -               }
-> +               folio = NULL;
->         }
->         stable_node_dup->head = &migrate_nodes;
->         list_add(&stable_node_dup->list, stable_node_dup->head);
-> 
+> [Severity: Low]
+> Can unlocking folio here cause a spurious 2MB migration skip for
+> non-fault folios?
 
-
-Oh nice, thanks!
+Who cares? We don't care unless it's problem in practice. Migration is
+best-effort either way.
 
 -- 
 Cheers,
