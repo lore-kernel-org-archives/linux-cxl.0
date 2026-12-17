@@ -1,76 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530112;
-	b=Q6y7NFgVQXPzI0A9a2Cw4+8E4NmE4cNm5gPlLRVgVDNWQu3jtXp8iDUc4cDaHakpNJYD
-	 P8Gub15tgWaAUryUeh7k8k9+hZVPgIwyft1dNMXtKDyy0UzDIerQ4+s1ZQjeOEv/FfIyj
-	 6nplw27S2JaAMnHp+rnqZFz7Tb2u4ZizANzQWe9njfN6nJW2qqYddOLF+cX+hTZ8y8oUu
-	 lhChHPbgPf/+11bOhH62v2RKUgK7BwJ2XpZop7Rud784o47ILb0m19oRsdeFSO088gQP3
-	 Hlzht/89DPMT+oHOxyUv9Q4wMZmHC0WnR82xQkzgu5epLZSC5tL8DASO3d2JlSCYXhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530112;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797532680;
+	b=iAUrlFczefBeCF1w/tMaUe3j+e82w4cDUfBwxg+vCYoaNoA+q2ys0zVL0JbgooVnv21l
+	 WWQUh3pGq2ifzfdoizTwg/bhQKWrPsZM26ZxFToQIlo4m0hMutJM2oTbYV2w6JP1rMpOZ
+	 eVW2UWet87kxPft/rd2ELXHe6EoIcIP9EWkLYnb2+w6VAVRVnQ1HUkQ/7QL8kwInVTHaR
+	 VBmGffp4N7JLs5+dvdH+d2/tismKJ7WjkxBG/tfyZn64w95dnIQLXY1/Tc5zDykIaNuZt
+	 eL0YiU4WLMiR9taAj3sbcbtcgUQ86mIjEFH+ccTiVn4Kzh1K9m9NQJVFMvuE2axfxHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ki8+0vew3fTjfgYjmTCtPwH5R8IuXZTM0rqM4UYxEec=;
-	b=rRwMzSsjwROgX2AUeH66YfiHZmZACBgpXbVvLllV6NX3dQLOyEJOsX2FT2m6nKLYxdA9
-	 NiFOwRZzUnxvZaCD8+ixgMr5Gc1V4TeI1cTTPYPVuwjY1VZkA1HaO6+BlBL2WTik8z9N0
-	 P3x2nzL/zq7/VGE4zFXBY78F1OYJYO08kFrfrBRWUx12spqcgXYpYKaT5XPcgO9BFeBtL
-	 qN2eBFZ278NhHBRkFjDB4pmDBHyPGmKXD80YCnIa2x/xXT2/JZNk2ZysDXMQOEDF/Nm39
-	 TOvdAf55QVjYBZlJgVk1EWeCxnrcaLoAhw7OH/DewRWPJ4wZ6oKcjHOdKVfbFAMwgTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U1n0COhy;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=sYnfb/HpyNbiZDaYbJBhOUMCsyz6xeYgTxp2Fb+HuCQ=;
+	b=lTAVohraDlPtPjhZzzOquvVffXgC5mmLicCnYs7a002rt7U9YJo9qclQtyDbGametPo5
+	 zLHayIXG1zm3xXfXp3BrC0VcXxyu+APY7M3whzSwV/zziK9sepbmkzceRZ65fEi+RHSVR
+	 hgUFWjZdkkGtglmei01a3ysauwQ6yqyPZlTm0R6dL+pEbV6f3FIb/Akc9K5aDcdXSkTK8
+	 hXQJeBAId/ickccLggFFWrfwRRTvWaHozbePLRxJKiZ928rFECxqSORzVuhkuGSoqjd0p
+	 2eYns2eWFw7MtcODQnGjduXBdKx2PLyXANrvEF8v4cFPjyTp9Yv3VqrqDsljFoftnjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9DXVn50;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7371C606A329
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 17:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7371C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881D8606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 18:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U1n0COhy
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so946594a91.1
-        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 09:55:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9DXVn50
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db3a48dc6so1003202d50.3
+        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:38:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797532679; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H7joGcpc4HJnHVctku7ocHYA3DEgl75hqKL8hWZUtldsBJBBR7kFP89TEAcGKLJ7rK
+         Sd9Q7+Q8pPa/WuuOt1ThrxP9RSy9nMjhTrwCj7geRPEwCUVjenBYnK8sR0kZ9akDFdAZ
+         H/6yQ7AIJ3HnXnoUMYGpdBfk1nJ6u9l6TTzJtSpts1+U0AY5uLlQAXTn+hQ4qUa46iAe
+         WDhFPl9Ito5biJUIXnAAWdyFkDWIDu0+IbZlpG6srErrcug5fcAajOzlAJxeD4yVt5CA
+         QyN5Pe/DIgB49Ol0Evg5G3wsalJfpblVzzYIrrhOjlsHUIBxxOfrMM32lGtno9OMhBwW
+         MHGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=sYnfb/HpyNbiZDaYbJBhOUMCsyz6xeYgTxp2Fb+HuCQ=;
+        fh=A46aszFzcZ8QxkC5mmDT66jBNjHUzrF5of1zPceVrqw=;
+        b=LtkXrG9NiNuCJCl7Mj2ZdI1ETzaKgAkVhzTSvQSolww8uJz73ooHs9EfwtmzCbjxmG
+         dHrGQIp3QQjIfOMqvR03aTsjEUyFSdFkV6jA55vPiN4MyKH7oktDtOoLU/rorJNuIdCd
+         n85qG5kGMOLCGVa9mJ2pJuqmXTqdSXUuz7mKrFl2/I67nm8b/9A3E6nXhh1KvCm3lyXw
+         FBb4qm8N2u1Sq4+e0/yZmJollQr5KBtmUgv5XIIbRVmn3y7iR3WIPO4VcwzkLC/DUTTg
+         62ZM5QU2+RdRTe4I6XDFRbfS0VAvMefkCL5UWXrkIj2/CrlcctI2WUkhGvLOLqBdxQbu
+         8rWg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797530112; x=1798134912; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ki8+0vew3fTjfgYjmTCtPwH5R8IuXZTM0rqM4UYxEec=;
-        b=U1n0COhytx5+4jySyX8zhbx4RS3iK17x5PE7Je9Lq+MuTHh9SY3cQxgiVd1EQYHhNu
-         weuDcLQvRy6KEFGYOFJE6JvvAo6BWplhWD0UKXTvdeBLOvANbHxsGnHUTreeifJzwRgo
-         /EX8an8Bnolt1aKKkJK4vutnPuMBaDRvvPGXvN23qa8PYDMTTagfYp+tzMYk4akHDkPR
-         3absiMwHGNeMVs+qfM7j45G508r7sa9sxk7tF7zB1pSQ54YO4n5FGLZchrjltVDIvbHX
-         oj4bYzAaNtdg5BAisrnpAu4KusRy4/a0+DuSWJ7aQ3pmUXzUNvsp5oyJbsHjQp5b+sAS
-         Rc1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530112; x=1798134912;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797532679; x=1798137479; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ki8+0vew3fTjfgYjmTCtPwH5R8IuXZTM0rqM4UYxEec=;
-        b=qM0Y+tiQqcdR51y1r74hk4zZqnTwX0s61t7B+qFpiQiWMcZRmmnGkkyUQBBlhYzFDl
-         7f1PagGC6aqK+w3HuO3pgw/8h93IhzkdBUrf9CELAm3Um/K9UgCAtUPzYvTotP5NfexV
-         7C9L0Flz2tgIeKsEj9qMcjTnveu4V9xX5MtCjfd/gd8OPAJ5UjfxkaF0O844LOm41ro3
-         a2sSfWyu8ZXbvCFRAuW7dsAcMUx/WZrieqOC2PfajkuJP75VQpyUD/c8T8MIP2qKb3hz
-         xUTmQf12e4dVwzSI2ztEOOHNgmcyF4NUcL3tUkuBPx5GeCvL3A04PZEupUIXgl3sYp8O
-         QlRw==
-X-Forwarded-Encrypted: i=1; AL+hErEgnaj5gqewaU2r+KRB39uG3tFMru3j0h1bLFiDRJQbjGakuyjBoJv2LTmQnIVfKxaq2xMDvRU/1oM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEet7cPwGo3ow3I+dP6Rz1BTxieR8NfCOTU7K26EttwqPbc5c3
-	aHNKNdfD2bs3Fc8r7lOGz1kgM4tOlOEkLdiHAhDNTYliRvT0HiWzItApRif1E9uTy2zZSpqqht9
-	GvAHd449KBOLy7wa+BssAj7ZSuphsfXrGUA==
-X-Received: from pjha21.prod.google.com ([2002:a17:90a:4815:b0:3b1:cec2:5b9])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:35d2:b0:3b3:b750:d2ed with SMTP id 98e67ed59e1d1-3b96fad1254mr2064077a91.8.1797530111578;
- Thu, 17 Dec 2026 09:55:11 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:55:10 +0000
-In-Reply-To: <20261215024813.710553-1-yangyongxin@kylinos.cn>
+        bh=sYnfb/HpyNbiZDaYbJBhOUMCsyz6xeYgTxp2Fb+HuCQ=;
+        b=N9DXVn502wSKsKNogvUAyIMUolFLZKbZ+r9EvbII9Em9OzJZ3hvZ8vFJD8DB7fabPj
+         5MMCpaTwbbY5r9Sp3dBMcHuGlnYWyt3EqdiHZrDwNbUjKjjWBvxeNiRmp1wAcuU/Fnkv
+         Asik7d6huTvHeVsbRgs4/RVJlmrAM37amIhAuDSQbk5w2hfSNUjJJW7aqqDxiP4F7ZXo
+         dZEkYVZfSeCZwrHNhXUyVBOrNfwCn5FT5qPHUaWrQ15VswlMicA+rA839rEyQ31tOXA1
+         P0uCHWkZETOkvDHZJG1E4hzcbbrmKWsJQTD36Yy+F3JB54jBLLaqtiXle7dXgOcfhlHa
+         J52g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797532679; x=1798137479;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sYnfb/HpyNbiZDaYbJBhOUMCsyz6xeYgTxp2Fb+HuCQ=;
+        b=AvIgYTRuADwWXS3QthvdhFYO/6HGeyE0ux/0UQ3HFPfIJuokj3ZVW1piMfogUM7fHV
+         FCbuDs3/rwLPvWtYMl2uRvIkAEwnKvgkL4ACJ0jR3buAlDWaKhHewT+A+/L8kRDvdDXi
+         LsXXCSWb82BdY54LE6BAEjjNSNt9ekYQeWwFRpGZKPUmA2uxpsZgd2T4nt7fX1qUFUst
+         kt1GP+EzahkG7JvCi1RwD2+KNAgToresnKjs+aelryp1vwC58Y6GNoTqZF16JD2ShajW
+         teKRrxDyocx4mncrWHJqKL9obXbJCB0/9Xtqy85sAXfgnyyuXTkgMMzUpI5AuTjoec3L
+         e1+Q==
+X-Gm-Message-State: AB4q+uGdNsltYA4R0co9ypNXQmc0gmew3ESFGtOFAFDxzDBIT7F5CZc/
+	hDnlxoaLy1Cu5sBlUz7huIbNxZedTUzaz13uOaWGfzA3AOACo/fo2U4w9F8G4B6qjozDaoPyzRe
+	7sS4WiSxSsTuBbMF4RJu/l/d5UtYmy+g=
+X-Gm-Gg: AZFdTZdZvZG3IagN+/kLyZcSBwDByUnvOQAtevX2zxecgJonKO3bC/EWT6TUgtDsFkL
+	d/NYaqLel98olgv8T/LatN2aLjPW7jPLmXaeBpGqk0AC9ks3URnyznwbCFxEfnlk7Yn+09tLPZj
+	H1EfiBybMYGVJ1a/QD68p/ugmzsVB4+Acrp+QzXG1LRgfVhhxIEWezhAoEg7w7XZrJc/uqONC7x
+	3UBfpjuuY0eiCZeIiQt4C23QD+v1dURRCumsQmMXpkI9ipACyiLUSxOLbpwgxjfd+g5/CE1Kvu2
+	kgaVRE/vqUG/Wa7bDuhY9N6zaipDKdhJG7sg3+NSycsfxZWJPgCxr02Ytn/fE1yLkl/OZztmRRX
+	xdXTLj2miTtGDhIxH8S/+U5gS/qTV4M2iEkgadj+6f7cBR14aEQPIwkg=
+X-Received: by 2002:a05:690e:488a:b0:67c:11e0:564d with SMTP id
+ 956f58d0204a3-680bd37b718mr599999d50.14.1797532679400; Thu, 17 Dec 2026
+ 10:37:59 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -79,40 +101,36 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261215024813.710553-1-yangyongxin@kylinos.cn>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217175511.1114308-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v12] cxl/core: Create EINJ debugfs files when EINJ is initialized
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Yongxin Yang <yangyongxin@kylinos.cn>
-Cc: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>, 
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, Richard Cheng <icheng@nvidia.com>, 
-	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo <guohanjun@huawei.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	Len Brown <lenb@kernel.org>, Li Ming <ming.li@zohomail.com>, 
-	Robert Richter <rrichter@amd.com>, Ben Cheatham <benjamin.cheatham@amd.com>, linux-cxl@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <CGME20261217100705epcas5p140501981260d8c89c6fce9f17dfc7ed8@epcas5p1.samsung.com>
+ <20261217175353.3734845-1-arun.george@samsung.com> <20261217175353.3734845-11-arun.george@samsung.com>
+In-Reply-To: <20261217175353.3734845-11-arun.george@samsung.com>
+From: Jin Jo <jinjooo0321@gmail.com>
+Date: Fri, 18 Dec 2026 03:37:48 +0900
+X-Gm-Features: Aa3M54oGtd_5obCcter0cQfGnaq7mHJdZt1r-3qjUL6td5Af-U0jqJ7HYQVpCIo
+Message-ID: <CAJBmuSiUWWi3CNruPijMEVLPK-x4GaxM8=hB3Do0LWYbxZ2AAQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 10/14] mm: write-fence anon demotion onto private nodes
+To: Arun George <arun.george@samsung.com>
+Cc: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net, 
+	jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org, 
+	arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com, 
+	Vikash Kumar <vikash.k5@samsung.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hey Yongxin,
+Hi Arun,
 
-On Tue, 15 Dec 2026 10:48:13 +0800, Yongxin Yang wrote:
-> With cxl_core built in, cxl_core_init() runs at subsys_initcall and
-> einj_init() at device_initcall, so the is_initialized() check there
-> always reads false and einj_types is never created.
+> +     if (!node_placement_check(folio_nid(newfolio), folio))
+> +             return -EBUSY;
 
-Looks good to me =E2=80=94 splitting the readiness handoff under
-einj_cxl_ready_lock cleanly handles the built-in init ordering without
-racing on dport teardown or module unload. One tiny nit: moving
-debugfs_lookup() below the RCH/root-port check in
-cxl_debugfs_create_dport_dir() would skip unnecessary lookups on switch
-ports, though either way works.
+In __migrate_folio(), folio_mc_copy() is called before
+__folio_migrate_mapping(), so we may end up copying a folio
+only to reject it here.
 
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+Would it make sense to filter out folios that would be
+rejected by node_placement_check() before calling
+migrate_pages() in demote_folio_list_private() introduced
+in patch 04/14, while retaining this check at migration
+commit?
 
 Thanks,
-Priyank
+Jin Jo
