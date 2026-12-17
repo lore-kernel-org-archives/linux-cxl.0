@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493698;
-	b=pqpV8PTCElWJIM5m+qpSizxmBZKMsX1SqeQc+su4606o77XSsumHBOXCBQJe8IHewKgD
-	 pfm/GCdEh1X6jWhEqCEK94Wx9OWr01pAGq61L26lW+9q1pdhOrlgO5bX3NheSCCgoNRW2
-	 5//gQSrXAsZSc0wmcP2ogI7M6K0penSW+2JCOsQXBYdbMDVQf4Qi6DkNRVgUBpB6s7PEv
-	 7Ufm6ZzSCQB1RfuK6CH14F+8tVnzgEXK4P0NNF7DuKvdEurquor6H6BFlENahaYIq4fT5
-	 BjgPQC5Ch2PoL01AausNc8KPVO3t8leiG63Qtvo+MX4q0wW1glsANSXG5Ca6TeByB4g==
+	t=1797493754;
+	b=P2STvfGYFHbjTIMuAX6QofQOrPDLYX5FNVjuBGKb2/6Nzh4scdL9MokPP3EONjXCLFjQ
+	 5L0EvmcTHkJ01nvpGwkMVO4bFnSNrYoc94slCAcXOUPs17304Jdc/fwORz98fcAEu8aOp
+	 0pauUw8+ZnqNp8zrHDD7pWdeX5pLysS8i56JyMlklSyC5oLC3rH0mfzCUW3eiLaXsJa+3
+	 4GqbkaIWLVat4IKlZ5PypGouuciu7/6UoCkbgenOJw9SMUMTPU75EcZoBglVvP3SqIZAl
+	 M7q0YEyCAfxfnMDu+kvOft0mN6wlqDIn6ZwpDs4m/qVAbmxnV0X3bMXeKP9cIqL6PBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493754;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
-	b=O1QDca7XRyoFzvD6TYq3SJCLEjlEpVF9t9st4xDxoYecLRljuz5ANBCHcKLBpS7AGa9W
-	 l1bXugZSRfVPx7b4t9fDOZZImeB2lVBWoxJGj80MK/J/r1li13aHZ+Wt1kliJPw/Z+0lE
-	 0HkpYIInwJHIjxtq5TP/x4zX3TahJ3aXEtYL1RSZf0NrLvR0edlinzUdCiITUOg5ePdFA
-	 ZkbzcDCrhN9/BDlsAT8EbFu0aci83tA/u2QTgl3r1+xoG7cqjMlDGmp8YFo60BsqLBW1N
-	 XTqrErAi0Zs1PBuFILYxFYyD4DGXIzfJg9Og+5qejsByAVH315+ufrs4HxL8rhNKOgw==
+	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
+	b=U65MdTq6xbGBbXKVJNlTkLLjZN6wj6xnKAlA6C/TkDV/abC1I7upJ6L+Jr8r+zOMgVk7
+	 Xqnp8+aglsVliKc4VpZPwisnBiQMC1pTTUrvkswhubszX4saKkDPoDxLi0a8O457JR5Ys
+	 0v8b2hSigcQ2rR0Ub77S9gIAwYrNPB4czB36DuFuAj4onTvhfbVHRmSR2mf7CsdK80JUy
+	 Y2T3KIOBFUw3kMQZV2TQNNn5o4TT0Le67zbPQjTMnVm8UIuRmR7SuWk8EJO+pUxMm//Hi
+	 nhZGLA1em1lm5CPsUajh9bQ7b6c2iHRtB5cxGIa2FwN4XQp+G1xByDJ567VbcZLobOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEvK4os;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S3IICI/C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B787F606A31D;
-	Thu, 17 Dec 2026 07:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD14606A31D;
+	Thu, 17 Dec 2026 07:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUEvK4os
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C011F00936;
-	Thu, 17 Dec 2026 07:47:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3IICI/C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC0C1F01566;
+	Thu, 17 Dec 2026 07:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493698;
-	bh=hUY/2s1hwaQX1Q4vOC97kYa7xCcM/zAOehSpFijcSTc=;
+	s=k20260515; t=1797493753;
+	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YUEvK4oshHrOOuIx2eXlS2/8PxmacLFr+/aWDvY2Wl0cwNQk1+sY9Af1XFZ8hpDja
-	 DZBJVa3sft5hBOjHlSFWYMYxrkK8Y03/UrVVeNlvOyyoOX/w66FWpbnVzeqianseT2
-	 INCZDKQ/kE8JHLSnXxeJwh9BI+Jk1MmvKgTgvqPE8yCeH7TYben6DgysUfgKFVrlsF
-	 phbMKjfmkk3g8cPk8IWEbLvxvhzNNlwKIJzckgbVmqbYn5gvqYuBgYCu40PSxs4g7U
-	 2yrlWsypfAlA4Ny0WvKG7vHC9KNcSZlsUD859QiiCzKkSjfs7bJTcMqYnFORWRieC/
-	 g2sxsCkvUz+bw==
-Message-ID: <c398a184-a224-4a83-89ae-10dd7c883012@kernel.org>
-Date: Thu, 17 Dec 2026 08:47:55 +0100
+	b=S3IICI/Cl/Ykk8ifwfQliqj7fAvsheDa8Mdnm6xjh6EBaepPtvB2rkDApgZEvbpc4
+	 y1a8Hj1HSavtVS2BxAH2zfacyyuDLJLtRCg5QmeTqdg6s7iomRkSMXOk//vRqEPG2Q
+	 t0fwDYQ/P+NPRu3UIIUH13apxtVyV3GtI39VQYNr7rZvTv3/RKvjXZk2gOyM4Aitq5
+	 CUcP9S8eSeh5gMjzzkJxyDqn4ehBHnSXkDO2pEOXPcI9BTqS5aIBkBTVMa0zsPYfdf
+	 ddB4+0nFVN95hKMjy1N6P8i0ACob6RDLWmhirP6jstHpIqWMhXjDKcN4kyRznOg4N9
+	 r4JQ5giJxMBnw==
+Message-ID: <7d68ef44-9c1b-4ad9-96e3-1e6a8381a356@kernel.org>
+Date: Thu, 17 Dec 2026 08:48:52 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
- without __GFP_FS
+Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the system
+ goes down
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -91,8 +91,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
  Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
- <sashiko-outbox-274710@kernel.org>
+ <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+ <sashiko-outbox-274715@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,70 +139,50 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274710@kernel.org>
+In-Reply-To: <sashiko-outbox-274715@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/shmem: shmem_unused_huge_shrink() walks shrinklist even
->   without __GFP_FS
+> - [Medium] mm: late shutdown check in offline_pages() repeats per-block
+>   global drains
 > --
 > 
-> commit d2254c7eae8b4c3ef58ad5fe6fdfee29c5e96242
-> Author: David Hildenbrand (Arm) <david@kernel.org>
+> commit 9a91a0919512e278a0c798429b823ab906caaf66
+> Author: Chris Mason <mason@kernel.org>
 > 
-> mm/shmem: don't pin inodes in the huge shrinker without __GFP_FS
+> mm/memory_hotplug: abort offlining when the system goes down
 > 
-> This commit passes the gfp mask into shmem_unused_huge_shrink() and skips
-> grabbing temporary inode references in shmem_unused_huge_isolate() when
-> __GFP_FS is not set.
+> This commit adds a system_state > SYSTEM_RUNNING check inside the
+> migration retry loop of offline_pages() so memory offlining aborts with
+> -EBUSY when the system is shutting down.
 > 
->> diff --git a/mm/shmem.c b/mm/shmem.c
->> index 52d061d054562..44311de947be5 100644
->> --- a/mm/shmem.c
->> +++ b/mm/shmem.c
-> 
-> [ ... ]
-> 
->> @@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
->>  		return LRU_SKIP;
+>> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+>> index 2db2df0e70fe0..a1c4cc48e2176 100644
+>> --- a/mm/memory_hotplug.c
+>> +++ b/mm/memory_hotplug.c
+>> @@ -2079,6 +2079,13 @@ int offline_pages(unsigned long start_pfn, unsigned long nr_pages,
+>>  				goto failed_removal_isolated;
+>>  			}
 >>  
->>  	/*
->> -	 * Do not grab temporary inode references if eviction is disallowed, as
->> -	 * we might later put the last remaining one and deadlock (e.g.,
->> -	 * swapoff).
->> +	 * Do not grab temporary inode references if we might not be able to
->> +	 * put the last remaining one: without __GFP_FS, or if eviction is
->> +	 * disallowed (e.g., swapoff).
->>  	 */
->> -	if (atomic_read(&info->stop_eviction)) {
->> +	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
->>  		spin_unlock(&info->lock);
->>  		return LRU_SKIP;
->>  	}
-> 
-> [ ... ]
-> 
->> @@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+>> +			/* shutdown may be waiting for device locks. */
+>> +			if (system_state > SYSTEM_RUNNING) {
+>> +				ret = -EBUSY;
+>> +				reason = "system shutdown";
+>> +				goto failed_removal_isolated;
+>> +			}
+>> +
+>>  			cond_resched();
 >>  
->>  	INIT_LIST_HEAD(&scan.list);
->>  	scan.sc = sc;
->> +	scan.gfp = current_gfp_context(gfp);
->>  	if (sc)
->>  		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
->>  				     shmem_unused_huge_isolate, &scan);
+>>  			ret = scan_movable_pages(pfn, end_pfn, &pfn);
 > 
 > [Severity: Medium]
-> Should shmem_unused_huge_shrink() return 0 early when !(scan.gfp & __GFP_FS)
-> instead of walking sbinfo->shrinklist?
-> 
-> Because scan.gfp is invariant across the walk,
+> Should offline_pages() also check system_state > SYSTEM_RUNNING before
+> zone_pcp_disable() and lru_cache_disable()?
 
-No, I deliberately moved this close to the actual inode pinning side, because
-otherwise we start creating an unmaintainable mess with random __GFP_FS checks
-all voer the place.
+Lol no
 
 -- 
 Cheers,
