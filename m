@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534972;
-	b=FhDw7+CH0BTwzyZ8eFXPAG3boHV49ckt+F+1cqeZOZLMwsus82ZwCGOnDY1XBqzbcO1u
-	 QQ3mIWmBN5jswfMrewsCTIdIPc3k0ih3mYXowrdTgQH7hkRaWoJEqG09PMRJEAA0NXkWo
-	 IZ2QMNfohTvQ5lL6uwysRSRM0ymO1eMBRuqsLvjObzScjbi7G+DUYP4S7wWLpjhuQbaq5
-	 mmkjg+f3yCkMa/uUDg6v3OjZ7spUc8vgY2u7eLsxr/B4XhQ1xerFvoSgD7PL5FsUcC8FP
-	 +uSRrxvbjbb4HStpIq3ZySBo91usyEWuIu/63wMMHEA7FmMCIKbwKPWPsaFKhgNPXGg==
+	t=1797538052;
+	b=UqpKifzt/dats1q/yAXt4qvZ1wEc179t7dP0j2qDZKFhDfye+opLIKtTxBkuVMAfTsMt
+	 iTHchoNBj0Z5zvj/qBUYXs/wphJKOOAEHkcPyLKRjjLHROmt2vD4MNP+dES+CidxJnS9q
+	 /qRmw+hEPOckr5kChC41aJMyltaIcHOTu2OwRMIsoCDCKQT1rODzikjCbVaiUmTUP89Qd
+	 LlP/0wIOR6/s+aNYIh2yoYtG4F7wkyJIf1WEKY3cnzl64lyjD6SuhNlQ2afq30RAJE/Jp
+	 rRom0o4EZfdtVl9RrhsEYUH8CaMy+JzXQx4S+V7jWdSWrFHD+k/n9qNlf3s4LB9R0Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534972;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-	b=gazzOejDqQjG1q9rOypG9oUNNPuvyOXzF2dRig7snkUNe7oturvYOFc7AxtOPZlFfMBa
-	 T0sNMQyDHreIDLA0Jvo0kq9jXu/NrQ4Q3ohT0j3vxI2zQL/zN3mgUXdcOCswZMxFMnpie
-	 22bzRdW72Kg/GSDzbA9pq6KNFhqgr+UTBjJ8T3PaDSMBhd7NrWV4r5/QBrmLr+5hctJ8p
-	 e2Y2VmeUdcV2xmGppgtDUr+5MB6DVLwzFyUdNEDEZVhLKBfzYa1VVeGWOzuwPTEpm+6Zo
-	 447eqaEiKMkcEIVP+Ptz6g6LO21ohquy1ViIt3E//4J2XQkV5GEV1BOwIEOJQY27mgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538052;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
+	b=ax+CDo5MNejr+eYCqj12rSAUS5vSv/Jb7QiEpI56/JpP8dcSkKUEXGbVY2LCRMkz5mbI
+	 3siL26bTVyTrjiidJjRavdSDaC50FxX7dhQBsJ2qPsRC3BrSdRYpsICpiYTF/cLibnM3G
+	 lSrRXEDpeieJosX2CqZbupMuMkrcehDuQnEqxbcSabdM2jLQ7gV4IjNAzY5AikeRFwpts
+	 B3XDgvUbLdQAzhMCPRDdUWs4hk5cUky+LicV+SJnBTnupIw0v3f9R7dA/BWrJ/0DAUb5G
+	 vo3EJZncBnkOQWLNGdVXRbqpLRe5hiqZJtwNqga2mjRiZ/nf3A2JdnHww3eo/Cqdlzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdV2VeWr;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E8E606A68E
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 19:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E8E606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC51606A31D;
+	Thu, 17 Dec 2026 20:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdV2VeWr
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso711324b3a.2
-        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 11:16:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797534971; x=1798139771; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-        b=GdV2VeWrWZ7hTDA5Xg7GJb7dGr6FpNbSoZeiEuzdixWpVz7Xj4rSXUYdyXgxBEO9bT
-         pLra2K8QDJuyKlzP5acrKFMXv0HI4b1+uT8MrH+Hq9C2P3FdFrY5PFaroZJf+V2EZVo1
-         VepZOYVkGqy6cLBFNCC0IFoV+/bOO5Z+8suSu3BVjIbKPjhoJ74Cqq1h//VjKUfBEj67
-         y6aWJDbpQerSS2Pi9KKEWucseuwjH7xx6OCrylQk4lqO8dF6/huVfhO+Akq8bRs+hXkZ
-         ZwW4GF7iiUc9TUQFdeICsJRk4F4146/e0J4VciF7nhzDL8ahO+BD9Q4dXD6HTkrqCmR5
-         Qm+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534971; x=1798139771;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-        b=Xgl1iO73x8f5j01HN+gU3a+OHgXc94gjhUoZp6pJKSApwro5vAykDrO+hJ1Q+5k1wU
-         0Ce5XhhrET3ufZPLSfqKjexe1QyIivELt79P0BHOgCA1sqank6+Fqt3t51WA/Tm6SAba
-         f7Wsu7ypp/7P10p2fky4DR5DYreMhUCLRkGLYVnQkqzOaxV1MlD/GJMN26YEWJoPadS5
-         KyaI4WAgMDujOS05gugeYpD308ikjlS6fG9B3QVCTpgeZzQbhEizJfN0zd3RRddEMqrI
-         WP7L1IL2VtgyObEsKat8P9uT5mp26JMyX0Q4FOP2HZEEdFhoGJhOnq/s9vDJ5e+zdukq
-         YlNg==
-X-Gm-Message-State: AB4q+uETOdMKnScLFMJ3kzkRsOu9byf9ujWLk3DYBV0RbOqx3eTaJ/m+
-	Zbsek2lpuTon+LlGWxM366B3nBqFJtlNYkS3ULwNe4YORI1WO7Uo61/HtTx4u2SRYBngQ5M1+9v
-	h//OuNRdAEkxNT9OgmPslMQvSbV/2u5BCmQ==
-X-Received: from pfbig2.prod.google.com ([2002:a05:6a00:8b82:b0:8e0:a61:6ec7])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1898:b0:8e3:671d:c37b with SMTP id d2e1a72fcca58-8f210ef0a24mr2195157b3a.34.1797534970873;
- Thu, 17 Dec 2026 11:16:10 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:16:10 +0000
-In-Reply-To: <20261217092430.1332832-1-huanggaobin23@semi.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+SiyN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209861F000D9;
+	Thu, 17 Dec 2026 20:07:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797538052;
+	bh=UkbApr7zb6aCXk1EI9VWoi4BITAIHkspAcIA1RVReq8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mY+SiyN+LC/WXUGWoe10MF7f91mf+SSnPHfx6jnjWGp0pneVjiYB5ZfCPmJFhoQd9
+	 cpSu3hyArcZxVqXqolTUzBSgb8D0aQ3jbZbLyxcnih0QmdUTQka4wpElxP64ncOM9v
+	 /lnmX17r9AB/rx7FF9/RobOzDKFjxFiPNqdBePKs5jTwzDdd27oeBRTNJWsKpelp17
+	 250hQ+8Ynsdj10Qk0PoCSjfs7FqzGAsv+nCTZVHdE1xIXGlfCVF6/3/qyCk61/cfGI
+	 mBf7b7KrWj6aKcP01eAvamJvPJVr+8cZjUA4wXvV67W/diGw7ZznEIaViy/YGHXfjt
+	 kark0oeV0nspg==
+Message-ID: <sashiko-outbox-276117@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH for 7.6 05/26] mm/memfd_luo: mark restored memfd folio
+ rmappable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
+ Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Barry
+ Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Byungchul
+ Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>, "Gregory Price" <gourry@gourry.net>, "Harry
+ Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-5-ee31b3b253a3@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -76,33 +76,59 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217092430.1332832-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217191610.1479025-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] cxl/pmem: release device locks before put_device() in devm_cxl_add_nvdimm()
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
-Cc: linux-cxl@vger.kernel.org, dave@stgolabs.net, jic23@kernel.org, 
-	dave.jiang@intel.com, alison.schofield@intel.com, vishal@kernel.org, 
-	djbw@kernel.org, iweiny@kernel.org, ming.li@zohomail.com, icheng@nvidia.com, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 20:07:29 +0000
 
-Hey Gaobin,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/memfd_luo: call page_rmappable_folio() on unfrozen folio
+--
 
-On Thu, 17 Dec 2026 17:24:30 +0800, Gaobin Huang wrote:
-> Commit 96a1fd0d84b1 ("cxl: Fix race of nvdimm_bus object when creating
-> nvdimm objects") added two function-scoped guard(device) declarations
-> in devm_cxl_add_nvdimm():
+commit cd077d435727e4964839ee786fded0cbf4cc16f6
+Author: Zi Yan <ziy@nvidia.com>
 
-Tightening the lock scope fixes the put_device(&cxl_nvb->dev)
-unlock-after-free, though keeping `goto err_alloc` / `goto err` inside
-`scoped_guard()` still mixes `goto` with cleanup.h guards, which
-include/linux/cleanup.h explicitly advises against. Factoring the
-locked registration block into a small helper (or dropping the gotos)
-would keep the cleanup order clean and avoid repeating the 96a1fd0d84b1
-pattern.
+mm/memfd_luo: mark restored memfd folio rmappable
 
-Thanks,
-Priyank
+This commit calls page_rmappable_folio() on folios restored by
+kho_restore_folio() in memfd_luo_retrieve_folios() before inserting them in=
+to
+the shmem page cache.
+
+> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+> index 6b68220275ebe..52051dfb5d53e 100644
+> --- a/mm/memfd_luo.c
+> +++ b/mm/memfd_luo.c
+> @@ -441,6 +441,7 @@ static int memfd_luo_retrieve_folios(struct file *fil=
+e,
+>  			err =3D -EIO;
+>  			goto put_folios;
+>  		}
+> +		folio =3D page_rmappable_folio(&folio->page);
+
+[Severity: Medium]
+Can a concurrent PFN walker observe this folio before page_rmappable_folio()
+finishes setting it up?
+
+kho_restore_folio() calls kho_init_folio(), which sets the head page refcou=
+nt
+to 1 with relaxed set_page_count(page, 1).  Calling page_rmappable_folio()
+afterwards leaves the folio unfrozen without a release barrier, breaking the
+contract from commit "mm: mark folios rmappable before unfreezing them":
+
+CPU0                                 CPU1
+memfd_luo_retrieve_folios()
+  kho_restore_folio()
+    kho_init_folio()
+      set_page_count(page, 1)
+                                     __damon_get_folio()
+                                       folio_try_get()  <-- missing flags
+  page_rmappable_folio(&folio->page)
+
+A speculative PFN walker such as __damon_get_folio() can acquire a reference
+before PG_large_rmappable (and later PG_folio across subpages) is published.
+Keeping the folio frozen until page_rmappable_folio_unfreeze() runs would
+close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D5
