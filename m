@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538063;
-	b=W+rrYEDwJxWqLLomuydY7h50jBZebhuAGQ81vNZEDt+1dKA/+RTe2Jysp9wMCMG1Pgn8
-	 F/mVOYMo0wquZNn1vfjSHl7/g3Puy69OLVgkYba+zwHxpG7NCAnyffHyEW29s33iJukJI
-	 LXN41dYz8yS8g6eZZnL6cg3SbVUdOhAtQjo7uux7335pu98vEIvFbdx5kgtAc3tiEdOLP
-	 dg8prec6tKi7uKaWm7Vi8J1YiNWv4Ohx14nQ9iNnVKUHFYwjCbAABbCy5SgW86xHg8dqO
-	 23l3/FOI5ZDW5qarVzHRIAHEiHjaPqNWFezotqksRNCGt/5Lzyv1e/2eeAcoat9Ehyw==
+	t=1797538059;
+	b=5cy8HtlxFkf63FvMMoLKcXwNNRqxSclPA8lPsgT0tczLfZbAuqAyIxlozeOa8ME79fiq
+	 Kd9ndYNTOX9CXOXRz47V3HfsCaBp7p0UouMx4sjzcWYbE3kX0tQ9flu8c/9+qfJd93f6A
+	 Zo46TM51XBkSSkJZ4nRLzOSP4Fj/R16xitqTFtNa5uoKlFtUSWQQvUFhQA1XpUDykzZps
+	 oUZvYJsXK6YxHRIqod0sqx+D0MlaqlhQLUykrEpburiKtFE24fHvXoi3N99x+8XWluDVn
+	 wKK1Mm6fcQsIpwop/bVyzIlRahSLl62UWgIiebAjKxhI4YRHKcyR/Jk9a++w61VXs4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538059;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=x5L9da9SIMI/6/8iEnBX0nKy8hnHMvoZnHr6etu7zsY=;
-	b=ADshxKswUeQhVb507e17o1esFGRP/Yd6NNcy0OVo9L4SlnQFjrXct8ADkP78XUYta/0Y
-	 WP/QJ4EgAMknaUFozE7JlrCe+HUzWsx/LjLtLACoBoVqITbvccbpsJ0tc2T9waHbSFhk8
-	 nVT8UcI6exzogPWb3sfmRcKy7zp681eR6gnh9HrfOtwpiT8Vz8aRJUVhDzLbIpoleA0bv
-	 Y6E0GWezA2CZNq15xluDHih+WSZlXvHRjsXiZ6ONba2n63uNPAuZ337DPUfmI8GrSLS7s
-	 1yWG3SOcITdc+XFGw4slXSL/GX9gFs1oxInx4rwrxKXIi8/Gp2TErByLkFROJbc0h9A==
+	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
+	b=eTjAAq0XE0+q4pJuYaOBQDbjfkanXR8YgxmM7prjKKfPMXQOvrbrMw9a+0NC65J235gN
+	 JkzmDCCSac8ZmZ+KapMemqUTVJsWRtqc5gySVKpCdeM632+IIVcO1eX5lYznRdt06lTtG
+	 92ESEYFBqV8TCJUe6cUoi4ChWYipU95fFeZAjCtDNJFcYP0dSu1tyYIfdvLM4jURDPFg2
+	 NPhfyTSpnaPYoI9VThTD5otzN0FAWxLx2KSh4oPbksE5VM5N6d5WB1+YtwHQ/quGdKkIO
+	 pmf0uR17jQDGd+oaCjklVvWG3oqpBSg0k+eILb35mPFp+hWSB2DUthSV/Tz9/biyTRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JietXSmN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNyY1n+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E5E606A329;
-	Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42023606A32E;
+	Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JietXSmN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C631F000E7;
-	Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNyY1n+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6083B1F000D9;
+	Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538063;
-	bh=x5L9da9SIMI/6/8iEnBX0nKy8hnHMvoZnHr6etu7zsY=;
+	s=k20260515; t=1797538058;
+	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JietXSmNKiHyygr9AJUdU5pX8Q0ollrf0B6XVP8+xVwhMKwesQtnoV8CzcEHo1oiC
-	 BMbQPVnPSfx2nniN7xDdHW06A6Lz0FQxUfCT82bJW7FETQkE4ZZkwBmXRqB8AQt5PO
-	 nooMAKXFxbvTiIaHeRezsRRKmZ6K7hVgLtdhXaXUyCXJ1x+qcq6HZDMoAYSBIaMbTe
-	 rWX8FWCqyugl7RQ4EMJKkueyLdzRo/1cm9J5ldOcX95AgvG2vuSc8SZVPym+Qt4rGm
-	 zEDjHbcuscK6x2tu7P59phOwwM+sd0xI2V1oYVq5jB7igX8X6UvWohYP3IjfLu+FvA
-	 4kY8t+gNpANNg==
-Message-ID: <sashiko-outbox-276132@kernel.org>
+	b=lxNyY1n+TY86aFp+88yQg85ik9leu+mK7gzdmEqXisR9xrvVppO/76fbpTnOPblyn
+	 4QdLGo9nnMQ/6+bRMsLgU0oknJgDy20HKvBWXd8B/gBa/eHERjonLx1QvtiqLP0JSy
+	 D8XV6pQQdLY5U6A+niyFJJTL8IuU0LEoOW3I/GVBwWO+mFuXjgafxiUdAtSfybamj/
+	 gCNgb92vwMn0kOnsZ8Nbt7xHNkQkJbHiako1cx/RLge7dURZnYmauQV3Ofj8hMjoks
+	 t0cJyyydFpzGEeV9PdZJ7LE+bL4FnaQnyUm5Ily2PwohyLhqimLL54gJTZFBiChLJS
+	 7A9EgDMxHHRvw==
+Message-ID: <sashiko-outbox-276125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 20/26] mips/mm: use folio_maybe_mapped() in
- aliasing D-cache helpers
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
@@ -61,11 +61,10 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
  Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
  Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Thomas
- Bogendoerfer" <tsbogend@alpha.franken.de>, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-20-ee31b3b253a3@nvidia.com>
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-20-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -77,107 +76,99 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:41 +0000
+Date: Thu, 17 Dec 2026 20:07:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mips/mm: unconditional flush_dcache_page() in
-  copy_user_highpage()
-- [Medium] mips/mm: folio_maybe_mapped() demotes zero pages to wired-TLB
-  kmap_coherent()
+- [Medium] mm: non-atomic __SetPageFolio() race in
+  memfd_luo_retrieve_folios()
+- [Medium] mm: duplicate tail-page pass and un-hoistable loop in
+  page_rmappable_folio()
 --
 
-commit c2973139b4fb6b6a9db3bfb7356b91e582286b3b
+commit 67f268e3c05aa827b62f509390a5bc69ca92d30c
 Author: Zi Yan <ziy@nvidia.com>
 
-mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
+mm: add PG_folio for rmappable folios except hugetlb
 
-This commit switches the MIPS aliasing D-cache helpers from
-folio_mapped() to folio_maybe_mapped() to handle user-mapped pages
-without PG_folio, and adds a flush_dcache_page() call in
-copy_user_highpage() for untracked non-zero source pages.
-
-> diff --git a/arch/mips/mm/c-r4k.c b/arch/mips/mm/c-r4k.c
-> index d8aadd3dc057e..6eca9260bf4b8 100644
-> --- a/arch/mips/mm/c-r4k.c
-> +++ b/arch/mips/mm/c-r4k.c
-> @@ -574,7 +574,7 @@ static inline void local_r4k_flush_cache_page(void *a=
-rgs)
->  		 * another ASID than the current one.
->  		 */
->  		map_coherent =3D (cpu_has_dc_aliases &&
-> -				folio_mapped(folio) &&
-> +				folio_maybe_mapped(folio) &&
->  				!folio_test_dcache_dirty(folio));
->  		if (map_coherent)
->  			vaddr =3D kmap_coherent(page, addr);
-
-[Severity: Medium]
-Does switching to folio_maybe_mapped() force zero pages onto the slow
-kmap_coherent() path?
-
-empty_zero_page and huge_zero_folio have neither PG_folio nor PG_hugetlb
-and keep PG_dcache_dirty clear, so folio_maybe_mapped() returns true for
-them even though they are read-only and never dirtied via a user alias.
-
-On a first write fault to a read-faulted zero page, wp_page_copy() calls
-flush_cache_page(), which now runs kmap_coherent() and kunmap_coherent()
-on remote CPUs (two IRQ-disable sections and two wired TLB writes)
-instead of kmap_atomic().
-
-The same regression affects copy_user_highpage() (which checks
-is_zero_pfn() before flush_dcache_page() but not before kmap_coherent())
-and copy_from_user_page().  Excluding zero pages before choosing
-kmap_coherent() would keep them on the fast path.
+This commit defines PG_folio along with PageFolio(), __SetPageFolio(), and
+folio_test_rmappable(), sets PG_folio on every page of a folio in
+page_rmappable_folio(), and propagates PG_folio when splitting large folios.
 
 [ ... ]
 
-> diff --git a/arch/mips/mm/init.c b/arch/mips/mm/init.c
-> index 352718e43f697..6fe5f893cd96c 100644
-> --- a/arch/mips/mm/init.c
-> +++ b/arch/mips/mm/init.c
-> @@ -163,9 +163,19 @@ void copy_user_highpage(struct page *to, struct page=
- *from,
->  	struct folio *src =3D page_folio(from);
->  	void *vfrom, *vto;
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(str=
+uct page *page)
+>  {
+>  	struct folio *folio =3D (struct folio *)page;
 > =20
-> +	/*
-> +	 * Untracked pages may have been written via their kernel alias and
-> +	 * never mapped into userspace; flush the kernel alias before reading
-> +	 * through kmap_coherent().
-> +	 */
-> +	if (cpu_has_dc_aliases && !folio_test_rmappable(src) &&
-> +	    !folio_test_hugetlb(src) && !folio_test_dcache_dirty(src) &&
-> +	    !is_zero_pfn(page_to_pfn(from)))
-> +		flush_dcache_page(from);
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
 > +
->  	vto =3D kmap_atomic(to);
->  	if (cpu_has_dc_aliases &&
-> -	    folio_mapped(src) && !folio_test_dcache_dirty(src)) {
-> +	    folio_maybe_mapped(src) && !folio_test_dcache_dirty(src)) {
->  		vfrom =3D kmap_coherent(from, vaddr);
->  		copy_page(vto, vfrom);
->  		kunmap_coherent();
+> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
 
 [Severity: Medium]
-Can this unconditional flush_dcache_page() trigger unnecessary full-page
-flushes and broadcast SMP IPIs on CoW faults?
+Can __SetPageFolio() race on page->flags.f when page_rmappable_folio() is
+called from memfd_luo_retrieve_folios()?
 
-Because highmem_init() disables highmem whenever cpu_has_dc_aliases is
-true, page_address(from) is always valid here, yet neither
-flush_dcache_page(from) nor kmap_coherent(from, vaddr) checks
-pages_do_alias((unsigned long)page_address(from), vaddr).
+Unlike callers using page_rmappable_folio_unfreeze(),
+memfd_luo_retrieve_folios() calls page_rmappable_folio() directly on a
+folio from kho_restore_folio().  kho_init_folio() already runs
+set_page_count(page, 1) without PG_reserved, so the folio is live:
 
-During a preemptible do_cow_fault() on an untracked page,
-flush_dcache_page() reaches r4k_flush_data_cache_page() with
-!in_atomic().  On non-CM SMP R4K systems this broadcasts synchronous IPIs
-via r4k_on_each_cpu() and evicts the page right before copy_page().
+CPU0                                CPU1
+memfd_luo_retrieve_folios()
+  kho_restore_folio()
+    kho_init_folio()
+      set_page_count(page, 1)
+  page_rmappable_folio()
+    __SetPageFolio(p)               memory_failure()
+      __set_bit(PG_folio, ...)        TestSetPageHWPoison(p)
+                                        <-- PG_hwpoison update lost
 
-Because __flush_dcache_folio_pages() leaves PG_dcache_dirty clear when
-folio_flush_mapping() is NULL or mapped, every subsequent CoW fault on
-the same shared page repeats the flush and broadcast IPI.  Guarding both
-paths with pages_do_alias() would avoid this when the colours match.
+Because __SetPageFolio() uses non-atomic __set_bit(), it can clobber a
+concurrent atomic flag update on any head or tail page.
+
+A concurrent PFN walker such as do_migrate_range() can also succeed on
+folio_try_get() before the loop finishes and see PG_folio missing or only
+partially set, with no release barrier ordering the stores before
+_refcount becomes non-zero.
+
+Restoring KHO folios frozen and unfreezing them via
+page_rmappable_folio_unfreeze() would close both races.
+
+[Severity: Medium]
+Does this loop add avoidable hot-path overhead to every rmappable folio
+allocation by reloading folio_nr_pages(folio) on each iteration and
+making a second pass over tail pages?
+
+folio_nr_pages() checks PG_head via a volatile test_bit(), while
+__SetPageFolio() runs __set_bit() (asm volatile with a memory clobber on
+x86).  The compiler cannot hoist the loop bound, so even order-0
+allocations reload folio->flags.f and branch repeatedly.
+
+For large folios, hot allocators such as __folio_alloc_noprof() already
+sweep all tail pages in __prep_compound_page() right before
+page_rmappable_folio_unfreeze().  A second loop re-dirties every struct
+page cacheline (32 KiB for an order-9 THP).
+
+Setting PG_folio on page 0 first and branching once on folio_test_large()
+with a cached count avoids the repeated loads on order-0, and folding
+PG_folio into compound tail preparation would avoid the duplicate pass.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D20
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D13
