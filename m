@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493513;
-	b=4W82teAcNlWtBPLX5+bh13fpqHQ1QJ/sSlWFqJwijBoGf+03VwGc/lWVLuJAwvcIYylQ
-	 VgUp0vWvhsiimg11VoBRsdTdzlY9pID+w5V5/ARYcg9KOa9ox18QlhPoreayXqPB6zoL9
-	 o7a4ZPPLrJQzCx7x/7JaGeP/zTUQdUPwTQvrKHq4VIAK+HVj0Nay5nqxgofIgx8oT0O7a
-	 i1RPVc0p3Akhe1NUsgI4fSYpk5e+w48XrEkqEoe0f9ahYEegR44MmgbLiR3DGdrgeaenC
-	 ZU+ujXY6N4Udh6OVrVNiC8ocsJP/XjDhioS02u86Ux5eep2uPjoCQE04Yn1So6mR/Yw==
+	t=1797493630;
+	b=wkcM5/FnAS+CjD9bgjqrNdIw8AcMMNq/oMWLQRjTeck/ShgdEq+nSjYWDYOv6BJe5IZR
+	 iOxCn4B3QXLb+PZmDZqsZerSq8hfn39Uxt8zIqbi16XhtBAVwVchlY7aRyU6rNy3OQeK5
+	 riPpRiVGdZN4rGsxa/+Vg9ue9mu54RLvksCwvxv8G4gw61s4Gm9O1jj6AEYD5/fMpNven
+	 yozKWZVXGu0Kv/Z9OxPner6uFfE82XoNhDVA0jR6erzirzrTqAx6OUjtiJL768+Ld2+Q/
+	 1yhS2lWk8Stq2wGP7chDNxKPSx80ou/A9OFQ+PvIrVAp/BPgZsvALM1yCCULCckDvbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493630;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
-	b=d65tMneTdCwhQJBvpvvkfxIpOq7QSf1lZ/hkKKuPRiogXgkXaMEhkdNVr3YRMf679CHf
-	 NeaAA17gLmEpGaGbklLtQPttTCHXWUsNa/Hkd6joMrJ7ZaL+hvPRTJeqYDLD2zP/JGZrf
-	 vLmJX8Ze4hLSaBBG4GIsX3BgPg+ZZWRcLWb921TdpJ1m2fsgO7ZO70MWJgWH6vzLf+noG
-	 H6elqOT5WnFyIaSogwGMiKNynwhhbzgqo5z1IASVHkphh6a/bWe2sta1S2wI0MtLH5pj3
-	 yyB22dzEVxwBb3LSA0Vvnegsy99ijZW/Q1KCbTJmRacur4a61gUm6aFkhn5tQN/52xg==
+	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
+	b=bTsa0rwvY1o84LKJ05MMQlw9clwx3yUNDLuCrWa6F1c4q33qqCPz4WU31TnhRn7iD8Mb
+	 kWqOAfbPQeRGeOHH4kGsFXTMVpE1JFyqSUfEs8MvQ5RMPshuM18AggADiiQa6QMxZbDye
+	 sfu/C8hNiL9WCxggN9T5Qa1tQnF6KtgmJ3yXaUNk7EddH3seOSY3QqNdD4nP1FYQSd3yh
+	 fChkY+x6YVj1m6WB0kCWfsZg+gDI9almgO6SEno8iT3N6lj/mW2RPFiY47U2f48BfaJbe
+	 Le6e4EMhUoAHCZXpxbzr3AeSSa3CYBOv3DXlKpwknyoZ9qDhp287HZzJBTjY+XwayOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6yP5F0x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCGx8iei;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFD8606A32F;
-	Thu, 17 Dec 2026 07:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A60606A339;
+	Thu, 17 Dec 2026 07:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6yP5F0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634161F00936;
-	Thu, 17 Dec 2026 07:44:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCGx8iei
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949811F01569;
+	Thu, 17 Dec 2026 07:46:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493513;
-	bh=PMi8rlMaudW3c0RKKEC9k6Rw9nT4kwu8YeBl/W9Mu74=;
+	s=k20260515; t=1797493630;
+	bh=rsxmkmqODN6Fd8tPBFd009C4y4+FNoT9Jq87YtdLZvM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O6yP5F0xma8OMpzAnACU3slr4PAwoHMVBQFRovtCWDK+gh/s1fidgQafvJe2VIku0
-	 3CR17bga8YmfW8mMR2Xh80t5xZ8ZcBDVufIDoFdayTgcU+hSm0ybKFD+G2SgsFo+RC
-	 Wi8djSwk/yC1JeA0bHbB8hPDAUIs0qNkf/teoxRJzElDwHUppwz/hqortz0mrwHaYh
-	 cSYC8KFhPq/SkfwMYJ0dFQC/zayHB0IsS6ERt9/GTwyY6SSeNk6aGnc3DkHPCC+nID
-	 T8100SOt5HxjLQ1O2b8HGFsiIDx1vYxMeAMbp6DrYbwwNDQJXALCgUerUdFHT0op5O
-	 Bdl38MSOjbRJQ==
-Message-ID: <9a09d2a3-180e-4163-9f96-f255089feb93@kernel.org>
-Date: Thu, 17 Dec 2026 08:44:52 +0100
+	b=cCGx8ieisVomOVoRCtaftwQ+HulD66xehLJVrAy6y4vhA+zRdCGJGDIiNsQQycCQg
+	 9CcRAFLrfk57VkzI8GeqBwHU6hpD2x9zYmKqccDfsVfREwq30QzXjmGdbYILm2NKuD
+	 /fdnfX2mT4gTpRyvj2lFQ9WkGxoCFjog//dCTPhHTJNd4Ax0NRTMC3vlh5GkrG4xO3
+	 WGunOTVyxKGYoHsbbFPUDqZYzvAjnN6w8nwZCZrDlGT6tkViLIwatH5kLmoztMDT+b
+	 aKCY5U7z4VM1ep5+sJVeFluWbj507QheGPTbiL3ITRAJ/Bee9ajLhGbMmLGMAub2cK
+	 Wtw/VmzdFN4aA==
+Message-ID: <1d2cce68-7037-4210-a17e-58889cd979d0@kernel.org>
+Date: Thu, 17 Dec 2026 08:46:48 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,7 +52,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
+Subject: Re: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
+ folio in snapshot_page()
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -89,8 +90,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
  <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
- <sashiko-outbox-274702@kernel.org>
+ <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
+ <sashiko-outbox-274709@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,92 +138,47 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274702@kernel.org>
+In-Reply-To: <sashiko-outbox-274709@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
+On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/gup: follow_huge_pud()/pmd() leave page_mask unset on
->   -EEXIST
+> - [Low] mm: snapshot_page() skips retry when unaligned folio fails
+>   nr_pages > 2 check
 > --
 > 
-> commit 3d974c35cc6e540dfddc49433f22d2abdffc3cbc
+> commit c542510f3862cb6a0f67100e7b8656c83b667398
 > Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/gup: don't follow special PMDs and PUDs
+> mm/util: don't copy a third page of an unaligned folio in snapshot_page()
 > 
-> This commit updates follow_huge_pud() and follow_huge_pmd() to look up
-> normal pages via vm_normal_page_pud() and vm_normal_page_pmd(), returning
-> -EFAULT on FOLL_DUMP or -EEXIST for special entries other than the huge
-> zero folio.
+> This commit avoids copying the third struct page in snapshot_page() when the
+> folio's head PFN is not aligned to four pages, preventing an out-of-bounds
+> read during a concurrent split of an order-1 folio.
 > 
->> diff --git a/mm/gup.c b/mm/gup.c
->> index 00e61a5aebcf7..86a9447d3ca91 100644
->> --- a/mm/gup.c
->> +++ b/mm/gup.c
->> @@ -746,10 +746,14 @@ static struct page *follow_huge_pud(struct vm_area_struct *vma,
->>  
->>  	assert_spin_locked(pud_lockptr(mm, pudp));
->>  
->> +	page = vm_normal_page_pud(vma, addr, pud);
->>  	if ((flags & FOLL_WRITE) &&
->> -	    !can_follow_write_pud(pud, pfn_to_page(pfn), vma, flags))
->> +	    !can_follow_write_pud(pud, page, vma, flags))
->>  		return NULL;
->>  
->> +	if (!page)
->> +		return ERR_PTR((flags & FOLL_DUMP) ? -EFAULT : -EEXIST);
->> +
->>  	pfn += (addr & ~PUD_MASK) >> PAGE_SHIFT;
->>  	page = pfn_to_page(pfn);
->>  	folio = page_folio(page);
->> @@ -797,16 +801,20 @@ static struct page *follow_huge_pmd(struct vm_area_struct *vma,
->>  
->>  	assert_spin_locked(pmd_lockptr(mm, pmd));
->>  
->> -	page = pmd_page(pmdval);
->> -	folio = page_folio(page);
->> -
->> +	page = vm_normal_page_pmd(vma, addr, pmdval);
->>  	if ((flags & FOLL_WRITE) &&
->>  	    !can_follow_write_pmd(pmdval, page, vma, flags))
->>  		return NULL;
->>  
->> -	/* Avoid dumping huge zero page */
->> -	if ((flags & FOLL_DUMP) && is_huge_zero_pmd(pmdval))
->> -		return ERR_PTR(-EFAULT);
->> +	if (!page) {
->> +		/* Avoid dumping the huge zero folio. */
->> +		if (flags & FOLL_DUMP)
->> +			return ERR_PTR(-EFAULT);
->> +		if (!is_huge_zero_pmd(pmdval))
->> +			return ERR_PTR(-EEXIST);
->> +		page = pmd_page(pmdval);
->> +	}
+>> diff --git a/mm/util.c b/mm/util.c
+>> index 8073af6708fbc..ef572bdff4a1c 100644
+>> --- a/mm/util.c
+>> +++ b/mm/util.c
+>> @@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
+>>  		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
+>>  		/* On races, or when freeing pages, we can read 0. */
+>>  		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
+>> -		if (nr_pages > 2)
+>> +		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
+>>  			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
+>>  			       sizeof(struct page));
+>>  		set_ps_flags(ps, foliop, page);
 > 
-> [Severity: Medium]
-> Should follow_huge_pud() and follow_huge_pmd() still set *page_mask before
-> returning ERR_PTR(-EEXIST)?
-> 
-> In __get_user_pages(), when pages is NULL (for example during MAP_POPULATE
-> on a VM_MIXEDMAP mapping such as /dev/mshv_vtl_low), an -EEXIST return
-> falls through to next_page and advances start using page_mask.
-> 
-> Because follow_page_mask() initializes *page_mask to 0, leaving it unset
-> forces __get_user_pages() to step one page at a time across the entire huge
-> entry, repeating the page-table walk and page-table lock acquisition
-> 262,144 times per 1 GiB PUD or 512 times per 2 MiB PMD on x86_64.
-> 
-> Setting *page_mask to HPAGE_PUD_NR - 1 or HPAGE_PMD_NR - 1 before returning
-> -EEXIST restores huge-page stepping while leaving callers with pages != NULL
-> unaffected.
+> [Severity: Low]
+> Should snapshot_page() also retry when nr_pages > 2 fails the 4-page
+> alignment check?
 
-It's hard for me to see why we care about optimizing some corner case. Can
-always be done alter, if we really care.
-
-(but all of this is getting reworked by Rik soon either way I think)
+We really don't care. In particular, we will not make this code a horrible mess
+because of some corner case that is just hard to handle, and likely will go away
+once we can pack things again more tightly.
 
 -- 
 Cheers,
