@@ -1,76 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504596;
-	b=dtoREWJSNniNTJVNHtR36Mf5pp1fSnZKPY/Wlourww8ZQeQ9a10bkm00JsWEY47oa7Y3
-	 UaHL1EiBfv01GyosoWctYXS7gH9TSC7gBDbWKfSfUmNQTufBiFjPl0ycPwLGxFgXfmF3j
-	 zj0iDqf+MosYRHpn7HuIZcC7TS6JgKJC+6pJWXyNuMCymvWfebP2epRujxRnrq2KjETi2
-	 0EElQuqqUgbYWCVYmYfcQI8fcpvk32d01rqNNDhNsfwRQb1o15v/6VtkA6J/oF4jOlezP
-	 iLj8aADAr3g2B1LxSQMkCbqLPsShfF6EGvL6IC/Q6RuZsszRmQ9typiRKjhGoWYspYg==
+	t=1797504990;
+	b=n3oeE3G98ctLvG3JX9r/dZGGg2D4MZqwygg28oes57rgTz3s2zBfXpJpPNfQjknOmuw2
+	 CK7Uz2jzFmEvEijMfLAcvOk7N0ySgOVLF+uKHvOnVxW2qDiAVBeIYmj2uFCAajlBM5cXz
+	 kn94sMJbxYgKyLEFf3l/BWi7zum9pTuRU40IfVVO7zxymoaq9dx9cUL92SDP9v1yNWgKF
+	 hDqmwhyE8U/0Xp3ZZOMDjtkYO3k4N+OILmcZ++15U5yRDXTCOe0EaAVLS/Fi+cOt4VNQ7
+	 NCU9tun28qY3COp97aPMFlmjY+fRJ6JOsMEz8717vioN3UTj1lzE/B7lVDYi2OaPxvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504596;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=UUf48TAJJLOc5HH3o1wR/h56ixg4tppdLQZ9mlPhy5c=;
-	b=qA/9AbRxoB7o4vZSqmc2E0GExkoLPDByzFGG2AcOXUO0/St+D9e/5gyF6qLovJ/pYQGe
-	 z2WRGDC6LO5Q2P4/j/Qgxk+NbLOIgToLsIS6yu/sn+VGDdqJFCBUQ9d/UhsbGVLje52lI
-	 TMmrm5x1VHrr7pqf4fHXBN4f8W+aHP6I5bYX2gTOYbR6BU9NxrPiZPBvcshgYz2i8yhnh
-	 41oo5EhukAaLY1cd3ANy426mEQDNgixOWIsuPD3sOvvuytAvSCUSomaMYfW4Q9B/4eMZG
-	 RcdjTo4UGZ9qtLTyK+6Uk4gsSQprkn6K9sNy7pWuj0VCBTG+RQv/vPUZGt25RFHTLrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504990;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
+	b=d9rrEJJpsJt7khD1z7wWWnXs7hBLbdcmNycOpKya+BGBWgSSg3e5V9WHb6/EpLLPN8R2
+	 CVBhO0WaeptfH8H9YAvRXdGqovCZZlgbrDQp8SElhbnSRXm4snTtGWABdRCB+9yRJvKSc
+	 nEv2GyMXX1m7Z661nA/pDj2ldHC+CEqvqpKuMp/5Sug85jlnqvz0NqeYfwZbL+KbViQpt
+	 MxVY8gByTWrwhu09SutuFmLlHeowT6vPDftPeilNF/GvCuBDE5VKYrCNZaHCS5VIF0NWP
+	 j898M1hvLExyAaWRuhth/F5JAdCnJbfvhh9whEBsh4/c4IdS6KQNm3sJEqXQ4HrFWvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Jo/rjijE";
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQbsUe2J;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24B7606A31D
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E24B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B9C606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B9C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Jo/rjijE
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261217104954epoutp022fa34505cea0aed1e3b61fd39f1bfcb6~yBOejyYAx1868618686epoutp02Q
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:54 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261217104954epoutp022fa34505cea0aed1e3b61fd39f1bfcb6~yBOejyYAx1868618686epoutp02Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797504594;
-	bh=UUf48TAJJLOc5HH3o1wR/h56ixg4tppdLQZ9mlPhy5c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Jo/rjijE7DIATAPn1ER1Tq8AGrr/QxUMeG8xh2IT3GV8WPBLMCDBT8x4Y7YNbZVOE
-	 6k/42gAYSIVEpqB/QsdJxP1sgspZdH9OtCKojqx5j8nH9SVcBV0FA1sQBdcPNcWAXa
-	 W+GFTl/HdQmHLr4hxfyl+tsWjRNcYTca+X0/KPfQ=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261217104953epcas5p1ec7096b8c22c6f2da3c4f8867981722c~yBOeK6bKi1609016090epcas5p1a;
-	Thu, 17 Dec 2026 10:49:53 +0000 (GMT)
-Received: from epcas5p4.samsung.com (unknown [182.195.38.91]) by
-	epsnrtp01.localdomain (Postfix) with ESMTP id 4jqnc0549sz6B9m5; Thu, 17 Dec
-	2026 10:49:52 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83~yApN066sX1936919369epcas5p2h;
-	Thu, 17 Dec 2026 10:07:13 +0000 (GMT)
-Received: from arun-B560M-DS3H-V2.samsungds.net (unknown [107.99.41.170]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100711epsmtip1af56eb064dc0533b02ff23c51ac534ed~yApMSS6Fz3009130091epsmtip1X;
-	Thu, 17 Dec 2026 10:07:11 +0000 (GMT)
-From: Arun George <arun.george@samsung.com>
-To: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net,
-	jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org
-Cc: arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com,
-	Vikash Kumar <vikash.k5@samsung.com>, Arun George <arun.george@samsung.com>
-Subject: [RFC PATCH 14/14] mm: pin watermarks to zero on private nodes with
- controlled capacity
-Date: Thu, 17 Dec 2026 23:23:53 +0530
-Message-Id: <20261217175353.3734845-15-arun.george@samsung.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261217175353.3734845-1-arun.george@samsung.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQbsUe2J
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92134c4592dso5523556d6.0
+        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 02:56:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797504989; x=1798109789; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
+        b=aQbsUe2J73Dm2RO78N5wD32jE3Zcgfo9iHhHaj3uFP5q/tg/j8h+JSyaOT/yXZU6UY
+         nQ5vJOrhEwQM5gOiYVT/pMW8ITktyKKiKEW5PZdlhgiMedlBdBjFDgJP0RATOWQi1yAu
+         bvMSyranwnmPAoXF1yQItQH1BIgxQyDwM5KtGYAdbOQ+nJgkYLGq7vVJdia9W5oACAAj
+         WuqDIw5Fu0iq0LwwjNyskUr/Z0Tclex6s7P05C+U0aVlS2wOcv3opUzekKRkgLfHo9Dd
+         Gc4vqBJGhwnH/JOj7pobicswfAXImn6r3KNVGsHL4Z4R40AGnegsJk09OYGmGdAHvPHs
+         eGZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797504989; x=1798109789;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9JOr944NQVHA1jQIS3V9AeLGU4XUdEd1o2132CQUge8=;
+        b=T/vfQV7x2CTpHM179u7Udy6OHhqqgjQ9DeWS5AF6GQ7SrAAl3IL1PKZzQZ6jBzw9dX
+         AfvqoCbdjUxCFfXs98Ag0TXPJ/ivSSWeQqv8/pETg2VkdyzIU8dSf6E98msxfG3u4UVi
+         Tfxqu5ZKQxIi1Fto5BSoYMAGLNgJaB7q5ctHhsND3me8X2nj8kt1DjfRVtyWOap3Do3U
+         kvCoW2pH516PzJAWX5ZMD4/GYi1aYHtGObLJlJjnz+Eu1OxBeP/7Zskz6L4NowokQJZ8
+         aws4XzNFv5nqt9j+Gn9ukpjW5umcECfseh72tbRNA5FOg5YHo0+zgZ24waV+nwYRjqfi
+         z1iQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrZADoN0Oh6WC+vUaNRxfz49omv1AGNLFW91cCeq3uChrcsLnegsDLw6S2JNBCRgsIkBWU8qE9w6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE12b6X5QCXeC6JQ4TRqvEKK2Hk7eNBI/RXDCLyL/goKOHHQC0m
+	I1sYkKeFedCvHh4hjkwp200u5zHvk9380/lR+xR2dPEVr+VXlKTJ3ZdV
+X-Gm-Gg: AZFdTZdCdKJ8n/gMtbWnWj1I7EbO7Kss1SSd3+0bMWt0EkUpnsW3brQuVKpNiNyBza0
+	q2WOXwqkoerx1m0r2SUESRM2cg7syUu2hONaVe/s04yhFKVAsn3QGJ7NYuWl18waYpdxz9mFXv/
+	I8EYIKsEFsAXMcjOXJLZZ4kZjsfQTb8IHkmWTWZjVaWWOH0VwyDv3KTe+kmZh2cQAf2wjWax5h4
+	qupP3cCL2oohgfvBVxSSyVFSH5uiBz5VXI4PHCNWNBw9gnSTSAWCE2m2/0PP/D0U3H2dbOjlYe6
+	9ixABGCWctTX+1HrjnqNmMLbXBqLET4EU7d/nA095ARbK4Kw+5ZiQ7kxjmwAQcmP7yZcbA6WWN2
+	xyjBqrj9ebJBvieQ+NkwPZg1WqTCu1Tibi4hTjR6dYiNMon6ul9Za/PeECB5K7CqxEfinPBmija
+	Rwu9XKFB32O/+LdeoEXO6crWydfekwykBRbzHYMGW8y1IId/75KhG1PY5Ax/0VLtzlnj3d8qLTm
+	PH7SVLeU5u2J8p9YitBAfCKkxcwWRnN0sit6J+J28UeBVOJ88ALD7K48APS4Wa/IqPVXkyhG1qm
+	KTpwiYxbJ8cPZw1+PSImw7xlLuJGldZpfDxaoTHBfscLd44PQcV9iEVDEi9Rb3FixS2e+vwUZzJ
+	Uv7aUUTy9kuAcxY3IYi+6ARrbhJ0=
+X-Received: by 2002:a05:6214:1c45:b0:921:7897:493f with SMTP id 6a1803df08f44-92453347810mr27021186d6.20.1797504988812;
+        Thu, 17 Dec 2026 02:56:28 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:40::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm41777566d6.15.2026.12.17.02.56.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:56:28 -0800 (PST)
+Date: Thu, 17 Dec 2026 02:56:27 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Balbir Singh <balbirs@nvidia.com>, 
+	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 26/28] mm/mempolicy: make mmap_lock waits for write
+ killable
+Message-ID: <20261217105606.500509-7-joshua.hahnjy@gmail.com>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -80,112 +125,75 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83
-References: <20261217175353.3734845-1-arun.george@samsung.com>
-	<CGME20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83@epcas5p2.samsung.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-26-294d43c772ab@kernel.org>
 
-From: Vikash Kumar <vikash.k5@samsung.com>
+On Wed, Dec 16, 2026 at 09:03:26PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> The OOM reaper reaps the mm of an OOM victim after grabbing the mmap_lock
+> for read using mmap_read_trylock(). With a writer waiting for the
+> mmap_lock, mmap_read_trylock() fails.
+> 
+> However, mbind() and set_mempolicy_home_node() wait for the mmap_lock
+> for write using mmap_write_lock(), so killing the OOM victim does not
+> stop such a wait. Consequently, if an OOM victim waits there while
+> another thread holds the mmap_lock for read, the OOM reaper fails to
+> grab the mmap_lock, and eventually gives up without reaping the mm.
+> 
+> Let's fix it by using mmap_write_lock_killable() instead, like most other
+> syscalls already do.
+> 
+> This has low urgency, as it requires an OOM victim waiting in these
+> syscalls while another thread holds the mmap_lock for read. No need to
+> CC stable.
+> 
+> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
+> Fixes: c6018b4b2549 ("mm/mempolicy: add set_mempolicy_home_node syscall")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Add a flag for private memory nodes whose owner controls how much memory
-they can hold.  When it is set, mm sets the node's watermarks and reserve
-level to zero so the owner driver handles reclaim or reconcile.
+Looks good to me, thanks!
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-Nodes that mm cannot use reclaim already use the zero watermarks method.
-This adds the same method for nodes that can be reclaimed but whose
-capacity is controlled by their owning driver.
-
-CRAM sets this flag for the nodes it enables.
-
-Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
-Signed-off-by: Arun George <arun.george@samsung.com>
----
- drivers/cxl/cram/node.c      |  5 +++--
- include/linux/node_private.h | 22 ++++++++++++++++++++++
- mm/page_alloc.c              |  3 ++-
- 3 files changed, 27 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/cxl/cram/node.c b/drivers/cxl/cram/node.c
-index 5282d41cacc4..66450c347d74 100644
---- a/drivers/cxl/cram/node.c
-+++ b/drivers/cxl/cram/node.c
-@@ -31,8 +31,9 @@
- #define CRAM_DEFAULT_ADISTANCE	(MEMTIER_ADISTANCE_DRAM * 5)
- 
- #define CRAM_NP_CAPS							\
--	(NODE_PRIVATE_CAP_RECLAIM | NODE_PRIVATE_CAP_HOTUNPLUG |	\
--	 NODE_PRIVATE_CAP_DEMOTION)
-+	(NODE_PRIVATE_CAP_RECLAIM | NODE_PRIVATE_CAP_HOTUNPLUG |		\
-+	 NODE_PRIVATE_CAP_DEMOTION |					\
-+	 NODE_PRIVATE_POLICY_CREDIT_CAPACITY)
- 
- /* How often the pool re-reads device free space. */
- #define CRAM_REPLENISH_INTERVAL_MS	100
-diff --git a/include/linux/node_private.h b/include/linux/node_private.h
-index 2b98c64c60d2..5cdfcc60395b 100644
---- a/include/linux/node_private.h
-+++ b/include/linux/node_private.h
-@@ -24,6 +24,8 @@ struct pglist_data;
- /* POLICY bits share caps; CAPs grow from the low end, POLICYs from here. */
- /* anon base pages map read-only; a write must COW-promote off-node */
- #define NODE_PRIVATE_POLICY_WRITE_FENCE	(1UL << (BITS_PER_LONG - 1))
-+/* the owner gates capacity, not the free list: pin zone watermarks to zero */
-+#define NODE_PRIVATE_POLICY_CREDIT_CAPACITY	(1UL << (BITS_PER_LONG - 2))
- 
- /**
-  * struct node_private - Per-node container for N_MEMORY_PRIVATE nodes
-@@ -337,6 +339,21 @@ static inline bool node_write_fenced(int nid)
- 	return ret;
- }
- 
-+/* Check if the driver controls this node's capacity, not its free pages. */
-+static inline bool node_pins_watermark(int nid)
-+{
-+	struct node_private *np;
-+	bool ret;
-+
-+	if (!node_state(nid, N_MEMORY_PRIVATE))
-+		return false;
-+	rcu_read_lock();
-+	np = rcu_dereference(NODE_DATA(nid)->node_private);
-+	ret = np && (np->caps & NODE_PRIVATE_POLICY_CREDIT_CAPACITY);
-+	rcu_read_unlock();
-+	return ret;
-+}
-+
- #else /* !CONFIG_NUMA */
- 
- static inline bool folio_is_private_node(struct folio *folio)
-@@ -414,6 +431,11 @@ static inline bool node_write_fenced(int nid)
- 	return false;
- }
- 
-+static inline bool node_pins_watermark(int nid)
-+{
-+	return false;
-+}
-+
- #endif /* CONFIG_NUMA */
- 
- #if defined(CONFIG_NUMA) && defined(CONFIG_MEMORY_HOTPLUG)
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 73461cd564f2..f4638fdc7d24 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6659,7 +6659,8 @@ static void __setup_per_zone_wmarks(void)
- 		u64 tmp;
- 
- 		spin_lock_irqsave(&zone->lock, flags);
--		if (!node_allows_reclaim(zone_to_nid(zone))) {
-+		if (!node_allows_reclaim(zone_to_nid(zone)) ||
-+		    node_pins_watermark(zone_to_nid(zone))) {
- 			zone->_watermark[WMARK_MIN] = 0;
- 			zone->_watermark[WMARK_LOW] = 0;
- 			zone->_watermark[WMARK_HIGH] = 0;
+> ---
+>  mm/mempolicy.c | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 8d1f9cec580bc..cce6875c06531 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -1591,10 +1591,12 @@ static long do_mbind(unsigned long start, unsigned long len,
+>  	{
+>  		NODEMASK_SCRATCH(scratch);
+>  		if (scratch) {
+> -			mmap_write_lock(mm);
+> -			err = mpol_set_nodemask(new, nmask, scratch);
+> -			if (err)
+> -				mmap_write_unlock(mm);
+> +			err = mmap_write_lock_killable(mm);
+> +			if (!err) {
+> +				err = mpol_set_nodemask(new, nmask, scratch);
+> +				if (err)
+> +					mmap_write_unlock(mm);
+> +			}
+>  		} else
+>  			err = -ENOMEM;
+>  		NODEMASK_SCRATCH_FREE(scratch);
+> @@ -1860,7 +1862,8 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
+>  		return -EINVAL;
+>  	if (end == start)
+>  		return 0;
+> -	mmap_write_lock(mm);
+> +	if (mmap_write_lock_killable(mm))
+> +		return -EINTR;
+>  	vma_iter_init(&vmi, mm, start);
+>  	prev = vma_prev(&vmi);
+>  	for_each_vma_range(vmi, vma, end) {
+> 
+> -- 
+> 2.56.1
+> 
