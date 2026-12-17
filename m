@@ -1,128 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797547424;
-	b=iOycs7l9Wx0QIW6Zt0HgaXIVKbkSUEL7oIT4nzIK4DEv1UQCmDIIQASR3MXMvlinsevQ
-	 dT6/TtDDaOteaafe0Pr/qqSpmhaupFHzQH7s+yh1jtIcqh3iHT/aGX3jMRCEhh8woLLf9
-	 /+HQIyO/oQMLtqBxo5Qsm+8GaK5wfB4BRyP6mLXTwKOUdzs6y2xqdkmY4K7oeqW8Yh5X3
-	 nWlnieUxsjFHqWDlt2XOSx4/RrrY/RQ5ANck2Jqyw9Z7+kNiB+tA2FpdljeCZJYWW2rNj
-	 mU1saKSMpO4YYMkWXy263GPdk5TR4MIWEPrbbTKtVCQN115Is+PeX4UGLoEoMatCnRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547424;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1hS7DfxzxF5osFUZMu/xlO6CUNUspqivkSJnD1jB+2w=;
-	b=AW68UBlSg/V0uM8kRwNL3grmAeS8Qq5h2DCLTe+uWateqn8BUnTffFQhkAkpDR6vXpps
-	 T4QpZxM5jxdpkrNcD1Z0r5DEB+k8i4F5PZqXbtXFOrN5c2NAutFk5mhf0QWAJ0TC50/gD
-	 NNaWkOFCXKOTBH1hAfu+HdZzMUdoCU0PpUuFAI/Gupq8os7CmXyH2AeDear6QP3wKSa19
-	 7ilD6q3xw3AJlucEjPEpfBxrgTqSvbvk1VTWO0YYHkvw3m1qhjGwEgpBqWsUsVl7KAJtX
-	 yxqrDUu90RlNh9daQuHKbO1vxtSjAOwifRHnE5QXUpqzuX/bTSfyCAB9Sle9tTa47Bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A2Ph2S8z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.7
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013007.outbound.protection.outlook.com [40.93.196.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797548556;
+	b=HrZMbBxbkt4TZLFNpyaD1zJbJbbB1hLFg/DowdJIelO0SDUF9nYCQLT6dCSmTnPOUBBa
+	 hvw8FGC9an6b1Wus+MaCaBhxUfR53Js4sMY8/71yyhW7JKWi1byB6vNeDXVLRnrCs3EAS
+	 D7w6bDj5jve99KEf9dNgExvtc1RFE6GysVa9Sgm8AW/iFV9i0mmZR/hF0Ts7Fwsy2rTn6
+	 SvrqyzoVunCXwDR0eW7uAYZfaCUGyXFXKzJckXyFjkB+CjQhg75TvCV8grg9dd5ejUL8F
+	 LIOa3dXhvFrtcVe7ANLOr8yG0RI7VU7JyHWzUwGUo09sM/eoeJz3mPKuksUDh5FdWjQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5ubSM+ipSELhe/YpdS7A2FEQhRQu6N6jenesx3uVpuk=;
+	b=ypdxm3v7/5YIiNtYA3+3OvgiXOiJtmFwBwU5x/2QmjaHhs1SlfEOeHCLwsue4vZX6gQg
+	 l2E2IlVQx/534G9MfBdZwWZNdKTI1HzNO7rR3dZDyLgjxIkq6sw0w96Nddogxloqu9S9z
+	 8Dza3wbBudaQGPxauCNtVvdTv0Vn6wZNKwRb7zHoLiXtDhqfHjaqqGB7Kd8oNNJSE7g4V
+	 DjR5RhQoWU11ar/EDZ6E8Drx6YARod5XniVPLuaW5Gw+FM+RRxjrvZrkmDStOIrDPiwp2
+	 IBlb37Phq+bytkmefDVmWzUGUo7mT8HC3+hBJf5WxaiFXRilwtcTxDxfAGFxIUM8WGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0SyO2vQa;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14583606A31D;
-	Thu, 17 Dec 2026 22:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14583606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E10606A33B
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 23:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E10606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A2Ph2S8z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sqE/aDhIrLHJG9AaS5QuzaE7C8mDgABFpaysR6YWUd6Yv21ZLQNuWQJ9/iaTUHiExiN7Q0yTzsjRTU11Y3P5k7QG4+IQSRkA8cXzkxpAZspxgJXsH/2Nq19xabqwKEqSNp/i/TXlY/u0+B/giTLB21K1nAC+on2SdVlsRtbfoU9xyMvWJdYHjpEijqYtoO+qzLFbrruav7KcsKkxbH0vliTymAK4igmneLMnjlD3CHIZzLR1vloUCVI8qQetP9Q52T55obFrqvFgmeKF3d+wjR6941M2PPZSOYpuVow3zsEgCs9WXsFmpc1HF06Rtu5pZmuBCroJeT8Wgt/YNTvOsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1hS7DfxzxF5osFUZMu/xlO6CUNUspqivkSJnD1jB+2w=;
- b=ZZ9qNANBRgVLluwAZMDw0yB5AH8shC+esr2sXV8VwPIFQSoR8bJOX9BgwJSqDFEh4JmhrdEjozrU+CRcc4zt81S16Uo05xswJMyP87I7BCGvTFSn0RqveGRcfrTED4GgrqxqdnYJUQTs0SFJaYhPwqAj3Vr7wrubo+arh+Xfc1CrlIjHq5TjRlaReaQMI+iE5QA5D2SX0Z5lQRVDHvDYjrCfwncUiSJI1RL+lmwGjhJmsxwAKXv37dL7PBBH7xz716QSKsj/S4IMiNlc4G1jn11irwESU/S3vF4RbrpCk8fSWAJV6LFdNLsvmPkQdBTFtyJAwbz8Qkj6b8diT+LSew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1hS7DfxzxF5osFUZMu/xlO6CUNUspqivkSJnD1jB+2w=;
- b=A2Ph2S8zs2gCqf3TsAJ2sDEvwgyK7M4UFfQfBMPijHHtluyvEL3Xy16I/1nC7g9FKkbL4Ymw45mzaF/Eyu1ZYoIvTgk5WVlVG1TYXk7nR6BGyFqo1qFnHBX0bA71s38/MKcD7PbEUZzbbauPKJsayqOvqE39parISIxb9uRwzilVIj2gE9jbzYBfUw+0TkhKLpaR3OEB3z2+cTuC3KdKIpOlWAF/KNsBtPPTETCKCGFRsLymxikNnE8N9ZQHVKJZ16nuf2nc/TOPvyOOdsIIoNcsgqqE6PCiYGgWqVorFHXHg/5z5jrCtq3XA2zfvN6W4sRlKDyDEPc2y6j0kxgNTQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by DM6PR12MB4185.namprd12.prod.outlook.com (2603:10b6:5:216::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 22:43:31 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 22:43:31 +0000
-Message-ID: <25ce4012-6b99-4187-8017-b3876b9d2db5@nvidia.com>
-Date: Thu, 17 Dec 2026 14:43:27 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/28] mm/gup: stop populating on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Saurabh Sengar
- <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR13CA0073.namprd13.prod.outlook.com
- (2603:10b6:a03:2c4::18) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0SyO2vQa
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b955c296b6so655918a91.1
+        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 15:02:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797548555; x=1798153355; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5ubSM+ipSELhe/YpdS7A2FEQhRQu6N6jenesx3uVpuk=;
+        b=0SyO2vQavKTPHgaym1npz9BMGQ3LH0JdUzLVdXt7fmC1XEJUbD2Rxe13Kg8NJ4Xnn8
+         p1J0hlvwj0036aJo+kxe6dYvv3fZ/U53ybh4akgeHeLZZ+ILC4wJsVOhlXo9ZXfafd5q
+         kVL7rW0if1hN3MYqRwnWpTXaxu5koi5fBT3BtN1VcFhkuNnbPTB/pF6JhM+CTpnycjKi
+         jHYqXsZuTIdXLDQdx0uSfLxv54/JIiCZNF4K4fO2rIjRRyRw6Y2oWptEqY2aaral6FHS
+         pt2qHbgJ0yoi9hzQyVNc2ls/uQU7P1il6MKKvwkDapATzWfuSXYgdvSnuMpACo/+JJ7+
+         1huA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797548555; x=1798153355;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5ubSM+ipSELhe/YpdS7A2FEQhRQu6N6jenesx3uVpuk=;
+        b=xP+J22Y737xldrKN+xQ3cHTNPFOCs7zWU4CLIPp88TXvA+8wnY0vnwpIoR//JlKOuX
+         +cvtvYMeOoJiO85AWIVaeNAxTGcAnQP3MiAtHRdsssMfUxiTyi9sGnmDfAiW+/dohrFy
+         USausO2i55MbWQKFP9kGSOyOj2YFaiXPG8/TWBd5kSr50JOT/2HK2skXxs7aNSZ8yIQW
+         IKER8Rmj1wDUfm5/OMcFodvVv0mBiWcywweXPw6Ja2p0Xk5iToG0H/oxKABC/7qCchQZ
+         YG+IHSjLXAd2Dr3uVjZy4KdsrVzSodP5lnPlfGolx05SZZK7k1omMViL4s4M00tIY27L
+         Fesg==
+X-Forwarded-Encrypted: i=1; AL+hErF2dcZWnnPbmT+UbkvDxCJUAsQqRuGx0x6UJOF+RxHBoE9JEu4R2+bFqpeEx9KFMjVnhhc+Jvxo3pE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGu0x5gI346e4A2zbqKkXYw2yyufESEtJ1kfNXhWtFYcwRRNDBy
+	cjw1fHJEhe82D41DUahHLYB+UP0/NO5gCb3tm13R/jyIOa8RZV0bNO+7
+X-Gm-Gg: AZFdTZdXBOAvdY5owKdCS+wo/QQcEzGDRmsxV+KTJcrGa+PU1Dzvmvgej40YKnzc1wv
+	1yIu8HneFTTEV+RAv3gUD4gSG2QaYx7owD7GG46va/2hN0hxGnEEXZ9fPtImwBc/k1XvvSlugwh
+	de8UtrM+UtHZp56QpX5+T84EKVVxWhbVIRYCYWhuEqxnM2sX7hXLlhXoiJcNQMF0+YTL2GJT19U
+	siwgAPr0a1gAlXG52LwO0FsYr27lFuVwMlpYh3GtmaMVl4LM4695THiDdhlVb/sQ7JjVCrJell8
+	otP1rUtoATMuikfI/kNEMclJ53o9PCDBrhEVjxRR3NafIK9d9Db2uOF+V0rYD4S/O1gq1fAw8S5
+	aJu2VOAaSd10AgwKa0L8Q11fCk1DSVWuJ+jX96y5rPaWdMHCPme0dQfkRht94odNHpEu9YMB/Qq
+	MX+hFaZqjhYNDt4upZa1zVGlAxcBokWX7VVzUlmNyHiD0gWQxfBTRCp1DpKTvZDBc+Q0Cq/e8of
+	/qzS3coHizGSR71ItQDc7PUQBf90jqNbFP2kbdGlnEkjx7LDTIeBtGdFaEfcqNt8mUdwhvIGgsn
+	7ufhRxgQNXJG5HK0+Tq6RRh4XCh5FEFQnkN92xVOb1Q2tA7zGUcM6MatbHqrrz3cF+YzC0pEKLu
+	zzp+l
+X-Received: by 2002:a17:90b:3987:b0:3b5:a3:442c with SMTP id 98e67ed59e1d1-3b98f6b6b0amr167228a91.48.1797548554811;
+        Thu, 17 Dec 2026 15:02:34 -0800 (PST)
+Received: from cxlqual ([220.120.90.131])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db284b3sm342501a91.2.2026.12.17.15.02.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 15:02:34 -0800 (PST)
+From: Anisa Su <anisa.su887@gmail.com>
+X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
+Date: Fri, 18 Dec 2026 08:05:38 +0900
+To: Mirae Lim <lovemirae94@gmail.com>
+Cc: qemu-devel@nongnu.org, jic23@kernel.org, linux-cxl@vger.kernel.org,
+	junjie.cao@linux.dev
+Subject: Re: [PATCH] hw/cxl: reset the CXL Device DVSEC on Conventional Reset
+Message-ID: <ayRqwlgNaIpQZ-dX@cxlqual>
+References: <20261201115128.597068-1-lovemirae94@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -132,108 +98,162 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|DM6PR12MB4185:EE_
-X-MS-Office365-Filtering-Correlation-Id: e80c7016-ff5c-4015-61ff-08df5c8f2ca8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|56012099006|4143699003|921020|22082099003|18002099003|261022105027099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	mc5jr31Mcev27TCfjInNB7hFX/mrUpjv9XWWaiXXLYauuIiiC8TxaeXhx/s5SS8KO/0YysHT7d1xT5DBPXhfoMWc6NlvZBbVKqucblGsZP3kJoaEY6HaJT29O6yjkO8CEL9E6uF9vSbYlJfXGHUgO7FKs84OG1lNfnXxg78QJs6gsB82Qfv0/IZQ/ntnD7GFRFXc7fiVGUQMnuzaE3ZYgn/zMAzzPeo900oBYRuIG49NT8G+G8MQ8dB7L9mBtsvc6ElAvddNNpLy/JNxll5t5r+YZVt+j7jfReURpoTAqaHGq45FzKozoBnva9Zq+3qG9jEn7sPHNRl1y2d0cTxRjyjGbKMV190+OjgP/RCyTqKN8fe9j25nk0aUWJImNfL1yv5MizGp8aB0OGX6lM39uRxqYnB9mXVEd/jWN8cF81fb1Zgm2h5iq1AYPzSA+nVYxNj9lkgPB8fF/iDjxHbr5wfbiYD6GoaJNhgvik1XDWwQXo0KwcMbnw47Y7fcTwZuBzQPajzSGANRnwDd8ZNOKgZFLDAS3awqBIpSSbz2a74jsUWTWEnMM92dHTVKhr5wfSFSp6nmvb26wHRImwrYym9/9E9LVmiCLRAKVJizg4lN5PFmO/zAY5KNS4U9KNqEKiOLi/lnFCR6AdTGkXKwpF7RkiFTfxV93SmGgwN00YFbfNIYyiJ5pdTLBC+DueBVLVsWaHsbVP0/xk+GTnaCMw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(56012099006)(4143699003)(921020)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SDBwVCtvM1VtTUlScWg5WUZpNzhyV2s3UC9NNWs1cFA5L0YyeVEwMTR5TWVX?=
- =?utf-8?B?cGtiQWt5WEZwZHduUUdncHJ1bkpkU1ZFRnlMV2xTZzZCcG9SdEUvL1pRcUlG?=
- =?utf-8?B?QzVuMzlEellJdjFkRlczUzFhQmF3S1ZrWEsrMjgrMmhkNS92azc1KzdvWCtp?=
- =?utf-8?B?aUg1VWpZL2Urbktkem5RS0lWZ2gyQzVTSUNtUGt0cTJOdkJRclBHTlR3b05z?=
- =?utf-8?B?VWhwWE5zdmtoVVpmMnBBbUlXS09Jc0N4dTNRK1JkY3BrMmp1azVCbEZpUEVI?=
- =?utf-8?B?L0tEMWtjQ1FTWGlFRUZxTzNYWXp3NnVJRERrMGpRR0RVeWxRS2NmdmFLNnQ3?=
- =?utf-8?B?RFdjcWZnTWUyVmVUWE11d2tPY3Y5VkV4K3ZDbjBESnkyWE1xaFowZ05SZzUw?=
- =?utf-8?B?MDg5blI1dmxTeXVCMmZNZW1tZ1Byb1dYd1k4M2pKODlONlNMRnVDVzRZZkFk?=
- =?utf-8?B?NG5CbDVndjREU1orL09jNmQzNTZqQkY5eE9WUitIcmpRdnZMU1ZrS1h2SWc5?=
- =?utf-8?B?TkNBQlY0YkdNelBRU2JZQkJpcTlCWjNZaGFWc1FLR1pQKzhSa0xGejZTNmxq?=
- =?utf-8?B?T0UyK1QwaGkxSjBneEdkWVhvL3ZCK01qTDJyemVsaHhwdUN5UmJiUGgyY1pt?=
- =?utf-8?B?NmpLNS90UlUwdzFmTUljKzdoVVZQaEhKekxUbjdxN1hRVU9Zb2FGb1JneWl2?=
- =?utf-8?B?cnhCMWlwMVZHUXFvMmgzdk85VlZxRmhJcDFiR1lndkg0bWQ0UG1DbzhDdS9i?=
- =?utf-8?B?R2kzai9hNGMvV3pYMzdOOVljaE5vVVc4VkhXeHl4bitVUGlOa1lNL05kUnFv?=
- =?utf-8?B?TmhISHFLS0twRTFtTXo2NEhFaHVUK0x6Q0tITGhvZUkxRFNZbWhSSWxmMEJm?=
- =?utf-8?B?VEFsTmhXS0MzVGVTdXhDdHFrMlRRMEdHcDNSbXJ2OWw0YStnUDRrT3hrd2lM?=
- =?utf-8?B?TXlMdU1Yc2VEaWF0UThBeThzUzNPanN2TkRqNXl5cU5kcG1zYnBCWUlMWFZr?=
- =?utf-8?B?bytJdlNUNVpKNmZINVRUcXZPVE9hZWVMR2VpK3JsWE9VWnRlVVA3bGdRS05z?=
- =?utf-8?B?N0E4MmxvNWc0eFRBQnZMdDA0K1Z4dUJyTUg3RklYd2pYQTRkN212SGhHMU1D?=
- =?utf-8?B?TGkvUWd1UHFqT09Gc0ZEdEJwRWZRa2ZYT1lxSkNiUnBlUlo1bHB5WVNHT0U4?=
- =?utf-8?B?YUl2QnJLUkRKM1NKWEIvYUx4em1lcGd6cTZ4aFFQYXZBeDJYemxOZnZiMVJj?=
- =?utf-8?B?R0M3MXZSZ0pNaHpHUzJmTGYxLzhrbUNKYko5N1ZaWlArNThGY2dsck1Xcmts?=
- =?utf-8?B?R0NKNHJYQXgvT1h4WTZQVVI5Q3hVcEhMYldIRGpwTDlBQUs3Z3RLbGErdHpl?=
- =?utf-8?B?d3I1cFFySkMvZ0tmRlUzZGlHSlFSZE5FVng2SnUzNENxUXl2NlpwbkdlM2U2?=
- =?utf-8?B?TGQ0YzFFaExyVUlYTHgyaHZ3SEI3UVdqVzFJank1SlliYTJVV3BIN3ZCcytw?=
- =?utf-8?B?VjhLUWE4QTFFckIyRm94TVo4OXAwVXNxN0xVVDV4M1cwZEczVlpta2htQ2tq?=
- =?utf-8?B?Sk4xLzlIWXU0UzlNSWIvOUZHMG1KdjV3NTRtWDg4SlBFMHdIS2VMQkx3QlFx?=
- =?utf-8?B?cUw5SmFGQ0RDeVlKNzJrRTBDSkVMODFvOThjaDNwM0JxYTAwSVhNVTFFTTNi?=
- =?utf-8?B?S2xtQ0ppVENFZFF2SzZrV1BERDUzSllkVlUrcUNOcEVIT2JLcUZYZlBrUUtn?=
- =?utf-8?B?bzdpWFFWMENPMG9paUF4RGx2RUVpY1NpZFU3UWpiaG1QYjBBbUZsUU1qd1JF?=
- =?utf-8?B?Q21NOENYNDBlamhxd3hKRXNlU3AzK29sRE1mSXg1OFd5SENDUnVmbWZLU0RP?=
- =?utf-8?B?aFRLQ3JsQ1ByMjEvU01lUHQ0end1eEFLRmVRemlLWUlWZERLd2N3U21hR2o0?=
- =?utf-8?B?cmRoeEF3UGpWbi94Q1FYWDZKK0tWdzkxVmVtNDVPZVgyNmpmZEF0ZUMxV0wv?=
- =?utf-8?B?WVZFOWtEV0J1cHMyRUV3ZllhL0IvdXN0UzhKWkNtUi9aMG9UZjFXN0Q2cFZ4?=
- =?utf-8?B?Z1cxclJQNnF6VDdvWnBlNm4zV2t1WlBCa3JDamtWTDJDWVpjVjhWWjNJZms0?=
- =?utf-8?B?NmFNelZHeGVqSzlLZHA2Sm9vNUd6aytDRVNIYlRycTNUNUJGWnhNRmpBZFZx?=
- =?utf-8?B?VUpHaVJ5K3ZoSjZ3d0w4U0FDb3dURWsrVlJNaG9ObGVsMDZNYjFQM2hQL2Vl?=
- =?utf-8?B?UHkrQkhqVmU1b3VpdDQ0SVRjclR1aWV1clpWancxeFdVTnpubHp3Yms0TG8y?=
- =?utf-8?B?cm0zWTRTbjdXSUQ3ekhhRm1PeUI3TWM1ZEhsK0V1eGVDQWVPbi8vdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e80c7016-ff5c-4015-61ff-08df5c8f2ca8
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:43:31.1314
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OjaIUEsgAmABoN7FZ/krbZ0rMdZ5aSNI2ZmsJ8eoCHL2jUDKSCoc4+cNo3HxaFrDQfZtpxYJZtuMvVAVOdys0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4185
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201115128.597068-1-lovemirae94@gmail.com>
 
-On 12/16/26 12:03 PM, David Hildenbrand (Arm) wrote:
-> __mm_populate() ignores errors when populating if ignore_errors is set, and
-> simply continues processing the next VMA.
+On Tue, Dec 01, 2026 at 08:51:28PM +0900, Mirae Lim wrote:
+> The guest-writable fields of the CXL Device DVSEC (CXL r3.1 Section
+> 8.1.3) keep the values written by the previous guest across a system
+> reset or Secondary Bus Reset.
 > 
-> That includes -EINTR, which is returned on fatal signals. Consequently, a
-> killed task continues with all remaining VMAs, getting -EINTR for each of
-> them.
+> Linux writes only Mem_Enable in the DVSEC Control register.  On the
+> first boot Mem_Enable is 0, so Linux enables HDM decoding and sets
+> Mem_Enable to 1.  After a reboot Mem_Enable is still 1, so Linux takes
+> the device to be already configured through the DVSEC Range registers
+> and checks that those ranges fall inside a CFMWS.  Range Base is 0,
+> which is outside every CFMWS, and the endpoint fails to probe:
 > 
-> Let's just stop on -EINTR even when ignoring errors.
+>   cxl_pci 0000:0d:00.0: Range register decodes outside platform defined CXL ranges.
+>   cxl_mem mem0: endpoint2 failed probe
 > 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Restore Control to its initial value in ct3d_reset_hold(), which
+> clears Mem_Enable.  Control2, Lock and the Range 1/2 Base registers
+> are also guest-writable (cxl_component_create_dvsec() gives them a
+> write mask), so reset them to 0 along with it.  The DVSEC location
+> comes from the range recorded when the DVSEC was created
+> (cxl_cstate.dvsecs[PCIE_CXL_DEVICE_DVSEC]) and the field offsets from
+> CXLDVSECDevice, so nothing depends on the current config space layout.
+> Only these fields are written; the DVSEC header and the capability
+> chain are left intact.  Rebuilding the DVSEC instead, as Li Zhijian's
+> 2024 patch for this problem did, rewrites the extended capability next
+> pointer and drops the CDAT DOE capability that follows it.
+> 
+> The initial Control value is shared with build_dvsecs() through
+> CXL_DEVICE_DVSEC_CTRL_RESET.
+> 
+> Lock is RWO (CXL r3.1 Table 8-1) and is cleared upon a Conventional
+> Reset (Section 8.1.3.6), so the reset runs after the RESET_TYPE_WAKEUP
+> early return.
+> 
+> Fixes: e1706ea83da0 ("hw/cxl/device: Add a memory device (8.2.8.5)")
+> Signed-off-by: Mirae Lim <lovemirae94@gmail.com>
+Hi Mirae,
+
+This patch looks good to me. I was able to reproduce the failure and
+confirm this patch fixes it with this patch applied on current master
+(e2374801a) and kernel = v7.4-rc7 with topo=single cxl-type3 under
+pxb-cxl/cxl-rp and tracing enabled for pci_cfg_write via:
+	-trace enable=pci_cfg_write,file=$OUT/trace.log
+
+Without the patch, the kernel sets the control register to 0x6 only on
+the first boot, which seen in trace.log. The following appears once in the file,
+across multiple reboots:
+
+pci_cfg_write cxl-type3 0d:00.0 @0x10c <- 0x6
+
+Where 0x100 is the start of CXL Device DVSEC, so with the control
+register offset of 0Ch, the control register is at 0x10c.
+
+With the patch applied, the endpoint2 probe succeeds on reboot because the
+kernel sees the Mem_Enable is clear and sets it, so the
+trace file has "pci_cfg_write cxl-type3 0d:00.0 @0x10c <- 0x6" multiple
+times.
+
+Tested-by: Anisa Su <anisa.su@samsung.com>
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
+
 > ---
->  mm/gup.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index c7fa85a4e71df..39eb0eb01b67e 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -2069,7 +2069,7 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
->  		 */
->  		ret = populate_vma_page_range(vma, nstart, nend, &locked);
->  		if (ret < 0) {
-> -			if (ignore_errors) {
-> +			if (ignore_errors && ret != -EINTR) {
-
-Reviewed-by: John Hubbard <jhubbard@nvidia.com>
-
-
-thanks,
--- 
-John Hubbard
-
->  				ret = 0;
->  				continue;	/* continue at next VMA */
->  			}
+> Notes:
+>     Earlier attempt by Li Zhijian (2024).  v2 was dropped from the CXL tree
+>     because it broke the CDAT DOE:
+>       v1: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1034316.html
+>       v2: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1035281.html
+>       dropped from tree: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1059233.html
+>     
+>     Testing:
+>     - Reproduced the endpoint2 probe failure on v11.2.0-rc2 without this
+>       patch.
+>     - With this patch, 3 guest reboots and a system_reset all pass.
+>     - Checked the five reset fields directly with setpci.
+>     - Also checked with sn= set, where the CXL Device DVSEC is at 0x10c.
+>     - Setting Secondary Bus Reset in the root port's Bridge Control
+>       register restores the five fields as well.
+>     - cxl-test passes.
+>     
+>     Not covered:
+>     - Root port, USP and DSP DVSECs are not handled.
+>     - RWL behaviour (fields becoming read-only once Lock is set) is not
+>       implemented.
 > 
-
-
-
+>  hw/mem/cxl_type3.c | 30 +++++++++++++++++++++++++++++-
+>  1 file changed, 29 insertions(+), 1 deletion(-)
+> 
+> diff --git a/hw/mem/cxl_type3.c b/hw/mem/cxl_type3.c
+> index 1ff01121f8..82a7a72d6e 100644
+> --- a/hw/mem/cxl_type3.c
+> +++ b/hw/mem/cxl_type3.c
+> @@ -334,6 +334,13 @@ static void ct3d_config_write(PCIDevice *pci_dev, uint32_t addr, uint32_t val,
+>   */
+>  #define UI64_NULL ~(0ULL)
+>  
+> +/*
+> + * Initial value of the CXL Device DVSEC Control register (CXL r3.1 Section
+> + * 8.1.3.2), used both when the DVSEC is built and when it is reset.
+> + * Only IO_Enable is set.
+> + */
+> +#define CXL_DEVICE_DVSEC_CTRL_RESET 0x2
+> +
+>  static void build_dvsecs(CXLType3Dev *ct3d)
+>  {
+>      CXLComponentState *cxl_cstate = &ct3d->cxl_cstate;
+> @@ -371,7 +378,7 @@ static void build_dvsecs(CXLType3Dev *ct3d)
+>  
+>      dvsec = (uint8_t *)&(CXLDVSECDevice){
+>          .cap = 0x1e,
+> -        .ctrl = 0x2,
+> +        .ctrl = CXL_DEVICE_DVSEC_CTRL_RESET,
+>          .status2 = 0x2,
+>          .range1_size_hi = range1_size_hi,
+>          .range1_size_lo = range1_size_lo,
+> @@ -1343,6 +1350,7 @@ static void ct3d_reset_hold(Object *obj, ResetType type)
+>      CXLType3Class *cvc = CXL_TYPE3_GET_CLASS(obj);
+>      uint32_t *reg_state = ct3d->cxl_cstate.crb.cache_mem_registers;
+>      uint32_t *write_msk = ct3d->cxl_cstate.crb.cache_mem_regs_write_mask;
+> +    uint8_t *dvsec;
+>  
+>      if (cvc->parent_phases.hold) {
+>          cvc->parent_phases.hold(obj, type);
+> @@ -1382,6 +1390,26 @@ static void ct3d_reset_hold(Object *obj, ResetType type)
+>          return;
+>      }
+>  
+> +    /*
+> +     * Restore the guest-writable fields of the CXL Device DVSEC (CXL r3.1
+> +     * Section 8.1.3) to their initial values, so that a guest booting after
+> +     * the reset does not find the Control, Lock and Range Base values left
+> +     * by the previous one.  Lock is RWO and must only be cleared by a
+> +     * Conventional Reset, hence this placement after the wakeup check.
+> +     * The header, Capability, Status and Range Size fields are read-only
+> +     * or device-defined and are left as they are.
+> +     */
+> +    dvsec = PCI_DEVICE(obj)->config +
+> +            range_lob(&ct3d->cxl_cstate.dvsecs[PCIE_CXL_DEVICE_DVSEC]);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, ctrl),
+> +                 CXL_DEVICE_DVSEC_CTRL_RESET);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, ctrl2), 0);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, lock), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range1_base_hi), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range1_base_lo), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range2_base_hi), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range2_base_lo), 0);
+> +
+>      cxl_discard_all_event_records(&ct3d->cxl_dstate);
+>      for (int i = 0; i < CXL_EVENT_TYPE_MAX; i++) {
+>          ct3d->cxl_dstate.event_logs[i].irq_enabled = false;
+> 
+> base-commit: fae886567b48c672977acde6b775dd7e2d2121c1
+> -- 
+> 2.34.1
+> 
