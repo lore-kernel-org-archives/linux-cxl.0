@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504593;
-	b=CXyUoDp18ggptougvJc2Td2zbuXIP3BMMgqLz8ZjwLE9/DEWqPpQFED6FQ2k5v0ePJTs
-	 4DzURLM+i02CcBuxMmoRH0iqSDlvB4H8qsZplZNrrLSLtz9omBJBHX0oX8ljLRKjEQDBx
-	 0fRqdxUsBD8TFTTqCQ/9bCKcrbvaZ7Wu5UbFac6cWn6x83HUytStFe7cnQNeh1T03ja8R
-	 lQy0QMtglFzSea6oSy32mr6YnifFA4L1geTIdTYrPdiDr5TbFWOrGJq5FFJOI+kZV/i+t
-	 Q5xko1tJ7/31S4vNPPS8EAws4/lHXVqWuKR0nt245B2nhfCgdMX6dxKz3VXxwmWoNMQ==
+	t=1797504596;
+	b=dtoREWJSNniNTJVNHtR36Mf5pp1fSnZKPY/Wlourww8ZQeQ9a10bkm00JsWEY47oa7Y3
+	 UaHL1EiBfv01GyosoWctYXS7gH9TSC7gBDbWKfSfUmNQTufBiFjPl0ycPwLGxFgXfmF3j
+	 zj0iDqf+MosYRHpn7HuIZcC7TS6JgKJC+6pJWXyNuMCymvWfebP2epRujxRnrq2KjETi2
+	 0EElQuqqUgbYWCVYmYfcQI8fcpvk32d01rqNNDhNsfwRQb1o15v/6VtkA6J/oF4jOlezP
+	 iLj8aADAr3g2B1LxSQMkCbqLPsShfF6EGvL6IC/Q6RuZsszRmQ9typiRKjhGoWYspYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504596;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=OtcQ9KzWVnq3TS3k9hqIHIv6o8TDIX7QzaAmfPY8lho=;
-	b=jTy67GqmzE8fdgeTtM1xCqbFgKajD/0P7jCsawI62sk3we23bTVrQn68WbVfoKPFn9Ga
-	 XmY2TXknxzuYySf04YpDevg3nnonNpPU5WUe15kIPaZn4bGt/VK9mOGttNCn3sM+Dwlux
-	 uRRKXBkptT7yEZqtfmuo+svjt2fpadDzxZ9bz+mosEdouR9Rxx6t2qUC51TvpxZaY681J
-	 mXNAvx97Lhu4QHYf+eCHqJM6KYwVMN/uMm6J1eGOvb5a6oOnOhgPQsIQStmZYxcevtp26
-	 59vN7SvW4BJNZD1o+BC6YLOobmlYJc22CC3kcikv/P5rV0HCxt+xpTpRYbUcoW3coww==
+	bh=UUf48TAJJLOc5HH3o1wR/h56ixg4tppdLQZ9mlPhy5c=;
+	b=qA/9AbRxoB7o4vZSqmc2E0GExkoLPDByzFGG2AcOXUO0/St+D9e/5gyF6qLovJ/pYQGe
+	 z2WRGDC6LO5Q2P4/j/Qgxk+NbLOIgToLsIS6yu/sn+VGDdqJFCBUQ9d/UhsbGVLje52lI
+	 TMmrm5x1VHrr7pqf4fHXBN4f8W+aHP6I5bYX2gTOYbR6BU9NxrPiZPBvcshgYz2i8yhnh
+	 41oo5EhukAaLY1cd3ANy426mEQDNgixOWIsuPD3sOvvuytAvSCUSomaMYfW4Q9B/4eMZG
+	 RcdjTo4UGZ9qtLTyK+6Uk4gsSQprkn6K9sNy7pWuj0VCBTG+RQv/vPUZGt25RFHTLrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="KYsLX/78";
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Jo/rjijE";
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311F2606A31D
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311F2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24B7606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E24B7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=KYsLX/78
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Jo/rjijE
 Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261217104951epoutp04149a3fda3ae0cd3baf1520e151279c94~yBOb9AX651290912909epoutp04E
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:51 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261217104951epoutp04149a3fda3ae0cd3baf1520e151279c94~yBOb9AX651290912909epoutp04E
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261217104954epoutp022fa34505cea0aed1e3b61fd39f1bfcb6~yBOejyYAx1868618686epoutp02Q
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:54 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261217104954epoutp022fa34505cea0aed1e3b61fd39f1bfcb6~yBOejyYAx1868618686epoutp02Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797504591;
-	bh=OtcQ9KzWVnq3TS3k9hqIHIv6o8TDIX7QzaAmfPY8lho=;
+	s=mail20170921; t=1797504594;
+	bh=UUf48TAJJLOc5HH3o1wR/h56ixg4tppdLQZ9mlPhy5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=KYsLX/78Jz+ePeJfiU3rZE/l3ZNeEgp1lmizsP+uYiH+W2V7eVrc9aZVhLPRQlcPV
-	 llIFUm4aH4I3ZfeEx3UouP7zN4eJwiqv7AbYaL6zBk9j5nF1nohfaVnpiwxiuKCyeB
-	 XltG6Ztd4H7c0xJ/Z+7/Co5UUR1FVO0gYMYUzUuI=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261217104950epcas5p3b12a7ec60e22c55d9ec7810aa77ca0e2~yBObbsRs_1204812048epcas5p3a;
-	Thu, 17 Dec 2026 10:49:50 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.86]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jqnby0v35z3hhT7; Thu, 17 Dec
-	2026 10:49:50 +0000 (GMT)
+	b=Jo/rjijE7DIATAPn1ER1Tq8AGrr/QxUMeG8xh2IT3GV8WPBLMCDBT8x4Y7YNbZVOE
+	 6k/42gAYSIVEpqB/QsdJxP1sgspZdH9OtCKojqx5j8nH9SVcBV0FA1sQBdcPNcWAXa
+	 W+GFTl/HdQmHLr4hxfyl+tsWjRNcYTca+X0/KPfQ=
+Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261217104953epcas5p1ec7096b8c22c6f2da3c4f8867981722c~yBOeK6bKi1609016090epcas5p1a;
+	Thu, 17 Dec 2026 10:49:53 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.91]) by
+	epsnrtp01.localdomain (Postfix) with ESMTP id 4jqnc0549sz6B9m5; Thu, 17 Dec
+	2026 10:49:52 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100711epcas5p4432fd5a7b13f1c677b01d7d34f5457bd~yApMDMaop0268302683epcas5p4D;
-	Thu, 17 Dec 2026 10:07:11 +0000 (GMT)
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83~yApN066sX1936919369epcas5p2h;
+	Thu, 17 Dec 2026 10:07:13 +0000 (GMT)
 Received: from arun-B560M-DS3H-V2.samsungds.net (unknown [107.99.41.170]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100710epsmtip1365d44b39279198ad9489c0daca6e76a~yApKgaozP3008730087epsmtip1-;
-	Thu, 17 Dec 2026 10:07:09 +0000 (GMT)
+	20261217100711epsmtip1af56eb064dc0533b02ff23c51ac534ed~yApMSS6Fz3009130091epsmtip1X;
+	Thu, 17 Dec 2026 10:07:11 +0000 (GMT)
 From: Arun George <arun.george@samsung.com>
 To: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net,
 	jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org
 Cc: arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com,
-	Arun George <arun.george@samsung.com>, Vikash Kumar <vikash.k5@samsung.com>
-Subject: [RFC PATCH 13/14] cxl/cram: trigger replenish on credit exhaustion
-Date: Thu, 17 Dec 2026 23:23:52 +0530
-Message-Id: <20261217175353.3734845-14-arun.george@samsung.com>
+	Vikash Kumar <vikash.k5@samsung.com>, Arun George <arun.george@samsung.com>
+Subject: [RFC PATCH 14/14] mm: pin watermarks to zero on private nodes with
+ controlled capacity
+Date: Thu, 17 Dec 2026 23:23:53 +0530
+Message-Id: <20261217175353.3734845-15-arun.george@samsung.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217175353.3734845-1-arun.george@samsung.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -80,150 +81,111 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217100711epcas5p4432fd5a7b13f1c677b01d7d34f5457bd
+X-CMS-MailID: 20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261217100711epcas5p4432fd5a7b13f1c677b01d7d34f5457bd
+X-CMS-RootMailID: 20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83
 References: <20261217175353.3734845-1-arun.george@samsung.com>
-	<CGME20261217100711epcas5p4432fd5a7b13f1c677b01d7d34f5457bd@epcas5p4.samsung.com>
+	<CGME20261217100713epcas5p2ce739fa9c881b927e2c9ab2f1dfadb83@epcas5p2.samsung.com>
 
-Wake the replenish worker early when admission is refused, instead of
-waiting for the next timer interval.  Kicks are rate-limited and armed
-under the pool lock so stop cannot miss a late queue.
+From: Vikash Kumar <vikash.k5@samsung.com>
+
+Add a flag for private memory nodes whose owner controls how much memory
+they can hold.  When it is set, mm sets the node's watermarks and reserve
+level to zero so the owner driver handles reclaim or reconcile.
+
+Nodes that mm cannot use reclaim already use the zero watermarks method.
+This adds the same method for nodes that can be reclaimed but whose
+capacity is controlled by their owning driver.
+
+CRAM sets this flag for the nodes it enables.
 
 Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
 Signed-off-by: Arun George <arun.george@samsung.com>
 ---
- drivers/cxl/cram/credit.c   | 40 ++++++++++++++++++++++++++++++++++++-
- drivers/cxl/cram/node.c     |  5 ++++-
- include/linux/mem_credits.h |  4 ++++
- 3 files changed, 47 insertions(+), 2 deletions(-)
+ drivers/cxl/cram/node.c      |  5 +++--
+ include/linux/node_private.h | 22 ++++++++++++++++++++++
+ mm/page_alloc.c              |  3 ++-
+ 3 files changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/cxl/cram/credit.c b/drivers/cxl/cram/credit.c
-index 6c4b3a2a35b5..25fe950bdf37 100644
---- a/drivers/cxl/cram/credit.c
-+++ b/drivers/cxl/cram/credit.c
-@@ -116,6 +116,7 @@ void mem_credit_pool_init(struct mem_credit_pool *pool,
- 	INIT_DELAYED_WORK(&pool->replenish_work, mem_credit_replenish_work_fn);
- 	WRITE_ONCE(pool->interval_ms, 0);
- 	WRITE_ONCE(pool->idle_passes, 0);
-+	pool->last_kick = 0;
- 	WRITE_ONCE(pool->replenish_stopped, true);
- }
- EXPORT_SYMBOL_GPL(mem_credit_pool_init);
-@@ -195,8 +196,10 @@ long mem_credit_begin(struct mem_credit_client *client,
- 	 */
- 	spendable = atomic_long_read(&pool->st.credits) -
- 		    (long)READ_ONCE(pool->st.floor);
--	if (spendable <= 0)
-+	if (spendable <= 0) {
-+		mem_credit_replenish_kick(pool);
- 		return 0;
-+	}
- 
- 	avail = client_avail(client, min_t(unsigned long, spendable,
- 					   nr_pages * page_cost));
-@@ -209,6 +212,7 @@ long mem_credit_begin(struct mem_credit_client *client,
- 	took = credit_take(&pool->st.credits, avail);
- 	if (unlikely(!took)) {
- 		atomic_long_sub(avail, &pool->st.held);
-+		mem_credit_replenish_kick(pool);
- 		return 0;
- 	}
- 
-@@ -401,11 +405,45 @@ EXPORT_SYMBOL_GPL(mem_credit_replenish_start);
-  */
- void mem_credit_replenish_stop(struct mem_credit_pool *pool)
- {
-+	spin_lock(&pool->lock);
- 	WRITE_ONCE(pool->replenish_stopped, true);
-+	spin_unlock(&pool->lock);
- 	cancel_delayed_work_sync(&pool->replenish_work);
- }
- EXPORT_SYMBOL_GPL(mem_credit_replenish_stop);
- 
-+/**
-+ * mem_credit_replenish_kick() - wake the replenish worker early
-+ * @pool: the pool
-+ *
-+ * Rate-limited to one kick per half-interval.  Safe in atomic/RCU
-+ * context.
-+ */
-+void mem_credit_replenish_kick(struct mem_credit_pool *pool)
-+{
-+	unsigned long interval, half, now;
-+
-+	spin_lock(&pool->lock);
-+	if (READ_ONCE(pool->replenish_stopped))
-+		goto out;
-+
-+	interval = READ_ONCE(pool->interval_ms);
-+	if (!interval)
-+		goto out;
-+
-+	half = max_t(unsigned long, msecs_to_jiffies(interval) / 2, 1);
-+	now = jiffies;
-+	if (pool->last_kick &&
-+	    time_before(now, pool->last_kick + half))
-+		goto out;
-+
-+	pool->last_kick = now;
-+	mod_delayed_work(system_wq, &pool->replenish_work, 0);
-+out:
-+	spin_unlock(&pool->lock);
-+}
-+EXPORT_SYMBOL_GPL(mem_credit_replenish_kick);
-+
- /**
-  * mem_credit_pool_read() - copy the pool counters for diagnostics
-  * @pool: the pool to snapshot
 diff --git a/drivers/cxl/cram/node.c b/drivers/cxl/cram/node.c
-index 3e28eabdb3c2..5282d41cacc4 100644
+index 5282d41cacc4..66450c347d74 100644
 --- a/drivers/cxl/cram/node.c
 +++ b/drivers/cxl/cram/node.c
-@@ -157,8 +157,11 @@ static unsigned long cram_np_wralloc_reserve(struct node_private *np,
+@@ -31,8 +31,9 @@
+ #define CRAM_DEFAULT_ADISTANCE	(MEMTIER_ADISTANCE_DRAM * 5)
  
- 	spendable = atomic_long_read(&ctx->credits.st.credits) -
- 		    (long)READ_ONCE(ctx->credits.st.floor);
--	if (spendable < (long)charge)
-+	if (spendable < (long)charge) {
-+		/* This refusal bypasses mem_credit_begin(). */
-+		mem_credit_replenish_kick(&ctx->credits);
- 		return 0;
-+	}
+ #define CRAM_NP_CAPS							\
+-	(NODE_PRIVATE_CAP_RECLAIM | NODE_PRIVATE_CAP_HOTUNPLUG |	\
+-	 NODE_PRIVATE_CAP_DEMOTION)
++	(NODE_PRIVATE_CAP_RECLAIM | NODE_PRIVATE_CAP_HOTUNPLUG |		\
++	 NODE_PRIVATE_CAP_DEMOTION |					\
++	 NODE_PRIVATE_POLICY_CREDIT_CAPACITY)
  
- 	granted = mem_credit_begin(&ctx->wralloc_client, ctx->wralloc_rate,
- 				   nr_pages);
-diff --git a/include/linux/mem_credits.h b/include/linux/mem_credits.h
-index 567830492ffc..d6cc71adbcfa 100644
---- a/include/linux/mem_credits.h
-+++ b/include/linux/mem_credits.h
-@@ -71,6 +71,8 @@ struct mem_credit_pool_state {
-  * @replenish_lock: serializes query and apply
-  * @replenish_work: periodic reconcile worker
-  * @interval_ms: worker interval
-+ * @idle_passes: passes since the last budget change
-+ * @last_kick: jiffies of the last exhaustion kick
-  * @replenish_stopped: worker has been stopped
-  */
- struct mem_credit_pool {
-@@ -82,6 +84,7 @@ struct mem_credit_pool {
- 	struct delayed_work		replenish_work;
- 	unsigned long			interval_ms;
- 	unsigned long			idle_passes;	/* since last budget change */
-+	unsigned long			last_kick;
- 	bool				replenish_stopped;
- };
+ /* How often the pool re-reads device free space. */
+ #define CRAM_REPLENISH_INTERVAL_MS	100
+diff --git a/include/linux/node_private.h b/include/linux/node_private.h
+index 2b98c64c60d2..5cdfcc60395b 100644
+--- a/include/linux/node_private.h
++++ b/include/linux/node_private.h
+@@ -24,6 +24,8 @@ struct pglist_data;
+ /* POLICY bits share caps; CAPs grow from the low end, POLICYs from here. */
+ /* anon base pages map read-only; a write must COW-promote off-node */
+ #define NODE_PRIVATE_POLICY_WRITE_FENCE	(1UL << (BITS_PER_LONG - 1))
++/* the owner gates capacity, not the free list: pin zone watermarks to zero */
++#define NODE_PRIVATE_POLICY_CREDIT_CAPACITY	(1UL << (BITS_PER_LONG - 2))
  
-@@ -160,6 +163,7 @@ void mem_credit_close(struct mem_credit_pool *pool);
- int mem_credit_replenish_start(struct mem_credit_pool *pool,
- 			       unsigned long interval_ms);
- void mem_credit_replenish_stop(struct mem_credit_pool *pool);
-+void mem_credit_replenish_kick(struct mem_credit_pool *pool);
+ /**
+  * struct node_private - Per-node container for N_MEMORY_PRIVATE nodes
+@@ -337,6 +339,21 @@ static inline bool node_write_fenced(int nid)
+ 	return ret;
+ }
  
- /* Diagnostic snapshots. */
- void mem_credit_pool_read(struct mem_credit_pool *pool,
++/* Check if the driver controls this node's capacity, not its free pages. */
++static inline bool node_pins_watermark(int nid)
++{
++	struct node_private *np;
++	bool ret;
++
++	if (!node_state(nid, N_MEMORY_PRIVATE))
++		return false;
++	rcu_read_lock();
++	np = rcu_dereference(NODE_DATA(nid)->node_private);
++	ret = np && (np->caps & NODE_PRIVATE_POLICY_CREDIT_CAPACITY);
++	rcu_read_unlock();
++	return ret;
++}
++
+ #else /* !CONFIG_NUMA */
+ 
+ static inline bool folio_is_private_node(struct folio *folio)
+@@ -414,6 +431,11 @@ static inline bool node_write_fenced(int nid)
+ 	return false;
+ }
+ 
++static inline bool node_pins_watermark(int nid)
++{
++	return false;
++}
++
+ #endif /* CONFIG_NUMA */
+ 
+ #if defined(CONFIG_NUMA) && defined(CONFIG_MEMORY_HOTPLUG)
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 73461cd564f2..f4638fdc7d24 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -6659,7 +6659,8 @@ static void __setup_per_zone_wmarks(void)
+ 		u64 tmp;
+ 
+ 		spin_lock_irqsave(&zone->lock, flags);
+-		if (!node_allows_reclaim(zone_to_nid(zone))) {
++		if (!node_allows_reclaim(zone_to_nid(zone)) ||
++		    node_pins_watermark(zone_to_nid(zone))) {
+ 			zone->_watermark[WMARK_MIN] = 0;
+ 			zone->_watermark[WMARK_LOW] = 0;
+ 			zone->_watermark[WMARK_HIGH] = 0;
