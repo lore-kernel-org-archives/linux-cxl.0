@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489214;
-	b=5DR9SdnLo7PkSWsKJb/rUgpu1HMLar6PVPt2qlbT+MvuS9iaNigtmPnYNrqKbCMbywLT
-	 +R/68maYWLvOjVWhv1M0wTW/3qEKtPSqtEVwaE3kYBPAK2WP+bt2DrMNy61kSsY4A41Oy
-	 +Swh87MhKsGCQnWHOiEyW8gYs2r7/RPk6p18QbHmg2HQM23k/t+2ADNnBX+fScrGX1UiA
-	 gFnDu/4Sid1yO68wVJGa5CUIRkOTzQ87YPu9EOuC8OwbIP/pnBuMhmeWP9yDpInEwskL5
-	 B4TVY6LjHdWfLSzZbfYqpSwqmFVBWifmh0JmKI7QzslhP9IZ1ZmzVLpsxAr+8i+oexA==
+	t=1797489316;
+	b=Q6Fl1Fkrg9tWmEou7DABPSQ6gLf2/X06HRQb3kwvmofCY4UHpmZCt2B0STIhL76SJSsk
+	 OhW1oEgU+3qOlGENuXIAcEAM7yGKigshH3VBi4wZM7Py2eL2xQUU3S5cWtLuOSxXP1pow
+	 rdOd8FEJrgCihkwIhiFX2T4Av4BfJyYh2gRq1zYNtaPsKZ7aIwFVq/m3noPxNtRWeI46T
+	 CTijgaa4t/ApaQgAcnSiGpODamNpdkGmE1Xt+QdYrYV8q5Axs0exx9KLqxw+e7Yy3sBXv
+	 PAjqFL2AWoGeTlnRtNirOU7B1GYexdqKFxKhtyjogSxr8jk5X+gOtHnAU3pI1DESzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489316;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=hYPRkA8HLvbRkOAlUX/vqca7vhTMEs+r5YzNfiiLrX4=;
-	b=waxcB/g3SXROMdve8MF3euAcUJG01XpRsran0Ax6I8h/aS+qRWFsbbDob388bO1hVLg0
-	 XYxHdCMDvOn/eZlFhXUB1S7FSUlRmvDtuXQxdw9sQSJcOBAnmRDvbEAHctcZo0+2GKScK
-	 KjqUVWT08vSpEyhyWfX/8uEI78frHh3WsiYdhTj3PdZXNB0VrYj8ZjBV63YuoD4qTtFiu
-	 1+qA54kYLbgJPqAHw1Jho2gL5NClXvw0IolUeWREgKFyEGanP71ZV5MQuCRkn9awwZ+KM
-	 ZwQbPpM8+/alqQbxY0N1PMLExW1/PsmSYUTXR6j8UMX7Bs3jWoj6oMxR8c3QRKNh6kA==
+	bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
+	b=EEzg0yHPUGhnxMzD88McQzjoLsNM5ZwHPidw4NVp9olzmT7p5ynC5yq0pZN/0T34fAyN
+	 SIjHYTn5osDRWV7aj6hIFTRMJebLnmfO1lrPwDVvu9mPGNuH5cGPb5tidf8ICBbopOsDg
+	 Gmpuwr22HwgQb3BBE1OZGdZsWjcpaA8VH5Nz3M5Y36HSVXh0W3QQRU8nSwk9ElI0n1KSg
+	 RziOJ2n4IlXIFVztPwcrjIv40r8+s1wcMmsarMlyzusfzpdrtKqSPI4hR5kn+21DGUeNH
+	 9bqH8S6N/lshIZMFFIh9iMWiT25jg4KTbzbNGmbWRaQO00zzu6T82qSgG5hHimUGL3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HPHFJ3H+;
-	arc=none smtp.remote-ip=91.218.175.38
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18;
+	arc=none smtp.remote-ip=95.215.58.104
+Received: from mta1.migadu.com (out-104.mta1.migadu.com [95.215.58.104])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F29606A320
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 06:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F29606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F438606A31D
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 06:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F438606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HPHFJ3H+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ddXKRF18
 X-Envelope-To: linux-cxl@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hYPRkA8HLvbRkOAlUX/vqca7vhTMEs+r5YzNfiiLrX4=;
+DKIM-Signature: a=rsa-sha256; bh=u9nwdL4HxTo2QquakblGDJvqUCv5WPgnogdr6p9LAsM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797489210; v=1; x=1798094010;
- b=HPHFJ3H+Qb7PcUjDDq1hJWD65jCeDmBFpFnkz0pfWcBE+p/mOrkLaXl7vY+F5IOPwgk8AypO
- ZQvzGHuw5dpNxziHfmTaIrFlM9a/ud3/ShM1uDgDnKml8UskMGkO7xU5A1ahV8RBOHRCeFxaTzm
- svt4d1gRO7ksEJLvK9e5Cg+Q=
+ t=1797489313; v=1; x=1798094113;
+ b=ddXKRF18o/6arP0PyW7xWqRVpOObJP0nySc98LQrl3+q4bc/EJJ3OPM08UM6gwYPyUdjMjJ+
+ vlP2JwJ1yEbaEh4wsWGFilK2vA4OxDQyB1/5xtZp+BbIg2rOP5rn3TrJk3a6qK68LiNuz45/kYX
+ Yx1Er5qv/g6OUlvM9TAr33Co=
 X-Envelope-To: linux-cxl@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d4f48469634382fa;
-	Thu, 17 Dec 2026 06:33:30 +0000
-X-Mizu-Trace-ID: d4f48469634382fa
+Received: by smtp.migadu.com with ESMTPS id e951989d497cf85f;
+	Thu, 17 Dec 2026 06:35:12 +0000
+X-Mizu-Trace-ID: e951989d497cf85f
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,10 +58,11 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/3] dax/bus: Fix dev_dax range leak when device_add fails
+Subject: Re: [PATCH 2/3] dax/bus: fix device name leak in
+ __devm_create_dev_dax() error paths
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <fddbf8459a1a0fe30522b478c008cbebad979624.1797170921.git.ritesh.list@gmail.com>
-Date: Thu, 17 Dec 2026 14:33:16 +0800
+In-Reply-To: <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
+Date: Thu, 17 Dec 2026 14:34:58 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  nvdimm@lists.linux.dev,
  linux-cxl@vger.kernel.org,
@@ -73,9 +74,9 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linuxppc-dev@lists.ozlabs.org,
  linux-mm@kvack.org
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <52BF283D-AA5E-4AF0-BAB8-6D73F3BBDC39@linux.dev>
+Message-Id: <D3CEC3AF-C5D9-422A-9952-768D03817352@linux.dev>
 References: <cover.1797170921.git.ritesh.list@gmail.com>
- <fddbf8459a1a0fe30522b478c008cbebad979624.1797170921.git.ritesh.list@gmail.com>
+ <e1980fb12d61ed42c35d427384240da068e20f7c.1797170921.git.ritesh.list@gmail.com>
 To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
@@ -84,15 +85,21 @@ X-Mailer: Apple Mail (2.3901.200.71.1.16)
 > On Dec 13, 2026, at 23:07, Ritesh Harjani (IBM) =
 <ritesh.list@gmail.com> wrote:
 >=20
-> When device_add fails, we never release the ranges which are allocated
-> by alloc_dev_dax_range(). dev_dax_release() frees the id, the pgmap =
-and
-> dev_dax, but not the ranges.
+> __devm_create_dev_dax() calls device_initialize() and dev_set_name()
+> before it allocates the initial range, the pgmap copy and the =
+dax_device.
+> When one of those three steps fails, the err_range, err_pgmap and
+> err_alloc_dax exits free the dev_dax with kfree(). The name that
+> dev_set_name() allocated belongs to the embedded kobject and is only
+> freed when the last reference is dropped with put_device(), so it is
+> leaked.
 >=20
-> So let's explicitly call free_dev_dax_ranges() when device_add() =
-fails.
+> While at it, let's improve the error handling and route every failure =
+to
+> err_put, after the device_initialize() is called.
 >=20
-> Fixes: 6268d7da4d19 ("device-dax: Fix range release")
+> Fixes: c2f3011ee697 ("device-dax: add an allocation interface for =
+device-dax instances")
 > Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
