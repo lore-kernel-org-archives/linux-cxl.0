@@ -1,122 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498801;
-	b=qMSbf5CA45sbwJin1oQrCoSDJq/VGIgr9ZNsuNaXyPYE/6wjmlp8elAyWRD8N4BWtLuv
-	 5QVawUzzygHJoak2aH0nReuVFKTTVY/SVY6LZIVnSGb5ZWpGs20skrtIVifUHl++GtP7Z
-	 Q7Icwgu3wQ/a1qWLV3zpMBvcaI3oBlkWpnwJe3BEGH7FMnWHtov6TckKvl3qhhNNhnU5k
-	 8o41LSbicxr23dYaW104miXuyLMjRvpuqGIBL+mGprcnjAgqCpMq9w5BkONFibM9vj3rT
-	 sF6UQ/wiRZknE1z59GzV4p2Xi6HQX23PjqQId0hyaRnMRuwQIoRM0v0snxMwQYF/sjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498801;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=WWyvyALk12o9C7GdbmmHktgyU7o7fSHUCDE1UR1nAa9tEyFMgQ2FGJdNd9LMmd+UIv1W
-	 uKWgAY3aEdIjcvY1XeZVSBHa3WiK8EYKJJ/BZQAq0HlF2uhCp7ZGvUiEAFfR0xjYUJsxZ
-	 vk3FXt19ZpUtEOsRpLxrkoPSshqk+DE4nfRVGV/Bf4o4Ost6R1ZY9rJRseMKROLwx0vDH
-	 +JGkZZcAMNyrRM8GIezqO5OYxwAXzKUw3X/Vq2Qa9SzSFgWoXL8+2dGzNkX5FVvG9e5zP
-	 uJ5B+ELgwkRxR+l2p9lZ02r962IBGUDdj1ILnsamMXlQLRepQPeSGjgrBir+Vx0CI7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498999;
+	b=k6aeWwB6i2Wl5jFVWqS2ilsngzEquvx7EL6cDhtCaBfKO/Zit/43l3HluWhnH0n9UqG2
+	 2gFUT0ZEPTdwJh0Uw1IpOShvfmf0Rdytd8aKGbSUfGeyrX9wEoYG+FMzr1hskbSkgYaW8
+	 oCwiirZEoNcWRsd1aJUEwgsJm3QvKjpGcwL38H/WCZQ1AYOLRmnLAxb8cZsYlES8YNSPJ
+	 V/9YLvc+sBKokXH1UeBGNG30ZECCM3k+GcvHHyc90dI/06jAssd55qDvJ5gr5pFv0i+PF
+	 XEYyn6bD3gzC3DiF9ovWUPiwHuKZMUpD5V+67KyvrwFJQ8fYpnQ/bEc5jtHIr6sGkzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498999;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+	b=aKVn6mf6gSmqw2TRCwnav9JdNDNC6kqRDSFB/EljxqgwsNb/fhsFsKCFU/qPG9WqsBJT
+	 6I9V50fBH206aK3x2sV0iFqM0lBn4ZICvkCWThV36a3uqjruGEoFoHAKz8LIBkBy4vkwt
+	 wFDEf/HIZz42YJkeVpof2K/tIjvbuOuQUxK6cpqErP+UU+ro3w3eGOgY5i3nKhzBCo9Eu
+	 yRu8oCmII8R4hv48H8v05sYzQ7NMl8dqupJH0f5wSRaea+1R5NzkIBgl/EO3nBH5qtscg
+	 vTHpizHQcLEk/H3DI7PuT7o3SjxOwvZoIzR5/QFo0ZzfRs3yyn8Tf45FxQgxksU9b/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cciYY6zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.4
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013004.outbound.protection.outlook.com [40.93.196.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EFF606A329;
-	Thu, 17 Dec 2026 09:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EFF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56233606A32C;
+	Thu, 17 Dec 2026 09:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56233606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797498796; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=Hg8FRTAmIK/Ud8j/6HyxyA0Wl0MdZm/7QSlSjiEPZ9FPdXbTdKJlwal1Fu/joumXK9ueuX8HvFyPoFU3gv1YCy62pH0mxnphwFPirOkWS2TNIZzh/brtz2qR1CpQ1LsoXkR1JshFM92QBGG9qdRD244NahUsVGbZclvQCrLRdTw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=87;SR=0;TI=SMTPD_---0XHbE8LX_1797498788;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XHbE8LX_1797498788 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 17:13:11 +0800
-Date: Thu, 17 Dec 2026 17:13:07 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>, Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Dan Williams <djbw@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Message-ID: <ayOno1uFQGmStsxV@U-V2QX163P-2032.local>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cciYY6zv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MauZSWEFUTbqG3Bto86w8Ifj0iQzQ4B/5dl4JRU+W0GtMlPZ79w2n25GqH8b098VQ53/6jziPCs8uYyWFxzp2iP8d5eEUHoNm1MM4+HYdsQrcZmt7A4lXoXIpjV9jGzpcYZ/1FD6vIRthO0Smky2SnzGTcDIDKfx5VpD0Y2ZDGpCAGCQvQvTCvhyA0hhMc4iwg1uV1RopUDUneYkEjGHHzh0L6+lrfH7JzrYWLwSpLffghGjJdkKZNMGP4ku8pzXXZKPcWly16QKs488sWXbL0nX5qr0aeIiw/Bgsjyk08/ienV1yYjZTRgpYdI0a1BKF2nopmq+uu8VZ84/Gl9hlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+ b=ah3cxR+m6mxJq9oxhw3M7dHh9r+y3MetvaxYEW1BRpcdzt8hyN3jX1/lpInyaknfAEqQvUzgW0f67ZqAV4pTxqJqw70OLdWjOouq7Bf7wrnh54J98z4ISVwed4LPgXO9sfZXnih+bfi1EmkY5joNyvRTZ6Rxsz60T2WYPgaNe5w0nJliLGHhHgyU8wwhz5BK8CSjzXqK2wtXHFgG88LPsYo28sLotXAzWitGC2MBhIgoXcBifuHQLcSDARkf+uMXf6CICVDzmWfYGGW3P4xooc8ncoqRnzsXvtNEF+1+uzs/+ai2aJGCttYAnE8ztRFECNDT3nbku+/wt7Mu86miKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+ b=cciYY6zvfO3KALk9myzTFYQ7bdyoMqcYgwx4tfVhKYYWfqS8hRFvUHFwAcIlylj79aKbTEfT0JyYiGE7Vk89acz5Nyal0G+YX9BD1QU2SdHBb83UWYE/MYf1kxAmmbDHA4J6pdZ31aXxqqupPdhlyFe1LgeSM/VI9my7wCmgfxG8iOhW4KAG/PwONm+Dw3os8OFAXslTxzjNSB8iaeE1tJIUC4UH2BeEOU/wl/3VIh9AewdmC89udsA/qD3vettkvH1GSuqd47wFh3BWhWDrD4EUbg5+4YcU1D2QSbghErZaQ55zZ04bNtxWgS6ZqB1wndpx7f3PJwDlVJwz3jH/CA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
+ (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:16:32 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:16:32 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: bhelgaas@google.com,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	djbw@kernel.org,
+	karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org,
+	yangxingui@huawei.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	qat-linux@intel.com,
+	dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com,
+	kristinc@nvidia.com,
+	kaihengf@nvidia.com,
+	kobak@nvidia.com,
+	Richard Cheng <icheng@nvidia.com>
+Subject: [PATCH v4 1/7] PCI: Report inaccessible devices during state restoration
+Date: Thu, 17 Dec 2026 17:16:11 +0800
+Message-ID: <20261217091617.24097-2-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0026.apcprd02.prod.outlook.com
+ (2603:1096:4:195::19) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -126,22 +134,140 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a6c87ef-12a1-4d6f-552c-08df5c1e70d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261102130727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|6133799003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	VQ4pe6DBxsgfRxHoR7/s+EEqZfg3UHcyxvoFzoN2pkTJ3T0kv4CGY5CX90A2Z6H7f33ATJS/oioQGg4UO2nXp2NATyxNiKGfOdSJyhBKc8tUJj4gRCYBgLewYFRRdDFlN7JqpjAJELh8qho+49QIcrRrtNuD5fWGF6WZQsCN3X43JfjbKBDJjwqzbxQpjiltG542ajgu+m2KTGMPkGRZka+XSfB6DEuck7XwPGeNI4CmoSkZt/nNOH2wbgHMaFhTMzmkHZVZBgstKtpfaqOWTLtm2n7niVSTqeHQ5Hf5NrG5E+1qUOhtT1eB2gaGJlY/92nkTCXDO/r7GoH6QxqoMyeqKgj4pPjkOl4mYmI7uYQC9rVa4j70J3MFbLtnPxbj8qn/DUZZX2++00i3pWycgZsaU0XTW9JviXJw9xJNjNixkxHcLhaSWwJCOQhQM74+h+J1q6m7qQ6hIdQVePWiG0E72rl7m39JMfN+nfPFn7dJaEK5EdzftfIcDLOW1gG7X9XGvNS1OsbZ0qeyL01K9dAG06EhX94A80ENyHE3Mzn4a6B5gVMfnTh5JNhEl9tYWA7grdAiJlHBiebTVUslYtIUPqc3VKXx78p5h4INn0idHmBsUnHETUc3OvamoMzRSWvsdU3JPOkHELt+4FpbT5oQC0iWUfZxm2VBBbOiynnGLZRlLhKqs7rtBJyJNZucFtIzuAXidUGM56HXYExaxw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261102130727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(6133799003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?JoUNGAyP3X6HowP0Wk7t0t3gsAxEXJQSUsoyEsTSVAjdb2/OUws4DhegMUyp?=
+ =?us-ascii?Q?LL2yj7oMu+963PqFI2FzWaPyJY3TEn6XFPb82t17MMu8GwLC2wWLW1Ebz/4z?=
+ =?us-ascii?Q?2dIrC+4u2dob2bKUrz0qMxky61WqSWPO+WTtnUSd7e65uQMyZI1bzSLVraJt?=
+ =?us-ascii?Q?dukLqvfTS5WqvZ3QenDL+e8ggM1TC7dsFLREHqZzfbdjVaLaTFDyiDhf+sFo?=
+ =?us-ascii?Q?TQfyjaVFdv5ubRxDu/gQax1g7g7Jld1yTHkj29zlOdi59zEOg8FgHPQy2uQP?=
+ =?us-ascii?Q?WeTAHe7ONcmVOZ50StXmWV/VZRlZdqQU1f+H4/rnE7mYdAed9C5DVIBfA5xM?=
+ =?us-ascii?Q?kDPUV322DgarUwr/jcBFwNbvk9iJbgCHLWJvGrz9DqF4MPkEeTn0pz59He/x?=
+ =?us-ascii?Q?lq4YYXIw0QVdT37PDgaPYyksfrol+B1IISN8ExMlXRTd63WEREXD7Q0vx0oo?=
+ =?us-ascii?Q?HlMCOZ3OaxmR/kqndygGzCim320k7VfeKHowtLVrsWD0Cb0J3kjVAWwxCstL?=
+ =?us-ascii?Q?nCMUfvwBp/2xlDYdUttJ/CfFS5+rrSVR5vLRPT2wpt5QZwxOGfLt+8kt9BL0?=
+ =?us-ascii?Q?F2TBvSXuhrv/ZhLzmsvxwT40cljH94LP2tcNDlXwk5NmP8zOyytZQWj0x4+u?=
+ =?us-ascii?Q?TOq9kVjadAOlXvHXRAGq+tSkB1Tkj4N4LSiGh6W5LwPStzOmhQt9Ex0C5vf0?=
+ =?us-ascii?Q?MoyXfx7VEU08fiSdwBmNz2H3U62VTOIgDwg6HC8/5MFAYZfPBMqe9CmsvNPd?=
+ =?us-ascii?Q?DRTvXN59JhYevTbWQWPVNt4S8mMGyJJpUlrxbvnOk2FTegS8JI34xch/gYMz?=
+ =?us-ascii?Q?qby1qxUA2jc4YHx2u34hii/3LQ+aQXIhtqAtRxMqxiFAmE7JmAzU8VDH4N/E?=
+ =?us-ascii?Q?sNghIiugGikNOatkFS/Bebhdu55zPEBFR4YcIg1CUdEE54V2T0bQ56QJKGub?=
+ =?us-ascii?Q?viIidNqLWav0bXEGJzlFCGbAXP3ootzIWaHObgpWLr8FUMMPML8cQJVxNtKn?=
+ =?us-ascii?Q?xYYgQHeyzllWKpLKNQxb6WJVrjIOCTgFvXLoQtj4dvkS1NeoKWaB9w+BGfcm?=
+ =?us-ascii?Q?jhgyGAzDM/P4gf2AlpQctdOeeOrtuMTtE5jCbvfxo7qNc4gAFQGegHB4SYW7?=
+ =?us-ascii?Q?mMgFi3sMt7NkBaM+jfo32Ze/Wpzy3C3I1g590lobg4WmMlEQQGYZ36Fu0RDu?=
+ =?us-ascii?Q?vgwKOtBlOS6BjXjq48durLNhaKkfN8uypm7oprPC0/oD50HHDT5wOwMJJgZr?=
+ =?us-ascii?Q?jmAmiKSHsQbnUb4LOZmfrki7TViy3SNXxIhN7qafMyBqTLG/44/IqcNdqqij?=
+ =?us-ascii?Q?NhX/gyE3NNO+SA8zU4aoFHCsgjMipBpnJpdt/aVqIB0ywtSwsWEZ3JA1uQcr?=
+ =?us-ascii?Q?u4HqemrcUN5rTb9hh0Ae9imUj9QVSn14Tf4gLxx9JwdvwNndfFBeAne0RzC4?=
+ =?us-ascii?Q?r54no0Y/RgxPf3U9v30T/V9XArULsT78mdC9iij76yNNahRlWDaZNja8Js4p?=
+ =?us-ascii?Q?nXFns5h+oDuZQbw9HF69GE7s1L/w7HkS8StZstuWCxyao8Tz3KFnLQAhhrnD?=
+ =?us-ascii?Q?V36V5m5I8aSUSPofU9PQkLZYChJyh9ZpTsLWaAGG635p9DBYFO16NEOX5RCr?=
+ =?us-ascii?Q?6v5SEL8WcglktdTDm9A7DYFdv65IlCYQuHiKv6Lm6pUL1v+i1KE3gMZKaNbV?=
+ =?us-ascii?Q?xPbiVDbJFmLPFQ8E3vaQEHcqMoxXa9KKCMVs2Iw8nwIxDZCY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a6c87ef-12a1-4d6f-552c-08df5c1e70d2
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:16:32.4288
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xpuwkangeulRMcrtLI5eVEecSXOVzVkMsDxgJr7zc078PNYlY+VVQHbvraxYzgoY4SR/BKWuXOOoyWPX4biD+g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
 
-Hi,
+In pci_restore_state(), the origin assumption is that the device is
+accessible throughout restoration process and the caller doesn't know
+whether it fails or not.
 
-On Wed, Dec 16, 2026 at 03:02:51PM -0500, Zi Yan wrote:
-> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+A device can become inaccessible at anytime. Continu restoration can
+trigger additional errors in such case. Plus reset and state restoration
+can fail independently, they do not guarantee the success or fail of each
+other.
 
-For pages inserted via vm_insert_page(), memory_failure() can locate the mapping
-task through rmap. Why are these pages being filtered out here? Thanks.
+Check config space accessibility before and after the restoration.
+Return -EIO if the check fails so the callers can decide how to handle
+restoration failure.
 
-Regards
-Yin, Fengwei
+Signed-off-by: Richard Cheng <icheng@nvidia.com>
+---
+ drivers/pci/pci.c   | 18 +++++++++++++++++-
+ include/linux/pci.h |  4 ++--
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..ef274cd4e48c 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1880,9 +1880,19 @@ static void pci_restore_config_space(struct pci_dev *pdev)
+ /**
+  * pci_restore_state - Restore the saved state of a PCI device
+  * @dev: PCI device that we're dealing with
++ *
++ * Return: -EIO if config space appears inaccessible before or after
++ * restoration, or 0 otherwise.
+  */
+-void pci_restore_state(struct pci_dev *dev)
++int pci_restore_state(struct pci_dev *dev)
+ {
++	int ret = 0;
++
++	if (!pci_dev_config_accessible(dev, "restore state")) {
++		ret = -EIO;
++		goto out;
++	}
++
+ 	pci_restore_pcie_state(dev);
+ 	pci_restore_pasid_state(dev);
+ 	pci_restore_pri_state(dev);
+@@ -1905,7 +1915,13 @@ void pci_restore_state(struct pci_dev *dev)
+ 	pci_enable_acs(dev);
+ 	pci_restore_iov_state(dev);
+ 
++	/* The device may have disappeared during restoration. */
++	if (!pci_dev_config_accessible(dev, "restore state"))
++		ret = -EIO;
++
++out:
+ 	dev->state_saved = false;
++	return ret;
+ }
+ EXPORT_SYMBOL(pci_restore_state);
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a60..f4c86ac3dcfa 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1528,7 +1528,7 @@ void pci_unmap_rom(struct pci_dev *pdev, void __iomem *rom);
+ 
+ /* Power management related routines */
+ int pci_save_state(struct pci_dev *dev);
+-void pci_restore_state(struct pci_dev *dev);
++int pci_restore_state(struct pci_dev *dev);
+ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev);
+ int pci_load_saved_state(struct pci_dev *dev,
+ 			 struct pci_saved_state *state);
+@@ -2213,7 +2213,7 @@ static inline u64 pci_get_dsn(struct pci_dev *dev)
+ 
+ /* Power management related routines */
+ static inline int pci_save_state(struct pci_dev *dev) { return 0; }
+-static inline void pci_restore_state(struct pci_dev *dev) { }
++static inline int pci_restore_state(struct pci_dev *dev) { return 0; }
+ static inline int pci_set_power_state(struct pci_dev *dev, pci_power_t state)
+ { return 0; }
+ static inline int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state)
+-- 
+2.43.0
 
