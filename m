@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493999;
-	b=MnMuwhscXqAK1oVE6k6M98Xi5JMQ2nqzxpuZW90ypsG/68F+MOGRj8tYFmNL4QyXT0vU
-	 mkROVOzCZeTXaq0NhfZJCYYuVZVpr1hqprlWzFIuyHZX/ctarybigN+AzT7iOuxbxAwbi
-	 eiJADTLikGoeYt5FxH87Ouura2G9oZBBBFb8eA9EHVhiMd+T+CJ22nOtJ5jnO/d6LQX4B
-	 3qjYhGJy5vgoYftX8vJL/now3RIHw8C0gCTuctUSjHDIXoOLrxUjTDXJ8jRRkN6O2DZWa
-	 37257iNwHROydwXCHyWvjJRgMc9s6XmkWGBGGqoVp2wkBCALauLhM4WH4XEYs3USy7A==
+	t=1797494192;
+	b=z4Lu+WfOYFo+5bylTCfpM0CEMm9oQBDXs/bXvUOTMm5chp3YdeoxKWDnmxr5imYzFUqB
+	 S0G8SSSPbTI0dBxbzr/aBE47JRl14KsnIZQUivAg9A9in4bNLyz3AJESBc08okQkc18kz
+	 YTd+7pTi6d4czsY3wyyPh917BRxNbnKo2UUngpg9bf/71jHkAuyCcr+74ymnon1RY2jr4
+	 pfTAswSLGo64c1WXGLyC7qt6K/YEcHUW93id2wv+9B1r6yJStsqwcHnyb74W+OLJVvage
+	 MShXG3/mGwrj2ACkcfhzypCWXYEnwcKngEAEBm3TF24u9Xp87JBmwgFRxZMNWBPSb3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494192;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
-	b=hEcaPhxHUnOoQK4xlPLzg0ZCOXZ4nOG137gMm+BeUMqlQ77x1+TA+mRWJylqMy43Ess+
-	 8yA2b6U3nQhrAE1ua02scleo9gTuKCZmfiL0WtskayHH3LmHDDXTo6DCX8gjVLlLEUzyo
-	 IBbuFceZfat8OVGajqCZ93pMBPUxH8fTdjPCoUOR4i8elIIIkcSg0Se/S+/8vln8HwjzH
-	 DOTMvKigmRne+aNtWUT5cIQuB43tStXAI897QXKgxze3QKhtjrLI0EqZFIGp5ZWQ9LTLc
-	 j8YrQY0+jtOmdYepU4AKY7dYNvh1gJPOVcPa9xiZb1IYkoEGekYe5IJuyKfEUV5Qecg==
+	bh=iitTcjYIo5gUtY/Z+CRgqwp85rv1O8altZKJhBa/dz4=;
+	b=zf3kWFO29lzBABT9bLvst5cBqlvx3qwYUnqCXijoVOFOcVlNOIt8MTDjby+TVe3+SMzC
+	 xL+9t7hZv7jryAyUA9KV30rDFN0y31OxHbd9utsBSf4SYuUgCH8O26iHVDueV9do8X3Ai
+	 0+XihrcWv7j/UxlY7MKQmTuXHYRW4Zs2zSh3WJKu0UWNwGVEqLPiOJuHTxdbub2wpaOxf
+	 3rbUH8kDe/rtKt2OKBsM4yGQuzSr8q8TybuEVj3OefmgVi89C+W0ZwtSJADxjM9gs3q+x
+	 /EYX05aPspJQ+ZmbyGAEG5tH/1FTXPtSxoIhf2IHjH9vSkEpCEzUA6+x0hbqdlsU5cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAHStolk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0617606A329;
-	Thu, 17 Dec 2026 07:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DAE606A32E;
+	Thu, 17 Dec 2026 07:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFC191F00936;
-	Thu, 17 Dec 2026 07:52:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAHStolk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C661F01564;
+	Thu, 17 Dec 2026 07:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493998;
-	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
+	s=k20260515; t=1797494192;
+	bh=iitTcjYIo5gUtY/Z+CRgqwp85rv1O8altZKJhBa/dz4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IoiCB4KN51t2YMJFFCfzI5mxH0+MH24bPdo9uVHfkzOnvqD7DZ3UjFmBGu6EGOnyX
-	 TygL0PX11YuinIHgij5+p8k+Xr6/Leqse4D7DrufVY7NNqgcvEa6Cvg/zZgmhG64TZ
-	 j3bieik9vvs+DUx1McF4nsbkmYsFwFE0LPNIggXFu1nqRqo4VMayYAykFZMBOXRSXQ
-	 TnC35wwwV7utT1teTv+7DS4TfvoIcA3Ldl5eD+IQotfeuvPmjzRXRXIv3zdIUnM5Rf
-	 HbxltqZGdu8ctysauaqnJcND3/dL4fH7033l6uFUckZIJk6BzJtijxCdZf2um3OHA4
-	 YE26V5c+ztFUg==
-Message-ID: <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
-Date: Thu, 17 Dec 2026 08:52:56 +0100
+	b=UAHStolkSAkK+omBqrOxeRk0TnqwwlZkuc2wp2o7rQQQ6ykDe5cfu3Q3EBSNVJwyX
+	 iY3QsQtisyP8gaS5ivkxPxYfgdrCRnq0OdqjkH8cyKQ0UHa8dJ67wC0CaIlsaXPME0
+	 MiQGgXFzPswXrNYWLht209zGFbQk82Hm/cEP4GgJtAFOuJidiA8ZVv0NPhuz/IILYX
+	 VOQcYODBENt/lY/8Klg16TSO8Ve31zXbTKspZ0zr0RkQjsV1iAoDKoH+8U3J9Lmqkz
+	 vlsMx9Z5EgIJvoGOB+QzNw2aXO610JLxrBwDiUBKLJsaMi7Dg5CV9bXU3rYYGWd/cv
+	 jvR/AuqX+wc0A==
+Message-ID: <646e385f-d519-4288-bcad-5b7129b0a45c@kernel.org>
+Date: Thu, 17 Dec 2026 08:56:08 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -52,14 +52,13 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
-To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
  Gregory Price <gourry@gourry.net>, Ying Huang
  <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
  Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
  Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
  Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
@@ -84,13 +83,14 @@ To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
  Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
  "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
- <sashiko-outbox-274695@kernel.org>
+ <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,63 +137,70 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274695@kernel.org>
+In-Reply-To: <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm: unnecessary folio unlock-trylock in
->   migrate_vma_collect_huge_pmd()
-> --
+On 12/17/26 08:04, Andrew Morton wrote:
+> On Wed, 16 Dec 2026 21:03:00 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
 > 
-> commit 265b7eda9660bdf5ef14986ae1d2616c35813527
-> Author: David Hildenbrand (Arm) <david@kernel.org>
+>> here is another set of fixes for core MM that I will pick up once
+>> ready. Nothing really urgent, mostly just low-priority things we should
+>> be fixing.
+>>
+>> Primarily fixes for AI-reported issues, with some fixes found while
+>> redoing some of them properly. I include 3 patches that I rather consider
+>> improvements than real fixes.
+>>
+>> There are some nasty migrate_device issues, but they either need OOT
+>> drivers or are harder to trigger with selected devices:
+>>
+>> - "mm/migrate_device: don't block on folio locks when splitting"
+>> - "mm/migrate_device: split PMD migration entries of all processes"
+>>
+>> And some nasty GUP corner cases:
+>>
+>> - "mm/gup: don't follow special PMDs and PUDs"
+>> - "mm/gup: fail memfd_pin_folios() if folios overlap"
+>>
+>> I did a bunch of testing (selftests, some targeted reproducers/tests).
+>> More testing is always appreciated.
 > 
-> mm/migrate_device: fix splitting the fault folio
-> 
-> This commit fixes splitting the fault folio during device migration by
-> using migrate_vma_split_folio() in migrate_vma_collect_huge_pmd() and
-> temporarily dropping the extra reference in
-> migrate_vma_split_unmapped_folio().  It also factors out
-> fault_page_folio() for looking up the fault folio.
-> 
->> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->> index c7c7752657298..4f2f9f5576005 100644
->> --- a/mm/migrate_device.c
->> +++ b/mm/migrate_device.c
-> 
-> [ ... ]
-> 
->> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
->>  	spin_unlock(ptl);
->>  	if (!folio_test_large(folio))
->>  		goto done;
->> -	ret = split_folio(folio);
->> -	if (fault_folio != folio)
->> +	/*
->> +	 * migrate_vma_split_folio() expects folios other than the fault folio
->> +	 * to be referenced and unlocked.
->> +	 */
->> +	if (folio == fault_folio)
->> +		folio_put(folio);
->> +	else
->>  		folio_unlock(folio);
->> -	folio_put(folio);
->> -	if (ret)
->> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
->>  		return migrate_vma_collect_skip(start, end, walk);
->> -	if (pmd_none(pmdp_get_lockless(pmdp)))
->> -		return migrate_vma_collect_hole(start, end, -1, walk);
->> +	return -EAGAIN;
-> 
-> [Severity: Low]
-> Can unlocking folio here cause a spurious 2MB migration skip for
-> non-fault folios?
+> I fed the whole series to testbot.  Seven hours, oh my tokens.
 
-Who cares? We don't care unless it's problem in practice. Migration is
-best-effort either way.
+Thanks.
+
+> 
+> Rock solid.  22 of 28 bugs were reproduced and confirmed fixed.  No
+> functional regressions detected, no performance regressions measured. 
+> And it was just brutal - check the first couple of paras of the below
+> report.  Please add
+> 
+> 	Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> 	  Link: <this email>
+
+Will do.
+
+I release Sashiko review for fun and giggles.
+
+> 
+> to all 28.
+> 
+> As usual it found a bunch of unrelated, pre-existing bugs along the
+> way:
+> 
+> - mm/kasan/init.c: zero_p4d_populate(), zero_pud_populate() and
+>   kasan_populate_early_shadow() drop -ENOMEM from the level below, so
+>   kasan_add_zero_shadow() returns 0 and memremap_pages() proceeds with
+>   no shadow for part of the range.
+> - debugfs split_huge_pages with new_order=1 on anon THP hits
+>   VM_WARN_ONCE "Tried to split an unsplittable folio".
+> - lib/test_hmm.c: two lockdep splats, from memremap_pages() called
+>   under mmap_lock and devmem_lock in dmirror_allocate_chunk().
+> - KSM, max_page_sharing=2: a migrated two-mapping KSM folio ended up
+>   with three mappings.
+
+Yeah, all looks like priority < 0 stuff.
 
 -- 
 Cheers,
