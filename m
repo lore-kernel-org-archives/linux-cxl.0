@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504577;
-	b=fSn0rEiMdMvw9ssPbIn0g6SpDP89dhx5IJ+Gh+9S8SKMfV9j/hOfTD2LwyNa4JbZQC3N
-	 CtNly1o8koNOBPH4Ch34Ydje4vQkIGg03rX+PPEEAwqC7Pezp3DYJ7HQyXsH0KYW12qsV
-	 nulXiIqkFrHMX20FI/aJIQrlyhZrU5JL4DiUFQbz7CalhLK7wA2qkPYl0O5wH1Af4WJKF
-	 ESlG4NiE2TmNa5jGktsy3VcMZz4suISL85gG48av2uaSrLcsTBOHiJyPubz/ywp4RDcOE
-	 zeEy+5l9Pj5HbSIokHe5gWwxRHil8oztQVOAukL8O6hiJFzfISKrZEdFbsnWA9VrPQA==
+	t=1797504578;
+	b=j5hm/gkUEWOgL4urW2FSUTOz7jj9cwTh8qvK2XHU9UJSAxAEEgbXKdOZMbhmKTbswwLt
+	 wZgIjjtbUGFzhZS5PQeBJt15Gs/ibQUyFGTXDWKKMj6jIJOfK+BKxJWWQTFTjX1T+qOI1
+	 +/y0qHVSvPmQXGtm47kTwjqwrBlot76DHiu1ipoxoQWFLlknuYYleiQx52RZFbpWcWWGt
+	 M5zIihKgm0BZb5fc7bVdudzdJviVBT8Ymo8QNWa17HZwMxCq8/Iugz8XUzvV/+tDpp50T
+	 nwNF3mEK/aq2S381yozybH/TiXM7Jp+wSCFCvoLzlTWmVU1ln6vKVs02GZq1MfK2ThA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504578;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=WfiBoF7JYGj4nyrfbJ66z3OA/1IUKSRYQpsKEmFwVSE=;
-	b=nYs725Fcng2g35TrImXpwwZsKvyLh4lCPF8it6L41UYxS1kF6rdJS0IZgE/eB8urPabS
-	 ot9sT2Sauc9l/6XPseSU2FLbeqM4hVoQbXlYI1+xl57GiwNuO3MWUnQtwtEcI8zfgoVoR
-	 rfV3F2tqUnPgIVPxPzIu4Qu3u2lagXwEQ53xq+Pvd4XyBejnSSF7mLUIPDMNIskujxMsl
-	 Q4Z5mgHeCPN6aIHsJ97/nTjyv+p3SmzSR3mpxnwl8En3fPxcle++6Y3jltpLogKdLBMs+
-	 3YBGWm47JJNk8g19w6Ro6gAChYMaBuePcKYwPkKVRic1M9V6rawM5tqgUGZAKyXpvVQ==
+	bh=Se6n+3PqOXvcEHKpTmFwMSpRz3s6r4le7haV0skFWmY=;
+	b=gBREHPWoH5Qts5EFHlmGOzvDGISm2zPlPqbM+FHBkowsB8m23B8BJ4IkaaVZRyJSXjVM
+	 OvhZ92/KCbWzE7RIjQhJlbMsZR7Kq2+73eBlxlLXx/jJ4LBdOwFL2AlqB5y2D3NWenKKw
+	 1BZ6gMgTo9ooODcHmLEI/ET0RYDvqnMQzh/TdgpeM/2T+DVXIHLfJ43bkYrcphOt5QAOa
+	 6g1CaPk8gwZ9n5KBuHLzgHXVCsvwQ0+FLVoWVzxpQy4nfxu13l2AZM0dO5ADIF89EOSMn
+	 cYoCsvz+n/bVJ8LoftQep5iC5Fs32XXapDsrnZYVFnIuSA9iHB4N9uVMqon1b41bGkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=c1L1WWmJ;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=gP5n8GE8;
 	arc=none smtp.remote-ip=203.254.224.34
 Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D309606A32F
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D309606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F9E606A329
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F9E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=c1L1WWmJ
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261217104934epoutp045123b4849aa48bfbf18f2bbab7c6d160~yBOMSobbc1128011280epoutp04y
-	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:34 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261217104934epoutp045123b4849aa48bfbf18f2bbab7c6d160~yBOMSobbc1128011280epoutp04y
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=gP5n8GE8
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261217104936epoutp04b3fbc492eb1d7c4430dcefc6f3d7b5b2~yBON-5TWm1128011280epoutp04z
+	for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 10:49:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261217104936epoutp04b3fbc492eb1d7c4430dcefc6f3d7b5b2~yBON-5TWm1128011280epoutp04z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797504574;
-	bh=WfiBoF7JYGj4nyrfbJ66z3OA/1IUKSRYQpsKEmFwVSE=;
+	s=mail20170921; t=1797504576;
+	bh=Se6n+3PqOXvcEHKpTmFwMSpRz3s6r4le7haV0skFWmY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=c1L1WWmJhLXegGyy01uVrU9rhYb0p4umcDDMbvWK9QuFbWeN4CeiNJvSr4wBTLrTf
-	 6uV3q/M+CNP8FZUFuYIb+8YQee9lVZLLaGjDfUYMPse5113F7epInDM6EMw5Aq/UJB
-	 Ng9VeL89S6+3JdnG/d6AWO4zOCA13Zn79i1zuZus=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261217104933epcas5p3b73999af8c4f5e13d1ed86e4822cfd67~yBOLZLnV42945729457epcas5p3a;
-	Thu, 17 Dec 2026 10:49:33 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.86]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jqnbc4Rchz2SSKZ; Thu, 17 Dec
-	2026 10:49:32 +0000 (GMT)
+	b=gP5n8GE82ZNUCOOhT4R3JdlS71lUTtdLVH8asSeWEtHaFLAh6CoCy/Q7lm59st7JJ
+	 mr6yKHzkt6e+c7ZWyPc9OZBqiXVGh6fu56MRVvNS8ZV0AgJQwWg+7DmOClqFXWPkqG
+	 FORxrvffflIRIhSnHOINR348vksuiSOB1VmcICVg=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261217104935epcas5p4ea0783ff750414a363dca37d84a62b4c~yBONg7RbH3108531085epcas5p4T;
+	Thu, 17 Dec 2026 10:49:35 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.89]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jqnbf6pVnz6B9mB; Thu, 17 Dec
+	2026 10:49:34 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
 	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100700epcas5p2d666fea16d88535cb809476417c2ce37~yApBND7ly2668726687epcas5p2C;
-	Thu, 17 Dec 2026 10:07:00 +0000 (GMT)
+	20261217100702epcas5p26d5db06c8395334226a7620ecb31f333~yApDA1riU2668726687epcas5p2P;
+	Thu, 17 Dec 2026 10:07:02 +0000 (GMT)
 Received: from arun-B560M-DS3H-V2.samsungds.net (unknown [107.99.41.170]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217100658epsmtip1cd0aa2a78c33f60f1bfbe27ce4f1d7e0~yAo-nlpWd2996129961epsmtip1R;
-	Thu, 17 Dec 2026 10:06:58 +0000 (GMT)
+	20261217100700epsmtip15a6ec6f0ff238371f42c065faf36680b~yApBb9CS_2987429874epsmtip1b;
+	Thu, 17 Dec 2026 10:07:00 +0000 (GMT)
 From: Arun George <arun.george@samsung.com>
 To: linux-cxl@vger.kernel.org, linux-mm@kvack.org, gourry@gourry.net,
 	jic23@kernel.org, dave@stgolabs.net, david@kernel.org, ljs@kernel.org
 Cc: arungeorge05@gmail.com, vickey.nitt@gmail.com, gost.dev@samsung.com,
 	Arun George <arun.george@samsung.com>, Vikash Kumar <vikash.k5@samsung.com>
-Subject: [RFC PATCH 07/14] cxl/cram: add a simulated test cram vendor driver
-Date: Thu, 17 Dec 2026 23:23:46 +0530
-Message-Id: <20261217175353.3734845-8-arun.george@samsung.com>
+Subject: [RFC PATCH 08/14] mm: enable private-node wralloc placements
+Date: Thu, 17 Dec 2026 23:23:47 +0530
+Message-Id: <20261217175353.3734845-9-arun.george@samsung.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217175353.3734845-1-arun.george@samsung.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -80,276 +80,227 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217100700epcas5p2d666fea16d88535cb809476417c2ce37
+X-CMS-MailID: 20261217100702epcas5p26d5db06c8395334226a7620ecb31f333
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261217100700epcas5p2d666fea16d88535cb809476417c2ce37
+X-CMS-RootMailID: 20261217100702epcas5p26d5db06c8395334226a7620ecb31f333
 References: <20261217175353.3734845-1-arun.george@samsung.com>
-	<CGME20261217100700epcas5p2d666fea16d88535cb809476417c2ce37@epcas5p2.samsung.com>
+	<CGME20261217100702epcas5p26d5db06c8395334226a7620ecb31f333@epcas5p2.samsung.com>
 
-Add a software vendor that models a 1:1 compressed device for testing the
-vendor ABI, credit admission, replenish, and trim paths without hardware.
+Add private-node wralloc callbacks so the memory-policy allocation path can
+admit CPU-writable placements on a private node and account whether the
+reservation landed.
 
-It reports capacity from the CRAM node's free pages, implements a no-op
-trim, and can be matched with vendor_id/device_id module parameters.
+Three entry points drive the interface:
 
-Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
+- wralloc_reserve() asks the node owner to reserve the requested order
+  before allocation.  A refusal strips private nodes from the candidate
+  mask and retries on DRAM, or fails a forced private-only request.
+- wralloc_commit() reports the page that landed on the private node so the
+  owner can account the placement.
+- wralloc_abort() releases the reservation when allocation fails or lands
+  on another node.
+
+alloc_pages_mpol() is just one entry point used here to show how this
+interfacing works.  Other allocation entry points are not controlled or
+showcased yet.
+
 Signed-off-by: Arun George <arun.george@samsung.com>
+Signed-off-by: Vikash Kumar <vikash.k5@samsung.com>
 ---
- drivers/cxl/cram/Kconfig     |  21 ++++++
- drivers/cxl/cram/Makefile    |   2 +
- drivers/cxl/cram/cram_test.c | 141 +++++++++++++++++++++++++++++++++++
- drivers/cxl/cram/vendor.c    |  26 +++++++
- include/cxl/cram_vendor.h    |   3 +
- 5 files changed, 193 insertions(+)
- create mode 100644 drivers/cxl/cram/cram_test.c
+ include/linux/node_private.h | 67 ++++++++++++++++++++++++++++++++++++
+ mm/mempolicy.c               | 47 ++++++++++++++++++++++++-
+ 2 files changed, 113 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cxl/cram/Kconfig b/drivers/cxl/cram/Kconfig
-index 9f3a879e426a..032e7cdcf77c 100644
---- a/drivers/cxl/cram/Kconfig
-+++ b/drivers/cxl/cram/Kconfig
-@@ -17,3 +17,24 @@ config CXL_CRAM
+diff --git a/include/linux/node_private.h b/include/linux/node_private.h
+index 3b7b127fb27f..30a0ebe03ee4 100644
+--- a/include/linux/node_private.h
++++ b/include/linux/node_private.h
+@@ -33,6 +33,9 @@ struct pglist_data;
+  *	  individual capabilities are defined and consumed by later changes)
+  * @allow_placement: optional batch admission for demotion
+  * @placement_done: optional completion hook for @allow_placement
++ * @wralloc_reserve: optional admission for CPU-writable placements
++ * @wralloc_commit: optional commit hook for @wralloc_reserve
++ * @wralloc_abort: optional abort hook for @wralloc_reserve
+  */
+ struct node_private {
+ 	void *owner;
+@@ -42,6 +45,11 @@ struct node_private {
+ 	void (*placement_done)(struct node_private *np,
+ 			       unsigned long nr_granted,
+ 			       unsigned long nr_succeeded);
++	unsigned long (*wralloc_reserve)(struct node_private *np,
++					 unsigned int order);
++	void (*wralloc_commit)(struct node_private *np, unsigned int order,
++			       struct page *page);
++	void (*wralloc_abort)(struct node_private *np, unsigned int order);
+ };
  
- 	  Say Y to include CRAM support.  Device-specific support is
- 	  provided by vendor drivers selected separately.
-+
-+menu "CXL CRAM vendor drivers"
-+
-+config CXL_CRAM_VENDOR_TEST
-+	tristate "CXL CRAM: software test vendor"
-+	depends on CXL_CRAM
-+	help
-+	  A software model of a 1:1 compressed-memory device with no
-+	  mailbox or backing store: the device's remaining capacity is
-+	  the CRAM node's free page count, and a trim has no media to
-+	  update.  It exercises the vendor registration, probe, credit
-+	  admission, replenish, and trim paths end to end and is the
-+	  in-tree consumer of the CRAM vendor API.
-+
-+	  The endpoint it claims is set by the vendor_id and device_id
-+	  module parameters (default 0x1d1d:0x0001); without a matching
-+	  endpoint it stays unbound.
-+
-+	  If unsure, say N.
-+
-+endmenu
-diff --git a/drivers/cxl/cram/Makefile b/drivers/cxl/cram/Makefile
-index f8ffe47239cf..3ae22480f2d8 100644
---- a/drivers/cxl/cram/Makefile
-+++ b/drivers/cxl/cram/Makefile
-@@ -2,4 +2,6 @@
- ccflags-y += -I$(srctree)/drivers/cxl
- 
- obj-$(CONFIG_CXL_CRAM) += cxl_cram.o
-+obj-$(CONFIG_CXL_CRAM_VENDOR_TEST) += cram_test.o
-+
- cxl_cram-y := cram.o credit.o node.o vendor.o
-diff --git a/drivers/cxl/cram/cram_test.c b/drivers/cxl/cram/cram_test.c
-new file mode 100644
-index 000000000000..bb35a07e4dae
---- /dev/null
-+++ b/drivers/cxl/cram/cram_test.c
-@@ -0,0 +1,141 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Software test vendor for the CRAM core.
-+ *
-+ * Models a 1:1 device with no mailbox: capacity follows the CRAM node's
-+ * free pages, and trim has no media to update.
-+ */
-+
-+#include <linux/module.h>
-+#include <linux/slab.h>
-+#include <linux/mm.h>
-+#include <linux/mmzone.h>
-+#include <linux/nodemask.h>
-+#include <linux/vmstat.h>
-+#include <linux/range.h>
-+#include <cxl/cram_vendor.h>
-+
-+#define CRAM_TEST_MAX_RANGES		64
-+#define CRAM_TEST_MAX_PAGES_PER_RANGE	0x10000
-+
-+/* Simulated compression ratio: one media page per host page. */
-+#define TEST_ZRATIO			1
-+
-+static unsigned short vendor_id = 0x1d1d;
-+module_param(vendor_id, ushort, 0444);
-+MODULE_PARM_DESC(vendor_id,
-+		 "PCI vendor ID of the emulated endpoint to claim (default 0x1d1d)");
-+
-+static unsigned short device_id = 0x0001;
-+module_param(device_id, ushort, 0444);
-+MODULE_PARM_DESC(device_id,
-+		 "PCI device ID of the emulated endpoint to claim (default 0x0001)");
-+
-+struct cram_test_ctx {
-+	struct cxl_cram_ctx	*core;
-+};
-+
-+static int cram_test_probe(struct cxl_cram_ctx *ctx, void **vendor_data)
-+{
-+	struct cram_test_ctx *tctx;
-+
-+	tctx = kzalloc_obj(*tctx, GFP_KERNEL);
-+	if (!tctx)
-+		return -ENOMEM;
-+
-+	tctx->core = ctx;
-+	cxl_cram_set_trim_limits(ctx, CRAM_TEST_MAX_RANGES,
-+				 CRAM_TEST_MAX_PAGES_PER_RANGE);
-+
-+	*vendor_data = tctx;
-+	return 0;
-+}
-+
-+static void cram_test_remove(void *vendor_data)
-+{
-+	kfree(vendor_data);
-+}
-+
-+static int cram_test_trim_batch(void *vendor_data,
-+				const struct cram_trim_range *ranges,
-+				unsigned int nr_ranges)
-+{
-+	/* 1:1 media: capacity follows the node's free pages, nothing to do. */
-+	return 0;
-+}
-+
-+static int cram_test_trim_status(void *vendor_data, u32 *rd, u32 *wr)
-+{
-+	/* Synchronous model: the batch is complete on submit. */
-+	*rd = 0;
-+	*wr = 0;
-+	return 0;
-+}
-+
-+static u64 cram_test_query_capacity(void *vendor_data)
-+{
-+	struct cram_test_ctx *tctx = vendor_data;
-+	struct cxl_cram_ctx *ctx = tctx->core;
-+	struct range range = cxl_cram_range(ctx);
-+	u64 total = range_len(&range) >> PAGE_SHIFT;
-+	struct pglist_data *pgdat;
-+	u64 free = 0;
-+	int nid = cxl_cram_nid(ctx);
-+	enum zone_type z;
-+
-+	/*
-+	 * The credit pool is seeded before the node is hotplugged, so the
-+	 * buddy counters do not exist yet.  An empty device has its full
-+	 * capacity; the next replenish tracks the online node.
-+	 */
-+	if (!node_online(nid))
-+		return total;
-+
-+	pgdat = NODE_DATA(nid);
-+	for (z = 0; z < MAX_NR_ZONES; z++)
-+		free += zone_page_state(&pgdat->node_zones[z], NR_FREE_PAGES);
-+
-+	return min_t(u64, free, total);
-+}
-+
-+static u64 cram_test_query_zratio(void *vendor_data)
-+{
-+	return TEST_ZRATIO;
-+}
-+
-+static u64 cram_test_query_zratio_configured(void *vendor_data)
-+{
-+	return TEST_ZRATIO;
-+}
-+
-+static struct cxl_cram_vendor_ops cram_test_ops = {
-+	.owner		= THIS_MODULE,
-+	.name		= "cram test",
-+	.probe		= cram_test_probe,
-+	.remove		= cram_test_remove,
-+	.trim_batch	= cram_test_trim_batch,
-+	.trim_status	= cram_test_trim_status,
-+	.query_capacity	= cram_test_query_capacity,
-+	.query_zratio	= cram_test_query_zratio,
-+	.query_zratio_configured = cram_test_query_zratio_configured,
-+};
-+
-+static int __init cram_test_init(void)
-+{
-+	cram_test_ops.vendor_id = vendor_id;
-+	cram_test_ops.device_id = device_id;
-+
-+	return cxl_cram_vendor_register(&cram_test_ops);
-+}
-+
-+static void __exit cram_test_exit(void)
-+{
-+	cxl_cram_vendor_unregister(&cram_test_ops);
-+}
-+
-+module_init(cram_test_init);
-+module_exit(cram_test_exit);
-+
-+MODULE_DESCRIPTION("CXL CRAM: software test vendor (1:1 compression)");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("CXL_CRAM");
-diff --git a/drivers/cxl/cram/vendor.c b/drivers/cxl/cram/vendor.c
-index 680463c8b267..87a4d68eb8ce 100644
---- a/drivers/cxl/cram/vendor.c
-+++ b/drivers/cxl/cram/vendor.c
-@@ -118,6 +118,32 @@ struct device *cxl_cram_dev(struct cxl_cram_ctx *ctx)
+ #ifdef CONFIG_NUMA
+@@ -202,6 +210,51 @@ static inline bool node_private_admit_demotion(int nid, unsigned long nr_pages,
+ 	return *granted > 0;
  }
- EXPORT_SYMBOL_NS_GPL(cxl_cram_dev, "CXL_CRAM");
  
-+/**
-+ * cxl_cram_nid() - NUMA node the CRAM region is hotplugged on
-+ * @ctx: device context
-+ *
-+ * Vendors use this to correlate device capacity with the node whose
-+ * memory it backs.
-+ */
-+int cxl_cram_nid(struct cxl_cram_ctx *ctx)
++/* Take a write-allocation reservation. */
++static inline unsigned long node_wralloc_reserve(int nid, unsigned int order)
 +{
-+	return ctx->nid;
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_cram_nid, "CXL_CRAM");
++	struct node_private *np;
++	unsigned long ret;
 +
-+/**
-+ * cxl_cram_range() - HPA range of the CRAM region
-+ * @ctx: device context
-+ *
-+ * A vendor can derive the region's page count from this without
-+ * reaching into the core's private context.
-+ */
-+struct range cxl_cram_range(struct cxl_cram_ctx *ctx)
++	if (!node_state(nid, N_MEMORY_PRIVATE))
++		return ULONG_MAX;
++	rcu_read_lock();
++	np = rcu_dereference(NODE_DATA(nid)->node_private);
++	ret = np && np->wralloc_reserve ? np->wralloc_reserve(np, order)
++				       : ULONG_MAX;
++	rcu_read_unlock();
++	return ret;
++}
++
++/* Report the pages a wralloc reservation landed on. */
++static inline void node_wralloc_commit(int nid, unsigned int order,
++				       struct page *page)
 +{
-+	return ctx->range;
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_cram_range, "CXL_CRAM");
++	struct node_private *np;
 +
- /*
-  * Standard trim wire format: a 16-bit count header followed by
-  * {HPA, opcode echo, page count} entries.  Vendors whose devices speak
-diff --git a/include/cxl/cram_vendor.h b/include/cxl/cram_vendor.h
-index daffb88d9102..e3cdb5f2d037 100644
---- a/include/cxl/cram_vendor.h
-+++ b/include/cxl/cram_vendor.h
-@@ -11,6 +11,7 @@
- #define _CXL_CRAM_VENDOR_H
++	if (!node_state(nid, N_MEMORY_PRIVATE))
++		return;
++	rcu_read_lock();
++	np = rcu_dereference(NODE_DATA(nid)->node_private);
++	if (np && np->wralloc_commit)
++		np->wralloc_commit(np, order, page);
++	rcu_read_unlock();
++}
++
++/* Return a wralloc reservation that did not land. */
++static inline void node_wralloc_abort(int nid, unsigned int order)
++{
++	struct node_private *np;
++
++	if (!node_state(nid, N_MEMORY_PRIVATE))
++		return;
++	rcu_read_lock();
++	np = rcu_dereference(NODE_DATA(nid)->node_private);
++	if (np && np->wralloc_abort)
++		np->wralloc_abort(np, order);
++	rcu_read_unlock();
++}
++
+ /**
+  * node_allows_numa_balancing - may NUMA balancing scan/migrate this node?
+  * @nid: the node to test
+@@ -291,6 +344,20 @@ static inline void node_private_placement_done(int nid,
+ {
+ }
  
- #include <linux/types.h>
-+#include <linux/range.h>
++static inline unsigned long node_wralloc_reserve(int nid, unsigned int order)
++{
++	return ULONG_MAX;
++}
++
++static inline void node_wralloc_commit(int nid, unsigned int order,
++				       struct page *page)
++{
++}
++
++static inline void node_wralloc_abort(int nid, unsigned int order)
++{
++}
++
+ static inline bool node_allows_numa_balancing(int nid)
+ {
+ 	return true;
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 23c4c2509745..772e33dd983f 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -2603,6 +2603,23 @@ static inline unsigned int mpol_alloc_flags(struct mempolicy *pol)
+ 					       ALLOC_DEFAULT;
+ }
  
- struct cxl_cram_ctx;
- struct device;
-@@ -68,6 +69,8 @@ int cxl_cram_mbox(struct cxl_cram_ctx *ctx, u16 opcode,
- 		  void *out, size_t size_out, size_t min_out);
++/*
++ * Report the fate of an admitted wralloc reservation to the node owner:
++ * commit the pages that actually landed on @nid, abort a reservation
++ * whose allocation failed or came back on another node.  No-op when this
++ * allocation did not take a reservation.
++ */
++static inline void wralloc_settle(int nid, unsigned int order,
++				  struct page *page, bool admitted)
++{
++	if (!admitted)
++		return;
++	if (page && page_to_nid(page) == nid)
++		node_wralloc_commit(nid, order, page);
++	else
++		node_wralloc_abort(nid, order);
++}
++
+ /**
+  * alloc_pages_mpol - Allocate pages according to NUMA mempolicy.
+  * @gfp: GFP flags.
+@@ -2617,8 +2634,10 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		struct mempolicy *pol, pgoff_t ilx, int nid)
+ {
+ 	nodemask_t *nodemask;
++	nodemask_t mask;
+ 	struct page *page;
+ 	unsigned int aflags = mpol_alloc_flags(pol);
++	bool admitted = false;
  
- struct device *cxl_cram_dev(struct cxl_cram_ctx *ctx);
-+int cxl_cram_nid(struct cxl_cram_ctx *ctx);
-+struct range cxl_cram_range(struct cxl_cram_ctx *ctx);
- void cxl_cram_set_trim_limits(struct cxl_cram_ctx *ctx,
- 			      unsigned int max_ranges,
- 			      unsigned int max_pages_per_range);
+ 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
+ 
+@@ -2626,6 +2645,29 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		return alloc_pages_preferred_many(gfp, order, nid, nodemask,
+ 						  aflags);
+ 
++	/*
++	 * A private node is a CPU-writable candidate only if its wralloc
++	 * gate admits this order.  On refusal, strip all private nodes and
++	 * retry on DRAM; fail if that leaves no candidate.
++	 */
++	if (unlikely(node_is_private(nid))) {
++		nodemask_t *work = nodemask;
++
++		if (node_wralloc_reserve(nid, order) == 0) {
++			if (work)
++				mask = *work;
++			else
++				mask = node_online_map;
++			nodes_andnot(mask, mask, node_states[N_MEMORY_PRIVATE]);
++			if (nodes_empty(mask))
++				return NULL;
++			nodemask = &mask;
++			nid = NUMA_NO_NODE;
++		} else {
++			admitted = true;
++		}
++	}
++
+ 	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) &&
+ 	    /* filter "hugepage" allocation, unless from alloc_pages() */
+ 	    is_pmd_order(order) && ilx != NO_INTERLEAVE_INDEX) {
+@@ -2649,8 +2691,10 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 			page = __alloc_frozen_pages_noprof(
+ 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
+ 				nid, NULL, aflags);
+-			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
++			if (page || !(gfp & __GFP_DIRECT_RECLAIM)) {
++				wralloc_settle(nid, order, page, admitted);
+ 				return page;
++			}
+ 			/*
+ 			 * If hugepage allocations are configured to always
+ 			 * synchronous compact or the vma has been madvised
+@@ -2673,6 +2717,7 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		}
+ 	}
+ 
++	wralloc_settle(nid, order, page, admitted);
+ 	return page;
+ }
+ 
