@@ -1,91 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601328;
-	b=CaRB6prj+VtxvZYOcRvSMfq+6eGER/7CPElN274PmJoM/I63wP00n7KO5nMEgHksWl2j
-	 YWaDt2+zU9lOa/sv1yIbEQ90UHYgyAu5nr+TRYKAtWejwKHxtGkEj56MLePDOS2FWSzs3
-	 OmkZ/wQDwb6Vh7F+zonnUFeXbZTI/ZZFigqn1e5b0gailkSBytwXL9q6Z6AH8aFyH2iv0
-	 DeguO8+13WpnE71MmtpXYf4o0kfYD1nWpockoqpj7ZJMyCWSjgd3ccu0QNrircqghO9GX
-	 TLG2qwMx+7Gegk66LVynhCx3wSsMaoB2mPQFkq5sl+BNj0aciRMTJQLTLBhuSQT3tew==
+	t=1797613753;
+	b=y9J0J4oGDpcuBKa3YrWT5xTAsFdoTGXbnmyiluGfvkKDNarUlt/tbq1SXp5RFSjDW0ti
+	 0+o/XdLP/kUmO92kwdsajOFtf+4iPd5XSpYvU9njsJVwSPqIwit2p1oBhzp/Irz65qxiv
+	 MbUzaOT/icHCgRCjkDxyU5nO3VScpAHYGjOfFleBOkForx/+EmVtJrbZfM7AWCLALMINt
+	 giLfAgt6G0A2tfjqIZ+ExuJYT1VgywI3Ti8doGo310CAyLvpdxKQIxl3AEJVO3FC5o0F+
+	 DrIKEbz148h1u4v1LunPQksJy7+VTFX4y2keH8wN7qxkuqIsHoFycQKGOscRB5BzaKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613753;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
-	b=kjZ8GXfSQ5RUwgaH3yFFPszey+I1ZfyyLv/8CAY8AZxkjvGkm5ogrjcxs26/6GkHDw07
-	 gXdCjQHqYfgSN8lu7OW24GQ/aJl0NZdxXk1B7qL3SQqD5MfU+00KFTW5v7j1JB4ohKdOw
-	 /SEblh/L3IYghiou4MBnmOgqlb0UQ6USLimPd/D15OMhv2sLI/04ydp7eMUPj9XpyEygF
-	 BG+2jcl2L/W2dgAuKtLy3/Jmw551Ve56tT3VrnsvBxdbG0JuqZdacIUoIestl/PJ7iGgu
-	 8DOkWD9zyICFmJ/v+S1DzWD/BKZ1IpeAYiWe02/tKRyKGdXHO4aIdP4NdMo2JF2iOag==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Content-Language:To:Cc:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9GI7uWKkgBdRd3PDHoZTKC+3JFb2N8WWoXNSZuUowBU=;
+	b=eXV+o5bE9FeCjkFSS/TuobyVVymy3O/rTIs0ppoYGWdc+joUt6vl4+k8+hfn9p2CKLHq
+	 xpHeuS/nqo6EoqexcN7LQ8SgRInBvPh5k6ZAuOiMbFdeXescg/yBhWZMiDrElXHORF0Fi
+	 k12lScITlBc1hxoLr0l2zKjkp+X+Mu95YNo3OEBlb5VH+gJ+eOcJovSHirr2w8GJwbadt
+	 mAtC+9pXvb70h00Dy5/dltuulcm5hQVF3qpUepcdkNvnhzdtjD7vPb+81g8bmiQWvdptL
+	 X974Ae0Z/PX70dmakHUGKTu2wYVOx8wc7C9R/eZIN0JF0jl4WAkzTE2+rQ4lpizne6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g74fl3qu;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC35606A339;
-	Fri, 18 Dec 2026 13:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC35606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80C7606A32D;
+	Fri, 18 Dec 2026 17:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B80C7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g74fl3qu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797601328; x=1829137328;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
-  b=DW7fcTCouD/OdmIOy+gN2bfr3UShEK04MuuscF37AGNqeGIKz0sJjpOC
-   3OyH/mdyeOZTeHFRIjtxcgNIfOcOYO1hvMj4VaRYwOIgYmNU9p4HQl5Tx
-   IY1iQo4Gonfn+vK1EnPnAqg+Ymuxdowto4nJQExysk9waYsODWN9n59KL
-   n4KnzHVlX1JIRj3IsHuPjdA3keGwDCSZlB1MrRgCgD2H02KCFn2q3ejIu
-   DhpVngUfTWXSJhmG7DrI6Hnc0sHGLrxvdzLKWV9WGoCH6t6RmImnBgN+M
-   DamQPn8vprnFO9dmiP7vJLic2Nk0OIT4whLJbE0UBa3bpUvs2U+GaN9kR
-   Q==;
-X-CSE-ConnectionGUID: DWj6YYTyRRi6EX8oOeJgjQ==
-X-CSE-MsgGUID: RyAI++qDQeakKtVJ5rfMjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6786932"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6786932"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 05:42:07 -0800
-X-CSE-ConnectionGUID: +aUU9xw1Tiqn5AzBfdKxIQ==
-X-CSE-MsgGUID: x816aYqKTn+ZKp/yxfGeCg==
+  t=1797613753; x=1829149753;
+  h=message-id:date:mime-version:from:to:cc:subject:
+   content-transfer-encoding;
+  bh=9GI7uWKkgBdRd3PDHoZTKC+3JFb2N8WWoXNSZuUowBU=;
+  b=g74fl3qum1hpgsqGTVIcmdD8yn5tdxhtBwkCJGxV4cAsYeoAFF4zc377
+   wZEQE/ReQmRGUt3F2w99JV6EZPJYtIKp74m/l6reCTg5MIm4/IBQO8lIm
+   PuLvVBQnNMEQmubdUG7xD+zcvmBKovU7M4E5ueAC+Xh6yDGoErmN8puho
+   El7o/VGO1HEOyuxw6BGQAY+jt1pX8VSajWYfqEIPBhVle/skjNrpGLUAk
+   ljVazP3BjcPiXKej/usR8mQh3fhMEagzFG8tWbeMz6nv/z3ja3UOZ62vG
+   dxfhcf++IcfdJ9lfajGPIQazXCnRA4WTX0fN2H2TW5ej9QVpXTC9xmNPI
+   g==;
+X-CSE-ConnectionGUID: p6L1o9P5RLmi4t05UJ6KuQ==
+X-CSE-MsgGUID: dMsBq5SQTXGX9BrXTmxh8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6660035"
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="6660035"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 09:09:12 -0800
+X-CSE-ConnectionGUID: uANCz7URTmqfTiqAMzTkEw==
+X-CSE-MsgGUID: RUE1cwxMSpKJ37RL7FK1LA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17923563"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 05:42:00 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeYDe-000000004cT-1EGu;
-	Fri, 18 Dec 2026 13:41:58 +0000
-Date: Fri, 18 Dec 2026 14:41:56 +0100
-From: kernel test robot <lkp@intel.com>
-To: Richard Cheng <icheng@nvidia.com>, bhelgaas@google.com,
-	dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com,
-	alison.schofield@intel.com, vishal.l.verma@intel.com,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com
-Cc: oe-kbuild-all@lists.linux.dev, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
- failure after reset
-Message-ID: <20261218143620.oMf2NyBE-lkp@intel.com>
-References: <20261217091617.24097-7-icheng@nvidia.com>
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="19713594"
+Received: from vverma7-desk1.amr.corp.intel.com (HELO [10.125.110.192]) ([10.125.110.192])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 09:09:11 -0800
+Message-ID: <ce32ca12-e2da-40f8-96f0-ff863b7093e4@intel.com>
+Date: Fri, 18 Dec 2026 10:09:10 -0700
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,81 +72,270 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
+User-Agent: Mozilla Thunderbird
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: alison.schofield@intel.com, dave@stgolabs.net, icheng@nvidia.com,
+ iweiny@kernel.org, jic23@kernel.org, linux-cxl@vger.kernel.org,
+ linux-kernel@vger.kernel.org, ming.li@zohomail.com,
+ vishal.l.verma@intel.com, Ben Cheatham <benjamin.cheatham@amd.com>
+Subject: [GIT PULL] Compute Express Link (CXL) for 7.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Richard,
+Hi Linus,
 
-kernel test robot noticed the following build warnings:
+please pull from:
 
-[auto build test WARNING on awilliam-vfio/next]
-[also build test WARNING on pci/for-linus drm-misc/drm-misc-next linus/master awilliam-vfio/for-linus v7.4-rc7]
-[cannot apply to linux-review/Richard-Cheng/PCI-MSI-Skip-MSI-MSI-X-restoration-when-config-space-is-inaccessible/20261116-145228 pci/next next-20261217]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+  git://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git tags/cxl-for-7.5
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Richard-Cheng/PCI-Report-inaccessible-devices-during-state-restoration/20261217-171611
-base:   https://github.com/awilliam/linux-vfio.git next
-patch link:    https://lore.kernel.org/r/20261217091617.24097-7-icheng%40nvidia.com
-patch subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration failure after reset
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/reproduce)
+...to receive a series of changes for CXL. The main item is support for
+Back-Invalidate (BI) and HDM-DB. It covers BI port and decoder setup,
+HDM-DB region creation, auto-committed BI decoders, and a cxl_test mock
+topology.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218143620.oMf2NyBE-lkp@intel.com/
+Regions can now use an interleave granularity finer than the root
+decoder, for both user-created and auto regions. Region performance data
+is now calculated once all targets are attached.
 
-All warnings (new ones prefixed by >>):
+The region port target setup code is split into smaller helpers. New
+KUnit tests cover the HDM decoder encoding helpers and
+cxl_internal_send_cmd(). There is also a new testing doc page and
+several cxl_test updates.
 
->> drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:6: warning: variable 'rc' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
-    5164 |         if (!restore_status) {
-         |             ^~~~~~~~~~~~~~~
-   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5168:6: note: uninitialized use occurs here
-    5168 |         if (rc) {
-         |             ^~
-   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:2: note: remove the 'if' if its condition is always true
-    5164 |         if (!restore_status) {
-         |         ^~~~~~~~~~~~~~~~~~~~
-   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5162:8: note: initialize the variable 'rc' to silence this warning
-    5162 |         int rc;
-         |               ^
-         |                = 0
-   1 warning generated.
+The rest of the pull is fixes. They cover the poison scan of unmapped
+regions, EDAC event records and ECS thresholds, mailbox return codes,
+locked decoder accounting, a region self-deadlock, and decoder mode
+changes while DPA is allocated.
 
+MAINTAINERS is also updated for the CXL, NVDIMM and DAX entries. Alistair
+Popple has agreed to take over as the fsdax maintainer and Frank Li as the
+async_tx reviewer. Ben Cheatham is added as a CXL reviewer.
 
-vim +5164 drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+These have all appeared in -next for 5 days or more with no reported
+issues.
 
-  5155	
-  5156	static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int restore_status)
-  5157	{
-  5158		struct sas_ha_struct *sha = pci_get_drvdata(pdev);
-  5159		struct hisi_hba *hisi_hba = sha->lldd_ha;
-  5160		struct Scsi_Host *shost = hisi_hba->shost;
-  5161		struct device *dev = hisi_hba->dev;
-  5162		int rc;
-  5163	
-> 5164		if (!restore_status) {
-  5165			hisi_sas_init_mem(hisi_hba);
-  5166			rc = hw_init_v3_hw(hisi_hba);
-  5167		}
-  5168		if (rc) {
-  5169			dev_err(dev, "FLR: recovery failed rc=%d\n", rc);
-  5170			clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
-  5171			scsi_unblock_requests(shost);
-  5172			clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
-  5173			up(&hisi_hba->sem);
-  5174			return;
-  5175		}
-  5176	
-  5177		hisi_sas_controller_reset_done(hisi_hba);
-  5178		dev_info(dev, "FLR done\n");
-  5179	}
-  5180	
+---
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git tags/cxl-for-7.5
+
+for you to fetch changes up to 6b178a07f250df126d1d2f156e6918d6bf166321:
+
+  Merge branch 'for-7.5/cxl-fixes' into cxl-for-next (2026-12-13 09:58:22 -0700)
+
+----------------------------------------------------------------
+CXL for v7.5
+
+CXL Back-Invalidate (BI) support:
+cxl: Add BI register probing and port initialization
+cxl/pci: Add BI topology enable/disable
+cxl/hdm: Add BI coherency support for endpoint decoders
+cxl: Add HDM-DB region creation
+cxl/hdm: Rename decoder coherency flags
+cxl/acpi: Drop the root decoder target_type assignment
+cxl/pci: Split BI capability probe from setup
+cxl: Handle auto-committed BI hdm decoders
+cxl/region: Log the coherency model at region creation
+cxl/test: Add mock BI topology support
+cxl/doc: Update maturity map with BI support
+
+CXL region granularity finer than the root:
+Documentation/cxl: Describe region granularity finer than the root
+cxl/region: Generalize endpoint position mapping
+cxl/region: Support auto region granularity finer than the root
+cxl/region: Support user region granularity finer than the root
+cxl/test: Add a topology for region granularity finer than the root
+cxl/region: Carry the effective interleave state through target setup
+cxl/test: Add a 2-way 16K root decoder for passthrough testing
+cxl/test: Program a don't-care granularity into the passthrough host bridge
+cxl/Documentation: Describe clearing a region targetN position
+
+CXL region performance data:
+cxl/region: Calculate performance data once all targets are attached
+cxl/region: Show access attributes once performance data is calculated
+cxl/region: Consolidate region performance completion
+cxl/test: Give each mock memdev its own performance data
+
+CXL port and region setup refactoring:
+cxl: Add interleave encoding validity helpers
+cxl/region: Rename cxl_port_setup_targets() to cxl_switch_port_setup_targets()
+cxl/region: Factor out cxl_port_peer_distance()
+cxl/region: Calculate peer distance only for reused targets
+cxl/region: Factor out cxl_port_parent_interleave()
+cxl/region: Factor out cxl_port_calc_interleave()
+cxl/region: Factor out cxl_port_setup_decoder()
+cxl/region: Simplify switch port target setup control flow
+cxl/region: Factor out cxl_switch_port_add_target()
+
+CXL KUnit and cxl_test updates:
+Documentation/driver-api/cxl: Add a testing page
+cxl: Add KUnit tests for HDM decoder encoding helpers
+cxl/mbox: Add KUnit tests for cxl_internal_send_cmd()
+tools/testing/cxl: Preserve DPA skip across mock decoder reset
+tools/testing/cxl: Skip the auto region when no volatile window is active
+tools/testing/cxl: Add CFMWS windows for region selection tests
+
+CXL mailbox fixes:
+cxl/mbox: Treat unknown device return codes as errors
+cxl/mbox: Return success for CXL_MBOX_CMD_RC_BACKGROUND
+cxl/mbox: Use mapped errno to determine command status
+
+CXL poison fixes:
+cxl/region: Scan all partitions for unmapped poison
+cxl/region: Don't leak tolerated RAM -EFAULT from unmapped poison scan
+cxl/region: Start unmapped poison scan at the committed decoder boundary
+cxl/memdev: Don't overwrite the error from an earlier partition poison query
+
+CXL EDAC fixes:
+cxl/edac: Fail ECS threshold read for reserved encodings
+cxl/edac: Read cached DRAM event records under the xarray lock
+cxl/edac: Skip event records marked NOT_REPAIRABLE
+cxl/edac: Mask DPA flags in the event record cache key
+
+CXL region and decoder fixes:
+cxl/hdm: Account for locked decoders regardless of commit state
+cxl/region: Fix self-deadlock when cxl_memdev_attach_region() fails
+cxl/region: Reject freeing the HPA of a region with attached targets
+cxl/hdm: Reject decoder mode changes while DPA is allocated
+cxl/region: Remove the AUTO_STAGED endpoint decoder state
+
+CXL misc patches:
+MAINTAINERS: Update CXL, NVDIMM, DAX, and others for djbw
+MAINTAINERS: Add CXL reviewer Ben Cheatham
+
+----------------------------------------------------------------
+Alison Schofield (29):
+      cxl: Add interleave encoding validity helpers
+      cxl/region: Rename cxl_port_setup_targets() to cxl_switch_port_setup_targets()
+      cxl/region: Factor out cxl_port_peer_distance()
+      cxl/region: Factor out cxl_port_parent_interleave()
+      cxl/region: Factor out cxl_port_calc_interleave()
+      cxl/region: Factor out cxl_port_setup_decoder()
+      cxl/region: Simplify switch port target setup control flow
+      cxl/region: Factor out cxl_switch_port_add_target()
+      Documentation/driver-api/cxl: Add a testing page
+      cxl: Add KUnit tests for HDM decoder encoding helpers
+      cxl/mbox: Add KUnit tests for cxl_internal_send_cmd()
+      tools/testing/cxl: Preserve DPA skip across mock decoder reset
+      tools/testing/cxl: Skip the auto region when no volatile window is active
+      tools/testing/cxl: Add CFMWS windows for region selection tests
+      cxl/region: Calculate performance data once all targets are attached
+      cxl/region: Show access attributes once performance data is calculated
+      cxl/region: Consolidate region performance completion
+      cxl/test: Give each mock memdev its own performance data
+      Documentation/cxl: Describe region granularity finer than the root
+      cxl/region: Generalize endpoint position mapping
+      cxl/region: Support auto region granularity finer than the root
+      cxl/region: Support user region granularity finer than the root
+      cxl/test: Add a topology for region granularity finer than the root
+      cxl/Documentation: Describe clearing a region targetN position
+      cxl/region: Carry the effective interleave state through target setup
+      cxl/test: Add a 2-way 16K root decoder for passthrough testing
+      cxl/test: Program a don't-care granularity into the passthrough host bridge
+      cxl/hdm: Reject decoder mode changes while DPA is allocated
+      cxl/region: Remove the AUTO_STAGED endpoint decoder state
+
+Dave Jiang (13):
+      MAINTAINERS: Update CXL, NVDIMM, DAX, and others for djbw
+      MAINTAINERS: Add CXL reviewer Ben Cheatham
+      Merge branch 'for-7.5/cxl-port-refactor' into cxl-for-next
+      Merge branch 'for-7.5/cxl-kunit' into cxl-for-next
+      Merge branch 'for-7.5/cxl-mock-update' into cxl-for-next
+      Merge branch 'for-7.5/cxl-back-invalidate' into cxl-for-next
+      Merge branch 'for-7.5/cxl-misc' into cxl-for-next
+      Merge branch 'for-7.5/cxl-coord-update' into cxl-for-next
+      Merge branch 'for-7.5/cxl-finer-gran' into cxl-for-next
+      Merge branch 'for-7.5/cxl-carry-interleave' into cxl-for-next
+      Merge branch 'for-7.5/cxl-fixes' into cxl-for-next
+      Merge branch 'for-7.5/cxl-poison-regression' into cxl-for-next
+      Merge branch 'for-7.5/cxl-fixes' into cxl-for-next
+
+Davidlohr Bueso (12):
+      cxl: Add BI register probing and port initialization
+      cxl/pci: Add BI topology enable/disable
+      cxl/hdm: Add BI coherency support for endpoint decoders
+      cxl: Add HDM-DB region creation
+      cxl/hdm: Rename decoder coherency flags
+      cxl/acpi: Drop the root decoder target_type assignment
+      cxl/region: Log the coherency model at region creation
+      cxl/pci: Split BI capability probe from setup
+      cxl: Handle auto-committed BI hdm decoders
+      cxl/test: Add mock BI topology support
+      cxl/doc: Update maturity map with BI support
+      cxl/hdm: Account for locked decoders regardless of commit state
+
+Gaobin Huang (1):
+      cxl/mbox: Treat unknown device return codes as errors
+
+Jongwon Lee (3):
+      cxl/edac: Read cached DRAM event records under the xarray lock
+      cxl/edac: Skip event records marked NOT_REPAIRABLE
+      cxl/edac: Mask DPA flags in the event record cache key
+
+Junho Cha (2):
+      cxl/region: Fix self-deadlock when cxl_memdev_attach_region() fails
+      cxl/region: Reject freeing the HPA of a region with attached targets
+
+Li Ming (2):
+      cxl/mbox: Return success for CXL_MBOX_CMD_RC_BACKGROUND
+      cxl/mbox: Use mapped errno to determine command status
+
+Richard Cheng (5):
+      cxl/region: Calculate peer distance only for reused targets
+      cxl/region: Scan all partitions for unmapped poison
+      cxl/region: Don't leak tolerated RAM -EFAULT from unmapped poison scan
+      cxl/region: Start unmapped poison scan at the committed decoder boundary
+      cxl/memdev: Don't overwrite the error from an earlier partition poison query
+
+Yili Zhang (1):
+      cxl/edac: Fail ECS threshold read for reserved encodings
+
+ Documentation/ABI/testing/sysfs-bus-cxl           |  34 +-
+ Documentation/driver-api/cxl/index.rst            |   1 +
+ Documentation/driver-api/cxl/linux/cxl-driver.rst | 119 ++++
+ Documentation/driver-api/cxl/maturity-map.rst     |  16 +-
+ Documentation/driver-api/cxl/testing.rst          | 139 ++++
+ MAINTAINERS                                       |  13 +-
+ drivers/cxl/.kunitconfig                          |   4 +
+ drivers/cxl/Kconfig                               |  16 +
+ drivers/cxl/Makefile                              |   1 +
+ drivers/cxl/acpi.c                                |  19 +-
+ drivers/cxl/core/Makefile                         |   1 +
+ drivers/cxl/core/cdat.c                           |  19 +-
+ drivers/cxl/core/core.h                           |  19 +
+ drivers/cxl/core/edac.c                           | 142 ++--
+ drivers/cxl/core/hdm.c                            | 130 +++-
+ drivers/cxl/core/mbox.c                           |   6 +-
+ drivers/cxl/core/memdev.c                         |   8 +-
+ drivers/cxl/core/pci.c                            | 583 ++++++++++++++++
+ drivers/cxl/core/port.c                           |  48 +-
+ drivers/cxl/core/region.c                         | 765 ++++++++++++++-------
+ drivers/cxl/core/regs.c                           |  14 +
+ drivers/cxl/core/tests/Makefile                   |   5 +
+ drivers/cxl/core/tests/mbox_kunit.c               | 250 +++++++
+ drivers/cxl/cxl.h                                 | 101 ++-
+ drivers/cxl/cxlmem.h                              |  10 +-
+ drivers/cxl/pci.c                                 |   8 +-
+ drivers/cxl/port.c                                |  46 ++
+ drivers/cxl/tests/Makefile                        |   5 +
+ drivers/cxl/tests/hdm_encoding_kunit.c            | 159 +++++
+ include/cxl/cxl.h                                 |  13 +-
+ tools/testing/cxl/Kbuild                          |   1 +
+ tools/testing/cxl/test/accel.c                    |   2 +-
+ tools/testing/cxl/test/cxl.c                      | 769 ++++++++++++++++++++--
+ tools/testing/cxl/test/mock.c                     |  13 +
+ tools/testing/cxl/test/mock.h                     |   1 +
+ 35 files changed, 3082 insertions(+), 398 deletions(-)
+ create mode 100644 Documentation/driver-api/cxl/testing.rst
+ create mode 100644 drivers/cxl/.kunitconfig
+ create mode 100644 drivers/cxl/core/tests/Makefile
+ create mode 100644 drivers/cxl/core/tests/mbox_kunit.c
+ create mode 100644 drivers/cxl/tests/Makefile
+ create mode 100644 drivers/cxl/tests/hdm_encoding_kunit.c
