@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553491;
-	b=Whw72n8N/PyabE3N/05ak9S+myqQ92t/v5Kh91IER8F38zc5idHx8pfLPdw3WWpUCSs5
-	 EdKE894jy4V+/DLgh3Ei7eMFqa16e3utnYZ//4+8F+gXhndEYfakSleEI+ME5xa0HMijj
-	 AGQBxvA2qFdIMSXqt2ZfYMuzTKGNbcz8LpVd4En2akvxmBFWklMSeudnAkiVSP/3NSWW7
-	 WGJAucycYAAdhknZ11VOD1aPtf5VdLgj9futQS3kCA5Fk28vEviwWaW08yqolKEidtqmQ
-	 z4qqCuWd6InlIROB+KyA/S6CheGeCfwBvzetNz2Awu8P4un822SXy9TleIP5W0oQCJQ==
+	t=1797555343;
+	b=VydMB1JBX64zgU40oqOghwdK8/bg6gjI5gUFaRm1MDA0j3w9I+y0TJDRpNynxZIQNGpn
+	 KSz+DNU+1IGZhMzP24dj7lnJUlDwK6KVNVmUusiSV+e4KR0pecy0LqwltbjxM7F5gY7QF
+	 IoHkHzFkioSo+LDJjaxB0MO+GzK+/gGxqsIeXSYwVKU3mwz72S14Rhc44FOWfnGbUNz/c
+	 Mm04I1/ayn8cWBV/RRDZ7t8+Etri6nx/b3Yi94Ob4rLdYb2nrCGSEcTA/oDWaYp+0eOHV
+	 AfH3OmOOWZript9WG7bM7XNRjZx9toYlqZYScqquSsfNt9ZqI/04yTr5hiLfwaaW8KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dMbJwsjtlI3OJTx2MrEIIMY866bDMVbEilz9/geFV18=;
-	b=vfgjndONcTjjh2O8Xxn4trVwwj0U3ErlIv1hsWSi/Imfdd4W0eLciQiYrrKwA1DSzsfi
-	 TUl4ZYoXB1pt/7bmXRo5IvOKoeaK9BdPy18jZGw229GA0tIVNRM4GJaRPGkrsEMxvqfzH
-	 OVTu6lH1V25kbNxaxEtWRY4cti1oHdKU7gXiTYONSlVmsDViFtLpxDPzdDc2s1tUzMVCX
-	 EIEAzFYNGD1MLK0uMo09r/aM0edSeLXEh4pB8OJlWOrf4wRWF+1N10DoMsX3SCqyfFiTE
-	 z9GQu5hbQmrc9kLxEmUcVnyB0bzgFjLZ89MyJV8PzAu/tKPnGz10B9T4nmyoQymX6bw==
+	bh=rQA2Gw4X415BGN+fMJzoh+ik/R4rBXb3XQvj2uDsCUk=;
+	b=teRjfM605uKOWJaeUUUXoQY0iAzQTB95T/Z2wTvjLYHLir6Vi0rLmb8CwiMGGzKAUS+t
+	 IJBYmuE1gesCXfhaNPb2UkFGXIKhrbA0A5nRvSjVF4FIBfXqSgA5lM/Ig2nrKcmDFv1WV
+	 eWYg889QLWr7lSL+O9T4PlrZ4Wsn+UNORCcbY+wi6bHevnzYiSVmNAM2aS9PxAyQxtCr6
+	 5y/MoYoddxpfWUJFJJH6+R46Tgcrtqg9ZsjXVuu3Y/TJgYpskE+g+hj5VV+ABrf29l3pS
+	 Xaluk1HFcPYgjv24ARiyymdEWxAc287io9mHpg+N5mEGA2vnwCegQKThZuHw0c2j6Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7RDDMU0;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0TO1QXs;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E76C606A323
-	for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 00:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E76C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82786606A31D
+	for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 00:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82786606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7RDDMU0
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b589050416so1893465c88.0
-        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 16:24:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0TO1QXs
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so3839624eec.1
+        for <linux-cxl@vger.kernel.org>; Thu, 17 Dec 2026 16:55:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797553490; x=1798158290; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797555342; x=1798160142; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dMbJwsjtlI3OJTx2MrEIIMY866bDMVbEilz9/geFV18=;
-        b=Y7RDDMU0VlKw03PxqYZJ5QKrvCe32CAQdZBW+/HkzGgocJHqf7+zmJNOOoJsXk3oSv
-         sWdkHRCikMjNRVPg5prccG/YThhPcx7jrlEyMMjKPMN1DFnvugf/y+fat1A/YRxMEVV6
-         fSn5MBlpMga9Zz/y/8Z+Z3IdedZ8rQGbrgrrNA3uuTqPI8F4RhGQ/Y6y2bMHe2B/xFnN
-         DnlUKxJJ2g2BNbmTjuq1oqmvEidP5Py+ed1mz2YI/rWBepYdEZkYT+11KJ39HC0XdgXa
-         ZPjoKsGkvTbqhxWQfNQYhK8RDyDQma56+ZSlDZhlysQQ3aO+yH8z5GY05SaLURJX6heB
-         naFA==
+        bh=rQA2Gw4X415BGN+fMJzoh+ik/R4rBXb3XQvj2uDsCUk=;
+        b=t0TO1QXsrVlYxlS/94rgr70KeDjORHhwDTtM6ND88EQ3rV7Y1ER1fo0a0MRQ3GyBgV
+         T+WDH0uyFlKamd3LuGu7GAIOS9jIzjE3RPOHkLlKNvMZNkay0BpBMgRkNP0SoLf8EL6v
+         3bfPwzFSa2VHIX8JKXHgvLExH52s8yp50rS6C+dkUSi9Dybi3tQkDdg0uevxsImGTl93
+         WBAXkL5xq4jlT4bb0JTMiXBTkot8cXpCx38gMA/MZGzVfiYrUEwfGigNTJ+DJkoMLRJ4
+         7qOqbBVgmg7baik9cpaikoUXPQ4luxp6zljByWa5oePppFRREic+HLqbkviQ020d/zJC
+         /47Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797553490; x=1798158290;
+        d=1e100.net; s=20260707; t=1797555342; x=1798160142;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dMbJwsjtlI3OJTx2MrEIIMY866bDMVbEilz9/geFV18=;
-        b=zCMuvhSQYZG6WEmmvydb8PaRPIA39ImnS7uPl1vZltHkWeXLlEeyC+osJyRjALpt/w
-         8fmpGBaOSnbm5G/T3fzx3/iAZhk+0l9aN/qbJGASX+qZlZkQWUYEJDqI0UKS0YNuWdzs
-         1r8YrQlEBBNktL0i3Qw1ydvPWvgi9M7zDwEpjK/o1YQfO5lrBp8ER5SYs75LYYQ2dAPE
-         rTAUYX+ZkaEno2mGoiaYDMz3AJHarutkt9jjLmcQ5aZOPZ6BTitR7Fo7+auBQAT8pvSl
-         07rqSrCCfqkfQSfowhWs3j0DYppjZtkt8yuOqD+kAMdhtwxIDRabQDKjcsTScKDZcv1R
-         v1qg==
-X-Forwarded-Encrypted: i=1; AL+hErFY8tp572U3mVK2/7vA9ZTeH2KzekTwBRo9P6MYgcSCCtgP0PgRWr4DgkS5SPcDwmCbTqYBnfkX/4w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDCzZ111ZV4qbVW5gXfR4WYsO9b3S8AZsxgq9Z5KDHQdd4BgtX
-	k+EYdgzeJSe8cM5V/swrMlm4ZRq/+2KlSmrwcf41lgY8IjoGfyW4YS7a
-X-Gm-Gg: AZFdTZdm3Ss4okXMGstBB/n4fky2AGSRAfJJUXOL0+c3pfrKYEQ8LTi4hCSQHR3qMCf
-	zEqccBB5rcuovOIEId4C0wK1j77UHaByj9YEJg8s+zLTOzRUwrdqFfJeexJ+cosHDrdYnwqp1/I
-	53bcodC2ELeq74xsMdhT1w/Nd7dMWllO8GJOd71q50kyOMKxnwp2oRBHO6ui285jhzCx1I/qrj0
-	NDNrQ0jwXbMU8P5dDDvxJYJoWhobOt97BLR0iIm7akd/rL8bWT/HdgBDMMfAmByuQX+s/dA1juW
-	3APQa5zlxIXTH82UZDGxMlY/8EdG72lsir+pXshunEUoavTX+T1Nwzg4eAzDJ0/XoO2CpCjTU2N
-	tpc6k/gNQOkjHotyGm2U9rGeypQhfHysE8U932rwptWgF/gYQ5Fx5b1zY3gLvrFI/o1m4S9PFiO
-	VCBuNoOkUteISIpkE4gTfoVHuOsGfiSSrEn8ExXqeIvws2vMvvycQJzG0Vlos/svCV9TtOQchcg
-	NwcdvBuoLRjCHujtpeQWD0qtACssM9Tn2PWyMpnvGHFBV3q5zyiLhy65AOqu9r6JaHFH8xBXkDY
-	vPGL6sajcxMDgMreyNVDeKKsqAUQn6HFXDVU0AeggOGajCzfBWwmZ/3ufFm7U6y2XUhWvvTV44l
-	ThELq
-X-Received: by 2002:a05:7023:e46:10b0:1b6:15a2:1af4 with SMTP id a92af1059eb24-1bc0b0ae653mr3077883c88.22.1797553490365;
-        Thu, 17 Dec 2026 16:24:50 -0800 (PST)
+        bh=rQA2Gw4X415BGN+fMJzoh+ik/R4rBXb3XQvj2uDsCUk=;
+        b=ghJ+I8SOWAqn/GFfUDdasdp4/BNs8b7xf1wWApLGsp1Pa7X8WsRUJ+rHSRPj76q0B+
+         nIbb4XalgXytZ1mtUeTfFqTSny0vqaNg67gzlxVUzp9elZ74oRi3bIv+CLUi+5+50cvl
+         4inf1gmus0dY58fuplh4IPr2tDVAbCUVLbFdSnSyoNhTDQmB+W0DnUSu0BGwemLShVAh
+         Q3e630hY6B4oqHSPRDNFG4qBIPBd1U99XNJdVX4T9MvBULBueptPwVfCe4cvS2Sikxyr
+         JAiKt8A7lkY+7rxDz9f9k7GNBNIQxNMBAz1QEwypH5+HtH6aFEQXDrxgleajG3gBHjGK
+         PhDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEviYAwc2QKqOyfRuk9KVp1sipa0QnfC6IvcoM1DsXkBcnPfEpeb1F4W43/YcpNUdjRIkRU3i/8Xjo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBe3b+EuCuOz4UqQ7OCJ2crLqt5MXGnG1hCv47wDcH7ipPQ1Bu
+	9yTB8sr4IvTifqtlDJzz4rSfFPgdHarvlk5UO15pnk8tRMrYWeTwfK/V
+X-Gm-Gg: AZFdTZfGT0u3o4pMTImgkWsmLAlINyzNgX9Bx4cBXh7ZCzcji1a0VE2dGoMglCTf8TS
+	Ch6lOzj7XjLmK6EMi/2hvaon1LaGNM/ZC823IlZMGJcFbUBhV+Yzk2fxk5K+d4oC7UXP7lQAurI
+	YKrUc43HB/ligPm4jtRsou2Rwa0jJzXu0UlcQFWtVegCvZ3m54YJqAls2ihXFSG9qgLrv7iAMhc
+	KXyWdTZusOjhdqmuLTwvtYleE4ZwvdxHNGCaxck8oP0FoAZngDSEGP0zWUoOLPwN34DpXiPiHVa
+	Reh6JdXfAetIU0d5W5Af06cItpv6ATrVrrg+rL/h2KJsOaIviRMteuKwasvAaDOFRsoz26refWH
+	uusyBzt0uzc8fRx6ZYY5euToLoAE/cl5rLcdoF7RKFjBDaQpvAxxpCrTsE/CxOzjnoh4rHIcR9B
+	ZfV836nph0T2H853m21F90NPcFE9M9KTY1NL1QqF7OTvWZaOnP8XtC9NluJz1keh+frZJGV0gwK
+	RDxcbQy/na0kiPBQo9nR1CEdb0Zhsmsl9gkV4YmmjAicGYSPSRpr2gzKC5TqqiLMlFQ3f6UUE2G
+	d94C2umKh2+OG3PqKfGdMm1+W+/6L+cHU/DXInCJmi4O46EUaCLNFvYQPDhYdQxf+Iiw0D3lc7X
+	s7aY5
+X-Received: by 2002:a05:7300:7fac:b0:38a:43eb:5cfd with SMTP id 5a478bee46e88-38a72598f19mr5173141eec.10.1797555342420;
+        Thu, 17 Dec 2026 16:55:42 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm20633497c88.3.2026.12.17.16.24.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm17919317eec.2.2026.12.17.16.55.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:24:50 -0800 (PST)
+        Thu, 17 Dec 2026 16:55:42 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Fri, 18 Dec 2026 09:27:54 +0900
+Date: Fri, 18 Dec 2026 09:58:46 +0900
 To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
 	"Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 06/13] hw/cxl: Implement missing clear all events
- support.
-Message-ID: <ayR-CjiSUDDDzTea@cxlqual>
+Subject: Re: [QEMU PATCH 07/13] hw/cxl: Avoid wrap around detection firing on
+ size 0 LSA access
+Message-ID: <aySFRq1Yy2Qoffs3@cxlqual>
 References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-7-jonathan.cameron@oss.qualcomm.com>
+ <20261203220123.3082009-8-jonathan.cameron@oss.qualcomm.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -102,60 +102,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-7-jonathan.cameron@oss.qualcomm.com>
+In-Reply-To: <20261203220123.3082009-8-jonathan.cameron@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 02:01:16PM -0800, Jonathan Cameron wrote:
-> When clearing events either they are specified one by one or a flag is set
-> that indicates they should all be cleared.
+On Thu, Dec 03, 2026 at 02:01:17PM -0800, Jonathan Cameron wrote:
+> Oddly the specification doesn't rule out doing get or set of the Label
+> Storage Area (LSA) with size 0 and nothing prevented that reaching the
+> defensive assert that was there to ensure that insane LSA sizes didn't
+> result in wrap around. Add a specific check for size 0 and let
+> that through as valid.
 > 
-> That flag is not optional and until now QEMU just ignored it.
-> Add the rather trivial support for this.
+> Doesn't do anything useful, so OS not expected to issue such a command,
+> but we still don't want to assert on it should the OS do so.
 > 
-> Fixes: 22d7e3be0714 ("hw/cxl/events: Wire up get/clear event mailbox commands")
-> AI-used-for: Tests that found the gap
+> Fixes: 3ebe676a3463 ("hw/cxl/device: Implement get/set Label Storage Area (LSA)")
+> AI-used-for: Test that found the bug
 > Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
+lgtm
 Reviewed-by: Anisa Su <anisa.su@samsung.com>
 > ---
->  hw/cxl/cxl-events.c         | 12 ++++++++++++
->  include/hw/cxl/cxl_events.h |  1 +
->  2 files changed, 13 insertions(+)
+>  hw/mem/cxl_type3.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/hw/cxl/cxl-events.c b/hw/cxl/cxl-events.c
-> index 9302d55321..1e1b230249 100644
-> --- a/hw/cxl/cxl-events.c
-> +++ b/hw/cxl/cxl-events.c
-> @@ -208,6 +208,18 @@ CXLRetCode cxl_event_clear_records(CXLDeviceState *cxlds,
->      log = &cxlds->event_logs[log_type];
+> diff --git a/hw/mem/cxl_type3.c b/hw/mem/cxl_type3.c
+> index 1ff01121f8..58c8bde13b 100644
+> --- a/hw/mem/cxl_type3.c
+> +++ b/hw/mem/cxl_type3.c
+> @@ -1435,7 +1435,7 @@ static void validate_lsa_access(MemoryRegion *mr, uint64_t size,
+>                                  uint64_t offset)
+>  {
+>      assert(offset + size <= memory_region_size(mr));
+> -    assert(offset + size > offset);
+> +    assert(size == 0 || offset + size > offset);
+>  }
 >  
->      QEMU_LOCK_GUARD(&log->lock);
-> +
-> +    if (pl->clear_flags & CXL_CLEAR_EVENT_FLAG_ALL) {
-> +        if (!log->overflow_err_count) {
-> +            return CXL_MBOX_INVALID_INPUT;
-> +        }
-> +        entry = cxl_event_get_head(log);
-> +        for (nr = 0; entry; nr++) {
-> +            cxl_event_delete_head(cxlds, log_type, log);
-> +            entry = cxl_event_get_head(log);
-> +        }
-> +        return CXL_MBOX_SUCCESS;
-> +    }
->      /*
->       * Must iterate the queue twice.
->       * "The device shall verify the event record handles specified in the input
-> diff --git a/include/hw/cxl/cxl_events.h b/include/hw/cxl/cxl_events.h
-> index 89f6aad531..784b7423ae 100644
-> --- a/include/hw/cxl/cxl_events.h
-> +++ b/include/hw/cxl/cxl_events.h
-> @@ -81,6 +81,7 @@ typedef struct CXLGetEventPayload {
->   * Clear Event Records input payload
->   * CXL r3.1 section 8.2.9.2.3; Table 8-54
->   */
-> +#define CXL_CLEAR_EVENT_FLAG_ALL BIT(0)
->  typedef struct CXLClearEventPayload {
->      uint8_t event_log;      /* CXLEventLogType */
->      uint8_t clear_flags;
+>  static uint64_t get_lsa(CXLType3Dev *ct3d, void *buf, uint64_t size,
 > -- 
 > 2.43.0
 > 
