@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619012;
-	b=hW0heqvtkaI4PMgT5BzJOkQ1AbNjTYXBMHYaFFO3rNOcXnY4cDJQqzABB7ldQvnrTzc/
-	 cpjUh2mA2WfUMV4Zi0cKEbD8VplMRjSITTnmVcSBpHQCnSuLaYSovQhkeyPOHAgLQ3b7T
-	 Kl/Jf/PAMnDla8AK2HOLplM9UCvU/RNv0R/TKX+byEkxYuav6ojgbiTgkoCgxqSmTk67u
-	 tZF/3JAIZv1H4ccTPKLNSzQK4Jvs6/Hv+VdzQQlBktt6pRN/XdNVHi2wkgOoaYv7o9dCV
-	 gDRRqSgYOz4XewyJ5PHVpquoz/9zUL04bh1pXchnhjDMkM3MmdSXkqxyx4PauVxy38A==
+	t=1797619375;
+	b=XOhXyqLJjz0HDIFFV+VzOxEOdwhntDKerQyLAAFLXLvPcXthiqaPfpWjbZoJYRI9UDJK
+	 mcPrMG5mSNgNR47jH+0OHsZ6jXbbWLcCSpyyjd6w7XitItTasMqz5yymd2z4XWuGKVUEy
+	 9yWNiaDUPEZzhedOSUUsl5TbLCVoF5P8c4KD0kieM25c7LSTOwiy6nPMklwxyZY2FpGhS
+	 wg+OlGaOCla8aHfkMYh4xnosIiPUo5uToLh+vGoXHihuLj6mkZvCIKuzokrLPcFbkT+1n
+	 X844w76MLZjrrFF8qanP4C0PzGfvNXqUe3dTSLpseu8QEmKYNYZ5m5SdlzOUOChLb1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
-	b=0AX5x+N9dS8PGYjirinCF1DN4yZLZyKaSQYZaSVldO7dzpuvR4BAL7wkcpOrorxITjfe
-	 SHTv2AK371pPwAxBDwPxyePFkXkOaDyIOQLG+aSnnjO2SQZs21/8mCW68hnn8RDOur96J
-	 E6eJeT9x2CwvScO3GU5sAsGZ4vvDEo0XPGr5KCbxg9owK9VuTomEubEe3hBQFNeOj1XME
-	 pnz8xKEzPq5ltXilAY2rW+Y30E25c23Y9eumCQej6R+g6QfeVJ8vBTCYlBtOosj4/N85+
-	 ZfDeHwjibfCmTMZAdyBM7MLmFrVoWHbYHzfxr3zYbyDOm0SKcNuN52sbuzaXlSCjXuw==
+	bh=RSapja4UvYtK5dyngOBaOtx8zKE91Sd2XDys2aNjJ4k=;
+	b=AMjv8fDnUn3UOhCIiFiYU2ThoomqAHRzr/fmvAUQ3q3gaW0hVmyFLPhT2Dqsy2naUptg
+	 7Nos6l5vuKtfiWCbx82xZ19wmCtKayNPJnVF6tcz/41FUi2YhgH9Jz9jZiO2rGq1xITlm
+	 tcm3uhBrD9omEkU9I6Ur88/inYPqgiaPvZ4JALL0RGb3xTgSyI8zYY3QeBz0TLGoqjfXT
+	 s/P48WfhiCKf/87rlsZlcH5cjqD1HaMLXYQDNhK/SzKz9JXcs/oBvqwe1+qaq71gTLof3
+	 pzG1jXVTCIu/Gr539ObpNfknVvx6A0OdUpF3EYbKN3Tf2Y9scoc2p5VCorSWwtpAW5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNAoVRIy;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ba1j4cx9;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F65C606A32D
-	for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 18:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F65C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C87606A32E
+	for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 18:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C87606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNAoVRIy
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f53ed6a424so14984035ad.2
-        for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 10:36:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ba1j4cx9
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a2a394335so2899996eec.1
+        for <linux-cxl@vger.kernel.org>; Fri, 18 Dec 2026 10:42:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797619011; x=1798223811; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797619374; x=1798224174; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
-        b=LNAoVRIyWAgMogyYVMyXu2UOREVt9qdu5Jug5b6P7YnDfjRRmQRjP0QOS+DcomZfVw
-         rKyK9RmOVUqeZEK0d3kXN7bTgxxEa4j6HEQbKWwwJTHCTsgd94gIStIrzHbixnoOBzGU
-         CRq6OPF2cLOKy/noBpHNwvAZouRtYamV+b33KHRsfkCgWUmbJcxeTxWy7alCw02ccjeF
-         5nutNokYOVpXFW6it2Wua2WEmBNPaPgKPkVLD9e9XmAB93tpkukxzYbWsMRzH8E7hhMs
-         +tDnNsDEJl1JPwz3125UcQtVg/MEQPN1moExZEEGlr/nOQMDPtsVH63x9pXVWqBajiJn
-         U1hA==
+        bh=RSapja4UvYtK5dyngOBaOtx8zKE91Sd2XDys2aNjJ4k=;
+        b=Ba1j4cx9o/8nZuCbTX/zoULeuHqK7VIKH9wI8QPz680m7DRsFoBBaj+SHfTyuGwcEx
+         B894VHk7Cs6PRB0R3w4v7Bckaah/6IpNyIlWcjI9uYzYnqwd0aUxou3hdyddq6RcdEaM
+         qYUJBh7+3tZW1Dy2wvPSU26XQ4iPStWlZFKbU68WlXf0mI0MBiJh+ccZoC57XLjDqyvY
+         l7a7ZDjdnBQI+bCy2DFI7SF6xUvUGvUNY170jLmzOAc1gtxV05xNw/4g1ALTmYta+tOW
+         FsmHQmpI98DsuFZTv34x+HKc7Kr+EUzadPOEFjjLgpZXMtaF2e33CA9+iSzsH8VfH6N2
+         F/Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619011; x=1798223811;
+        d=1e100.net; s=20260707; t=1797619374; x=1798224174;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
-        b=vyYq8cSeYHLGgG9U1I5ZkGoRv+yvYgjXU1J9yyOQqBk5kl5wCEdyIcSdrVTtd8fAAB
-         C6FwSn4rwqxJK+ECbP7FfPY3eFg6Mojiv/UCjtpIwXzYiFPCEWNtpLxhEyWT0ms0wD/8
-         x13SY7mNjcqdGDF/sCgHL4feLsMaSGMC47zb7522cWo5PpafDEpWbTWkiV0Ij1zBJlHv
-         AfivLsBduZQlnLB036Zz/emBkHoySyXwY+vF73i2KWbGBfTHYXKu9PRtWWfdshEanumd
-         sgvtauU69KkkQOFW05Bt0NSp35f2l/walWE1f2DP3K6W6VABO6Y9tbtGEuK18Ee4NrPq
-         mcbg==
-X-Forwarded-Encrypted: i=1; AL+hErFdZq9WUfOqdzXjrkw8HQtw7OdOde05BV3rERFHGWwI26u1/JLrHv87gWnG1WLajsM4rZoHGrDIwNw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR5WHApoAEGfkdxkqpRRWjsMicJY5kKX3A48GWi2T4zQVO6Phj
-	1Qrmf2q2TFwhjQ5cUwWJatc4boCjJqYpxwuA+nU+NZKvB6RZ6+In+mcp
-X-Gm-Gg: AZFdTZe0FsBflKh7d2caFP9V4LLSd3Md9gOCClv4CA2DFTcOvzkbv+1BnIeRYII6No4
-	zKTsLlvfhIPGBS8Rv9YRwJToJPvb/FlmD7Yw8AoxL0PjduBzDpCoEb3qmmSkZgQpfSiWNsjVxx8
-	lxb7XlcT3p5oE45DDhg8Uf4rrbD+3NykCOO/TtlivoUTijelmemBtAgNUa0rM6m8n9La181HdpK
-	Ncl0A9XAb+BgTyaQOMopACiQ5z0n3kqpPSAs3DpNdgrcaqwxzmUd3OPfiIppYR2wEb7b8hIzU6Z
-	uwDCRv6nzrC70hTHh4RQgOsGHb/J85sRQQPnWBQzuaKh+w63meJZmrmEyCNn1+OsV8GYJcXqIxF
-	zPAlbrow8kEZND2HQk20QNgVF2jtf4zGzFaoYQDxJDghXupXqAN96MNf0XGozYNGB6JtuTiRVVb
-	ZtV9Ds1hKtZpDlQToBr24SWfVVt1w2mzYWNjoyh4xZJ/vIGm77fPwU+W25l7kavmaCO9btC9Z26
-	WRhPnZgpelHYqeWXknRVQRIHUShcw5TJCMzo9bXuGFu11iS8qfM41X/zeBbu3WBrzUFo2MjiIkk
-	x1qwJFi4zO74UJb41QcOtMpitijgbMbIhPh7tzBKjeRDtETc7pyPyGCBO6TZOLw2tl5TlpiDR3x
-	RlT3M
-X-Received: by 2002:a17:90a:c09:b0:3b9:9dff:b5e8 with SMTP id 98e67ed59e1d1-3b99dffb703mr1038662a91.48.1797619011387;
-        Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+        bh=RSapja4UvYtK5dyngOBaOtx8zKE91Sd2XDys2aNjJ4k=;
+        b=XXjr19WwHwGXe6FPiJPg+GbJ5X0r0R5K3bdWlPviJdvdl6QAlsq39BYNKKyC/Jixfg
+         pZOQfK5+2BH3ujZQWyZpCvyMEyNBKf8POxX/5uH5cPZ617z0uFTqlbS/2n+fKi6eUeXv
+         v583VIu6fsJEV/cuxmlx5hwiYq7lpx5N9T36OaW1DiqN0Yx8boiqSvUEW680DC+fK1Th
+         jPtG6uKIMbnEI5/1tft/UY5/PqMRzcuoIN+khwPkeMQSk7ajn/AL/fq3QBm3djMtfuln
+         4Fvpr5re5ZgrO7JGNpr9MiWeANSg419V8XO3t0JTWLDLhvklcahHM3G0pp1UpExcntuy
+         YxRA==
+X-Forwarded-Encrypted: i=1; AL+hErFZRNkqATdF9kCK7ul//mL5gFQpRCjlQ714DoFn07UqFhHzwsXLjLPv3z/J6gv2t4JeMGSurz8GoIM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAJAyA2RNk2A2XS+FdcoIzkFB5pSqacA1yCT5bccODzGqP3+tP
+	FKrsMni2RVevattFwv5ii2B5UgvV238bPTv2v8Qoybj8eTRy019p7W5P
+X-Gm-Gg: AZFdTZcCSTFJfGitG0wFkLm2gW6NeFasYPVnoD1LrVTCcGLn2eOesgzd/wbKRmb7C1h
+	Tj4oqaKR1gMB5dkHdL8jV6gBpBTwBnWxHIxrw9XA/V0K2PPkjNTzu5Fdd8i3uPOz2VbmKktoxWN
+	1KU5wGrPMsq2+K9jLR+0VGCdfYgB+4iUUFoD5qtjDbC9mE13Fl1mAhzUa5WKIXbvpV1kq74Po/P
+	xdtM2ECupxE05Dpasa61L7HOzuaicHDX+5p7sHjAxaewtjDB3ct4uGgReseBjH37+HJCWmhygkN
+	OsfiZvQqVD9pnhKjiQxX3d2kQtIs/gcORoJ7TRhlZbXBzNLtV0EWxLjrwf3sSosa/YrWpeHNwh5
+	tLKcE5y6Lq29eUfF/xGEs3QvoIm58NIC5eL+MW98CI9LLzLLLZK5ebmmWv7ETQHmduOSYwRvBfN
+	5aEyI4TWNPFpItjl4H9yLnWKykzEdf27EnKo8CkjVf32SrzUrWSprxgY0fbVf9AE0brw4x//icU
+	JrgnFVwHZyM1wPadENLoHezNTNC0oYcd3qsXkGCYb2a0lE/Fc7NarQS+fHgYio8YNzDe3RPtfHp
+	vM5HHpCx/BneWcJRnpmY7KOrTaSGlwWegJDtdGfBUDMMYJCiQl7XDf9Vk6JFX5UPaC6Pv4W+Nu1
+	ZiPYu
+X-Received: by 2002:a05:7301:1984:b0:38a:7bc2:f802 with SMTP id 5a478bee46e88-38a7bc2f886mr6370091eec.21.1797619373640;
+        Fri, 18 Dec 2026 10:42:53 -0800 (PST)
 Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4e290bsm2935917a91.2.2026.12.18.10.36.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm30618550eec.15.2026.12.18.10.42.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+        Fri, 18 Dec 2026 10:42:53 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 19 Dec 2026 03:39:54 +0900
+Date: Sat, 19 Dec 2026 03:45:56 +0900
 To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
 	"Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 08/13] hw/cxl: Make media status check use correct
- state.
-Message-ID: <ayV9-uHjyRwY-Vde@cxlqual>
+Subject: Re: [QEMU PATCH 09/13] hw/cxl: Stop GET_LSA trying to return more
+ than the max response size
+Message-ID: <ayV_ZHuXpVX91bgF@cxlqual>
 References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
+ <20261203220123.3082009-10-jonathan.cameron@oss.qualcomm.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -102,35 +102,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
+In-Reply-To: <20261203220123.3082009-10-jonathan.cameron@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 02:01:18PM -0800, Jonathan Cameron wrote:
-> The check on media status that is used to decide if a mailbox command
-> can currently be run was not checking the state that we use to build
-> the equivalent register. Make it do that.
+On Thu, Dec 03, 2026 at 02:01:19PM -0800, Jonathan Cameron wrote:
+> This command has a variable length response and was missing a check for
+> when more data was asked for than can sent in one go.  A well behaved OS
+> would know that limit and not issue a GET_LSA that didn't fit but we need
+> to defined against resulting buffer overrun if it did.
+s/defined/defend
+
 > 
-> Fixes: 75b800dd3bd8 ("hw/cxl/mbox: replace sanitize_running() with cxl_dev_media_disabled()")
-> AI-used-for: Test that found the bug, understanding problem.
+> Fixes: 3ebe676a3463 ("hw/cxl/device: Implement get/set Label Storage Area (LSA)")
+> AI-used-for: Test that found the bug
 > Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
 
+one line below
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
 > ---
->  include/hw/cxl/cxl_device.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  hw/cxl/cxl-mailbox-utils.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
-> index 3483148d4e..9cee352459 100644
-> --- a/include/hw/cxl/cxl_device.h
-> +++ b/include/hw/cxl/cxl_device.h
-> @@ -429,7 +429,7 @@ static inline void __toggle_media(CXLDeviceState *cxl_dstate, int val)
+> diff --git a/hw/cxl/cxl-mailbox-utils.c b/hw/cxl/cxl-mailbox-utils.c
+> index 9ec9d7e808..49e25ee1f0 100644
+> --- a/hw/cxl/cxl-mailbox-utils.c
+> +++ b/hw/cxl/cxl-mailbox-utils.c
+> @@ -2311,6 +2311,9 @@ static CXLRetCode cmd_ccls_get_lsa(const struct cxl_cmd *cmd,
+>          *len_out = 0;
+>          return CXL_MBOX_INVALID_INPUT;
+>      }
+> +    if (length > cci->response_payload_max) {
+	   *len_out = 0;
+> +        return CXL_MBOX_INVALID_INPUT;
+> +    }
 >  
->  static inline bool cxl_dev_media_disabled(CXLDeviceState *cxl_dstate)
->  {
-> -    uint64_t dev_status_reg = cxl_dstate->mbox_reg_state64[R_CXL_MEM_DEV_STS];
-> +    uint64_t dev_status_reg = cxl_dstate->memdev_status;
->      return FIELD_EX64(dev_status_reg, CXL_MEM_DEV_STS, MEDIA_STATUS) == 0x3;
->  }
->  
+>      *len_out = cvc->get_lsa(ct3d, payload_out, length, offset);
+>      return CXL_MBOX_SUCCESS;
 > -- 
 > 2.43.0
 > 
