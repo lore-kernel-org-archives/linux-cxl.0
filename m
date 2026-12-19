@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689393;
-	b=XK3uRwr/SbOUWjXWYUBRxFzYmxXjUeqnq2xtvRPB3KKcSKNgB7fIF66uNQyZH7s2jN29
-	 OzgGU/EINnxo3noHnvLfsUwtWOH8s2FmGkWMG3tQtXoLuraAEEpzGLtAVJK7iNI2el8Ph
-	 9l6sLHKpZ+fE/dLrDCS4kD6As17vxMrIHliYOXseeYlhZa/n7ky2Q0PRxSvBUFvwv1j6S
-	 XPk8WE8SwZbND5AlTKqNQODKb+iwMXiEhhd+YuUF5aZCEXEdG9iPUxaUlNwDYP5FFTTf6
-	 c+R0egOs4IZLWYWxGJR7aAspJhLAWjrh2sUbvB0rTSmv/+XuvfekDlWEtEbhMmQjdTg==
+	t=1797690387;
+	b=sVIMC+uB1LPCjxbKTWMrjp3TH3ArA/6Znwo1K0EaUORU6CcEMlDP9o5sDniELBkerbmE
+	 zsHQJdj56J1hScr7sQ+Gu9Es7jEEPNwazVvVslUEIq98NCP7bxI8ASzegA5dv48iAsW5t
+	 Lvpf/gBIOCJShoQFfB1WgIuSCieuXDkcAoi+Mr0Wn3mBdFu9phiTBn1sYmXEs9Tg83StW
+	 /2AaiqjZeDZzLSZ1BIHevBtFPtWhItklm+qqrHorTjhdzFENSzKtWU5q9420sxMd6puyB
+	 Fd1WXtoJ37HdKp092DBvMPcwCrahx0hpUp6XMCX8zAaFh2zhEdzNYoG1aPgYZkhdP9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690387;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
-	b=EB5VEH/6lr1+udAy46wjDQct0gPwhOWMqltTs/GvM7cnvxgDvgYFDrdIsOBGBZuJJh+w
-	 uXKkWZSn25NvD1ePfXMXBXPdpta/08MaXVLfkc8O0KV3jcdIsJvSFyuaNd39ei7/epRil
-	 qm0NPF9x3hVBSun0U6tA1Dgb55KOyNdUsouvBD/pWIZN/uSia2SaIE+166xWsj7JDiiHq
-	 od0Jvefr5dsHwSl06dnUIKx3rPblKZPVjGNomF5rqrws7Z0pzEWYCyamP3Ezof2C7H6BY
-	 TC7G5tjIAcUkDOjazLD9Iudw/iVYA5nRoNSQLZk/bSvlh0YClqOopqo5rSBBZYu2mXg==
+	bh=Vb7xdp7gwY9Zx7qdBxQFOD5AyeM89d5ChHoyI3hHcug=;
+	b=TB9PnymFd0DlRceQAWcbVbvowoW6RbNIMjqdxBTfSSTepjkCObBMFYxs14G7TnYFJ6Qh
+	 6Z5dz2eKnNhqRvPNe/Fs8h3LnLYMecM/24CbJ758yMJbqgmHsMth88FXQRkEUz+deiEr1
+	 nzIxOHT4p/daF+cqA8jdqr+LG2rII26y2H8cZCZsdP3L+YwLK9egMlyizennr1UoEPmvB
+	 6GNzEc3uj0IcfFM7WcAF9zD77cLXcbIUnyyrTuckhxFx5MAQtzcRNtRi3GfROj79jx2kZ
+	 s1GiYhessDlvtthGAETEUA+kyiurQalbhg6oKR3q96I4cJWjYs+WRMB2KpCCNr2guMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XdqXhWLv;
-	arc=none smtp.remote-ip=95.215.58.63
-Received: from mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YGPmt0nE;
+	arc=none smtp.remote-ip=95.215.58.177
+Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4DC606A332
-	for <linux-cxl@vger.kernel.org>; Sat, 19 Dec 2026 14:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B4DC606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87899606A32F
+	for <linux-cxl@vger.kernel.org>; Sat, 19 Dec 2026 14:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87899606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XdqXhWLv
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YGPmt0nE
 X-Envelope-To: linux-cxl@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
+DKIM-Signature: a=rsa-sha256; bh=Vb7xdp7gwY9Zx7qdBxQFOD5AyeM89d5ChHoyI3hHcug=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797689390; v=1; x=1798294190;
- b=XdqXhWLvc//0JLxNPGclNYB1pMm5gXoPNbmAAOkmlySXKbLtdVCgIqfkm9VLF5lXN44FHNSH
- nJR2+RxbcZwbcoXPzG5HKcVN6/zWQUa3ZPvL8hfNETHoM2kV8a7xT6Yb1RPAzw1otl7P/9psJxH
- FugJA6nqdIEN2hpEGst38itg=
+ t=1797690384; v=1; x=1798295184;
+ b=YGPmt0nElQexdQaw91tMRbi+QKCbumQPItPtFTceapfBBPzwrv8xqJa0bmvzrd/HutmzOlTf
+ ru79MfvI0VQuvPXferJ6mNAsD48xACyqH6YvZEEM9GmCnx9JfbDEpj+tYMc6t7YEo/jydV7iQ9M
+ z8aIoMbsSnhDuM5hHr7iuqO4=
 X-Envelope-To: linux-cxl@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 34682c003040b4c2;
-	Sat, 19 Dec 2026 14:09:49 +0000
-X-Mizu-Trace-ID: 34682c003040b4c2
+Received: by smtp.migadu.com with ESMTPS id f207ec7ecb364f19;
+	Sat, 19 Dec 2026 14:26:24 +0000
+X-Mizu-Trace-ID: f207ec7ecb364f19
 X-Migadu-Flow: FLOW_OUT
 From: Lance Yang <lance.yang@linux.dev>
 To: david@kernel.org
@@ -109,13 +109,13 @@ Cc: ziy@nvidia.com,
 	richard.weiyang@gmail.com,
 	linux-fsdevel@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get replaced
-Date: Sat, 19 Dec 2026 22:09:43 +0800
-Message-ID: <20261219140943.44402-1-lance.yang@linux.dev>
+	mason@kernel.org
+Subject: Re: [PATCH 06/28] mm/zone_device: clear stale page flags on reuse
+Date: Sat, 19 Dec 2026 22:26:17 +0800
+Message-ID: <20261219142618.46426-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -129,26 +129,40 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, Dec 16, 2026 at 09:03:05PM +0100, David Hildenbrand (Arm) wrote:
->migrate_vma_insert_page() can replace a PTE that maps the shared
->zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
->page counters.
+On Wed, Dec 16, 2026 at 09:03:06PM +0100, David Hildenbrand (Arm) wrote:
+>From: Chris Mason <mason@kernel.org>
 >
->Let's fix it by calling ksm_might_unmap_zero_page(), like other code
->unmapping / replacing such PTEs does.
+>The page allocator clears the page flags when freeing a page.
+>For ZONE_DEVICE folios, however, zone_device_page_init() only clears the
+>lowest flag bits when a driver reuses a page.
 >
->It's a shame that migrate_device code duplicates core-mm code in broken
->ways ...
+>Consequently, some flags can survive. Even though ZONE_DEVICE folios
+>don't participate in LRU, we can still inherit some flags, for example,
+>during migration.
 >
->This has very low urgency, as only statistics are affected. No need to
->CC stable.
+>For example, migration only ever sets PG_swapbacked on the destination
+>folio. So if a device folio that was previously an ordinary anonymous folio
+>(PG_swapbacked) is reused for a MAP_DROPPABLE folio, the folio becomes
+>swapbacked when migrating it back, and reclaim swaps it out instead
+>of dropping it.
 >
->Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
->Reported-by: Sashiko <sashiko-bot@kernel.org>
+>While setting some of these flags on ZONE_DEVICE folios is nonsensical
+>and should be cleaned up, let's fix it by just clearing the same flags as
+>the page allocator when reusing a page. Note that we have to keep
+>PG_reserved set.
+>
+>Reproduced with test_hmm by migrating an anonymous page to device
+>memory and unmapping it, followed by migrating a MAP_DROPPABLE page to
+>device memory and back: according to /proc/kpageflags, the MAP_DROPPABLE
+>page is swapbacked afterwards.
+>
+>This has low urgency, as it only affects device memory. No need to CC
+>stable.
+>
+>Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+>Signed-off-by: Chris Mason <mason@kernel.org>
+>[ david: simplify description ]
 >Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >---
-
-KSM only maps zeropages at PTE level, so we don't need anything similar
-in migrate_vma_insert_huge_pmd_page() ;)
 
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
