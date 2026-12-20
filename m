@@ -1,98 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797767796;
-	b=U6J71SqnF2Dkt8wVefVYFUFoAGfGYi1cw02IoLEygOEQLDgnh+NgBWCZb0GAvGuk0ZDQ
-	 kpOiKL1ANFONz7lcKOkALTyezQ9Hoj1sjHnM7EyOi5rJVklNoQmiA6QmfWGSbkoT4aLfC
-	 Dlk0o1b0oUY0Q1h2uqkuYDUUyz9fH3jvMsTSgs9C/bChnSV+FA9E5Aluk08EjKcVgc0jT
-	 fbk9OY5BLmuO318oCOUVan5WDmebbIzgrnBgW2sh/8ZYI7rAfw7DoBXWwoc7LRPTqYcrE
-	 yzKNnWDSW6cEGZD/z4vaSgRpLz56FZ2/jH3/pU+ZlldvREFF8Cz/RqMijOcDp3dE7Vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797767796;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797774676;
+	b=OWmmI9U8rAsmfNlIbNe/Wxzg3HbifDXpk87EiyQcbHWdRvKXM6z3vbl4PAF8JVtRguwm
+	 c2VYsmOCjD31kcNZFlfV1gtWwnNh6TKQqZRQeL0taNiUYeEtcalvcqNDYbIAUN7AiB/ER
+	 jxwUXvRGoGIHfqH11p9i3SHlfs5VrzA1v+5+BFW7DyJMKc7HDTzB8NQsStf8NPs4r+Kbh
+	 ytNO1k2jbeEoHcES6LH1OLthdXGYwFJco92ycb3XnnNHtHMchMJWBn5xTS45a+pgWeHFU
+	 GbmG/9WnjJmzS97kBHk5JxBtSaCtU9o/1NI5hW6U5eBmLRjJ9pk/gfShtRmq5yhOyhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
-	b=P+gEkp1+YWCdtVPsFKDrh4aQvPesU7MElS7pexKbEqMHte/ka/p5xLJOcJroC0VM76pO
-	 XzcQEI9o6mGKlKNksx6tbMeZwi2iGnM+QE00aIwGg5obgRCE2kyZRhz909N6bSeVu2o9B
-	 Ro7D6B1tNUJjTNxDXjHQWK8S+1k37r39CAzDQGS5DAzbooFwAENtKXEGzpOJbTyK6BrND
-	 vB53AbnPU5587eI1+CjvBIFaOXh1zoVZ9qnv1/KO+RT2uIj3o5ukJiNcBSh/81sMtejwA
-	 LJI3wz8yptX3mFdnQza/MUzgX38mlzYAh00ovNq+q0g3iYmo8nwCbWBc9QAO1+kEEjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
+	b=5P2cY7xVLit2/uHjOGNlrFrW12lEUWGcKVBuwQeDUWWHxEg0HSvyIXAlI4KApcEPapgH
+	 KX9YkeqN6W7xAvfOOPRHHlVU2/XDeG4POH5BHz3csJ+LDZwkEGbEFKV9WsU1kec3lhutO
+	 NeYaUTD9ef/NUDQCxz2Sc9augkkeK0mHLXUsc99vxcc8A9yVAE0x1pFkBBaGuSd+9vq2Q
+	 CX6ej5WR0+Jg/kFdPic8Q20ybCop1QVpAzpm+sS99IYXGIaus9CX2HZd8BbScvLsNa7d3
+	 KS9D1sN5qYW4lqljcxO4P8zzHZZlk95JLjqZF3kweBDUC7dV0U4LoJfr2Iv/l5mC2Sw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ2N3RaG;
-	arc=fail smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8V4cf2u;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC9F606A325
-	for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 11:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC9F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45870606A31A
+	for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 13:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45870606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ2N3RaG
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1973041a12.1
-        for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 03:56:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797767795; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AoGq8uCtFYGnBiEK4Xp4KWujTx7HKVeY/bGgTQ+/EjMQ0oemogM4UaXYp35K60LRvV
-         TqlBl2eBOLb7FBEW8Jms5U8VOVZ3u1BYao4MOXT+/eR1+Nha5mlsQPCUsu+ZaL499Pnj
-         tgZ9uoci3XZDlO3jpIZdUl3A9c4wL1XN3BUXjzr8NYf00smCALe1LNPucX8eu35G0Qy0
-         pkgnlT1NarpkEMIGf5rJ/dYIisBBPyVPG+A8v/hHYn5oLF6cs4GtYF+ElA0hQaGu3QK5
-         mz90hxGzhnk8P8f6P3quMiBBvLvEDAqIkc/rz1JpBB9cl77WbumcipaU5irCbEH4PiIk
-         3R3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
-        fh=ftppXEDqZR7uKdeP/vqTx4prKQ+XChbi1io2kSoeDVw=;
-        b=CSPVMoOFo56PvMwLZxunCNmtPVwMoZAkeDZOMm+VEm+nyGZT+746oOFDc+EMhDfaRB
-         9ngjd7EkVySpjOFCuWEds22rGsQrSJre4t6uFXznHtZEhEYlnjtRyqn/wbW+ePVhgUSF
-         59VZjcZSoN3EdWBZBmBV8iLTHjzo0UrHDvVMS3SCci7S19nU1N3dMljQDuNcdvklsCWK
-         Bj80h2BAq9VtX8lxKORDnt52Ho3kjvGLYvwNYMvW25xSFP22CGjv+txmPBCorZr26ZYo
-         2myfIr1vNh9xDC/47VXRE80lFgvRSzWYzMZdKshd8RrA3k1cnKwaIwlgH7+FUsRKqv0R
-         uRbw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8V4cf2u
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so2089291a91.3
+        for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 05:51:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797767795; x=1798372595; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
-        b=TZ2N3RaGT8ASKZKvcKWVhCf1U5ggme5Ezn7pW/0NNKi/3cp5hbdrjgObrTkwq1pC4M
-         /2oI7nh1nHF5XG1oLWR/K1N3c2GcuVspZdjDGg/UpwReLNiwNLlY0k+q9Dhl3r3zoNj0
-         i1KS55LISyQpKRL3g26OXhE59EeZN5AQkEHvE3sUIUnJ4GRVUeljXaTrdZzFjufgVXBK
-         ret5l7mKLHjj0rfa0x35NYLaihT5qm8vHJE3d4cCrwR6h8mSRM6O6jH5jU2+VnfkWIya
-         W/tSCsBdt2gvggzXK2C223Yr9Re44ZYzNWKUNFgvvzW5iIDIDyLsph1UwEi9mQ5olnAv
-         bnCw==
+        d=gmail.com; s=20260707; t=1797774675; x=1798379475; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
+        b=f8V4cf2ua8Gvy+SYyp4k+70O7talz3Nt/haSluUTsLtqq7Q6MOXcfwRMw04TJYMH5l
+         KGJdhHSLr0JfPI6p9MFTOIF9AWFd4Pf05OscRxE4GrX6XQY6aqdqKn2xz38ov2pd0YdD
+         SKdLSqnKiLJSqnfponZemAB69AX22QB0Ke2oMr7QYmMtUSy3XvaC8fCeu3dZyioYh0Va
+         /nKJPslazOsOR5FOA3Y9SNZcq5LnE0osdtWN807uApppws4N7piUIoN+kuN+pH1z+v7p
+         c9Qnk0vLCrzUrESdk6rGUwd6qS+YelQeux/03WR9WLmh2/v4FBSV7z5THYcAbyhUpKxr
+         aZXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797767795; x=1798372595;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
-        b=Rewa+Chjhj6rNe8OSSlnmYXjHKzig9lkaVTRlXSNeDyljePvLbNsnUp8gFPaONuaQj
-         +kodBVw+ECSEtmkrBOFJdBTmLSMCl5IRh/nTF/MF85HUR9tsabTFOVi7jg+iCtBpyaVs
-         0JmockcrNrGnRX+FcnD6HAcdHUizHJRefxZvnOPzsKrp1g1f9ICbCYkRL64CjlCgGEk1
-         P0uN0b2gkRcVP1J/MCsYIO5zbHKczrGR6SJveOtFO+oTTm13TliedJC5JBdz4n+5R40o
-         JtE5fl3P66q5qBNTnAizT4vMCWFrohfRgUpiFl9lesxcVMmyeTGe/XhXQ4dZG2Bv2VRc
-         Ewlw==
-X-Gm-Message-State: AB4q+uE+Gfx+pPj5HT8F4SUM7Cd9cShXQVmBRg5I3j3ZPPPTDguM4LHx
-	L9pXY/PQIXqsFTHhhq63p/MmcK1h3J/4u7ZA1suRez4vzVXFKLezEsf8RNOgIwefUbWcyRkWrfz
-	G6FQyZj0DWZHOpJYiVXXa6f+efwAVUSFQs4sUXss=
-X-Gm-Gg: AZFdTZeiTt5MlAuLYOWIrBo6biXEEXc1ouXprNOrM2upGEBaZQDkAdrCH3ptO9JTh1n
-	nli3fYLs3E3ZzKfIvWPsZc/Cg0Feb5AzsEDMLX+FF60gksa2EjHByOTCJcsSG1ywKoD4HTJQrxh
-	ng5om7VFz/INLdN6ubsFi8zK6AbEBAWbiwGYhCQai9l+36vtHsE4RjDajNKCnfT+7QzD4TCpR2c
-	9fUfqp30TOW58kf4HcITLHAf59v36DQQvi7gc38NP5BizpMayJy6vNNNSZtB8YuFhiV3slNZfzQ
-	8as6foL1bf8ifAFxTGN5hnLkH3KidnUFDYl1LFuPNEDS+m1jfi7wO9d1QSZLZSYjYrSi6MrBwNe
-	YZZ+5nro26jPP+mmKCJiW1eXQ/W6qpQzTQDq2dASd5QkfEgrRC3OUtbJtBZlv
-X-Received: by 2002:a05:6a00:9284:b0:8e1:3062:d2b1 with SMTP id
- d2e1a72fcca58-8f246d51ee2mr3048196b3a.11.1797767795462; Sun, 20 Dec 2026
- 03:56:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797774675; x=1798379475;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
+        b=EXyXjZaPA3reEgO7YF5Wvz9lVzdUpFrnP8XtBsNsVmiIJqEziZapg0QJJjgOB1vSSN
+         B4gx0g5v/udqYprA9UXO/Cm9vJ2XRFBv1Yk87XzWaz7INz3v+Y0xaqKk7QLAmyRgslML
+         fhTF47/Jm/wrb8MZnbHJhNtUCTtlEYMtILDLhGsD0Ygr+AA01TDSerCp9EfcXUrrqAQe
+         R2sn0W+kdFopA6Ley4fVM407ANDb9LS4IREfDk1H1v8Y2n0c4Y9CXkPj2HYYBsFsobOY
+         0Zga514nCiFwG3WROVAyW9OcBsgCsE6rWufKQUYPRi1PsP2nV1xnRZMlXl4IW/Kn4poP
+         bo6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGXRPEyfhRIg/zKC4rwKnWRTVcQSLs6TN6hT92clPXUhdRllIarsWHmmhx49pbX3rHMzKatxFgDmRQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCfdhhZ74fcPBQm3Rt3pMHndsWxavNzkA80UJE0HMmXjcjeUWP
+	cL8kDKNzmfbItB6slBHSsNlfijxjEzaLAAacWshqx0TIH3cFp9LXjGV1
+X-Gm-Gg: AZFdTZdptcNIlb8CsNdsjCgBAlF1Rw16P80tpXyJ3/AEfVeyhOiGq6FHQeannMofWs7
+	nufN5wsJXU2FQ38ERYBoeIMIrAoB81uOib7UBzKI/FTofFeilKwjSDZC7HLlsajVW1h47G75k1s
+	nQ/FvMAVNDzxHsUCLjub8iir52FmI6Xp3qsdtSR88zi1Zn8/1bVzdyr0oX5mWo7PaGU5XFPj2QK
+	L2c90EAaX5NXMxkYG4DGEdL66R4eO2qWUTwh7+Cbz7GUPfDB0xHXYIWiZamilC5HcZDJYrOLFwa
+	Xug8W2X1XMESOqyK10x+fkpwllZt+FW4BAImCcMw3PUfqUm/U0FT7V2CxeQtGiKSf4RgFFqZRRN
+	SinfO8IaSZpgg+GFmhRJqjbL7qtWIncvgGIrRvrK0Vi4X9HTRmHABH0Dvurvq/HWOudvuCM2OGg
+	3lduAnB8hzAPpaoYrQ3r358OLvetxRWiBGMigU5zyAnGN+bM91E8ysPXFNiPk1VHPFE8uVobZZc
+	66smaPTlH2d2Zzh1R+AT2I3mx+CD28cEMPRENepZI5HH8crgFzmJq1zdQjwpWgoUvVwjesv1xHb
+	oNYfrWOYxAzh2manwCxSy9R9lAc7oufpmyXIQdNrUUPsxsgAQA==
+X-Received: by 2002:a17:90a:e184:b0:3b9:b75d:c4b3 with SMTP id 98e67ed59e1d1-3b9b75dc4e2mr2735499a91.15.1797774675519;
+        Sun, 20 Dec 2026 05:51:15 -0800 (PST)
+Received: from hs-server ([125.251.198.55])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm5516857a91.12.2026.12.20.05.51.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 05:51:15 -0800 (PST)
+From: Hyeonseok Seong <gustjr7297@gmail.com>
+To: dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	icheng@nvidia.com,
+	benjamin.cheatham@amd.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	gourry@gourry.net,
+	anisa.su887@gmail.com,
+	linux-cxl@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH] Documentation/cxl: Fix root decoder sysfs read examples
+Date: Sun, 20 Dec 2026 13:51:01 +0000
+Message-ID: <20261220135101.462328-1-gustjr7297@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -102,27 +107,59 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122122014.2194208-1-unsung0317@gmail.com>
-In-Reply-To: <20261122122014.2194208-1-unsung0317@gmail.com>
-From: us l <unsung0317@gmail.com>
-Date: Sun, 20 Dec 2026 20:56:24 +0900
-X-Gm-Features: Aa3M54qVylUgQxs4DxTn_wiztRaPfAklY1Ik9GepDoZBOJTB9dql_9O0K3BH-8Q
-Message-ID: <CAKKLb66bUTXGQNLRhVzxbO4VXB7=1_-=C5LQdV_EQrR+tRfsqQ@mail.gmail.com>
-Subject: Re: [PATCH] cxl/port: Do not queue a memdev detach when the memdev
- unbinds itself
-To: linux-cxl@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Davidlohr Bueso <dave@stgolabs.net>, 
-	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Vishal Verma <vishal.l.verma@intel.com>, 
-	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The root decoder examples pass an absolute path for target_list,
+but use relative paths for start and size. As a result, cat reads
+start and size from the current working directory rather than
+from the decoder directory.
 
-A gentle ping on this patch from Nov 22. The question below the
-"---" line is still open: is the detach meant to be queued on a
-cxl_mem unbind too? Any guidance would be appreciated. I am happy to
-rebase it on the latest tag from Linus' tree and resend if that helps.
+This can either result in missing file errors or silently display
+unrelated values if files with the same names exist in the current
+working directory.
 
-Thanks,
-Unsung
+Fix the examples by changing to the decoder directory in a subshell
+before reading the three attributes. Use && to avoid executing cat
+if changing directories fails.
+
+Fixes: 2e2865a1d0c5 ("cxl: docs/linux - add cxl-driver theory of operation")
+
+Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
+---
+Note: Used an LLM assistant to help review the documentation and draft
+the commit message.
+
+---
+ Documentation/driver-api/cxl/linux/cxl-driver.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/driver-api/cxl/linux/cxl-driver.rst b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+index fd17ea5c444f..05837661829b 100644
+--- a/Documentation/driver-api/cxl/linux/cxl-driver.rst
++++ b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+@@ -603,17 +603,17 @@ would result in 3 root decoders presenting in the root. ::
+   # ls /sys/bus/cxl/devices/root0/decoder*
+     decoder0.0  decoder0.1  decoder0.2
+ 
+-  # cat /sys/bus/cxl/devices/decoder0.0/target_list start size
++  # (cd /sys/bus/cxl/devices/decoder0.0 && cat target_list start size)
+     7
+     0x100000000
+     0x100000000
+ 
+-  # cat /sys/bus/cxl/devices/decoder0.1/target_list start size
++  # (cd /sys/bus/cxl/devices/decoder0.1 && cat target_list start size)
+     6
+     0x200000000
+     0x100000000
+ 
+-  # cat /sys/bus/cxl/devices/decoder0.2/target_list start size
++  # (cd /sys/bus/cxl/devices/decoder0.2 && cat target_list start size)
+     7,6
+     0x300000000
+     0x200000000
+
+base-commit: 6b178a07f250df126d1d2f156e6918d6bf166321
+-- 
+2.53.0
+
