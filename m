@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797746310;
-	b=GeP4oDgNwbmp/biqv95A1zXil0xCuSf1HyIFIl/5tPun3mPG7o2sYFFXAlSGNERUZvLk
-	 R/iRVJHwwMRHTIUy+3h+nvGWKeH8Bs7+lCbgB6knAS21cEXNrYYzA49VViUZwHKPxgLC4
-	 lEUmfR1teFYsDLg3+StLptOhXPo9N5sGAqOzKpOjjYgIdnIkIvWdpjx2j+FL8zAElXIc3
-	 cDnlDUI0rC4XknGFyRAqC04ubdqwbhpgIT6aqeEzyUpjOBBA6VmKXZgomBjV/UCNtqYV0
-	 D6aF0kq+p5ytNMhXJszSZ7mIlXQQTBWMBvbZUdFGehLV/fXQ1e8WtWTJ+bYMZTlu/gA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797746310;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=MLft8jfNqRuFRC4We6q6/n/IgHusalLfEqn2eXitKm4=;
-	b=lfBA3eso+PBlWIhBM67LgfbvBXidU3gMM4Y664u7PvddKMxkfBxMCqGOSpyfuhEkz5qw
-	 HruE1lDhxgfl39zo5fvXvFQRHJp+bFxtu3nPvGvZ3HmjDicK8ZirOlFguCL2poEB+hGWG
-	 YDbqhmbTGqjIHxkSC1z/JpvVpGsSjLRbGcVgC/IFdglTGGG2D0zEmO7cqMfJkuQYb+xhd
-	 4kYY98PuG21WKdv2ghcjajLBlZqJwluIQ/TnzQR290OWWzSzIWxWYNuXHGD7lwpVYbIEy
-	 A3AQ3jAivAGluWDB8rhErnrJekgnvMtRu7vCpB84u2rBdtVOreE8txLaPYqqMgECXDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797767796;
+	b=U6J71SqnF2Dkt8wVefVYFUFoAGfGYi1cw02IoLEygOEQLDgnh+NgBWCZb0GAvGuk0ZDQ
+	 kpOiKL1ANFONz7lcKOkALTyezQ9Hoj1sjHnM7EyOi5rJVklNoQmiA6QmfWGSbkoT4aLfC
+	 Dlk0o1b0oUY0Q1h2uqkuYDUUyz9fH3jvMsTSgs9C/bChnSV+FA9E5Aluk08EjKcVgc0jT
+	 fbk9OY5BLmuO318oCOUVan5WDmebbIzgrnBgW2sh/8ZYI7rAfw7DoBXWwoc7LRPTqYcrE
+	 yzKNnWDSW6cEGZD/z4vaSgRpLz56FZ2/jH3/pU+ZlldvREFF8Cz/RqMijOcDp3dE7Vg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797767796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
+	b=P+gEkp1+YWCdtVPsFKDrh4aQvPesU7MElS7pexKbEqMHte/ka/p5xLJOcJroC0VM76pO
+	 XzcQEI9o6mGKlKNksx6tbMeZwi2iGnM+QE00aIwGg5obgRCE2kyZRhz909N6bSeVu2o9B
+	 Ro7D6B1tNUJjTNxDXjHQWK8S+1k37r39CAzDQGS5DAzbooFwAENtKXEGzpOJbTyK6BrND
+	 vB53AbnPU5587eI1+CjvBIFaOXh1zoVZ9qnv1/KO+RT2uIj3o5ukJiNcBSh/81sMtejwA
+	 LJI3wz8yptX3mFdnQza/MUzgX38mlzYAh00ovNq+q0g3iYmo8nwCbWBc9QAO1+kEEjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ2N3RaG;
+	arc=fail smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC42A606A31A;
-	Sun, 20 Dec 2026 05:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC42A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.94])
-	by APP-03 (Coremail) with SMTP id rQCowACH12JrbidrFPZ6AA--.59849S2;
-	Sun, 20 Dec 2026 13:58:10 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: linux-cxl@vger.kernel.org
-Cc: dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal@kernel.org,
-	djbw@kernel.org,
-	iweiny@kernel.org,
-	ming.li@zohomail.com,
-	icheng@nvidia.com,
-	rathodpriyank@google.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] cxl/pmem: release device locks before put_device() in devm_cxl_add_nvdimm()
-Date: Sun, 20 Dec 2026 13:57:53 +0800
-Message-Id: <20261220055753.336779-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC9F606A325
+	for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 11:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC9F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ2N3RaG
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1973041a12.1
+        for <linux-cxl@vger.kernel.org>; Sun, 20 Dec 2026 03:56:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797767795; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AoGq8uCtFYGnBiEK4Xp4KWujTx7HKVeY/bGgTQ+/EjMQ0oemogM4UaXYp35K60LRvV
+         TqlBl2eBOLb7FBEW8Jms5U8VOVZ3u1BYao4MOXT+/eR1+Nha5mlsQPCUsu+ZaL499Pnj
+         tgZ9uoci3XZDlO3jpIZdUl3A9c4wL1XN3BUXjzr8NYf00smCALe1LNPucX8eu35G0Qy0
+         pkgnlT1NarpkEMIGf5rJ/dYIisBBPyVPG+A8v/hHYn5oLF6cs4GtYF+ElA0hQaGu3QK5
+         mz90hxGzhnk8P8f6P3quMiBBvLvEDAqIkc/rz1JpBB9cl77WbumcipaU5irCbEH4PiIk
+         3R3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
+        fh=ftppXEDqZR7uKdeP/vqTx4prKQ+XChbi1io2kSoeDVw=;
+        b=CSPVMoOFo56PvMwLZxunCNmtPVwMoZAkeDZOMm+VEm+nyGZT+746oOFDc+EMhDfaRB
+         9ngjd7EkVySpjOFCuWEds22rGsQrSJre4t6uFXznHtZEhEYlnjtRyqn/wbW+ePVhgUSF
+         59VZjcZSoN3EdWBZBmBV8iLTHjzo0UrHDvVMS3SCci7S19nU1N3dMljQDuNcdvklsCWK
+         Bj80h2BAq9VtX8lxKORDnt52Ho3kjvGLYvwNYMvW25xSFP22CGjv+txmPBCorZr26ZYo
+         2myfIr1vNh9xDC/47VXRE80lFgvRSzWYzMZdKshd8RrA3k1cnKwaIwlgH7+FUsRKqv0R
+         uRbw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797767795; x=1798372595; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
+        b=TZ2N3RaGT8ASKZKvcKWVhCf1U5ggme5Ezn7pW/0NNKi/3cp5hbdrjgObrTkwq1pC4M
+         /2oI7nh1nHF5XG1oLWR/K1N3c2GcuVspZdjDGg/UpwReLNiwNLlY0k+q9Dhl3r3zoNj0
+         i1KS55LISyQpKRL3g26OXhE59EeZN5AQkEHvE3sUIUnJ4GRVUeljXaTrdZzFjufgVXBK
+         ret5l7mKLHjj0rfa0x35NYLaihT5qm8vHJE3d4cCrwR6h8mSRM6O6jH5jU2+VnfkWIya
+         W/tSCsBdt2gvggzXK2C223Yr9Re44ZYzNWKUNFgvvzW5iIDIDyLsph1UwEi9mQ5olnAv
+         bnCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797767795; x=1798372595;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i2SmXJYWGRz9LUn/WEHBFwZoUERhdgcXhqRG6MtPSEc=;
+        b=Rewa+Chjhj6rNe8OSSlnmYXjHKzig9lkaVTRlXSNeDyljePvLbNsnUp8gFPaONuaQj
+         +kodBVw+ECSEtmkrBOFJdBTmLSMCl5IRh/nTF/MF85HUR9tsabTFOVi7jg+iCtBpyaVs
+         0JmockcrNrGnRX+FcnD6HAcdHUizHJRefxZvnOPzsKrp1g1f9ICbCYkRL64CjlCgGEk1
+         P0uN0b2gkRcVP1J/MCsYIO5zbHKczrGR6SJveOtFO+oTTm13TliedJC5JBdz4n+5R40o
+         JtE5fl3P66q5qBNTnAizT4vMCWFrohfRgUpiFl9lesxcVMmyeTGe/XhXQ4dZG2Bv2VRc
+         Ewlw==
+X-Gm-Message-State: AB4q+uE+Gfx+pPj5HT8F4SUM7Cd9cShXQVmBRg5I3j3ZPPPTDguM4LHx
+	L9pXY/PQIXqsFTHhhq63p/MmcK1h3J/4u7ZA1suRez4vzVXFKLezEsf8RNOgIwefUbWcyRkWrfz
+	G6FQyZj0DWZHOpJYiVXXa6f+efwAVUSFQs4sUXss=
+X-Gm-Gg: AZFdTZeiTt5MlAuLYOWIrBo6biXEEXc1ouXprNOrM2upGEBaZQDkAdrCH3ptO9JTh1n
+	nli3fYLs3E3ZzKfIvWPsZc/Cg0Feb5AzsEDMLX+FF60gksa2EjHByOTCJcsSG1ywKoD4HTJQrxh
+	ng5om7VFz/INLdN6ubsFi8zK6AbEBAWbiwGYhCQai9l+36vtHsE4RjDajNKCnfT+7QzD4TCpR2c
+	9fUfqp30TOW58kf4HcITLHAf59v36DQQvi7gc38NP5BizpMayJy6vNNNSZtB8YuFhiV3slNZfzQ
+	8as6foL1bf8ifAFxTGN5hnLkH3KidnUFDYl1LFuPNEDS+m1jfi7wO9d1QSZLZSYjYrSi6MrBwNe
+	YZZ+5nro26jPP+mmKCJiW1eXQ/W6qpQzTQDq2dASd5QkfEgrRC3OUtbJtBZlv
+X-Received: by 2002:a05:6a00:9284:b0:8e1:3062:d2b1 with SMTP id
+ d2e1a72fcca58-8f246d51ee2mr3048196b3a.11.1797767795462; Sun, 20 Dec 2026
+ 03:56:35 -0800 (PST)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -60,206 +102,27 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowACH12JrbidrFPZ6AA--.59849S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3WFWrGr4xJFy8Cw4kXF17trb_yoW7tr1rpF
-	4xJasxJ3y8Kwn2gr4xA3yxWa45Ca48tay5Cr97G3429rs5Jryvq34rWan8Xa1rCFykGFy2
-	q3s0qa4rur1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4rMx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5vNtDUUUUU==
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiCRUHDGsmnNPgcQAAsE
+References: <20261122122014.2194208-1-unsung0317@gmail.com>
+In-Reply-To: <20261122122014.2194208-1-unsung0317@gmail.com>
+From: us l <unsung0317@gmail.com>
+Date: Sun, 20 Dec 2026 20:56:24 +0900
+X-Gm-Features: Aa3M54qVylUgQxs4DxTn_wiztRaPfAklY1Ik9GepDoZBOJTB9dql_9O0K3BH-8Q
+Message-ID: <CAKKLb66bUTXGQNLRhVzxbO4VXB7=1_-=C5LQdV_EQrR+tRfsqQ@mail.gmail.com>
+Subject: Re: [PATCH] cxl/port: Do not queue a memdev detach when the memdev
+ unbinds itself
+To: linux-cxl@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Davidlohr Bueso <dave@stgolabs.net>, 
+	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Commit 96a1fd0d84b1 ("cxl: Fix race of nvdimm_bus object when creating
-nvdimm objects") added two function-scoped guard(device) declarations
-in devm_cxl_add_nvdimm():
+Hi,
 
-	guard(device)(cxl_nvb->port->uport_dev);
-	guard(device)(&cxl_nvb->dev);
-	if (!cxl_nvb->nvdimm_bus) {
-		rc = -ENODEV;
-		goto err_alloc;
-	}
-	...
-err_alloc:
-	cxlmd->cxl_nvb = NULL;
-	cxlmd->cxl_nvd = NULL;
-	put_device(&cxl_nvb->dev);
+A gentle ping on this patch from Nov 22. The question below the
+"---" line is still open: is the detach meant to be queued on a
+cxl_mem unbind too? Any guidance would be appreciated. I am happy to
+rebase it on the latest tag from Linus' tree and resend if that helps.
 
-	return rc;
-
-When devm_cxl_add_nvdimm() races with concurrent cxl_acpi unbind,
-cxl_nvb->nvdimm_bus is NULL and the caller may hold the last reference
-to cxl_nvb.  Jumping to err_alloc calls put_device(&cxl_nvb->dev)
-while both guard(device) destructors are still active, freeing cxl_nvb
-synchronously.  Returning then executes the guard cleanup and calls
-device_unlock(&cxl_nvb->dev) on freed slab memory:
-
-	BUG: KASAN: slab-use-after-free in __mutex_unlock_slowpath+0x8e/0x640
-	Read of size 8 at addr ffff88810758d0d0 by task kworker/u8:9/74
-	Workqueue: cxl_port cxl_bus_rescan_queue
-	Call Trace:
-	 __mutex_unlock_slowpath+0x8e/0x640
-	 devm_cxl_add_nvdimm+0x2ad/0x450
-	 cxl_mem_probe+0x2c0/0x610
-	Freed by task 74:
-	 kfree+0x179/0x530
-	 device_release+0x81/0x140
-	 put_device+0x24/0x30
-	 devm_cxl_add_nvdimm+0x2a0/0x450
-
-The same ordering bug also exists if devm_add_action_or_reset() fails
-and synchronously invokes cxlmd_release_nvdimm(), which calls
-put_device(&cxl_nvb->dev) before the function returns.
-
-Factor the locked bridge validation and device_add() sequence into a
-helper (cxl_register_nvdimm()) using guard(device) without gotos, so
-both device locks are unconditionally released before either
-devm_cxl_add_nvdimm()'s error-path put_device(&cxl_nvb->dev) or
-devm_add_action_or_reset().
-
-Fixes: 96a1fd0d84b1 ("cxl: Fix race of nvdimm_bus object when creating nvdimm objects")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
----
-Changes since v1 [1]:
-- Per Priyank Rathod's review, factored the locked registration block
-  into cxl_register_nvdimm() and removed all gotos instead of mixing
-  goto with scoped_guard().
-
-[1] https://lore.kernel.org/linux-cxl/20261217092430.1332832-1-huanggaobin23@semi.ac.cn/
-
-Tooling note:
-Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
-
- drivers/cxl/core/pmem.c | 79 +++++++++++++++++++++++++++----------------------
- 1 file changed, 43 insertions(+), 36 deletions(-)
-
-diff --git a/drivers/cxl/core/pmem.c b/drivers/cxl/core/pmem.c
-index 5a3bb7e8a..7129f14f9 100644
---- a/drivers/cxl/core/pmem.c
-+++ b/drivers/cxl/core/pmem.c
-@@ -244,26 +244,14 @@ static void cxlmd_release_nvdimm(void *_cxlmd)
- 	put_device(&cxl_nvb->dev);
- }
- 
--/**
-- * devm_cxl_add_nvdimm() - add a bridge between a cxl_memdev and an nvdimm
-- * @host: host device for devm operations
-- * @port: any port in the CXL topology to find the nvdimm-bridge device
-- * @cxlmd: parent of the to be created cxl_nvdimm device
-- *
-- * Return: 0 on success negative error code on failure.
-- */
--int devm_cxl_add_nvdimm(struct device *host, struct cxl_port *port,
--			struct cxl_memdev *cxlmd)
-+static int cxl_register_nvdimm(struct device *host,
-+			       struct cxl_nvdimm_bridge *cxl_nvb,
-+			       struct cxl_memdev *cxlmd)
- {
--	struct cxl_nvdimm_bridge *cxl_nvb;
- 	struct cxl_nvdimm *cxl_nvd;
- 	struct device *dev;
- 	int rc;
- 
--	cxl_nvb = cxl_find_nvdimm_bridge(port);
--	if (!cxl_nvb)
--		return -ENODEV;
--
- 	/*
- 	 * Take the uport_dev lock to guard against race of nvdimm_bus object.
- 	 * cxl_acpi_probe() registers the nvdimm_bus and is done under the
-@@ -274,39 +262,58 @@ int devm_cxl_add_nvdimm(struct device *host, struct cxl_port *port,
- 	 */
- 	guard(device)(cxl_nvb->port->uport_dev);
- 	guard(device)(&cxl_nvb->dev);
--	if (!cxl_nvb->nvdimm_bus) {
--		rc = -ENODEV;
--		goto err_alloc;
--	}
-+	if (!cxl_nvb->nvdimm_bus)
-+		return -ENODEV;
- 
- 	cxl_nvd = cxl_nvdimm_alloc(cxl_nvb, cxlmd);
--	if (IS_ERR(cxl_nvd)) {
--		rc = PTR_ERR(cxl_nvd);
--		goto err_alloc;
--	}
-+	if (IS_ERR(cxl_nvd))
-+		return PTR_ERR(cxl_nvd);
- 	cxlmd->cxl_nvb = cxl_nvb;
- 
- 	dev = &cxl_nvd->dev;
- 	rc = dev_set_name(dev, "pmem%d", cxlmd->id);
--	if (rc)
--		goto err;
-+	if (rc) {
-+		put_device(dev);
-+		return rc;
-+	}
- 
- 	rc = device_add(dev);
--	if (rc)
--		goto err;
-+	if (rc) {
-+		put_device(dev);
-+		return rc;
-+	}
- 
- 	dev_dbg(host, "register %s\n", dev_name(dev));
-+	return 0;
-+}
- 
--	/* @cxlmd carries a reference on @cxl_nvb until cxlmd_release_nvdimm */
--	return devm_add_action_or_reset(host, cxlmd_release_nvdimm, cxlmd);
-+/**
-+ * devm_cxl_add_nvdimm() - add a bridge between a cxl_memdev and an nvdimm
-+ * @host: host device for devm operations
-+ * @port: any port in the CXL topology to find the nvdimm-bridge device
-+ * @cxlmd: parent of the to be created cxl_nvdimm device
-+ *
-+ * Return: 0 on success negative error code on failure.
-+ */
-+int devm_cxl_add_nvdimm(struct device *host, struct cxl_port *port,
-+			struct cxl_memdev *cxlmd)
-+{
-+	struct cxl_nvdimm_bridge *cxl_nvb;
-+	int rc;
- 
--err:
--	put_device(dev);
--err_alloc:
--	cxlmd->cxl_nvb = NULL;
--	cxlmd->cxl_nvd = NULL;
--	put_device(&cxl_nvb->dev);
-+	cxl_nvb = cxl_find_nvdimm_bridge(port);
-+	if (!cxl_nvb)
-+		return -ENODEV;
-+
-+	rc = cxl_register_nvdimm(host, cxl_nvb, cxlmd);
-+	if (rc) {
-+		cxlmd->cxl_nvb = NULL;
-+		cxlmd->cxl_nvd = NULL;
-+		put_device(&cxl_nvb->dev);
-+		return rc;
-+	}
- 
--	return rc;
-+	/* @cxlmd carries a reference on @cxl_nvb until cxlmd_release_nvdimm */
-+	return devm_add_action_or_reset(host, cxlmd_release_nvdimm, cxlmd);
- }
- EXPORT_SYMBOL_NS_GPL(devm_cxl_add_nvdimm, "CXL");
-
+Thanks,
+Unsung
