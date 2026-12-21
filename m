@@ -1,65 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875413;
-	b=kngwqX78pWNiDu2G4Z5134Z9udUfxtiGNgcujWRLVL7psir7aoBiGYtosWaBfY3UEJQ7
-	 MztyhSpCd/nibDMGGJ8fq12syyu8Cm/E92Zs3ocg5+IPkdXE6eTzJN5K4rCsQhbkn9Ei2
-	 wRYUm+Z8zusV1qvDw0hB077JoH6iPow3sObHwe/o/JhB2mrFmepGi9aK6N0UrgfPBx3xy
-	 y2U80GbcwSTYs9bPuedRpZC9CKXDAe1F1cqzzR2TBRxRiWwuIDxdHLYvngl4nCmE+SxFW
-	 z8s0nNv1fOes7rzd0a3dF6jrL//g2tmtjXzW3tomHYH4AiSnowueKI8krMoMzwWHk0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875413;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
-	b=wGEWzBwymInNCRDnZORc00MRoM/mL2XN8bXe1o/O0AHL8pdDbtOTUADZVJl7nDivxd45
-	 lbyk4xAKtMo4if1ACO2U/IN/NQgLpd9mKZ4DfFo1Yd9egjATiXzsPFD5twewehrdAxrpH
-	 WZYKb7BUXY4snddfgI4qV2swYBT0S56TdaFLFR/2uYuRe61D/b08+ugErewFTClwwFpQe
-	 RoPhlPENQaO1Y9JwBvKn9u4RzHrqDEPR1Fd0U0BR1gkIJjRgAcVz7XpDgxH5aRARC73yg
-	 iukkeDddHmoKPbIjljN/ul4ZRZaQIiGK3QSo8neUgPz3CC0T1X/BtrEH9bQYmdxWM3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797895653;
+	b=NRsFMJ4o8sP+fJvrmFB54qCnaj0N5objh+lLddFZa0m7HLkM8WZpgGHKH2DEE+19hhMU
+	 Wokq9+CfhlLjPYeRCQGm+ZWQdFIU6oI7IBafqJLX1QmIwrmLm7SBwQSU//ucJds+MTdYo
+	 NC/VhLEisha3XpM1EQeEXfyAyg9MdptcLNJr3eIC3WI+QfmNdRZTn/LpQHA3BposLE4IO
+	 I/5caDMk23o0CaXiQBM2wG8I8FrXAUUpmiF2AG1UW+jvw9rZMpGkuiPrJfRoGR2UZD/7+
+	 0ZaC7/AXrkYbfMeIKRYVGuh5JkJt8tzi+zruR6n/ZWmotwyFveJF4NdeXl1XcXk9crQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895653;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Content-Type:Content-Disposition:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
+	b=0z5YYmBEYwBCCLfPPVv1mdPCWUjj/MvQZOSJ+Nnj9ONkaYTbxPpk69XBLRIQaunu9URH
+	 0uBwKqfi3wA8zm/3L4RL/IN9w+e/FXYTyi15Ls5gIMOQ1Tl0PClwdbPQxsMyt3qpuWpqR
+	 whF5+FHDAnBlpatPt9pygEgvXzel1R0kuHW7SPFNGpSgmUp5QwVkmZHcCJducwLbCavsg
+	 cw+yovjjnFK2cIOD/NKsw01xSn9YEOPfGCn6VztMga/9BNa5qpkWzBu9nW0Lt0reRCT1D
+	 h/LD2n7h1bSfPy1NWx6/VkY2wiSm8wQkFtvLj5Wunp+rpyhcuI+CuN7z/K19Zu7Zb2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JckfDpEx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.61
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011061.outbound.protection.outlook.com [52.101.52.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A0D608EA96;
-	Mon, 21 Dec 2026 17:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193EE606A31A;
+	Mon, 21 Dec 2026 23:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3D41F000D9;
-	Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875412;
-	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hXD5MLMXoZiynWXObvBj/SA2zFrg0gZeCQpNud7r2aAwpfsauF36kA4x27Ps2a5RI
-	 xfnCDAKvEFDg14nWWRIx+S1sAIcTv69Z26tMj7dDX9uiFnYB0qwv5xbG0EN41DeCqL
-	 t3BoDmoy6yj4Azzk3+RrXOzwPLwVLahMrQQAVPldFdxVEqFW/BOua6amGUiqY0LjiD
-	 3YvzxLD4EvNaor616Kq+Xd1aZFZaWt3E5z1fJt0o2ixqTOzAfzllQRZfo6TtztmxHf
-	 +R62E/yasRK+lK2XiMY3wmHvJzUt7o92GNaDDDgnige+OBeazW1hcaY/r5RWEln89y
-	 hyT6TMw+eR8YQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	ira.weiny@intel.com,
-	bwidawsk@kernel.org,
-	dan.j.williams@intel.com,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] cxl/region: Fix the return value in devm_cxl_add_region() kernel-doc
-Date: Mon, 21 Dec 2026 12:08:41 -0500
-Message-ID: <20261221171316.1184659-1206-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JckfDpEx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=syp+6ao4VxXpNQ5k4pr/SYrKd10YWnZjm33BU6AaojjASqjVz2p3Eihe/sI9c+PEw1+c/D6uk1F2uFrcTU/WmzopvP2jdZnZFaLFPZozJOnkOoSbB/AzHmTv3+BCB0VSn9pMMlY8Gwg6B7tjTVaETICBbdWirMOFR1+Sv/qW718g61CzQFiHvhXCRtau19KB7DPQo7QVk98DO9Z759AXLrGWGuDjcZStWjVwC7fQk4DNzzjWRM9oxyWcgfyhuMqXyJPC1ON9EJ4lgSilUkQl3QjYKcnxQcN6dcIQdsEy1Xx/exOxxik5dwvIN01wG9PM3+hIEMHRyOaumgPGn9cC9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
+ b=FJiiXdzKwzSODisMInCvIA5LW1NcWEo/wRTCpaod3BBvepaBkG5x9NRRDTODKFESiCot0RnXq7HrWWNtWbEYLsKSs9X/Vg/vPTT4+mmqWim/XOEfPHwxLt+My4JzQATbqhweNVCZ92nTVBryJXR8wWrrCzoM6vpnu6KRClU2Vu3AcbJ9qlf5nu2PTmaCFi8Wljvfwk3k6Fv50M6H+Wisk7PSsy2xvwlVZhyXfSSZex7FZGRazkEqbLe0sYsM69rzlcn1aXmaWOhj41dQkMjkCYJ7bti6yUi3u5yDbnvbCbPe9AXlNcnPo4gWl4JGzLhv92iQmtKSF01+q0v1obNzDw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
+ b=JckfDpEx0LuuMI1+a1krSlyTqKzYi4U1ClGxA1yV8SVxVRK+HG4WzjbWNiIw6meOPJqXgX3fB2KGIy/kBJ4f3WV+AjJQqaYrsd2ZFouQojHgQ+4WqbLkRONyq0P7PKUfikNHF1jmmhSgRkrmZRvARzje0PO02LUQ+FiVcBWuS4ADqcW6yKCm3v8Oh2afPiKOIvr9P+YeBcixIm7mKIKC5IEXeO4A9f4geSYB4ZOL7HG8bOK4cteBNTav0/LHT+5c1nmB9oGBcIfLtti4U4FF28B0mEHFEF10d8CQnSI4I3utJla7tKZ/silBFdFWzXl1Vr3oRZVofs1bfXAExPPdYw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MN0PR12MB6029.namprd12.prod.outlook.com
+ (2603:10b6:208:3cf::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 23:27:29 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 23:27:29 +0000
+Date: Mon, 21 Dec 2026 19:27:28 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-rdma@vger.kernel.org, linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Dave Jiang <dave.jiang@intel.com>,
+	Saeed Mahameed <saeedm@nvidia.com>
+Subject: [GIT PULL] Please pull FWCTL subsystem changes
+Message-ID: <20261221232728.GA400981@nvidia.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="DSGcbGdPB4EXUmlv"
+Content-Disposition: inline
+X-ClientProxiedBy: YT1PR01CA0050.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2e::19) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -69,289 +94,106 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MN0PR12MB6029:EE_
+X-MS-Office365-Filtering-Correlation-Id: 916f28d9-ec4c-4e9b-ca4a-08df5fb9fb15
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|10067099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|11063799006|5023799004|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	NX+37yUO97Y6uyb91JeB4Ml920yOvxiAOkXlL/va8QwxKfnenLrEGTxzC+y/7FzSAwn9ka8mZc2q/s44gbDBL+xT+RlgtD9wPxvorN9jHdcAupNjrkiRGLqzlRTDrB+oxx5uf9nIlxGH/ixiByVd+Hx1WMlNSEbueUeU4yHKIHMHFCxp1g95L8tlOnID4xArbQ7f4x/qC8FHsYbmMp1HAuYqO6Iu6/PSWwSzEXfFdjuarvTequQ7vSIyfX+FmjV4pdWP9wd+dM2LW5w7s/FGJ16QOtqWX01P8/+x9+5e9QLwVG7E5BXu7rAQu5zUok+XvhNLxutwdwK54yIj4Pk//qzSUaHQ3SKS4c+hwfYkXcHNqH3kL/H/DSDAr+wok0SNn3m4tFbUcViow1OBVd8aDLQ3O8yuYHdHfHtihy5tlIA57f+pGBBgCj2gIVWL+pfakW+qUqCl8W4MVAVzaqoKue2wR9u9zk5ZMg7/618VKir62spaT1jDh4U8NzW7q6FyL+Fb07R6HehPd1AX0UR6VjnTCVxpDi08rLebwlVeuQ2WDLFuaVtH7Xn8Zx3H+Dw0fqGWVc/NSMiTEjVqGU7iRzE2ODKHLyRWr3N2CJ+XX1wLuuKMZC0FooBOstDUffRYbuozz0wgZyWoOQ+L7TKm8z/i7egmvXajqtDyp5HBJWU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(11063799006)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Gr8Xfb5Qt1kFWGEQJ2fkYW9pJouBb55DpQJ8dcZIbxuchMvt/Ir5To2Zf0jZ?=
+ =?us-ascii?Q?Jd+DMxJ4bV30fsdVoKSVyhL4kodz4EmVHONvpKae+qmfcLO6+CDUXXfC82s6?=
+ =?us-ascii?Q?z5IPF0nMgm4h92ZW/dXJ7W93+XCWT0w10j5JGpER9XXBAW0qU9JvBjaubpHg?=
+ =?us-ascii?Q?N7HYcET+QawyAV0kuIQQuCeE0tFnNbWFI0uUyXrjevU0VLYZTymkp1s6r8z1?=
+ =?us-ascii?Q?P3Dpr7l+DnZMlnqAYpK3qol9LbyenUtwZNRFtzDgjFVxSVbh4Mn4m/0Xnm+2?=
+ =?us-ascii?Q?I4COVNOQEns6RLTZia787vDAovXWXUbf2JJsR9MVj6Moo2cg7navVXHQ7D9s?=
+ =?us-ascii?Q?nS8LGcvyCs3Tt1k3awkbmbxkD9vCKjE8dwmJouDLqC2pTLs/pbW5yXOyBA+h?=
+ =?us-ascii?Q?43yQBtpifTkogkmJCuFCoNYq1zuq22u5IAhpfv9i/QlD3SR8SX+3QQB3aglJ?=
+ =?us-ascii?Q?FvvnThLKANGj+MegspLQIfTlitmgNGl/9TyBhn2IrEm+K+KnOjdVcJHKBG/P?=
+ =?us-ascii?Q?k1bxPNm/XQHCFIbNpXQAuIfhKC/i/AXgh0+rO/nnT4T7TCAsmyvzUJr+XpUN?=
+ =?us-ascii?Q?aBuWcEw2S3lJ2KCy3NAywRxspq3ij/SB/qXnCVDpTKzOH2DELzbSeeAeaEws?=
+ =?us-ascii?Q?pQgTF81p26lUO8gUkpQSpddUc6K4vU4GGOQ15DHa3VCUZehDDTqPs3bhP97x?=
+ =?us-ascii?Q?lm+c3x2moQ9E/TDBbxdOWxDPyZx+cwmztqsA8pQ/A9lsm5ZC8UeBCLINWX+K?=
+ =?us-ascii?Q?F7lLe8UNqqt1KYU9t/wUY2zViStVvJnUMIFSRpRiWsrWNzxJqN2xQIzm2Lfq?=
+ =?us-ascii?Q?w19mBegd6M2bFV7pYrWqX3u1oTA6XKQwaHZQvajITPGSUeHqaK3gh2oEidvE?=
+ =?us-ascii?Q?EN03H/6EdXIHomiteKJ7iuLpLLug1bdXfN3pgNtFs/xU6eWMdS//upSxgpkj?=
+ =?us-ascii?Q?BYdg6nlThtrLpkrAsgS/eV/rw4czYxh4nwC+DLySNa/Wui91fIh1UnbGRPpg?=
+ =?us-ascii?Q?lgoQBDy7G83a31pXO9B+o1KBx+GYuHDNhCSsP5gNbgDe6jbojrbdvHUZ6Yxc?=
+ =?us-ascii?Q?T/IWgBkaQjWnfAu/zj55ukskXLZMkE8Lt03QU5VP6P4UXOc7uYG9HcyM+HMM?=
+ =?us-ascii?Q?Sq8Yos5GQsdl3ctCiRUBk1K0LBbogKvWXc8uhQwVuoMP/4RgdoPB6QYxMa8E?=
+ =?us-ascii?Q?h2h7ZUuHSQZ65SkS9JN3xRGiOYyY4zZBm5dA6Uxo64JkejprWBVnFIJLiI+d?=
+ =?us-ascii?Q?t0RdsOMlFtl7IBhlDp+FfbWBFdpgs+4S6RFP5TgGFYPLvqQm9ELFU+4va1kW?=
+ =?us-ascii?Q?prSqUFIoUbJuZq4dX3vDyVynU7IRGHttTGIdh57qhuWfgu8i06MuDgDqSLZL?=
+ =?us-ascii?Q?Gq/b1dM1wC8SP3IZsGLQwZ6jyjlNo/ha8KjMj+8dZB5JzxmyosLXXni5MsX3?=
+ =?us-ascii?Q?QHTi74LVaMq50RBOGGZOAbzujLHURWrGPlWs3pwuMGvYOSxogNfSiAi33QI0?=
+ =?us-ascii?Q?ETJobIfqVQZvQbP6NJyX57N3oZReU99x9n6A0T+FkTa9tXsvpOGg0+FYbsDJ?=
+ =?us-ascii?Q?M6Ly0FYW+z/yAx7oGgIPfydIA4lhvvSOwUzh+LZYq0hMwQZrd5KKu7+84JAO?=
+ =?us-ascii?Q?Se99V5mtVnGoSAXiU3YMTPC7c3IMZ1lEeghPJl7eAZ0OyTn4ZZWrW38kh3g5?=
+ =?us-ascii?Q?aXsuNj/fl/RUcHwLV2nG0HTu3PF4BKOATdlntXbe2NHrPBCX?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 916f28d9-ec4c-4e9b-ca4a-08df5fb9fb15
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:27:29.6929
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lpdLgR3qnI/a1GtK9XYQg73YwFWbyiQ2CXCeE6fCgMxagu8UL7YtdzN9cUaBeSTs
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6029
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+--DSGcbGdPB4EXUmlv
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-[ Upstream commit 2dfb4796d19b06c47f12dc358023bc00d30e500f ]
+Hi Linus,
 
-devm_cxl_add_region() returns the new struct cxl_region, or an ERR_PTR()
-on failure, but its kernel-doc says "0 if the region was added to the
-@cxlrd, else returns negative error code", which was never true.
-Describe the pointer.
+One small bugfix this cycle and nothing on the radar for fwctl right
+now.
 
-[ dj: Dropped Fixes tag as it's a comment fix and not code fix. ]
+Ttanks,
+Jason
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260911221748.7212-1-kmehltretter@gmail.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-LLM Generated explanations, may be completely bogus:
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
-**Backport `2dfb4796d19b` to the checked-out Linux v7.3.6 tree.** Its
-kernel-doc tells readers that `devm_cxl_add_region()` returns zero on
-success. The helper actually returns the new `struct cxl_region *` on
-success and an error pointer on failure. The exact patch applies
-cleanly, and I verified that it corrects the generated documentation. It
-qualifies under the requested documentation-fix exception. [Local
-comment and implementation](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2743)
+are available in the Git repository at:
 
-### Phase 1 — Commit message
+  git://git.kernel.org/pub/scm/linux/kernel/git/fwctl/fwctl.git tags/for-linus-fwctl
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `cxl/region`. Action `Fix`. The subject identifies the
-return-value description in `devm_cxl_add_region()` kernel-doc. |
-| 1.2 | The committed trailers are `Assisted-by: LLM`, `Signed-off-by:
-Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Jonathan
-Cameron <jonathan.cameron@oss.qualcomm.com>`, `Link:` to the original
-submission, and `Signed-off-by: Dave Jiang <dave.jiang@intel.com>`.
-There is no committed `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-or stable `Cc` trailer. [Original submission](https://patch.msgid.link/2
-0260911221748.7212-1-kmehltretter@gmail.com) |
-| 1.3 | The author describes an integer return convention mistakenly
-documented for a pointer-returning helper. The symptom is visible in the
-generated **Return** section. The message gives no affected version or
-runtime incident. |
-| 1.4 | The fix is explicit. The maintainer identified it as a comment
-correction, and the diff confirms that scope. [Maintainer reply](https:/
-/lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+for you to fetch changes up to 3ed98027846bf3fdb2053c626d70cde8e33ae9dd:
 
-### Phase 2 — Diff
+  fwctl/pds: Report device information length (2026-11-16 20:24:14 -0400)
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/cxl/core/region.c`, **+1/−1**, one hunk. The edited
-line belongs to the kernel-doc for `devm_cxl_add_region()`.
-`kill_regions()` appears only as the preceding function in the hunk
-header. |
-| 2.2 | Before the edit, readers are told to expect zero or a negative
-integer. Afterward, they are told to expect the new region or
-`ERR_PTR()` carrying the error. The edit covers the descriptions of both
-success and failure. |
-| 2.3 | Documentation correctness. The success path returns `cxlr`. An
-allocation error propagates as an error pointer. Naming, device
-registration, and XArray insertion failures return `ERR_PTR(rc)`.
-[Helper and return paths](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2756) |
-| 2.4 | The wording matches every return path. The patch edits one
-comment line, and the kernel-doc output comparison shows exactly one
-changed line. Runtime regression risk is negligible. |
+----------------------------------------------------------------
+fwctl 7.5 pull request
 
-### Phase 3 — Git history
+- One bug fix for PDS which didn't mark the structure length back to the
+  uAPI, causing confusion in the userspace.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the incorrect comment and the pointer-
-returning declaration to `779dd20cfb56` (*cxl/region: Add region
-creation support*). Its original implementation already returned a
-region or an error pointer. Ancestry checks place its first mainline
-release at **v6.0**, present by v6.0-rc1. |
-| 3.2 | The committed message has no `Fixes` target. The original
-submission named `779dd20cfb56`, and Dave Jiang explained why he removed
-the tag. That commit is an ancestor of local `HEAD`. An intervening fix,
-`49ba7b515c4c`, addressed a memregion leak and left this documentation
-error in place. [Submission](https://patch.msgid.link/20260911221748.721
-2-1-kmehltretter@gmail.com) · [Maintainer reply](https://lore.kernel.org
-/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
-| 3.3 | The recent file history includes region-deletion synchronization
-(`4dd86ca99fff`, abbreviated in Git as `4dd86ca99ffcc`) and error-
-pointer logging (`4ee75140669c`). The documentation patch is standalone.
-|
-| 3.4 | Karl Mehltretter is the patch author. The path-limited author
-search found this candidate alone through the upstream commit and no
-authored CXL commits on local `HEAD`. Jonathan Cameron and Dave Jiang
-are listed CXL maintainers. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:6563) |
-| 3.5 | No prerequisite is needed. The local tree already has the
-documented signature and return behavior, and the upstream hunk applies
-directly. |
+----------------------------------------------------------------
+Avi Weiss (1):
+      fwctl/pds: Report device information length
 
-### Phase 4 — Mailing lists
+ drivers/fwctl/pds/main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original submission by patch ID. It found
-one revision, v1, with two replies. Cameron supplied his review. Jiang
-explained the trailer change. Neither reply raised a technical objection
-or requested a stable backport. [Submission](https://patch.msgid.link/20
-260911221748.7212-1-kmehltretter@gmail.com) · [Review](https://lore.kern
-el.org/r/20260912000612.04db0b2a@jic23-hlaptop) · [Maintainer reply](htt
-ps://lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
-| 4.2 | `b4 dig -w` confirmed that all six listed CXL maintainers were
-included, along with `linux-cxl` and `linux-kernel`. Cameron was the
-reviewer of record. |
-| 4.3 | The `Link` points to the patch submission. The thread contains
-no separate incident report, crash trace, or affected-user count. |
-| 4.4 | The archive search and `b4 dig -a` identified a single
-`[PATCH]`. There are no companion patches in the matched series. |
-| 4.5 | Stable-archive searches for the helper plus `kernel-doc`, and
-for the helper plus the patch-body wording, returned no matches. No
-stable-specific discussion was found in those searches. |
+--DSGcbGdPB4EXUmlv
+Content-Type: application/pgp-signature; name="signature.asc"
 
-### Phase 5 — Code semantics
+-----BEGIN PGP SIGNATURE-----
 
-| Step | Record: |
-|---|---|
-| 5.1 | `devm_cxl_add_region()` is the sole documented function
-affected. No function body is edited. |
-| 5.2 | Its sole direct caller, `__create_region()`, forwards the
-pointer. Its two callers, `create_region_store()` and
-`construct_region()`, both test `IS_ERR(cxlr)`. [Direct
-caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2829) · [Sysfs
-caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2847) ·
-[Construction caller](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:3779) |
-| 5.3 | The helper calls `cxl_region_alloc()`, `dev_set_name()`,
-`device_add()`, and `xa_insert()`. Its cleanup paths call `put_device()`
-or `unregister_region()`. Each failure returns an encoded error pointer.
-[Implementation](/home/sasha/linux-cve/drivers/cxl/core/region.c:2746) |
-| 5.4 | RAM and persistent-memory region creation reach the helper
-through sysfs. Endpoint probe also reaches it through
-`discover_region()`, `cxl_add_to_region()`, and `construct_region()`.
-Both paths use the actual pointer contract. [Sysfs
-attributes](/home/sasha/linux-cve/drivers/cxl/core/region.c:2854) ·
-[Endpoint discovery](/home/sasha/linux-cve/drivers/cxl/port.c:155) |
-| 5.5 | The nearby allocator returns `ERR_PTR(-ENOMEM)` on allocation
-failure, consistent with the corrected text. A search of `drivers/cxl`
-found the erroneous phrase only in this comment.
-[Allocator](/home/sasha/linux-cve/drivers/cxl/core/region.c:2596) |
+iHUEABYKAB0WIQRRRCHOFoQz/8F5bUaFwuHvBreFYQUCaym13QAKCRCFwuHvBreF
+YdH4AP9RgMms8Qnn6x2r5EMJg6NKsYVtFQr9bJ5CMXfaH+ASLgD/U8mvn1HTkxnU
+D9XiFLYjb7qpWITDG/2YaPtAcWJmnA4=
+=8mEl
+-----END PGP SIGNATURE-----
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-incorrect comment is present at line 2743, directly above the pointer-
-returning declaration. [Local source](/home/sasha/linux-
-cve/drivers/cxl/core/region.c:2743) |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream patch
-with a 12-line offset. Applying it to a temporary copy also succeeded.
-No backport adjustment is required. |
-| 6.3 | The local history search for changes to this return sentence
-found only its introduction. Generating kernel-doc from the checkout
-reproduced the incorrect wording. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, specific to CXL region management.
-`CONFIG_CXL_REGION` controls compilation of `region.o`. The
-documentation audience is developers and maintainers working with this
-helper. [Kconfig](/home/sasha/linux-cve/drivers/cxl/Kconfig:197) ·
-[Build rule](/home/sasha/linux-cve/drivers/cxl/core/Makefile:18) |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`drivers/cxl` commits include region, port, PCI, and core changes. The
-line-level history independently establishes the age of this particular
-error. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is readers of the CXL helper
-documentation. The inspected callers already handle error pointers
-correctly. |
-| 8.2 | Reading the source or generating the helper’s kernel-doc exposes
-the error. No hardware, timing condition, or privileged operation is
-required to observe it. There is no runtime failure to trigger through
-sysfs. |
-| 8.3 | **LOW severity.** The documentation gives the wrong success
-value and error representation. The commit and review thread identify no
-operational failure. |
-| 8.4 | **Modest benefit, negligible runtime risk.** Stable-tree readers
-get an accurate contract for both success and failure. The one-line
-correction applies cleanly and produces the intended output. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a reproducible error in local documentation, verified
-return paths, maintainer review, a clean apply, and a tested
-documentation change. **Against:** low severity and no demonstrated
-runtime incident. **Unresolved:** the number of readers affected is
-unknown and carries no weight in the decision. |
-| 9.2 | **1. Correct and tested — PASS.** Checked every return and
-generated kernel-doc before and after. **2. Real bug — PASS.** The local
-documentation gives readers a demonstrably false contract. **3.
-Important operational issue — FAIL.** Severity is low. **4. Small and
-contained — PASS.** One comment line. **5. No new feature or API —
-PASS.** The declaration and implementation are identical. **6. Applies
-locally — PASS.** The exact hunk applied cleanly. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 | **Documentation-fix exception.** The correction changes the
-technical meaning of the return contract, which gives it a concrete
-benefit beyond editorial cleanup. |
-| 9.4 | The documentation exception, verified local mismatch, and clean
-rendering support backporting the commit to **v7.3.6**. |
-
-### Verification
-
-- **Phase 1.** Located the candidate by exact subject in path-limited
-  history. `git show` confirmed upstream SHA `2dfb4796d19b`, the body,
-  author, and all trailers.
-- **Phase 2.** `git show --numstat -p` confirmed one replacement in one
-  file. Read the local allocator, success return, and all failure exits.
-  `git show --check` reported no whitespace issue.
-- **Phase 3.** Ran line-limited `git blame`, inspected `779dd20cfb56`,
-  and checked ancestry against v5.19, v6.0-rc1, v6.0, and local `HEAD`.
-  Reviewed path-limited file, helper, and author histories, the
-  intervening leak fix, and the CXL maintainer entry.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all three messages from the retrieved thread. Direct web opens
-  failed and the Atom searches returned HTTP 403. Lore’s mbox search
-  endpoint worked, finding the CXL submission and returning explicit no-
-  match responses for the stable queries.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to trace both caller paths, the helper’s
-  callees, and sibling error-pointer handling. Checked the sysfs ABI and
-  endpoint discovery source.
-- **Phase 6.** Checked the Git description, Makefile version, local file
-  status, and history of the return sentence. Ran the applicability
-  check against the checkout, applied the patch to a temporary copy, and
-  rendered both versions with `scripts/kernel-doc`. Both runs exited
-  successfully without diagnostics. Their output differed only in the
-  corrected return line.
-- **Phase 7.** Checked `MAINTAINERS`, CXL Kconfig and Makefile entries,
-  and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Compared observed documentation output with the actual
-  caller behavior and the three-message review thread. No runtime or
-  hardware test was performed. The verified effect is the change in
-  documentation.
-- **Phase 9.** Read the checkout’s stable rules, verified mainline
-  ancestry, and applied the requested documentation exception separately
-  from the operational-severity criterion.
-
-**YES**
-
- drivers/cxl/core/region.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 66d240c4265d3..468cfe707ced3 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -2745,7 +2745,7 @@ void kill_regions(struct cxl_root_decoder *cxlrd)
-  * This is the second step of region initialization. Regions exist within an
-  * address space which is mapped by a @cxlrd.
-  *
-- * Return: 0 if the region was added to the @cxlrd, else returns negative error
-+ * Return: the new region if it was added to the @cxlrd, else an ERR_PTR() with the error
-  * code. The region will be named "regionZ" where Z is the unique region number.
-  */
- static struct cxl_region *devm_cxl_add_region(struct cxl_root_decoder *cxlrd,
--- 
-2.53.0
-
+--DSGcbGdPB4EXUmlv--
