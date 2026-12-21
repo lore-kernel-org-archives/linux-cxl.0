@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875133;
-	b=L8xDRw15w3l7CNmDF0Hv90uwezSJzWM2+iTzZNr+1BYPnwSVvCV70LYA5L3Hdit7L/RF
-	 05nO3ItdY+CWY/0f90zmkHtaqBcNMFDCVbpwiG1LUanoBVQk7tuyOJKQ8fzVepp0GMs1u
-	 PYLFWGUEkr/cnduPmGJ0W8wsY5/NnC/F/8rjdw7DE2UYySItNmBE7pTsgb3hK2RwoHx/I
-	 LHx403H4UcGY3gLQFHaMgLyMwpLFiVY1MMP0CmQ3VugqzBktkWTrnKE08eGA2nFN1Fzs1
-	 9+1MQeEbUSDXbyZmAahZP0p8f/Edh2zyjSsdBm5D0UtBHH6a11vEmCJV50Y5I3EzYgg==
+	t=1797875413;
+	b=kngwqX78pWNiDu2G4Z5134Z9udUfxtiGNgcujWRLVL7psir7aoBiGYtosWaBfY3UEJQ7
+	 MztyhSpCd/nibDMGGJ8fq12syyu8Cm/E92Zs3ocg5+IPkdXE6eTzJN5K4rCsQhbkn9Ei2
+	 wRYUm+Z8zusV1qvDw0hB077JoH6iPow3sObHwe/o/JhB2mrFmepGi9aK6N0UrgfPBx3xy
+	 y2U80GbcwSTYs9bPuedRpZC9CKXDAe1F1cqzzR2TBRxRiWwuIDxdHLYvngl4nCmE+SxFW
+	 z8s0nNv1fOes7rzd0a3dF6jrL//g2tmtjXzW3tomHYH4AiSnowueKI8krMoMzwWHk0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
-	b=lN/dnCJWWbo0KFeh+jzdthUMKMvV+zyexInP4pwbZYAwre3SJMOXSMAsRa5JuLgLoYBf
-	 qrpcv98PzQYcZF9tYwANnwwIGx1K2p9WVQ7rlj79ZgA/U2xCq0F6HIzdfQxp5G2B0Fusm
-	 w9GwGeHtuzx5hFK2ahrXniqKvFnv1uACGtH9cLUTk1VNgRzFjQY26o48BBHT4Wae06AWx
-	 ikk+bLQ95fqo4oEf9wD797uzRyM7ocvR4zirUDVGiRvCYhytUF2SBvT0cu3/Kab/OrG2J
-	 GehE3xVT5+d5nmZbzsOgutasyWM9RsZ97761qdrid9YBcdjyjaM7203VT0/X+Nr6JnQ==
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
+	b=wGEWzBwymInNCRDnZORc00MRoM/mL2XN8bXe1o/O0AHL8pdDbtOTUADZVJl7nDivxd45
+	 lbyk4xAKtMo4if1ACO2U/IN/NQgLpd9mKZ4DfFo1Yd9egjATiXzsPFD5twewehrdAxrpH
+	 WZYKb7BUXY4snddfgI4qV2swYBT0S56TdaFLFR/2uYuRe61D/b08+ugErewFTClwwFpQe
+	 RoPhlPENQaO1Y9JwBvKn9u4RzHrqDEPR1Fd0U0BR1gkIJjRgAcVz7XpDgxH5aRARC73yg
+	 iukkeDddHmoKPbIjljN/ul4ZRZaQIiGK3QSo8neUgPz3CC0T1X/BtrEH9bQYmdxWM3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361A160CD564;
-	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A0D608EA96;
+	Mon, 21 Dec 2026 17:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F008B4;
-	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3D41F000D9;
+	Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875133;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
+	s=k20260515; t=1797875412;
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OxGtXvHYV2kWfz7rO7GwQ4VIAC16i18IUZBQT46hjkk8zl2HIotrLrniVYbDRODyE
-	 z4csdWmtl1WhQIocSQDOBgFpNHIH2OWqOAq/n4JN5qRWfVV75lu7AycJ/9ua0vn0Mu
-	 kp8OQ+KT2h9Jlk5CWZzN++zDqiosT6dsw1P9cOeKouGINPRY9BsptBxzFeAOlF6ug2
-	 0DNK2VIDcQobk1F6tgq8EAqLnlhJFWgbTeGHz/cVnrN/l4j+sxryG+sEazgpapqx4F
-	 7WYAtLuhbCTLdqZS7sHjvcJbem49tFJgyz7Gylzl0Z+Dy6cCL9M/IxLd5e3Jgr2CmV
-	 OtuHiLgWOQ3LQ==
+	b=hXD5MLMXoZiynWXObvBj/SA2zFrg0gZeCQpNud7r2aAwpfsauF36kA4x27Ps2a5RI
+	 xfnCDAKvEFDg14nWWRIx+S1sAIcTv69Z26tMj7dDX9uiFnYB0qwv5xbG0EN41DeCqL
+	 t3BoDmoy6yj4Azzk3+RrXOzwPLwVLahMrQQAVPldFdxVEqFW/BOua6amGUiqY0LjiD
+	 3YvzxLD4EvNaor616Kq+Xd1aZFZaWt3E5z1fJt0o2ixqTOzAfzllQRZfo6TtztmxHf
+	 +R62E/yasRK+lK2XiMY3wmHvJzUt7o92GNaDDDgnige+OBeazW1hcaY/r5RWEln89y
+	 hyT6TMw+eR8YQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>,
-	Alison Schofield <alison.schofield@intel.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Anisa Su <anisa.su@samsung.com>,
-	Li Ming <ming.li@zohomail.com>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	alison.schofield@intel.com,
 	vishal.l.verma@intel.com,
 	ira.weiny@intel.com,
 	bwidawsk@kernel.org,
 	dan.j.williams@intel.com,
 	linux-cxl@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] cxl/events: Return IRQ_NONE when no event is pending
-Date: Mon, 21 Dec 2026 12:06:15 -0500
-Message-ID: <20261221171316.1184659-1060-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] cxl/region: Fix the return value in devm_cxl_add_region() kernel-doc
+Date: Mon, 21 Dec 2026 12:08:41 -0500
+Message-ID: <20261221171316.1184659-1206-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,393 +75,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit a8c458611a7daf67ffd9088088aeb28626135a92 ]
+[ Upstream commit 2dfb4796d19b06c47f12dc358023bc00d30e500f ]
 
-CXL event interrupts may share an MSI/MSI-X vector with other event
-logs or device features. Consequently, cxl_event_thread() is registered
-with IRQF_SHARED and must determine whether the event-log facility
-claimed the interrupt.
+devm_cxl_add_region() returns the new struct cxl_region, or an ERR_PTR()
+on failure, but its kernel-doc says "0 if the region was added to the
+@cxlrd, else returns negative error code", which was never true.
+Describe the pointer.
 
-The handler masks the Device Event Status register to the event logs
-supported by the driver. However, when no supported status bit is set,
-it exits the processing loop and still returns IRQ_HANDLED. This
-incorrectly reports that the interrupt was claimed and prevents the
-generic spurious-interrupt detector from accounting it as unhandled.
+[ dj: Dropped Fixes tag as it's a comment fix and not code fix. ]
 
-Track whether the CXL event handler claimed the interrupt and return
-IRQ_NONE when no supported event is detected. If no handler sharing the
-vector claims a sustained interrupt storm, the generic spurious-
-interrupt detector can eventually identify and disable the affected
-IRQ.
-
-Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Link: https://patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com
+Link: https://patch.msgid.link/20260911221748.7212-1-kmehltretter@gmail.com
 Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `a8c458611a7d` to the checked-out **Linux
-v7.3.6** tree. Its CXL event thread claims an interrupt even when it
-finds no supported event. I verified the consequence using the local
-IRQ-core code: at the spurious-interrupt threshold, the false claim
-suppresses the IRQ-disable decision. With the patch, an empty CXL wakeup
-allows that decision, while a genuine claim by another handler still
-counts. The patch applies cleanly and the patched driver object builds.
-[CXL event handler](/home/sasha/linux-cve/drivers/cxl/pci.c:513) ·
-[Threaded IRQ accounting](/home/sasha/linux-
-cve/kernel/irq/manage.c:1143) · [Spurious-interrupt
-detector](/home/sasha/linux-cve/kernel/irq/spurious.c:222)
+**Backport `2dfb4796d19b` to the checked-out Linux v7.3.6 tree.** Its
+kernel-doc tells readers that `devm_cxl_add_region()` returns zero on
+success. The helper actually returns the new `struct cxl_region *` on
+success and an error pointer on failure. The exact patch applies
+cleanly, and I verified that it corrects the generated documentation. It
+qualifies under the requested documentation-fix exception. [Local
+comment and implementation](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743)
 
 ### Phase 1 — Commit message
 
-1.1 **Record:** Subsystem `cxl/events`, action `Return`. The intended
-change is to return `IRQ_NONE` when the event thread sees no supported
-event-log status bit.
-
-1.2 **Record:** The committed trailers are:
-
-| Trailer | Value |
+| Step | Record: |
 |---|---|
-| Signed-off-by | Shaikh Kamaluddin `<shaikhkamal2012@gmail.com>` |
-| Reviewed-by | Alison Schofield `<alison.schofield@intel.com>` |
-| Reviewed-by | Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>` |
-| Reviewed-by | Anisa Su `<anisa.su@samsung.com>` |
-| Reviewed-by | Li Ming `<ming.li@zohomail.com>` |
-| Link | [September 12 v2 submission](https://patch.msgid.link/202609120
-93815.14455-1-shaikhkamal2012@gmail.com) |
-| Signed-off-by | Dave Jiang `<dave.jiang@intel.com>` |
-
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
-trailers in the commit.
-
-1.3 **Record:** The author describes a false interrupt claim on a shared
-MSI/MSI-X vector. A zero masked status ends the loop, but the handler
-still reports success. The stated consequence is incorrect spurious-
-interrupt accounting. The message supplies no affected kernel version,
-crash trace, reproducer, or field incident. [Original submission](https:
-//patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com)
-
-1.4 **Record:** The correctness change is explicit. The part that needs
-tracing is why the return value matters: the IRQ core uses it to decide
-whether any threaded handler serviced the interrupt. [IRQ thread return
-handling](/home/sasha/linux-cve/kernel/irq/manage.c:1143)
+| 1.1 | Subsystem `cxl/region`. Action `Fix`. The subject identifies the
+return-value description in `devm_cxl_add_region()` kernel-doc. |
+| 1.2 | The committed trailers are `Assisted-by: LLM`, `Signed-off-by:
+Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Jonathan
+Cameron <jonathan.cameron@oss.qualcomm.com>`, `Link:` to the original
+submission, and `Signed-off-by: Dave Jiang <dave.jiang@intel.com>`.
+There is no committed `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+or stable `Cc` trailer. [Original submission](https://patch.msgid.link/2
+0260911221748.7212-1-kmehltretter@gmail.com) |
+| 1.3 | The author describes an integer return convention mistakenly
+documented for a pointer-returning helper. The symptom is visible in the
+generated **Return** section. The message gives no affected version or
+runtime incident. |
+| 1.4 | The fix is explicit. The maintainer identified it as a comment
+correction, and the diff confirms that scope. [Maintainer reply](https:/
+/lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
 
 ### Phase 2 — Diff
 
-2.1 **Record:** One file, `drivers/cxl/pci.c`, with **4 insertions and 1
-deletion**. Only `cxl_event_thread()` changes. The vector-allocation and
-registration functions in the supplied context are untouched.
-
-2.2 **Record:** The first edit initializes `handled` to false. The
-second sets it after a nonzero masked status and uses it at return. An
-empty first read therefore returns `IRQ_NONE`. A supported status
-followed by a zero read returns `IRQ_HANDLED`. This distinction matters
-because a zero read is also how a successful drain normally ends.
-[Handler and drain loop](/home/sasha/linux-cve/drivers/cxl/pci.c:513)
-
-2.3 **Record:** This is an IRQ ownership and accounting bug. `handled`
-records whether the device advertised a supported event during this
-invocation. It makes no claim about whether every mailbox operation
-succeeded. [Event-record retrieval](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
-
-2.4 **Record:** Regression risk is low. The flag is local to one
-invocation. The diff preserves the status mask, mailbox calls,
-rescheduling, and loop termination. Scripted tests confirmed the same
-drain calls for supported events before and after the change.
+| Step | Record: |
+|---|---|
+| 2.1 | `drivers/cxl/core/region.c`, **+1/−1**, one hunk. The edited
+line belongs to the kernel-doc for `devm_cxl_add_region()`.
+`kill_regions()` appears only as the preceding function in the hunk
+header. |
+| 2.2 | Before the edit, readers are told to expect zero or a negative
+integer. Afterward, they are told to expect the new region or
+`ERR_PTR()` carrying the error. The edit covers the descriptions of both
+success and failure. |
+| 2.3 | Documentation correctness. The success path returns `cxlr`. An
+allocation error propagates as an error pointer. Naming, device
+registration, and XArray insertion failures return `ERR_PTR(rc)`.
+[Helper and return paths](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2756) |
+| 2.4 | The wording matches every return path. The patch edits one
+comment line, and the kernel-doc output comparison shows exactly one
+changed line. Runtime regression risk is negligible. |
 
 ### Phase 3 — Git history
 
-3.1 **Record:** `git blame` attributes the zero-status break and
-unconditional return to `a49aa8141b65`, **“cxl/mem: Wire up event
-interrupts.”** Its original diff introduced both. Ancestry checks place
-it after v6.2, in v6.3-rc1 and v6.3, and in the checked-out `HEAD`.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both the incorrect comment and the pointer-
+returning declaration to `779dd20cfb56` (*cxl/region: Add region
+creation support*). Its original implementation already returned a
+region or an error pointer. Ancestry checks place its first mainline
+release at **v6.0**, present by v6.0-rc1. |
+| 3.2 | The committed message has no `Fixes` target. The original
+submission named `779dd20cfb56`, and Dave Jiang explained why he removed
+the tag. That commit is an ancestor of local `HEAD`. An intervening fix,
+`49ba7b515c4c`, addressed a memregion leak and left this documentation
+error in place. [Submission](https://patch.msgid.link/20260911221748.721
+2-1-kmehltretter@gmail.com) · [Maintainer reply](https://lore.kernel.org
+/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 3.3 | The recent file history includes region-deletion synchronization
+(`4dd86ca99fff`, abbreviated in Git as `4dd86ca99ffcc`) and error-
+pointer logging (`4ee75140669c`). The documentation patch is standalone.
+|
+| 3.4 | Karl Mehltretter is the patch author. The path-limited author
+search found this candidate alone through the upstream commit and no
+authored CXL commits on local `HEAD`. Jonathan Cameron and Dave Jiang
+are listed CXL maintainers. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:6563) |
+| 3.5 | No prerequisite is needed. The local tree already has the
+documented signature and return behavior, and the upstream hunk applies
+directly. |
 
-3.2 **Record:** The committed patch has no `Fixes` target. The v1
-submission named `a49aa8141b65`, independently matching blame.
-Subsequent changes added oneshot handling (`5a84711fd734`) and
-simplified threaded registration (`08b8a8c05423`). The unconditional
-return survived both. [v1 submission](https://patch.msgid.link/202609061
-55705.13252-1-shaikhkamal2012@gmail.com)
+### Phase 4 — Mailing lists
 
-3.3 **Record:** Recent local file history includes `70986b02d57c`, which
-moved event setup before PMU setup, and `5224ef91eaf0`, which changed
-dport lookup. Comparing the candidate’s parent with local `HEAD` showed
-differences outside the event handler. Neither change is a prerequisite.
-
-3.4 **Record:** Shaikh Kamaluddin has other CXL contributions in local
-history, including `2850d37994f6` and `4ee75140669c`. The local
-`MAINTAINERS` entry lists reviewers Alison Schofield and Jonathan
-Cameron and committer Dave Jiang as CXL maintainers, and Li Ming as a
-designated reviewer. [CXL maintainers](/home/sasha/linux-
-cve/MAINTAINERS:6563)
-
-3.5 **Record:** The patch adds no helper, field, or external dependency.
-The v2 submission is standalone, and the exact diff applies to the local
-file. [v2 submission](https://patch.msgid.link/20260912093815.14455-1-
-shaikhkamal2012@gmail.com)
-
-### Phase 4 — Mailing-list evidence
-
-4.1 **Record:** I verified v1 on September 6 and v2 on September 12.
-Jonathan Cameron questioned the practical impact. The author confirmed
-that no interrupts were lost and explained the deferred accounting
-error. Li Ming pointed out why returning `IRQ_NONE` immediately at the
-zero read would mishandle a successful drain. The v2 changelog reports a
-rebase and revised explanation with no code change. Four reviewers
-endorsed v2. I found no NAK or stable nomination in either candidate
-thread. [v1 discussion](https://lore.kernel.org/linux-
-cxl/20260906155705.13252-1-shaikhkamal2012@gmail.com/T/) · [v2
-discussion](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
-
-4.2 **Record:** The recipient lists included the CXL maintainers,
-`linux-cxl`, and `linux-kernel`. The v2 headers also include Anisa Su
-and Ben Cheatham. The four review trailers correspond to replies in the
-v2 thread. [v2 thread and headers](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
-
-4.3 **Record:** The commit link leads to patch review. I found no user
-or hardware report of a sustained **zero-status** interrupt storm there.
-Anisa Su did report a sample-device failure in a related thread, but
-that device kept a status bit **set**. This patch would continue down
-the existing drain path in that case. The reported CPU consumption and
-unbind hang therefore provide no evidence of a failure fixed by this
-candidate. [Anisa Su’s hardware report](https://lore.kernel.org/linux-
-cxl/apfd9eH0cVxMJJ5F@4470NRD-ASU.ssi.samsung.com/)
-
-4.4 **Record:** Su’s earlier four-patch series included a similar IRQ
-return change as patch 4. Cameron supported restoring spurious detection
-on shared vectors. Kamaluddin’s submission works with the existing drain
-loop and requires none of that series. Review also raised separate
-drain-loop and mailbox-validation concerns, outside this diff. [Earlier
-series discussion](https://lore.kernel.org/linux-
-cxl/20260908232626.064abcf2@jic23-huawei/) · [Candidate
-review](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
-
-4.5 **Record:** A separate stable-list request or objection remains
-**unverified**. Direct stable-archive queries returned HTTP 403, a
-mirror returned 503, and web search returned no result. I gave this no
-weight in the decision.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original submission by patch ID. It found
+one revision, v1, with two replies. Cameron supplied his review. Jiang
+explained the trailer change. Neither reply raised a technical objection
+or requested a stable backport. [Submission](https://patch.msgid.link/20
+260911221748.7212-1-kmehltretter@gmail.com) · [Review](https://lore.kern
+el.org/r/20260912000612.04db0b2a@jic23-hlaptop) · [Maintainer reply](htt
+ps://lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 4.2 | `b4 dig -w` confirmed that all six listed CXL maintainers were
+included, along with `linux-cxl` and `linux-kernel`. Cameron was the
+reviewer of record. |
+| 4.3 | The `Link` points to the patch submission. The thread contains
+no separate incident report, crash trace, or affected-user count. |
+| 4.4 | The archive search and `b4 dig -a` identified a single
+`[PATCH]`. There are no companion patches in the matched series. |
+| 4.5 | Stable-archive searches for the helper plus `kernel-doc`, and
+for the helper plus the patch-body wording, returned no matches. No
+stable-specific discussion was found in those searches. |
 
 ### Phase 5 — Code semantics
 
-5.1 **Record:** `cxl_event_thread()` is the sole modified function.
+| Step | Record: |
+|---|---|
+| 5.1 | `devm_cxl_add_region()` is the sole documented function
+affected. No function body is edited. |
+| 5.2 | Its sole direct caller, `__create_region()`, forwards the
+pointer. Its two callers, `create_region_store()` and
+`construct_region()`, both test `IS_ERR(cxlr)`. [Direct
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2829) · [Sysfs
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2847) ·
+[Construction caller](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:3779) |
+| 5.3 | The helper calls `cxl_region_alloc()`, `dev_set_name()`,
+`device_add()`, and `xa_insert()`. Its cleanup paths call `put_device()`
+or `unregister_region()`. Each failure returns an encoded error pointer.
+[Implementation](/home/sasha/linux-cve/drivers/cxl/core/region.c:2746) |
+| 5.4 | RAM and persistent-memory region creation reach the helper
+through sysfs. Endpoint probe also reaches it through
+`discover_region()`, `cxl_add_to_region()`, and `construct_region()`.
+Both paths use the actual pointer contract. [Sysfs
+attributes](/home/sasha/linux-cve/drivers/cxl/core/region.c:2854) ·
+[Endpoint discovery](/home/sasha/linux-cve/drivers/cxl/port.c:155) |
+| 5.5 | The nearby allocator returns `ERR_PTR(-ENOMEM)` on allocation
+failure, consistent with the corrected text. A search of `drivers/cxl`
+found the erroneous phrase only in this comment.
+[Allocator](/home/sasha/linux-cve/drivers/cxl/core/region.c:2596) |
 
-5.2 **Record:** `cxl_event_req_irq()` passes the callback to
-`cxl_request_irq()`, which requests a threaded IRQ with a default
-primary handler and `IRQF_SHARED | IRQF_ONESHOT`. Setup requests
-handlers for the informational, warning, failure, and fatal logs using
-the device’s interrupt policy. The IRQ thread invokes the callback.
-[Registration](/home/sasha/linux-cve/drivers/cxl/pci.c:99) · [Per-log
-setup](/home/sasha/linux-cve/drivers/cxl/pci.c:603)
+### Phase 6 — Local applicability
 
-5.3 **Record:** The handler calls `readl()`, masks to the four supported
-log bits, calls `cxl_mem_get_event_records()` for nonzero status, and
-calls `cond_resched()`. The retrieval path reads, traces, and clears
-records under the event-log lock. [Supported bits](/home/sasha/linux-
-cve/drivers/cxl/cxl.h:191) · [Mailbox processing](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+incorrect comment is present at line 2743, directly above the pointer-
+returning declaration. [Local source](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743) |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream patch
+with a 12-line offset. Applying it to a temporary copy also succeeded.
+No backport adjustment is required. |
+| 6.3 | The local history search for changes to this return sentence
+found only its introduction. Generating kernel-doc from the checkout
+reproduced the incorrect wording. |
 
-5.4 **Record:** The setup chain is `cxl_pci_probe()` →
-`cxl_event_config()` → `cxl_event_irqsetup()` → `cxl_event_req_irq()`.
-At interrupt time, the default primary handler wakes the thread.
-`irq_thread_fn()` increments `threads_handled` on `IRQ_HANDLED`. When
-accounting is deferred, `note_interrupt()` checks on a subsequent
-interrupt whether that counter advanced. This is a device IRQ path. I
-verified no direct unprivileged userspace trigger.
-[Probe](/home/sasha/linux-cve/drivers/cxl/pci.c:896) · [Thread
-dispatch](/home/sasha/linux-cve/kernel/irq/manage.c:1143) · [Deferred
-accounting](/home/sasha/linux-cve/kernel/irq/spurious.c:271)
+### Phase 7 — Subsystem
 
-5.5 **Record:** Two nearby handlers use the same ownership convention.
-`cxl_pci_mbox_irq()` returns `IRQ_NONE` when background completion is
-absent. `cxl_pmu_irq()` does so when no counter overflowed. Local commit
-`8ea9c33d48f2` introduced the mailbox-side correction. [Mailbox
-handler](/home/sasha/linux-cve/drivers/cxl/pci.c:123) · [PMU
-handler](/home/sasha/linux-cve/drivers/perf/cxl_pmu.c:910)
-
-### Phase 6 — Local-tree applicability
-
-6.1 **Record:** `git describe HEAD` identified **v7.3.6**, commit
-`1a0388846138e`; the Makefile independently reports 7.3.6. The local
-event thread still breaks on zero status and unconditionally returns
-`IRQ_HANDLED`. [Local return statement](/home/sasha/linux-
-cve/drivers/cxl/pci.c:534)
-
-6.2 **Record:** `git apply --check --verbose` passed. I then applied the
-exact diff to a temporary copy of the local source, enabled
-`CONFIG_CXL_BUS=y` and `CONFIG_CXL_PCI=y` in an isolated build
-configuration, and built `drivers/cxl/pci.o` for x86-64. `nm` confirmed
-that the built object contains `cxl_event_thread`. No backport
-adjustment was needed.
-
-6.3 **Record:** The local mailbox fix and probe-order change address
-different behavior. The live event-handler body establishes that this
-checkout has no equivalent fix. [Local handler](/home/sasha/linux-
-cve/drivers/cxl/pci.c:513)
-
-### Phase 7 — Subsystem context
-
-7.1 **Record:** **IMPORTANT, driver-specific.** The affected component
-is PCI manageability for CXL memory devices. Its return value feeds the
-generic IRQ core, but the patch changes only the CXL callback. [Driver
-configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:22)
-
-7.2 **Record:** The subsystem is actively maintained. The last 20 local
-`drivers/cxl/` commits include PCI, mailbox-adjacent, port, region, and
-locking fixes. Blame independently establishes the age of this
-particular handler.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, specific to CXL region management.
+`CONFIG_CXL_REGION` controls compilation of `region.o`. The
+documentation audience is developers and maintainers working with this
+helper. [Kconfig](/home/sasha/linux-cve/drivers/cxl/Kconfig:197) ·
+[Build rule](/home/sasha/linux-cve/drivers/cxl/core/Makefile:18) |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`drivers/cxl` commits include region, port, PCI, and core changes. The
+line-level history independently establishes the age of this particular
+error. |
 
 ### Phase 8 — Impact and risk
 
-8.1 **Record:** The affected population is systems using the CXL PCI
-driver with OS-owned event reporting and available device interrupts.
-`cxl_event_config()` checks native error ownership and IRQ availability
-before registering the event handlers. [Configuration
-gates](/home/sasha/linux-cve/drivers/cxl/pci.c:647)
-
-8.2 **Record:** An empty masked status on invocation is sufficient for a
-false CXL claim. If another handler legitimately claims the vector,
-aggregate handling remains correct. Storm containment becomes relevant
-when repeated interrupts would otherwise go unclaimed. Field frequency
-and unprivileged triggerability are unverified.
-
-8.3 **Record:** The verified failure is incorrect accounting that can
-defeat storm containment. The local detector can disable an IRQ when its
-100,000-count window closes with more than 99,900 unhandled interrupts.
-In an isolated threshold test, the original handler’s empty claim
-suppressed that decision. With the patch, the core reached the disable
-branch only when neither simulated handler claimed the IRQ. I rate the
-accounting failure **medium severity**, with a more consequential loss
-of protection during a sustained storm. No production hang or event loss
-was established. [Threshold and disable action](/home/sasha/linux-
-cve/kernel/irq/spurious.c:334)
-
-8.4 **Record:** **Positive benefit-to-risk balance.** The benefit is
-preserving an existing kernel recovery decision for otherwise unclaimed
-interrupts. The risk is low because the driver still claims every
-invocation that observes a supported bit, and the IRQ core continues to
-honor other handlers’ claims.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is readers of the CXL helper
+documentation. The inspected callers already handle error pointers
+correctly. |
+| 8.2 | Reading the source or generating the helper’s kernel-doc exposes
+the error. No hardware, timing condition, or privileged operation is
+required to observe it. There is no runtime failure to trigger through
+sysfs. |
+| 8.3 | **LOW severity.** The documentation gives the wrong success
+value and error representation. The commit and review thread identify no
+operational failure. |
+| 8.4 | **Modest benefit, negligible runtime risk.** Stable-tree readers
+get an accurate contract for both success and failure. The one-line
+correction applies cleanly and produces the intended output. |
 
 ### Phase 9 — Stable decision
 
-9.1 **Record:** Evidence for backporting includes the exact local
-defect, a demonstrated effect on the detector, independent subsystem
-review, clean applicability, successful compilation, and return-path
-tests. The strongest counterweight is the limited field evidence.
-Reviewers described this as hardening, and no affected production device
-was identified. Field incidence, hardware validation, and separate
-stable-list discussion remain unverified.
-
-9.2 **Record:** I applied the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Patched object built. Scripted
-handler and IRQ-accounting tests passed. |
-| Fixes a real bug affecting users | PASS | An empty invocation falsely
-advances the handled counter used for this device IRQ. |
-| Important issue | PASS | A false claim can suppress the kernel’s
-decision to disable a persistently unclaimed IRQ. |
-| Small and contained | PASS | Four insertions and one deletion in one
-callback. |
-| No new feature or API | PASS | Uses the existing shared-IRQ return
-contract. |
-| Applies to the local tree | PASS | Exact diff applied and compiled
-against v7.3.6. |
-
-9.3 **Record:** No exception category applies. This qualifies on the
-IRQ-accounting correction itself.
-
-9.4 **Record:** The decisive evidence is the different IRQ-core outcome
-for the same empty CXL wakeup, together with preserved handling when CXL
-or a peer has real work. That supports inclusion in this checkout
-without relying on a claimed field crash.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a reproducible error in local documentation, verified
+return paths, maintainer review, a clean apply, and a tested
+documentation change. **Against:** low severity and no demonstrated
+runtime incident. **Unresolved:** the number of readers affected is
+unknown and carries no weight in the decision. |
+| 9.2 | **1. Correct and tested — PASS.** Checked every return and
+generated kernel-doc before and after. **2. Real bug — PASS.** The local
+documentation gives readers a demonstrably false contract. **3.
+Important operational issue — FAIL.** Severity is low. **4. Small and
+contained — PASS.** One comment line. **5. No new feature or API —
+PASS.** The declaration and implementation are identical. **6. Applies
+locally — PASS.** The exact hunk applied cleanly. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 | **Documentation-fix exception.** The correction changes the
+technical meaning of the return contract, which gives it a concrete
+benefit beyond editorial cleanup. |
+| 9.4 | The documentation exception, verified local mismatch, and clean
+rendering support backporting the commit to **v7.3.6**. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in `origin/master` after local `master`
-returned no match. `git show` verified the commit identity, author,
-committer, body, and trailers. |
-| 2 | Inspected the unified diff and `--numstat`. Confirmed one
-callback, +4/−1, and a flag that survives the final zero read. |
-| 3 | Ran line-range blame, inspected the introducing and related
-commits, checked release and `HEAD` ancestry with `merge-base --is-
-ancestor`, and ran path-limited file, author, and subject histories.
-Cross-checked reviewer roles in `MAINTAINERS`. |
-| 4 | `b4 dig -c` matched v2 by patch ID. `-a` surfaced v1 and `-w`
-returned v1 recipients. Web fetch and b4’s mbox fetch encountered access
-errors. Direct lore mbox downloads recovered the 11-message v1 thread,
-9-message v2 thread, and 17-message related thread. I checked headers,
-revisions, reviews, objections, hardware reports, and stable mentions.
-The separate stable-archive search remained inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace registration, dispatch, status masks, mailbox operations,
-sibling handlers, and deferred accounting. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version fields, local
-source, candidate-parent differences, related-fix history, clean
-application, isolated object build, and object symbol. A final diff
-check confirmed the checkout’s `drivers/cxl/pci.c` was untouched. |
-| 7 | Read CXL Kconfig, Kbuild, and `MAINTAINERS`; inspected the latest
-20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched handler bodies with mocked MMIO
-and mailbox calls. **62 status sequences per version** checked empty,
-reserved-only, supported, mixed, and repeated reads. **Four additional
-cases per version** used the local `irq_thread_fn()` and
-`note_interrupt()` bodies with mocked IRQ state at the disable
-threshold. An initial harness compile exposed a stub-signature mismatch;
-after correction, all cases passed. These were software tests. No
-physical IRQ was raised or disabled. |
-| 9 | Compared the verified behavior and scope with the checked-out
-stable rules. The decision does not depend on field prevalence, a
-production crash, or a stable nomination. |
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  history. `git show` confirmed upstream SHA `2dfb4796d19b`, the body,
+  author, and all trailers.
+- **Phase 2.** `git show --numstat -p` confirmed one replacement in one
+  file. Read the local allocator, success return, and all failure exits.
+  `git show --check` reported no whitespace issue.
+- **Phase 3.** Ran line-limited `git blame`, inspected `779dd20cfb56`,
+  and checked ancestry against v5.19, v6.0-rc1, v6.0, and local `HEAD`.
+  Reviewed path-limited file, helper, and author histories, the
+  intervening leak fix, and the CXL maintainer entry.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all three messages from the retrieved thread. Direct web opens
+  failed and the Atom searches returned HTTP 403. Lore’s mbox search
+  endpoint worked, finding the CXL submission and returning explicit no-
+  match responses for the stable queries.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to trace both caller paths, the helper’s
+  callees, and sibling error-pointer handling. Checked the sysfs ABI and
+  endpoint discovery source.
+- **Phase 6.** Checked the Git description, Makefile version, local file
+  status, and history of the return sentence. Ran the applicability
+  check against the checkout, applied the patch to a temporary copy, and
+  rendered both versions with `scripts/kernel-doc`. Both runs exited
+  successfully without diagnostics. Their output differed only in the
+  corrected return line.
+- **Phase 7.** Checked `MAINTAINERS`, CXL Kconfig and Makefile entries,
+  and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compared observed documentation output with the actual
+  caller behavior and the three-message review thread. No runtime or
+  hardware test was performed. The verified effect is the change in
+  documentation.
+- **Phase 9.** Read the checkout’s stable rules, verified mainline
+  ancestry, and applied the requested documentation exception separately
+  from the operational-severity criterion.
 
 **YES**
 
- drivers/cxl/pci.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/cxl/core/region.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index d51f00d4a7a70..3d2cb0fc61b40 100644
---- a/drivers/cxl/pci.c
-+++ b/drivers/cxl/pci.c
-@@ -515,6 +515,7 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 	struct cxl_dev_id *dev_id = id;
- 	struct cxl_dev_state *cxlds = dev_id->cxlds;
- 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
-+	bool handled = false;
- 	u32 status;
- 
- 	do {
-@@ -527,11 +528,13 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 		status &= CXLDEV_EVENT_STATUS_ALL;
- 		if (!status)
- 			break;
-+
-+		handled = true;
- 		cxl_mem_get_event_records(mds, status);
- 		cond_resched();
- 	} while (status);
- 
--	return IRQ_HANDLED;
-+	return handled ? IRQ_HANDLED : IRQ_NONE;
- }
- 
- static int cxl_event_req_irq(struct cxl_dev_state *cxlds, u8 setting)
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 66d240c4265d3..468cfe707ced3 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2745,7 +2745,7 @@ void kill_regions(struct cxl_root_decoder *cxlrd)
+  * This is the second step of region initialization. Regions exist within an
+  * address space which is mapped by a @cxlrd.
+  *
+- * Return: 0 if the region was added to the @cxlrd, else returns negative error
++ * Return: the new region if it was added to the @cxlrd, else an ERR_PTR() with the error
+  * code. The region will be named "regionZ" where Z is the unique region number.
+  */
+ static struct cxl_region *devm_cxl_add_region(struct cxl_root_decoder *cxlrd,
 -- 
 2.53.0
 
