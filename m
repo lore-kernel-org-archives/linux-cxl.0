@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910912;
-	b=CSrVi7DIOdeTiZyEvIDO4LeqL8nK2qV0n4PfRpIEUV0regvxdMKuObvLubQrep+FbObw
-	 MJ2nmJMSapOYTr/LmtOy0sTnxpKe+3GK2KpO/rZnad8GuDNT17Au8QUnzhY8gSC6waZka
-	 0DWm7hyY2O20Y+6FrByqx52dNylQB5iWRM23H2WSZQFv/ccmGsNt5J3h6aZJ7tjIEgQ4C
-	 Dv6kazdenrZelpmFPvjU80Y+u+qVSdSR66atLldbnfqbSEVvX0AoiAugY1RrOuDs7QWJJ
-	 PoFm063C+yrkeczqU0po2QpBGX2TzcEye/mwCxcW3HMzkYwrSPmwVug3ms1GUTGeFTA==
+	t=1797911088;
+	b=ErFFV4t4ZVc+82Ghu89wZaVR2tBQz/sr/dxyR34NMcApeGNx2qDZZHpRguzQWIqo/Jq3
+	 JhmvC73wDkQiGDWk9EADzN3HN4Nsbl+L9sD2hPgFfghLiCXUnaJcxrHEszfLHQEevZWOp
+	 I7JvNC13olkCznEeZ/tqe3J2jgwIWBhuKSfrPZADLV/xOgd0z5v8OOFM0icdbDdBwCucU
+	 g7jBOw9t4y4ZSvgzFx9rQA760UVQQ/PwBBbVqshPyVdilyEpVjVWN3voEJB8qY6TKO5kh
+	 5mdFZyat4Fkny7RrVaYlj5H8ffOtJcYJadjHZHu/YKnF/pY2LIyNvBb/2h45tKkEm9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911088;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WRkzaLKZ5JlOBzT+vtkm1FPT4Tx9Is1TCZTuly+hNS8=;
-	b=IqQkfO7HS16N5Sqg28OC5tQl0zyTir0H396UrOS3SIl8sWSImK3sP2GxIzaNQXR6WEh/
-	 6Bu5cKTPpnxK26uET609C01ohHXHlXer6Xb7FGbFhOk25pg26X3Bt1zZCnLYhiBOQ4jaY
-	 1TyoUTEP9Nk28USbKaE+asLSiKXU8wriUBe0B/h3+rW/NiIwHhNu8JO9emvQXqlxXdJva
-	 5vU3n6N+e3GtSVx+TTteBaSKZRyaSo3z+5CUgyA3zziLNJOJ7PUxa89AoJUIpWT0zgEGO
-	 WQy4wc01gX5IvdDh9HZpTsfSDDMzMdH9/XsJZ34oychuKNLG31bbW+NJBnOkWSV/fWQ==
+	bh=pjMMrWZd74CJy2NueJ2cHxiHlusqsqNgvcHEGc2OOvw=;
+	b=PsAWNL+5EIdmyLyeVZumXpO/k62fKCPbrHdMIM4AP7sEpDgBZPbsc5qwss5JT2Pj0Bd3
+	 7GIPnAklQZan1wENFBYTJAxLJ1dzd0QexI/2AR9WtcnLDZj2eCril9OE+s3Yer5zcG0Iz
+	 tcCcUvJ1WecXHbSVfJv62V5hWFExcgccVBnsnL7QZcPlJXVorWhygvRq5NgU7ZfN4lpxS
+	 GX3iFN3IEb/SaQbLuHhvhP63E+4jWpD6xCpHppu42YWyTjEA7znWrIEGyAXg1Ppf1vojn
+	 vNc+NUbqaxfxk6ZJLThigLZAErmB4neeBrfNm8nDAh30mh+KbbLeuQvONMqpzP0B8GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FY7HFZa9;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xYauDtSJ;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2112F606A333;
-	Tue, 22 Dec 2026 03:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2112F606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDE9606A31A;
+	Tue, 22 Dec 2026 03:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDE9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FY7HFZa9
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xYauDtSJ
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797910901; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=WRkzaLKZ5JlOBzT+vtkm1FPT4Tx9Is1TCZTuly+hNS8=;
-	b=FY7HFZa9RsOyYWiFtgTib8galYz+guTpBtyz3F64VFaNoyq4v/xfKpKG4qzTcb4vVsVGJdBWluMEhBMcPLqZTZHJQjpMH1F86kM+NU88k1o39ZYkG+kX4e0S9s63xL57ZSvYu67/fjbSsGBGfbjxcJEJSIEWd3tOojHmlBP6/Gg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=61;SR=0;TI=SMTPD_---0XI1BfRY_1797910893;
-Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI1BfRY_1797910893 cluster:ay36)
+	t=1797911079; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=pjMMrWZd74CJy2NueJ2cHxiHlusqsqNgvcHEGc2OOvw=;
+	b=xYauDtSJuJEAgay9rB25MbU1lbCg+3NfL/65e5Ylno2E0NF2GGtXMy95I62BcEzG8tlMFgKA1f2rfFW/EFyhsFlfJKFViD4AjPXS2ieBcu4HljJwlkIITvlF1JBNzxIl54Te/KbB5UI7GKgvv6zbOufRPEeYzQ2TUS+ZjBjzZK8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R881e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=62;SR=0;TI=SMTPD_---0XI0tfwe_1797911071;
+Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI0tfwe_1797911071 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:41:37 +0800
-Message-ID: <38eb1d93-012e-46f6-9cc2-fb2d40dec7e6@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 11:41:32 +0800
+          Tue, 22 Dec 2026 11:44:35 +0800
+Message-ID: <6996b103-8d3c-4fcf-a80f-bb9f8608c7c3@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 11:44:31 +0800
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/28] mm/khugepaged: don't collapse anonymous memory in a
- reaped mm
+Subject: Re: [PATCH 15/28] mm/huge_memory: deposit page table before mapping
+ the PMD in UFFDIO_MOVE
 To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -91,39 +91,39 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
  <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Chris Mason <mason@kernel.org>
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-14-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261216-fixes_core_4-v1-14-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/17/26 4:03 AM, David Hildenbrand (Arm) wrote:
-> We recently taught various places to check for unstable address spaces
-> before populating empty page table entries in CoW mappings.
+> When mapping a THP through a PMD, we must deposit the page table before
+> setting the PMD. On ppc64 with the hash MMU, the lockless hash fault
+> handler relies on that, as it will use the deposited page table once it
+> walks the PMD. Note that ppc64 has proper memory barriers in place to
+> make this work correctly.
 > 
-> However, collapse_huge_page() doesn't check MMF_UNSTABLE yet.
-> MADV_COLLAPSE can currently collapse in a completely empty PTE table,
-> effectively placing a zeroed THP. Consequently, anybody still accessing the
-> MM reads zeroes instead of failing.
+> However, move_pages_huge_pmd() sets the destination PMD before
+> depositing the page table. Consequently, a concurrent hash fault can
+> dereference a NULL page table. An unprivileged user can trigger this
+> through UFFDIO_MOVE.
 > 
-> Let's fix it by checking vma_may_populate_pgtable() in
-> hugepage_vma_revalidate().
+> Let's fix it by depositing the page table before setting the destination
+> PMD, like move_huge_pmd() does.
 > 
-> Note that checking under the mmap lock in write mode is sufficient.
-> Collapsing file mappings already checks under the PMD table lock in
-> do_set_pmd().
+> This has medium urgency: it can crash the kernel, but only on ppc64 with
+> the hash MMU and 64K pages.
 > 
-> This has low urgency, as the target MM is about to go away anyway. No
-> need to CC stable.
-> 
-> Fixes: 62b98015d988 ("mm: enable khugepaged anonymous collapse on non-writable regions")
-> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
 
-LGTM.
+Make sense to me.
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
