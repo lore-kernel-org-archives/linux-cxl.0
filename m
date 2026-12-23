@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969393;
-	b=aMw6iTS2/3BuhSgEFa5Fjyim5Imty8yj0lF1GynGmMqbPpWNxDYKc9V2vHWGLawfouvk
-	 x0ZVzBa7zVcTB4DOy8jCI5UleBudWMuUUobBU0+I+ZpVod4jI4+g8uDuFnxxtj1uwwQOV
-	 92QqYhxoqFlCy4paiwZ+xCF5AjZZZw2OhKf0AamqxhuxXjSG+jNg302bDgu/fKRIMAp3o
-	 2BjdSMm1q0PCDMMdiOGKcH9hfZ54hL1IqHgdXnAZwNkfusxj3DHbCXt1sdOKY+0p91xVH
-	 N5sSdb2o5z9M7cHBqDb1NXN19jGOK7z1O+/f4aZTEzaxNUP1OyACLMxQiVll3gUgIHg==
+	t=1798003713;
+	b=KkYeJT/yjXmMIAK17+jUMuDnLOL8CMaq+zah2jnPhC6QMIxw4ewfT7ENL/UET3NYonuh
+	 a0sWfsZgzcABnCUwfI2BWHH5z9jCaEUWzQnYTOuRq1Guf+kXE+PWYD8fIYm1+ppygVWet
+	 Titxy0TLjP8CrJxXIF7m5+L5KylrpRCDz2/rWTBYc+yOY7XkVnOPXMZozHEpZZngDiC3L
+	 4k2qQqd+PfL/kacuuJZXvT+KuC1O1ylvC3pLsAHq9pnN+qrN+gQms2mO5rKDT2zNllrUy
+	 ECs2HoopEQFnqlhMfj8PzEtldVGlj2jyb3G3e2RNqD5K5KbpsPr6LRIu0WuVuXy4RgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969393;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=8BqBLofnXiNk+3RgvR9SxtJy1Ad+IOoJQdJPNgfJlVw=;
-	b=i89cwYTlIq3IieZZKjpzZXyQq8sf0hNIQAHzCmv9lDABUziGjjZaU2/hyx4yzNlRl6Sf
-	 WzHN4aoxMkAE7loKZE0YcvF/aIZxdDqEfI5pmET9uqxLk8VLTW9aeDE3ZCUMqm442YaZV
-	 tH5mIDNq08uCkXUuAuND+yFJBLhzcVdZzN7DhRGnZqST6Mu3H5bqRCEvfPsorhKEz7HhI
-	 75Ebe5CHA/d6KRQ01jbn/upsilGg81e5GJowd9qOPkKeii1/dQxBHpZLeDVJ/QoiJM0g1
-	 6WTNTdOR3m6mMFFH5vs8EBwDvZsQMNAOhj5Ffr6SbfgKJbVrMKLUFhU4oxIsx/ZyETQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003713;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=1EV+gEk9UpwhaQQuVZYl3UKomHzaOiXvuJDZ6v5BPhw=;
+	b=ORzK8x2s6IG1yJwLtQzgXeY8rmaSPXmXtnCNJ6MVqEgoZDmb8Aod+cE80cOxVJztCKpx
+	 8DiXQNdNkEfyu1uoxhQCxuEbV8EPJNqQHUJSD3Okg9QsQBJyvjhpxZ4byUYsHQgxkRyHs
+	 Ao0U7j+osvLgFUiC1/yaBxeqz80FuyIfVOIe1QrceWJYf8pfrPiYsp5Aw5CB8saMRdDc+
+	 YcyTaExgOf80gfFiJqvgo2qn7V6S/TjWnb7+3poOO3FbRctg3mX7LgKxUd8VmpTq4IYBa
+	 GIuvjSDlFfnNBvvoBqzPduC7TcaSqee18DHvG883EGjSQuMMQ3lVBeWncUmLMRB0crg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UP/8Q8jK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EE2606A31A;
-	Tue, 22 Dec 2026 19:56:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UP/8Q8jK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BAA11F000D9;
-	Tue, 22 Dec 2026 19:56:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969393;
-	bh=8BqBLofnXiNk+3RgvR9SxtJy1Ad+IOoJQdJPNgfJlVw=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=UP/8Q8jKpcdyvY/8RL6Qm3217qK62pHZ70rlECKEtZwjePUKlNvDZYSFTT1EFIXM7
-	 EK1GmiHFUD+x/mPUCGpLboB9/XEHTtoKFlVvgmCBwbedDQsPEofzNYM8iRZyne+ccK
-	 7NbyB58r3UZAyyZTncqQc+pd8tihCRVkPdyTqlNfXVX4BbxGhjKUHM02EBoRiyinyi
-	 WxnB/+hi87eDMuuKggRZtSjRHaBKxhPorZxL7wkrzWGB7gDgh1XZAlxq72/tv5PWPY
-	 NyxG9UmmZ9nk2B2uh3rEWPlkHFLiKMKsH4Nh704K2SZeFlHQVbMfkKc3vUCl1ogQP4
-	 OoyVmnunWXFPg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32AC63808236;
-	Tue, 22 Dec 2026 19:56:33 +0000 (UTC)
-Subject: Re: [GIT PULL] Compute Express Link (CXL) for 7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <ce32ca12-e2da-40f8-96f0-ff863b7093e4@intel.com>
-References: <ce32ca12-e2da-40f8-96f0-ff863b7093e4@intel.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <ce32ca12-e2da-40f8-96f0-ff863b7093e4@intel.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git tags/cxl-for-7.5
-X-PR-Tracked-Commit-Id: 6b178a07f250df126d1d2f156e6918d6bf166321
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: c742a59363fba2ef3928a97666b22cc0edc132c6
-Message-Id: <179796939178.1166485.8201528927431538518.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 19:56:31 +0000
-To: Dave Jiang <dave.jiang@intel.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, alison.schofield@intel.com, dave@stgolabs.net, icheng@nvidia.com, iweiny@kernel.org, jic23@kernel.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, ming.li@zohomail.com, vishal.l.verma@intel.com, Ben Cheatham <benjamin.cheatham@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFCF606A31A;
+	Wed, 23 Dec 2026 05:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFCF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.11])
+	by APP-05 (Coremail) with SMTP id zQCowAB31j_SWytrwIqnAA--.24565S2;
+	Wed, 23 Dec 2026 13:28:08 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: linux-cxl@vger.kernel.org
+Cc: djbw@kernel.org,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal@kernel.org,
+	iweiny@kernel.org,
+	ming.li@zohomail.com,
+	icheng@nvidia.com,
+	benjamin.cheatham@amd.com,
+	rathodpriyank@google.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] cxl/pci: Prevent re-arming sanitize poll_dwork during teardown
+Date: Wed, 23 Dec 2026 13:27:37 +0800
+Message-Id: <20261223052737.1031809-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -67,16 +60,178 @@ List-Subscribe: <mailto:linux-cxl+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:zQCowAB31j_SWytrwIqnAA--.24565S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKFWrXryUWr4rJw45WFWxJFb_yoWxJryUpF
+	WfuFWagr47JF9rJrnFvFyxuF95Gas5Ga90y3WkX3W8Cw4kCF1UKry8Ga4FkFyagrWUJF1I
+	y3W8Zr909r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgXdbDUUUU
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiDAEKDGsrKEmpZQAAsm
 
-The pull request you sent on Fri, 18 Dec 2026 10:09:10 -0700:
+Commit 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup") moved
+cancel_delayed_work_sync(&mds->security.poll_dwork) into
+sanitize_teardown_notifier(), which is registered via
+devm_cxl_sanitize_setup_notifier() after devm_cxl_add_classdev() in
+both cxl_pci_probe() and cxl_mock_mem_probe() (cxl_test).
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl.git tags/cxl-for-7.5
+Because devres actions run in LIFO order on driver unbind or PCI removal,
+sanitize_teardown_notifier() clears mds->security.sanitize_node and
+cancels poll_dwork *before* cxl_memdev_unregister() removes the
+security/sanitize sysfs attribute:
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/c742a59363fba2ef3928a97666b22cc0edc132c6
+  CPU0 (cxl_pci unbind)           CPU1 (security/sanitize write)
+  ---------------------           ------------------------------
+  sanitize_teardown_notifier()
+    mutex_lock(&cxl_mbox->mbox_mutex)
+    mds->security.sanitize_node = NULL
+    mutex_unlock(&cxl_mbox->mbox_mutex)
+    cancel_delayed_work_sync(&poll_dwork)
+                                  security_sanitize_store()
+                                    cxl_mem_sanitize()
+                                      __cxl_pci_mbox_send_cmd()
+                                        [mbox_mutex held]
+                                        schedule_delayed_work(&poll_dwork)
+  cxl_memdev_unregister()
+  devres frees mds and unmaps MMIO
+  ... 1*HZ later ...
+  __run_timers() -> delayed_work_timer_fn() -> cxl_mbox_sanitize_work()
+  *** KASAN slab-use-after-free + unmapped MMIO page fault Oops ***
 
-Thank you!
+While cxl_pci_mbox_irq() already checks mds->security.sanitize_node under
+mbox_mutex before queueing poll_dwork, __cxl_pci_mbox_send_cmd() (and
+mock_sanitize() in cxl_test) does not, allowing a concurrent sanitize
+command to re-arm poll_dwork after teardown has already cancelled it, or
+before devm_cxl_sanitize_setup_notifier() completes during probe.
 
+Fix this by:
+
+- Rejecting CXL_MBOX_OP_SANITIZE with -ENXIO in __cxl_pci_mbox_send_cmd()
+  (under mbox_mutex, before ringing the doorbell) and in cxl_test's
+  mock_sanitize() when mds->security.sanitize_node is NULL.
+- Guarding poll_dwork self-rearming in cxl_mbox_sanitize_work() on
+  mds->security.sanitize_node.
+- Publishing mds->security.sanitize_node under mbox_mutex in
+  devm_cxl_sanitize_setup_notifier(), matching
+  sanitize_teardown_notifier().
+
+Fixes: 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Changes since v1 [1]:
+- Updated the commit message to cite devm_cxl_add_classdev() in
+  cxl_mock_mem_probe() (cxl_test) instead of the removed
+  devm_cxl_add_memdev() (flagged by Sashiko AI review and Priyank
+  Rathod).
+- Added Priyank Rathod's Reviewed-by tag.
+- No code changes.
+
+[1] https://lore.kernel.org/linux-cxl/20261221102405.89867-1-huanggaobin23@semi.ac.cn/
+
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
+
+ drivers/cxl/core/memdev.c    | 11 ++++++++---
+ drivers/cxl/pci.c            |  6 +++++-
+ tools/testing/cxl/test/mem.c |  9 ++++++---
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
+index 2b103ef..3a0d096 100644
+--- a/drivers/cxl/core/memdev.c
++++ b/drivers/cxl/core/memdev.c
+@@ -1316,7 +1316,8 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
+ {
+ 	struct cxl_dev_state *cxlds = cxlmd->cxlds;
+ 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
+-	struct kernfs_node *sec;
++	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
++	struct kernfs_node *sec, *state;
+ 
+ 	if (!test_bit(CXL_SEC_ENABLED_SANITIZE, mds->security.enabled_cmds))
+ 		return 0;
+@@ -1328,11 +1329,15 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
+ 	sec = sysfs_get_dirent(cxlmd->dev.kobj.sd, "security");
+ 	if (!sec)
+ 		return -ENOENT;
+-	mds->security.sanitize_node = sysfs_get_dirent(sec, "state");
++	state = sysfs_get_dirent(sec, "state");
+ 	sysfs_put(sec);
+-	if (!mds->security.sanitize_node)
++	if (!state)
+ 		return -ENOENT;
+ 
++	mutex_lock(&cxl_mbox->mbox_mutex);
++	mds->security.sanitize_node = state;
++	mutex_unlock(&cxl_mbox->mbox_mutex);
++
+ 	return devm_add_action_or_reset(host, sanitize_teardown_notifier, mds);
+ }
+ EXPORT_SYMBOL_NS_GPL(devm_cxl_sanitize_setup_notifier, "CXL");
+diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+index f974bd6..a37ed34 100644
+--- a/drivers/cxl/pci.c
++++ b/drivers/cxl/pci.c
+@@ -165,7 +165,7 @@ static void cxl_mbox_sanitize_work(struct work_struct *work)
+ 		mds->security.sanitize_active = false;
+ 
+ 		dev_dbg(cxlds->dev, "Sanitization operation ended\n");
+-	} else {
++	} else if (mds->security.sanitize_node) {
+ 		int timeout = mds->security.poll_tmo_secs + 10;
+ 
+ 		mds->security.poll_tmo_secs = min(15 * 60, timeout);
+@@ -246,6 +246,10 @@ static int __cxl_pci_mbox_send_cmd(struct cxl_mailbox *cxl_mbox,
+ 			return -EBUSY;
+ 	}
+ 
++	if (mbox_cmd->opcode == CXL_MBOX_OP_SANITIZE &&
++	    !mds->security.sanitize_node)
++		return -ENXIO;
++
+ 	cmd_reg = FIELD_PREP(CXLDEV_MBOX_CMD_COMMAND_OPCODE_MASK,
+ 			     mbox_cmd->opcode);
+ 	if (mbox_cmd->size_in) {
+diff --git a/tools/testing/cxl/test/mem.c b/tools/testing/cxl/test/mem.c
+index c740372..829f31d 100644
+--- a/tools/testing/cxl/test/mem.c
++++ b/tools/testing/cxl/test/mem.c
+@@ -700,12 +700,15 @@ static int mock_sanitize(struct cxl_mockmem_data *mdata,
+ 	}
+ 
+ 	mutex_lock(&cxl_mbox->mbox_mutex);
+-	if (schedule_delayed_work(&mds->security.poll_dwork,
+-				  msecs_to_jiffies(mdata->sanitize_timeout))) {
++	if (!mds->security.sanitize_node) {
++		rc = -ENXIO;
++	} else if (schedule_delayed_work(&mds->security.poll_dwork,
++					 msecs_to_jiffies(mdata->sanitize_timeout))) {
+ 		mds->security.sanitize_active = true;
+ 		dev_dbg(mds->cxlds.dev, "sanitize issued\n");
+-	} else
++	} else {
+ 		rc = -EBUSY;
++	}
+ 	mutex_unlock(&cxl_mbox->mbox_mutex);
+ 
+ 	return rc;
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.34.1
+
