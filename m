@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798049863;
-	b=c0gzq5GYD9A/TYZ7yPEloS8kRXBvmZQ7+tUWwSxnZHLA6hO8snoYg+/196BSYWx4vOJi
-	 xIZdw/Gqe9mbc2z4Jw8M04GcVIj+GREDOiITtasNVEADNTwQB1Pf4olT45s1IyN8IQGTQ
-	 kvNDwyk9D+lb8UYYVs7llSofXUxlq+nOkWjZNcpp6ql+FZSgN82+nYUc/oSee2ynuGUJQ
-	 5HM7oEFJ2bYl42OWjw2rTyS4R+5geSkumJ4nf5mfiQVCdugr8WdBbuT9AzwmJGuEs8sf1
-	 OJvgc0HSosB6vqHs8OV2IPJ6GeFWq8rsiOAkM/Kq0Yb8HDaa34d2o/SxKWJTq7wQt4A==
+	t=1798079639;
+	b=4eDRvYdyeyzGlOz1s6Wivax2VrNq0g9pO+N6SI/M5NU/QmIhBZeaPfW5H86lrAcwWDe2
+	 EghGhd8Zeqxs911aN4SwkEychEIZ5gPMrvYMytusdT/78z+fy0Fcp4tf7J9zZMLpQhc8M
+	 d5t+Ie7hetlhSiewEHwmAhunZ/L/KVsJBKeaCpAqVnGYTPT9L66zB2bD9pmVXxwzCrTCo
+	 6Do1DR4ZEox4aAq895U5aIKHoPchxHO//8Bx0yJoxzZw09qmZJahnueTcJZjJo8iFFQZW
+	 hDUFXVxzieVC076ZSRqhoBlCAwEyZKlxMSyEN6Nz9nyWiUBf8pDA0L9sojVus62cVlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049863;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/a0kjFgNw5QN5eJflSqlZ5ZVoDjZ6JZ5r5rriyY4Gmg=;
-	b=BsFqLgzIKA0Z94pRPTeYk57KNqjKlJDqCVRX4VcZS+RENhzw24XiXcviOnTHSObJC4uN
-	 ybK8AK/OlbCHKcMhx4oAfzd6FCFiDpjRkM2UHMHgiqCu7S4yfXNzDytZ1rJ4d/0GRrIPj
-	 A3ukGK3TKqM2T0mtZ0Gh5kgOs55Yf60VDdv+qBh6di9x6rt7LjbkH74y9owYu4nJLSOyj
-	 06XT7HO6fj6JKC61NI7/prSeLYMcv4FB9vrpUEcOxVCXXL62Rc3207wsn4eCfW0rrPWxV
-	 7W0ukW8XLChV6fQFDp5tbnGv9/SmPLi6AUbneKc8lcrszCkrN8/G77SMEkVzCh33pMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+	b=EoW0wjBMtoLTya3hzllyMsm1J3KfH2CLRJdERPc9g/cKLqGS8To9iiMEM7+mpX3epe+o
+	 o8ZNS/7btQ7q7uYYemG93+MY8OcPSj9hEI259jeqagtl6XNy6aAys6qL7rWpJXz2udEj2
+	 89yH+SdMUgwZuhM6C34Y2tiXWv/VCkFvTUK59jOJNhX7RjjTkm0zuNdMTWjopbx33JwK5
+	 VecvZo1Y4EVcCmW+kL05di3v2D+ePDX13rdvSLNOyT45sF+Arc5ajYGiv+bmlbu7jSZpG
+	 mhZCEKKkB93OwrzU7e7/2xdXnLucW94bBwf5UjqKSRebQPfnkT1ig4zjaGOLJnf+Qpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1IYrmdx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOtMYE6w;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426BE606A31A;
-	Wed, 23 Dec 2026 18:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFC9606A31F
+	for <linux-cxl@vger.kernel.org>; Thu, 24 Dec 2026 02:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EFC9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1IYrmdx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F6B1F000D9;
-	Wed, 23 Dec 2026 18:17:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049862;
-	bh=/a0kjFgNw5QN5eJflSqlZ5ZVoDjZ6JZ5r5rriyY4Gmg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P1IYrmdxbWrLvTKXuR33izoNJKs8o1NnqGHT6+CAn+C4v0nS8GLZw6gMOEW9DbOUO
-	 GHn5cPLc5Qbc9JiInbdqt+eYbRniB+DO6M71da94EWtpoWOUWshOXs83o3a9h06czs
-	 6p5U/0+H87odS6wnSulpI1B9J8aQQx3QfA7vr9P04nGRP64a1i16+A4joJirMdU12R
-	 KpZbtl+b8jK5sCn++p8pm8GHAJIoDtCHCzaYAqGoHwqX/O4PbAXOqvNG/JYtrJG6Yv
-	 22Ic5rVUTA1vJWi0qS/GhezT3ZrYAstU5is65YtK3UnYcRUQRi6w6HyZxbVikdq+v3
-	 mpA5r+HT5aBlw==
-Message-ID: <sashiko-outbox-286525@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] fuse: avoid touching torn-down DAX pages on inode
- eviction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <20261223175925.94740-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223175925.94740-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOtMYE6w
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38abd922fc3so3822498eec.0
+        for <linux-cxl@vger.kernel.org>; Wed, 23 Dec 2026 18:33:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798079637; x=1798684437; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+        b=tOtMYE6wwSs3ZB2wEkqwmvyTeyGzjsnZg5GSyWlF4U0yD09J6TkZ5jQItzMBJZoXEq
+         dLeHJMoEe2tvKhC7S/qT9lcIGCfEwj+iJ6G/ry/BD16ks2RiaF3PHRKSxDWqzGxKpmly
+         D8ul24q+Eq11xHMBemMKG1FLCZRnA3pH2BPJZq8DKw80FT20IlAbVlmTfhTV81MwVej7
+         NVlJ3cbXv/ivmBP9IxfvufK2yhYRoSpV0qzD98rUkvGwMmkG5xf9OUIwlmfXE7NW6yB5
+         16dVmWFbg1Ix1YDYxGoWyQNFa0ImEMQs9G94FGwtl87fdlpOyBNZRYqxfVI9qwtNZIns
+         S6QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798079637; x=1798684437;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+        b=LWCKEDhxgcy1np9DFc8fSn5KVeu3XD66S7WZE2sXgJmXL7OV5ymboqLYHnDHQDVA+V
+         16O92mAdr8ke4bOP1p4vxTUlxas1Eyq7tnAEG9rw77W6vKYzM8NmLdktBcHCch1UjMul
+         RfsD/pbxUc36QpRFRPr6WKE3xzlSG2V8WzTQ78fGGDWUzZVZcIBtl93Qr3r28nNK2Kee
+         p4BT4yBa7shLoRzDSVxZAps+zoMR8jv3F7q1TW/7yiejKs8bMrh2/fYRo9mk6c5VbMXP
+         odIQzlzUzsTjg1onmyJhcRT2tyVEWNRWv7bnA7RaSqAfZjsjRsr9fRkRxPPjAAaEekYH
+         JmWg==
+X-Forwarded-Encrypted: i=1; AL+hErGP8wr22sGAuhLkS85gs0UXFrzGHqHYpLdTVmu7HGQvqp9Odl1OXUmFebb1CYz6zj8hU8xiK/xKiy4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE50yZQTz2rsMvSEUYGx2GZkxz1dqWkPpAqDCOnjlVgUdn/DCV0
+	tr2BDgiVQltgR+5e+KA77rdIf9d87UvBZYVq5z89wD666If0jSGEEhYO
+X-Gm-Gg: AZFdTZeq+vDCFNUu+Y7t64vBVyCD/bMbc9H83G+SGfHgEo5bsu1lablHqcognyjY1a9
+	SQmjp0pXGQ96GIM/SfzdeME8sNdp3cw/BVBh/oCDY3M/eqVPi/6bDPrCzTCU/g8CjmcVuVC79Q1
+	OwZezPIRWFVuU2G2tNxAc5pyP928vsGvpofqmEsRpQJtsthca+rgpUiRhISjrOOq9KKj3Lw7oHz
+	Kp45+Ev5BWN1NFjDLW3U0nas4JrB/5p82juRMtdSU+YgmrXzWr89cp1RCtgBU3G19a7QjpTJARw
+	JPTL+M/dsUx6tThgcYXqK7i1jVN4U0Zs+mow5W0XUrnN4bNdZ7NDIH36As3gWVWNisIMntr02dC
+	doEMS7ynIQB2hPNSZg+2L/Zp5T2PGNy5LwfvzNawHYmvp+j913ERiH1wHg15Yp+zjJn39ImXU1X
+	DSk5UsQlgF0HG+lt985Lx+/Xqs7wgExah9IiEWVVEcAqmlzZQiHdBSVgT+33uBFqL26NjDO4F/v
+	MBiLtLerJxXsOKUJ3Hj8yLhRrNnOIzoVfn1a6rfKHof6sOt+0dUhp9Mo8V2g8M76s9xmmHcI/l6
+	xaSjhXz5dip7eY/aM/crOl4d/p7RJ2kIS9GMz7yxLFFOnxVg6BDgr3paBlMoZ3wc3o/DA7TdUWL
+	daAMPGf5aKdTwasshuRf2ft3JI5vO+mCHkTC/
+X-Received: by 2002:a05:7300:1157:10b0:38d:1dbc:97ef with SMTP id 5a478bee46e88-38d1dbcad07mr687458eec.16.1798079637083;
+        Wed, 23 Dec 2026 18:33:57 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm1352653eec.12.2026.12.23.18.33.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 18:33:56 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	fuse-devel@lists.linux.dev
+Cc: Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	John Groves <jgroves@micron.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] fuse: avoid touching torn-down DAX pages on inode eviction
+Date: Thu, 24 Dec 2026 10:33:52 +0800
+Message-ID: <20261224023352.97985-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -60,305 +107,205 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:17:42 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] fuse: fuse_daxdev_dead() treats live hwpoison as device
-  teardown
-- [High] fuse: fuse_ext_map_evict_dax() zaps live folios on cyclic maps
-- [High] fuse: fuse_ext_map_evict_dax() holds dax_srcu across unbounded
-  waits
-- [High] fuse: pinning DAX fi->fb breaks reopen and delays DAX holder
-  release
-- [Low] fs/dax: dax_zap_mapping_range() duplicates
-  dax_delete_mapping_range()
-- [Low] fuse: unlocked plain read/write data race on fb->dax_error
-- [Low] fuse: missing break and redundant zap passes in
-  fuse_ext_map_evict_dax()
---
+When a fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
+with MF_MEM_PRE_REMOVE, while the vmemmap pages backing the device are
+freed.  DAX entries left in an extent-map inode's address_space are
+invalidated later from fuse_evict_inode() via dax_break_layout_final(),
+which walks them with dax_to_folio()/pfn_to_page() and faults on the
+released vmemmap.
 
-commit a43c5037afa75d34d7608598313ecdcc183013db
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Make dax_break_layout_final() take a live dev_pagemap reference before
+dereferencing each DAX entry's folio.  The reference keeps the vmemmap
+mapped while the page is inspected or waited for.  If the pagemap is gone
+or starts dying, remove the stale entry without touching its page.  Each
+entry is classified from its own page's pagemap, so cyclic extent maps
+with a mix of live and dead devices only drop entries whose device is
+gone, and a live device that reported a hardware memory error is still
+disassociated normally.
 
-fuse: avoid touching torn-down DAX pages on inode eviction
+Waiting for pinned pages uses a timeout and does not hold dax_srcu, so a
+pinned page cannot block kill_dax()'s synchronize_srcu() for any DAX
+device, and the pagemap reference is dropped as soon as the device starts
+tearing down.  Annotate the concurrent FUSE dax_error accesses with
+READ_ONCE() and WRITE_ONCE().
 
-This commit adds dax_zap_mapping_range() to remove DAX entries from an
-address_space without dereferencing their pages, and updates FUSE
-extent-map eviction to zap entries belonging to dead DAX devices while
-keeping DAX backings pinned on inodes with cached entries.
+Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
 
-> diff --git a/fs/dax.c b/fs/dax.c
-> index 9d161d7ef3ef7..085f9555a92f8 100644
-> --- a/fs/dax.c
-> +++ b/fs/dax.c
-> @@ -945,6 +945,46 @@ void dax_delete_mapping_range(struct address_space *=
-mapping,
->  }
->  EXPORT_SYMBOL_GPL(dax_delete_mapping_range);
-> =20
-> +/*
-> + * Remove DAX entries from @mapping without dereferencing the pages they
-> + * point to.  This is used when the backing dax device has already been
-> + * torn down and its vmemmap may no longer be valid.
-> + */
-> +void dax_zap_mapping_range(struct address_space *mapping,
-> +			   loff_t start, loff_t end)
-> +{
-> +	void *entry;
-> +	unsigned int scanned =3D 0;
-> +	pgoff_t start_idx =3D start >> PAGE_SHIFT;
-> +	pgoff_t end_idx;
-> +	XA_STATE(xas, &mapping->i_pages, start_idx);
-> +
-> +	if (end =3D=3D LLONG_MAX)
-> +		end_idx =3D ULONG_MAX;
-> +	else
-> +		end_idx =3D end >> PAGE_SHIFT;
-> +
-> +	xas_lock_irq(&xas);
-> +	xas_for_each(&xas, entry, end_idx) {
-> +		if (!xa_is_value(entry))
-> +			continue;
-> +		entry =3D wait_entry_unlocked_exclusive(&xas, entry);
-> +		if (!entry)
-> +			continue;
-> +		xas_store(&xas, NULL);
-> +		mapping->nrpages -=3D 1UL << dax_entry_order(entry);
-> +		put_unlocked_entry(&xas, entry, WAKE_ALL);
-> +		if (++scanned % XA_CHECK_SCHED)
-> +			continue;
-> +		xas_pause(&xas);
-> +		xas_unlock_irq(&xas);
-> +		cond_resched();
-> +		xas_lock_irq(&xas);
-> +	}
-> +	xas_unlock_irq(&xas);
-> +}
-> +EXPORT_SYMBOL_GPL(dax_zap_mapping_range);
-> +
->  static int wait_page_idle(struct page *page,
->  			void (cb)(struct inode *),
->  			struct inode *inode)
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/dax.c          | 107 +++++++++++++++++++++++++++++++++++++++-------
+ fs/fuse/backing.c |   2 +-
+ fs/fuse/ext_map.c |   2 +-
+ 3 files changed, 94 insertions(+), 17 deletions(-)
 
-[Severity: Low]
-Can dax_zap_mapping_range() share a common helper with
-dax_delete_mapping_range() directly above it?  The two functions are
-identical except for calling dax_disassociate_entry() and the
-XA_CHECK_SCHED yielding, which is already diverging between them.  A
-shared static helper taking a bool disassociate parameter would avoid
-duplicating the XArray loop.
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7..41b0284 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -21,6 +21,7 @@
+ #include <linux/vmstat.h>
+ #include <linux/sizes.h>
+ #include <linux/mmu_notifier.h>
++#include <linux/memremap.h>
+ #include <linux/iomap.h>
+ #include <linux/rmap.h>
+ #include <linux/pgalloc.h>
+@@ -953,11 +954,10 @@ static int wait_page_idle(struct page *page,
+ 				TASK_INTERRUPTIBLE, 0, 0, cb(inode));
+ }
+ 
+-static void wait_page_idle_uninterruptible(struct page *page,
+-					struct inode *inode)
++static bool dax_page_idle_or_dying(struct page *page,
++				   struct dev_pagemap *pgmap)
+ {
+-	___wait_var_event(page, dax_page_is_idle(page),
+-			TASK_UNINTERRUPTIBLE, 0, 0, schedule());
++	return dax_page_is_idle(page) || percpu_ref_is_dying(&pgmap->ref);
+ }
+ 
+ /*
+@@ -995,24 +995,101 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
+ }
+ EXPORT_SYMBOL_GPL(dax_break_layout);
+ 
++/*
++ * Remove all DAX entries from @mapping, waiting for pinned pages to become
++ * idle.
++ *
++ * A backing DAX device may have been torn down before the inode is evicted,
++ * in which case its vmemmap is gone and the pages must not be dereferenced.
++ * Take a live dev_pagemap reference before looking at a folio: that keeps
++ * the vmemmap alive, and entries whose pagemap is already dead or dying are
++ * removed without touching the page.
++ */
+ void dax_break_layout_final(struct inode *inode)
+ {
+-	struct page *page;
++	struct address_space *mapping = inode->i_mapping;
++	pgoff_t index = 0;
+ 
+-	if (!dax_mapping(inode->i_mapping))
++	if (!dax_mapping(mapping))
+ 		return;
+ 
+-	do {
+-		page = dax_layout_busy_page_range(inode->i_mapping, 0,
+-						LLONG_MAX);
+-		if (!page)
+-			break;
++	unmap_mapping_pages(mapping, 0, 0, 0);
+ 
+-		wait_page_idle_uninterruptible(page, inode);
+-	} while (true);
++	for (;;) {
++		XA_STATE(xas, &mapping->i_pages, index);
++		struct page *busy_page = NULL;
++		struct dev_pagemap *busy_pgmap = NULL;
++		pgoff_t busy_index = 0;
++		unsigned int scanned = 0;
++		void *entry;
+ 
+-	if (!page)
+-		dax_delete_mapping_range(inode->i_mapping, 0, LLONG_MAX);
++		xas_lock_irq(&xas);
++		xas_for_each(&xas, entry, ULONG_MAX) {
++			struct dev_pagemap *pgmap = NULL;
++			struct folio *folio;
++			unsigned int order;
++
++			if (WARN_ON_ONCE(!xa_is_value(entry)))
++				continue;
++			entry = wait_entry_unlocked_exclusive(&xas, entry);
++			if (!entry)
++				continue;
++			order = dax_entry_order(entry);
++
++			if (!dax_is_zero_entry(entry) &&
++			    !dax_is_empty_entry(entry)) {
++				pgmap = get_dev_pagemap(dax_to_pfn(entry));
++				if (pgmap) {
++					folio = dax_to_folio(entry);
++					if (folio_ref_count(folio) -
++					    folio_mapcount(folio)) {
++						busy_page = &folio->page;
++						busy_pgmap = pgmap;
++						busy_index = xas.xa_index;
++						put_unlocked_entry(&xas, entry,
++								   WAKE_NEXT);
++						break;
++					}
++					dax_disassociate_entry(entry, mapping,
++							       true);
++				}
++				/*
++				 * If the pagemap is gone or dying, its pages may
++				 * already be unmapped: drop the stale entry without
++				 * dereferencing the page.
++				 */
++			}
++
++			xas_store(&xas, NULL);
++			mapping->nrpages -= 1UL << order;
++			put_unlocked_entry(&xas, entry, WAKE_ALL);
++			if (pgmap)
++				put_dev_pagemap(pgmap);
++
++			if (++scanned % XA_CHECK_SCHED)
++				continue;
++			xas_pause(&xas);
++			xas_unlock_irq(&xas);
++			cond_resched();
++			xas_lock_irq(&xas);
++		}
++		xas_unlock_irq(&xas);
++
++		if (!busy_page)
++			break;
++
++		/*
++		 * Do not hold dax_srcu while waiting: kill_dax() synchronizes the
++		 * global SRCU and must not block on a pinned page.  The pagemap
++		 * reference keeps the vmemmap mapped while we sleep; the timeout
++		 * lets us notice when the pagemap starts dying.
++		 */
++		wait_var_event_timeout(busy_page,
++				       dax_page_idle_or_dying(busy_page, busy_pgmap),
++				       HZ / 10);
++		put_dev_pagemap(busy_pgmap);
++		index = busy_index;
++	}
+ }
+ EXPORT_SYMBOL_GPL(dax_break_layout_final);
+ 
+diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
+index 7d01990..288234e 100644
+--- a/fs/fuse/backing.c
++++ b/fs/fuse/backing.c
+@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
+ 
+ 	fb = dax_holder(daxdev);
+ 	if (fb)
+-		fb->dax_error = true;
++		WRITE_ONCE(fb->dax_error, true);
+ 
+ 	return 0;
+ }
+diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
+index 0c55440..25749a1 100644
+--- a/fs/fuse/ext_map.c
++++ b/fs/fuse/ext_map.c
+@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
+ 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
+ 		return fuse_EIO("wrong type backing for extent");
+ 
+-	if (fie->backing->dax_error) {
++	if (READ_ONCE(fie->backing->dax_error)) {
+ 		fuse_make_bad(inode);
+ 		return fuse_EIO("dax error");
+ 	}
+-- 
+2.50.1 (Apple Git-155)
 
-> diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-> index 0c55440a67085..2b3f6074d611a 100644
-> --- a/fs/fuse/ext_map.c
-> +++ b/fs/fuse/ext_map.c
-> @@ -327,6 +327,74 @@ bool fuse_ext_map_is_dax(struct fuse_backing *fb)
->  	return fb->extents[0].backing->type =3D=3D FUSE_BACKING_DAXDEV;
->  }
-> =20
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +static bool fuse_daxdev_dead(struct fuse_backing *fb)
-> +{
-> +	return fb->dax_error || !dax_alive(fb->dax_dev);
-> +}
-> +#endif
-
-[Severity: High]
-Does checking fb->dax_error here misclassify an ordinary memory failure on
-a live DAX device as device removal?
-
-fuse_dax_notify_failure() ignores mf_flags and sets fb->dax_error =3D true
-for both MF_MEM_PRE_REMOVE and single-page hardware errors from
-fsdev_pagemap_memory_failure() while the device stays bound and alive.
-
-Evicting an inode on that live device then calls dax_zap_mapping_range()
-instead of dax_break_layout_final(), skipping dax_disassociate_entry() and
-leaving healthy folios with a dangling folio->mapping pointing to the
-freed address_space, stale compound order, and unwaited GUP pins.
-
-Once fs_put_dax() clears holder_ops, a later memory_failure_dev_pagemap()
--> mf_generic_kill_procs() -> dax_lock_folio() hits a use-after-free on
-the freed address_space, and vmsplice() pins can outlive FUSE_FORGET.
-Tracking MF_MEM_PRE_REMOVE separately in fuse_dax_notify_failure() would
-avoid zapping live devices.
-
-[Severity: Low]
-Is there a data race on fb->dax_error between this plain read and
-fuse_dax_notify_failure()?
-
-Both fuse_daxdev_dead() and fuse_dax_notify_failure() run under the shared
-dax_read_lock(), so the plain store fb->dax_error =3D true races with this
-plain load (and with the existing load in fuse_ext_map_iomap_begin()),
-triggering KCSAN warnings.  Using WRITE_ONCE() and READ_ONCE() on
-fb->dax_error would annotate the concurrent access.
-
-> +void fuse_ext_map_evict_dax(struct inode *inode, struct fuse_backing *fb)
-> +{
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +	unsigned int i;
-> +	bool dead =3D false;
-> +	int id;
-> +
-> +	if (mapping_empty(inode->i_mapping))
-> +		return;
-> +
-> +	if (!fb) {
-> +		dax_break_layout_final(inode);
-> +		return;
-> +	}
-> +
-> +	id =3D dax_read_lock();
-> +	if (fb->type =3D=3D FUSE_BACKING_DAXDEV) {
-> +		if (fuse_daxdev_dead(fb)) {
-> +			dax_read_unlock(id);
-> +			dax_zap_mapping_range(inode->i_mapping, 0, LLONG_MAX);
-> +		} else {
-> +			dax_break_layout_final(inode);
-> +			dax_read_unlock(id);
-> +		}
-> +		return;
-> +	}
-> +
-> +	if (WARN_ON(fb->type !=3D FUSE_BACKING_EXTMAP)) {
-> +		dax_break_layout_final(inode);
-> +		dax_read_unlock(id);
-> +		return;
-> +	}
-
-[Severity: High]
-Can holding global dax_srcu across dax_break_layout_final() permanently
-hang kill_dax() for every DAX device on the system?
-
-dax_break_layout_final() sleeps in TASK_UNINTERRUPTIBLE with no timeout in
-wait_page_idle_uninterruptible() until all page references drop.  Because
-check_vma_flags() only rejects FOLL_LONGTERM on FS-DAX VMAs, an
-unprivileged user with read access can pin a page via vmsplice():
-
-CPU0 (user task)                  CPU1 (DAX unbind)
-mmap() -> vmsplice() (FOLL_GET)
-munmap() -> unlink() -> close()
-  fuse_ext_map_evict_dax()
-    dax_read_lock()
-    dax_break_layout_final()
-      wait_page_idle_uninterruptible()
-      <-- stuck on own pipe
-                                  kill_dax()
-                                    synchronize_srcu(&dax_srcu)
-                                    <-- hangs forever
-
-Holding dax_srcu across the per-extent dax_zap_mapping_range() loop (up to
-FUSE_MAX_EXTENTS passes with cond_resched()) also stalls global DAX
-teardown during large-file or multi-extent evictions.
-
-> +	for (i =3D 0; i < fb->nr_extents; i++) {
-> +		struct fuse_backing *ext_fb =3D fb->extents[i].backing;
-> +
-> +		if (fuse_daxdev_dead(ext_fb)) {
-> +			dead =3D true;
-> +			if (!fb->cycle_length)
-> +				dax_zap_mapping_range(inode->i_mapping,
-> +						(fb->extents[i].start),
-> +						(fb->extents[i].end - 1));
-> +		}
-> +	}
-> +
-> +	if (dead && fb->cycle_length) {
-> +		dax_read_unlock(id);
-> +		dax_zap_mapping_range(inode->i_mapping, 0, LLONG_MAX);
-> +		return;
-> +	}
-> +
-> +	/*
-> +	 * For a non-cyclic map, dead ranges were zapped above and all
-> +	 * remaining entries still belong to live devices.  dax_srcu
-> +	 * prevents a concurrent kill_dax() from tearing them down.
-> +	 */
-> +	dax_break_layout_final(inode);
-> +	dax_read_unlock(id);
-
-[Severity: High]
-Won't zapping the entire [0, LLONG_MAX] range on a cyclic extent map
-corrupt folios on the surviving live DAX devices?
-
-When one device in a multi-device cyclic map is unbound, this path drops
-every entry in inode->i_mapping via dax_zap_mapping_range() and skips
-dax_break_layout_final().  Folios on the remaining live devices keep a
-dangling folio->mapping pointing to the freed address_space, stale
-compound order, and any active GUP pins.
-
-A later memory_failure_dev_pagemap() -> mf_generic_kill_procs() ->
-dax_lock_folio() on those live pages hits a use-after-free, reusing them
-triggers WARN_ON_ONCE(folio->mapping) in dax_associate_entry(), and
-vmsplice() pins can outlive FUSE_FORGET.  The commit message also does not
-mention that cyclic maps zap entries from live devices.
-
-[Severity: Low]
-Can this loop avoid scanning remaining extents on cyclic maps and skip
-redundant work when all extents are dead?
-
-When fb->cycle_length is non-zero and a dead extent is found, the loop
-keeps scanning up to FUSE_MAX_EXTENTS entries even though [0, LLONG_MAX]
-is zapped unconditionally afterward; adding an else break avoids that
-work.
-
-On fragmented non-cyclic maps where all extents are dead, zapping per
-extent does up to FUSE_MAX_EXTENTS XArray walks, and
-dax_break_layout_final() still runs even when mapping_empty() is true,
-taking i_mmap_rwsem for writing plus two extra XArray scans.
-
-[ ... ]
-
-> diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
-> index a571d54cf587e..2ae3f15fd7f47 100644
-> --- a/fs/fuse/iomode.c
-> +++ b/fs/fuse/iomode.c
-
-[ ... ]
-
-> @@ -134,7 +135,21 @@ void fuse_inode_uncached_io_end(struct fuse_inode *f=
-i)
->  	fi->iocachectr++;
->  	if (!fi->iocachectr) {
->  		wake_up(&fi->direct_io_waitq);
-> -		oldfb =3D fuse_inode_backing_set(fi, NULL);
-> +		oldfb =3D fuse_inode_backing(fi);
-> +		/*
-> +		 * Keep a DAX backing pinned after the last passthrough
-> +		 * open only while the inode still has cached pages/DAX
-> +		 * entries.  Eviction needs to check whether the backing
-> +		 * device was torn down before cleaning them; if the
-> +		 * mapping is empty there is nothing to clean and the
-> +		 * backing can be released now.
-> +		 */
-> +		if (oldfb && (!IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) ||
-> +			      !fuse_backing_is_dax(oldfb) ||
-> +			      mapping_empty(&fi->inode.i_data)))
-> +			oldfb =3D fuse_inode_backing_set(fi, NULL);
-> +		else
-> +			oldfb =3D NULL;
->  	}
->  	spin_unlock(&fi->lock);
->  	if (oldfb)
-
-[Severity: High]
-Does leaving fi->fb pinned while DAX entries remain in i_data break
-reopening a closed inode with a new backing_id and hold DAX device
-ownership until inode eviction?
-
-After a file is mmapped and faulted, DAX entries remain in inode->i_data
-across munmap() and close(), keeping fi->fb non-NULL even when
-fi->iocachectr is 0.  If the server later opens that cached inode with a
-different or recreated backing_id, fuse_inode_uncached_io_start() sees
-oldfb !=3D fb and returns -EBUSY, which fuse_file_uncached_io_open() turns
-into -EIO until the inode is evicted.
-
-Pinning fi->fb on closed cached inodes also retains references to the
-underlying FUSE_BACKING_DAXDEV backings after the server closes all
-backing IDs, deferring fs_put_dax() until eviction or unmount so any new
-fs_dax_get() fails with -EBUSY.  Neither regression is mentioned in the
-commit message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223175925.9474=
-0-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
