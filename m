@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101984;
-	b=4l6xDI7amb+Geq8EAesKYVO6y5sTiilVYLDgIMbkKD/smeuJSTJvj4lsviaIaP960kjl
-	 gelgLIcztA9O6ArSuajX/wn4SB78lvsrMBCYxZWIlmQm8yRoYspmtL4R8BNzU9HIB4nfO
-	 QtCOXy0rDvk9OCJwnzQ57O5+YrCHkgx/+HELkSOg/4JAyN7NWfmR+E4N+i95hqLIlJlmf
-	 K6mTKFIiLfc9UxkxQ3e6FHOA1bXjSkhvrvKopL3F8aA9PyT83qDjP+mbJeaEq0JxrB6HD
-	 ioj3bo7NHuAnK068O6ql0wO0v5SxtLkQAc3VDGxXhnzRGc1pA6m3kky5pg6WzOcdTJw==
+	t=1798102297;
+	b=Cl0gDEUequHAEyqovlVGNVIRC8ezftMin/wBOs0sBGWev6PUhnAt7kg4FUF5Rfastkzi
+	 Wq4dzap/zjaJ+APGgDWBuoglkSULohguOEhDWgGDjJuZmzqU7I90DlbmhSm/muTrgnHSv
+	 S8r9duJPukEykAJI2z8uJx/602zsevOkPZ1BC0p68fUcxCfBP8aq/ejUo5YwMxQPMZzt9
+	 ic+Utk2Y785w7KLSSylMWmVzm8cI/7UQe/2MCGvcpD4A/pPwgVEMtwFisiPRdgPfSLdNs
+	 S93qP0c17UfojtrvlXDa9ByaN6TMadJAaSch4C9CzLzDWFm7rah6puNrx+msbgGt4lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
 	 Date:Message-ID;
-	bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-	b=C9BBPMt/ppTI+LlmqInsJMKloMlXrPumWwITpVhbuSCmRWqzcAHAIVnIJGHy9NAvXrop
-	 wSGvlAmUV4TJxsZMma3OtEee8HL+Oypf73J3FP7jRC5U0fMUaQrA9R0H+NI3ir4Fwb4O1
-	 2fLArRgpP8g1HWEYxtndaEx5AAYcI9fRSC84rV3EdhwKazz21uzKlRAiWRS/rnjy4dfAL
-	 rH64+Od0AvGAqxQplpvNuVF8N/igzyU0SFHux5uMSLzVpSMsJADKy0ADpo3OWLzRrfo4x
-	 Ryq6ve3VC4Ta7VImcB1CrXi+liZ+lxuDFafpk1Df3QH00F5fiJTZn+e6B9OcbRZ744Q==
+	bh=4sAaBg0wkhFgRgugkdWFbI7Dl+PFenVr22NtxBfGkd8=;
+	b=2XtMOLhYwpq6w9yb6VJQVJWpAIVUXb/f/n0cVF9CXDlINANA6KhETWOWA1sCCjEimLYc
+	 oyI1Zb/ezVR6ovgECWBHvRt13mB8jAk3nD5fLy7VAMdfBb5ociry/X0RcEttR526Qlv6G
+	 LOKHkO+azGlVtDOZm6Z0yDdsQh8C9xD4w7M5CprsjZY5cnNtC3bgmZpz0sdaAv5glDQob
+	 RdCW+9zD+GgwSZiu3pDwF/NNbGnY8JcKFto8w5imM81J1TWK18uPuHAT+vxrbZJHJTRca
+	 GoGx/pqUg+Hed4kfv0icNzswWBjmgneZpfdhCmiv12IwMf6LCst57cjhlHZcL5OKOHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNs4wkti;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OhJZQ92M;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362C8606A68E
-	for <linux-cxl@vger.kernel.org>; Thu, 24 Dec 2026 08:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362C8606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC18606A31A
+	for <linux-cxl@vger.kernel.org>; Thu, 24 Dec 2026 08:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC18606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNs4wkti
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f554371927so17349575ad.1
-        for <linux-cxl@vger.kernel.org>; Thu, 24 Dec 2026 00:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OhJZQ92M
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3015236eec.0
+        for <linux-cxl@vger.kernel.org>; Thu, 24 Dec 2026 00:51:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798101983; x=1798706783; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798102296; x=1798707096; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-        b=vNs4wktiy5YtV0tbdGNAplmf6QgPkC6JUx9mCRwIwbxznhCTujWD/2xNtXxAiz6YQl
-         TP8iIkAtmgjJtjLv59egGwTm/mBo++4BbnjSqdpWvWGBiAY/sNYUshuxIk1j5DB73OFA
-         ibVgn47ksskFu2hdblBSsnEepeOfAcsF7HD9FuSHFyo0gC/8meUXWbtBOZTYiI5UcqFm
-         JXsHe/2sL6LQa4DLMxTVpXAls6L4qt8s3gNrprVcSmVt7FFrYbNJw/XTNM8AZIq8tzrU
-         qmUh7dvDQgHJfYKRvDnXJ6UT5WTYX8Bpk7MCshZcoMm/lTyRqmmnX7ggt/jAzkcmrA3f
-         q0zw==
+        bh=4sAaBg0wkhFgRgugkdWFbI7Dl+PFenVr22NtxBfGkd8=;
+        b=OhJZQ92M1DU6ao/DtYVm77KS7gAv5RtPjk+16SF9CS2qAD6+FW7FIEe5O1YHo8BsaZ
+         LEthjc7s+IMCmgHlzHa1F7JjxrNZ2SmKFWyeR4QAEAxmjeaYD7DUIaCk6OD2zA7rtSUw
+         IZ49HtwlVS70S/V9LzIKXRJYSr2licUc7LNbRPALt6bBdhuRyU4RTfapSVitaG8AThmC
+         xQc2gugA/FmeFoen8L+hssUMZAlrulvnXCYuJ6nop2x62lQ1RB6oPlkrUnzKiAFvR9qY
+         vpAqX/Bl8czkrqbCHmrYfAhbB4AsG5OEa6SJBwcqb1b2zgNk41uv0DdZaDu0dxdEhNCY
+         ZSYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798101983; x=1798706783;
+        d=1e100.net; s=20260707; t=1798102296; x=1798707096;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-        b=Y0gtLRlku/lVPC6epwZldsuQqNvWba8xUgIZq5ChKLyxYtNmxkD3uv/ep8qncHuWv6
-         B1g0HnP4frfSBxw2B7HcVGNuyex8oPN6eaukjzH3/MtIdR0fdrFJdka1LG53NPFloj5/
-         21Fz6z1MzOQdyMi9Id8+qC6FaRgLTBFGnW54UmEadNMmnE9Ppsbp5RRZQ1PNytlzkXtS
-         M4sijPZHu2eNMPVco1znO1IRQEm+yES/jGaqUwoBk5JOjlEF/33Ubz1/pYi44YJSToAv
-         +0OGkXwMChD459lO2t7/w4ADI/HwEShJXMbRx9sPRJgPyHIjnTckuwL7a/ti5sgPRuZ3
-         20aw==
-X-Gm-Message-State: AB4q+uFiR23fFiV1sHkDQdl296wM7dpTkq6ualn/SCqn8e226OLnbDXf
-	YOo/5hyE8rXZs7eIBfS/eu6LT5QhL/+UoBT8hkKEC4cmhYhBa4FCXc/F
-X-Gm-Gg: AZFdTZdRFmFxiNsRSo4dgdSnjvocAqdITZNVgGNZWjjX5VWhBw/vTpwXbhjSLeF3Yqw
-	WX4dVEsbFGlHoptMozAt3W3+CFopaEt7ZbzhyAB1poukRiEUXM6Tc/i5HKS5QJVc8CO9XD3zRWE
-	bNxTWDXeBNQ9aMDIWTWBWMfg2XQECHiAC4E6RAbczoDtH/FH1X8/GVxNN2cCSm+uSquJlZyB1q5
-	/OzsA5OXOqaTpT/dwHSuj66zL0tDLSrbGjTuG2mBNwpKY48ZhzkM+1YpBaG813ayEeVV9IRKXTs
-	5XgzjpLxNce+R+z1JJYxtjtaUwQWNimtCf8fAHjV4sB2kjV8kuJ4figrJ+OaqHM6n0x8reKjI+a
-	IJkSF3/auRjaqDvjW+P5NKG1aJm9uLajX2vLD03fBgaQLn1g2iE4zNFvjvyE0s2vMPZAo+kXEO3
-	sMhXuLoIPE7voAPdqqdrYvOHPRyXciNCRN6ivvAVKoLHu6YCtowCmH9jJaFEbhXohg35OcVniNZ
-	RpxXFTGCPG/MzXI1lA0xUKv6cm9RkhNdpFnChiz5SieD/o/3+KJkN6RkXlnItLVJ4vqI2xWG3jy
-	k50NO6rZ2Um0ptu6yfqiNnguCklvXGSuKUG2dcEg2dIkkp1NN23xpwyIm7Qnyw==
-X-Received: by 2002:a17:902:d4c7:b0:2f7:15a1:50c9 with SMTP id d9443c01a7336-2f77215237cmr58717705ad.23.1798101983492;
-        Thu, 24 Dec 2026 00:46:23 -0800 (PST)
+        bh=4sAaBg0wkhFgRgugkdWFbI7Dl+PFenVr22NtxBfGkd8=;
+        b=kFQtmw1pZPEscRHewC3ggqb5KQniZmE1r70TsmmRzDhxA+TMx/vpyD3aDqR1PcLYE5
+         O3DTGnmuZvtIQLI+BT3iQI1kXZtfmdAsxKms8PoOm6mkchYElpWlhHHYbGvP7YMqp6Wu
+         HFo50KVj+KZt1SMjetTnLOvTruLUHzhN3T+AVHpaVBkgZ2Ybn0wZRh/TvJnT5gtYvmMV
+         RaEpBzT0e8zwNEly7t3/EnlGwvSJjorDZ8I+eo9iSjSzrCwKpjBZsoieKr2/6ckR0VQY
+         FPWqfO8/K46E9fxQF+OOqAtJmhJE2kYOGYrb9mMSldGCBKUikFNrSfPYgvSe/cqXtlT1
+         IsYg==
+X-Gm-Message-State: AB4q+uHltsxa7EtCBm3qPj740W1Sq84ZWsTDUoHKyDUBN1zNQqGONQsy
+	6qngpvajSjIM+D8Oiu10AFmEupnkN67j3ThYdl6ISl9ZN3G1y0anGXHi
+X-Gm-Gg: AZFdTZeHhJ3vM7LGH8igaKM70h7yGn52wqO4ZGX94+bYDsBu2JU2q0QLWg0CCBTNKMe
+	G3i6d/ZGQvmSPMSW7ieAlt/SJoeVjhsL7l7fGH3gqkb6Ny1fHolRrWYam60EtMXvUp5xuwiMCLf
+	y70jpuqMxejrkbcFsgs942/XVTL29PqbLDazq2XdDeuiCqnL9nZJ3RtZjMhNJcwyvPGiw/lENPV
+	h4OtCeut5FNckCYksGW6hM/vPpYkcCR1aL2alf3fZtk/TE9PXX6yBFrZSnduMGmvdGfth0QXnVq
+	XuPWc2m133OLvZ/0OU+2jDwaB9YxdlhT7Kg0byTTQMuyklcySqjfdQlXdWbFWTRsAklGCO7brEn
+	WE20PPf6X7tv1n8/c/tktEf07qQhD4ta4VO/+/uKrzDepXCJ7Tgd/aClUAO41cVY45pmVdI+7PE
+	7vvZ+PG7X0EkYr/CLdizFFYkk3SU23nzmxPUR6CJdkuqkjOrSmVMAtfbaJXcgQ1+X5X7hz0RVWE
+	cIgQ+k6+osNuhUjbk0OcIdxe1MVzWqTm0fNcC1rFhOASe2u9VYpnScIJxnYHG1GorkcfTWdkV1c
+	srx0dD/4e30bYBvITDtek+3xzlFO+SPQUf/fvwcip61BM2xI6KPaKnbFDLcFu0SorbJa7GFT01e
+	Fc7C77Zk=
+X-Received: by 2002:a05:7301:3c0c:b0:381:c532:3d88 with SMTP id 5a478bee46e88-38b278d355cmr10249952eec.23.1798102295568;
+        Thu, 24 Dec 2026 00:51:35 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm111639785ad.22.2026.12.24.00.46.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm15059670eec.25.2026.12.24.00.51.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:46:23 -0800 (PST)
-Subject: [PATCH] cxl/hdm: Hold the region lock when checking the decoder
- region
+        Thu, 24 Dec 2026 00:51:35 -0800 (PST)
+Subject: [PATCH] cxl/region: Don't read p->res after dropping the region lock
 From: Alex Guo <alexguo1023@gmail.com>
 To: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
  Dave Jiang <dave.jiang@intel.com>,
@@ -84,8 +84,8 @@ To: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
  Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
  Richard Cheng <icheng@nvidia.com>
 Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 08:46:16 +0000
-Message-ID: <179810197685.3856667.3284225068817879188@gmail.com>
+Date: Thu, 24 Dec 2026 08:51:29 +0000
+Message-ID: <179810228961.3858999.16809764537767677485@gmail.com>
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -95,32 +95,30 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 
-cxl_dpa_free() and __cxl_dpa_alloc() test cxled->cxld.region while
-holding only cxl_rwsem.dpa, and then read the pointer a second time for
-dev_name() in a dev_dbg(). The pointer is protected by cxl_rwsem.region:
-cxl_decoder_detach() clears it and drops the region reference under the
-region write lock without taking the dpa lock.
+cxl_add_to_region() samples the region state under cxl_rwsem.region
+and then, after the lock is released, passes p->res to dev_err() when
+device_attach() fails. p->res is protected by cxl_rwsem.region: it is
+freed by free_hpa()/size_store() under the region write lock.
+If the region is decommitted and its size reset while device_attach()
+is failing, dev_err() reads the freed resource. 
 
-A detach racing with a dpa_size write can therefore make the second load
-see NULL, or see a region device that is being released. The argument of
-dev_dbg() is evaluated when the dynamic debug site is enabled, so this
-can dereference a NULL or freed region. The flags test has the same
-problem. 
+Copy the resource while the lock is held and print the copy. The lock
+cannot simply be held across device_attach() because the region driver
+probe takes it itself.
 
-Take cxl_rwsem.region for read before cxl_rwsem.dpa in both functions.
-This is the same order cxl_region_attach() callers use (region, then dpa)
-so no new lock order is introduced.
-
-Fixes: b9686e8c8e39 ("cxl/region: Enable the assignment of endpoint decoders to regions")
+Fixes: a32320b71f08 ("cxl/region: Add region autodiscovery")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-    
-    Similar fixes:
-    d03fcf50ba56 (cxl: Convert to ACQUIRE() for conditional rwsem locking): 
-      the current lock layout; callers that need both locks take region 
-      before dpa (region.c __attach_target()), which this patch follows.
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/cxl/core/hdm.c.
+
+    Evidence that the bug can trigger:
+     cxl_add_to_region() region.c:3875-3889: p->res read after the 
+	 scoped_guard on cxl_rwsem.region ended (3878); only cxlrd->regions_lock 
+	 is held. p->res is freed in free_hpa()/size_store() (region.c:722, 748) 
+	 under the region write lock. Trigger: device_attach() fails while 
+	 userspace decommits the region and writes size=0; free_hpa refuses 
+	 while the region is active, so this needs root and a tight race. 
+      
+    Build: Compile-tested with x86_64 allmodconfig: drivers/cxl/core/region.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -128,29 +126,39 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/cxl/core/hdm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/cxl/core/region.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index 6329eb3b9214..132c12d4ee18 100644
---- a/drivers/cxl/core/hdm.c
-+++ b/drivers/cxl/core/hdm.c
-@@ -597,6 +597,7 @@ int cxl_dpa_free(struct cxl_endpoint_decoder *cxled)
- 	struct cxl_port *port = cxled_to_port(cxled);
- 	struct device *dev = &cxled->cxld.dev;
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index a048bd5c06cb..9deb414e1a5b 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -3839,6 +3839,7 @@ int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
+ {
+ 	struct cxl_region_context ctx;
+ 	struct cxl_region_params *p;
++	struct resource res = {};
+ 	bool attach = false;
+ 	int rc;
  
-+	guard(rwsem_read)(&cxl_rwsem.region);
- 	guard(rwsem_write)(&cxl_rwsem.dpa);
- 	if (!cxled->dpa_res)
- 		return 0;
-@@ -659,6 +660,7 @@ static int __cxl_dpa_alloc(struct cxl_endpoint_decoder *cxled, u64 size)
- 	struct resource *p, *last;
- 	int part;
+@@ -3875,6 +3876,8 @@ int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
+ 	scoped_guard(rwsem_read, &cxl_rwsem.region) {
+ 		p = &cxlr->params;
+ 		attach = p->state == CXL_CONFIG_COMMIT;
++		if (attach)
++			res = *p->res;
+ 	}
  
-+	guard(rwsem_read)(&cxl_rwsem.region);
- 	guard(rwsem_write)(&cxl_rwsem.dpa);
- 	if (cxled->cxld.region) {
- 		dev_dbg(dev, "decoder attached to %s\n",
+ 	if (attach) {
+@@ -3885,7 +3888,7 @@ int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
+ 		 */
+ 		if (device_attach(&cxlr->dev) < 0)
+ 			dev_err(&cxlr->dev, "failed to enable, range: %pr\n",
+-				p->res);
++				&res);
+ 	}
+ 
+ 	return rc;
 -- 
 2.43.0
 
