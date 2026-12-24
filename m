@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114889;
-	b=LAnQzo1wH397mys5dNTOnyNbytz6lpPbEFwLYodmMSNNB22L7Big7KPociJVuFTcHfyZ
-	 gUaxvX0pcv2xmaRbCSWBQCbh48Eh5OmZqflJW05O7LIAKQ2bMcNWvEjyelfZ+Xl+pTKtI
-	 HwbxS+sqbN6VnmBITMw9Octt6yyAlN12dDIP3ACmAcgLvI3BQKZdCXMxmI3lCUQSlwESJ
-	 Z0dKftnzZbUR2byO2fRu4LqCgM3Qcn3wUyKlzjpB6iVFmgyjsObSTaH7hBok+06zGoetF
-	 jI+kpRaWPMZ3XRmPQbU3sjKUy/TDSOMprl+WeO/65qoCBWYM5Q2nyWWn1Ig6SmMxKDg==
+	t=1798119999;
+	b=B7yj9B1nds636t0SWajfjJ7mQXlA36Po7Iwr/4caWTOT99JrkBQDeujBv8q75Z7u7zip
+	 zh3VegbRsfxE/8qk9x1iyUwQS7HBOUsgcitDOZwcIz2IXJBQ++msgV/Pnmru2izLI4GLD
+	 Tn76fFCUsskysilnaQb2muQl0qSipH2enMSiDG1ZuNbEwCSuYbIa2Slvk7zfuDLtX9IVB
+	 w66PBIiP3ddT3cWwxbj2FyZsLKEhssvFIojG79TP0EUp4iIRIJakBkprgfsI3cVAJVYnk
+	 qOXsC4QhgJ/FqJdeG1JhneUhQuACNAEXIBJp4vkUdxhe9zKvIISiGgNb30r4ZIr30oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114889;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=66WGbkg82L1fAS6fuH+NprUiih8SrvL5A/ISAJQa2ak=;
-	b=PxJMPd+PwflJIclSX9vy1+3JeURHjqsKy6Mhh6r4xUbXB0FtjExPmDYrYzjaSZxbxDgp
-	 RdOdY4pUjRkLpv9tlaXzboJTyPim19WcDSakyT8B69DNhG2m4WonfO8jk0m5UU9d6OHVe
-	 OeMbg1ORriRie6Mm6LEkjJ9CJ/H110++sKQxs4/pdem06sqWice0Wf/+/TcHoCl3HEly7
-	 HzX35HKyfQkFHBj3V9q9F5nr+j7a8mfXDLLHSKF1OQz9mrmYE3GSFJ3XoPE0DVvaIolC7
-	 9jC9LIxZzTmO3D2UxgjA0XCTGRUO/oBnvfgdj7sCPrNVbZFeKBCmR54CKmfGt2fMlqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119999;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SzAmbG7b9dhqdHXq4GwoNso0Q0PmFhbUTUMiBQoVx+k=;
+	b=MEue/jn//WCSNJdipb3KxlqaAZ3PqD0ny+3FjkrDyihVjazzV5oEJnGYGNSlTMxNjHWN
+	 ZT7SAxwAzC+nkoqiG5+OAseT3xvhqxR15rH8rsflyC7e7lOd6CDqA0srwYajaIG6WSb9l
+	 jvYPxfvXxtRv273g9E5OzyJn9HQBv+GxszscHfpPFFDbgjldVhvFogbgfpg5iarCN4YcS
+	 dM8A4SQdFsdm8rVqcMLUb2qtjiXktXc4O+dSFm1KBQgzbbErHW/j0hhxnTiv+rLVTHpSh
+	 3GxkMYh61QnR68nOPSYIX8syTMsicmOR+mJ8ubsETiOTOrlAALtIV1x6EP9I+qFesbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zq+5huYA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEFPACDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59FC606A31A;
-	Thu, 24 Dec 2026 12:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55328606A31A;
+	Thu, 24 Dec 2026 13:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zq+5huYA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C2C1F000D9;
-	Thu, 24 Dec 2026 12:21:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEFPACDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC141F000D9;
+	Thu, 24 Dec 2026 13:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114888;
-	bh=66WGbkg82L1fAS6fuH+NprUiih8SrvL5A/ISAJQa2ak=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zq+5huYA8mSPPiXcrabwKe8UfytQVcSOtSRKMsgqikLsRk1Ol4DrrvtPCVU+ZL6/q
-	 UjRgj90TOKPVjLn1eVX3DaBf73aDURdzEDPtEOMq4eQdE2b2Ws7nNxy2mkk+r22Bam
-	 6fmswy87PvNAoKqT+aO4p6x/bahEb90Wm5GpmfHGJfp5Fi6gp2EYYgpl6mwS1vDpcM
-	 ik8DnyMgfpdkQp9RQJgOIE2ZtgmV64+xfuzVAozVNB5Hvv6aUmV+qYo4klEvZIrKq7
-	 OgwZ7qF4MQ6hzF/Yryo9xI4Hg3oLwZLlg9RD6dTvLjW13fCG/prsvoUDClZuyC6l7u
-	 csfYwAyEXvqYg==
-Message-ID: <sashiko-outbox-287304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12] fuse: revoke extmap DAX mappings on device removal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>
-Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org
-In-Reply-To: <20261224115811.91895-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224115811.91895-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798119999;
+	bh=SzAmbG7b9dhqdHXq4GwoNso0Q0PmFhbUTUMiBQoVx+k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DEFPACDgeEpqaptscXM0ty1dlTeK4RimfMU/D0T5JZSGV5wkHSIH/VWLvTu0W8dpV
+	 a+pFFXhzIK6PRgerRUtLdqAQ8uxyadzVF56QynW2gau4JElncdNcS+Gst2EUT4ROJs
+	 DTwuGaoKG2MKcenPZ/lYj11EQGcdyJoct3Qb0mxS1dEzA2s9MZtPrdhxtxdqrF7UxP
+	 xDMUC+NO6xrgiqK28PfXH6bbcihyraMde8j7AW5XARuzld6dOUGARni0asiboQHHkO
+	 cJR3AtvIqZsE0li2fybgxC778oD6ZpwPwLOxNg2kJ1CnufdPyC5y4NAcHbzYuERz/5
+	 TENPHouaZrCuQ==
+Message-ID: <c40b4150-b50f-46b4-ae7a-eaca0110abc7@kernel.org>
+Date: Thu, 24 Dec 2026 14:46:32 +0100
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -59,469 +51,132 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:21:27 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memory_hotplug: handle hwpoisoned large folios in
+ do_migrate_range()
+To: Ziheng Zhang <zyhengzhang@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador <osalvador@suse.de>
+Cc: Zi Yan <ziy@nvidia.com>, Jinjiang Tu <tujinjiang@huawei.com>,
+ Miaohe Lin <linmiaohe@huawei.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ziheng Zhang <zyhengzhang@tencent.com>
+References: <20261224110420.1256975-1-zyhengzhang@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261224110420.1256975-1-zyhengzhang@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] fuse: unprivileged GUP pins permanently hang
-  fuse_ext_map_dax_break_range()
-- [High] fuse: FUSE_I_DAX_STALE_MAP causes full-inode DAX revocation and
-  livelock
-- [Medium] fuse: self-deadlock in fuse_backing_close_64() with
-  write/splice page pins
-- [Medium] fuse: ordering race between fuse_backing_queue_dax_free() and
-  flush
-- [Medium] fuse: missing async fs_put_dax() flush on dev release and
-  backing close
-- [Medium] fuse: striped extmap reopen allocates and runs O(D^2) scans
-  under spinlock
-- [Medium] fuse: unbatched per-extent DAX revocation causes TLB
-  shootdown IPI storms
-- [Medium] fuse: connection-wide fc->dax_inodes_lock serializes DAX
-  opens and evictions
-- [Medium] fuse: submount unmount race can skip fuse_dax_flush_conn()
-- [Low] fuse: fuse_backing_dax_free_work() wakes flushers before
-  module_put()
---
+On 12/24/26 12:04, Ziheng Zhang wrote:
+> From: Ziheng Zhang <zyhengzhang@tencent.com>
+> 
+> Commit 397f6d14f9c3 ("mm/memory_hotplug: fix hwpoisoned large folio
+> handling in do_migrate_range()") avoided passing large non-hugetlb
+> folios to unmap_poisoned_folio() by skipping them. When memory_failure()
+> cannot split a large folio to order-0, it exits at MF_MSG_UNSPLIT_THP
+> with PG_has_hwpoisoned and PG_lru still set. A later offline_pages()
+> then loops forever on the same PFN because scan_movable_pages() keeps
+> picking it up via PageLRU() and do_migrate_range() skips it. This is
+> easy to hit with a THP that was transiently pinned (e.g., via vmsplice)
+> during memory_failure(), or with a large block size filesystem like XFS
+> where mapping_min_folio_order() > 0 prevents splitting to order-0 even
+> without pins.
+> 
+> For pure anonymous large folios, try-lock and split to order-0 with
+> split_folio() as suggested in [1]. On the next pass, healthy subpages
+> migrate and the poisoned subpage goes through the existing order-0
+> hwpoison path, leaving no page-table mappings or cache references. Check
+> folio_expected_ref_count() + 1 first so a transient pin retries without
+> repeatedly unmapping and remapping the folio in
+> __folio_freeze_split_anon().
+> 
+> For file-backed or swapcache large folios, log the folio and return
+> -EBUSY instead of spinning. Folios with min_order_for_split() > 0 cannot
+> be split to order-0, and even when min_order_for_split() == 0,
+> memory_failure() returned before removing the folio from the page or
+> swap cache (shmem and dirty swapcache keep poisoned folios cached via
+> MF_DELAYED anyway). Splitting them here would leave a poisoned order-0
+> folio in the cache while offline skips it, allowing
+> remove_pfn_range_from_zone() or memory removal to poison or free a live
+> struct page. Pre-existing order-0 MF_DELAYED folios (such as order-0
+> shmem) have the same cache-lifetime issue, which is out of scope here.
+> 
+> That earlier commit avoided aborting offlining so a concurrent
+> memory_failure() would not fail an offline. Because memory_failure()
+> sets PG_has_hwpoisoned before taking folio_lock(), do_migrate_range()
+> can still win folio_trylock() on a file-backed or swapcache folio in
+> that window and return -EBUSY once; retrying the offline succeeds. Once
+> a folio has actually exited at MF_MSG_UNSPLIT_THP, failing with -EBUSY
+> avoids hanging sysfs offline, ACPI hot-remove, or virtio-mem unplug, and
+> offlining works again after the file is truncated or unlinked.
+> 
+> Fixes: 397f6d14f9c3 ("mm/memory_hotplug: fix hwpoisoned large folio handling in do_migrate_range()")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/linux-mm/8c9719f0-c072-40bb-b7f6-6f2cc41a31dc@redhat.com/ [1]
+> Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
+> ---
+> Tested on next-20261221 (LOCKDEP + DEBUG_VM) in QEMU: unpinned anon THP
+> splits and offlines; transiently pinned anon THP retries without split
+> churn and offlines once unpinned; XFS 16K LBS and tmpfs huge=always both
+> return -EBUSY while cached (tmpfs pread returns -EIO) and tmpfs offlines
+> after unlink.
+> 
+> Disclosure: An LLM coding assistant helped analyze the code paths and
+> draft the patch/changelog. All code changes and patch details were
+> reviewed and verified by the author.
 
-commit 71b8889788321daebd125cdea0d45eda8c1a977e
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Take a look at your (LLM's) do_migrate_range() changes and how they create a
+schloppy mess. No thanks.
 
-fuse: revoke extmap DAX mappings on device removal
+In any case, this is not urgent and will be ignored:
 
-This commit replaces the global dax_srcu hold across ->notify_failure() in
-drivers/dax/super.c with per-device holder tracking, and adds per-device
-extmap-DAX inode tracking and revocation in fs/fuse/ so mappings are torn
-down before a DAX device's vmemmap is released.
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
-> diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-> index 6f454a40adc5f..445da9175637b 100644
-> --- a/fs/fuse/backing.c
-> +++ b/fs/fuse/backing.c
+-- 
+Cheers,
 
-[ ... ]
-
-> @@ -10,16 +10,149 @@
-
-[ ... ]
-
-> +	spin_lock(&fuse_dax_free_lock);
-> +	list_del_init(&dax->free_entry);
-> +	atomic_dec(&fuse_dax_free_count);
-> +	spin_unlock(&fuse_dax_free_lock);
-> +	wake_up_all(&fuse_dax_free_waitq);
-> +
-> +	WARN_ON_ONCE(!list_empty(&dax->inodes) ||
-> +		     !list_empty(&dax->revoking_inodes) ||
-> +		     !list_empty(&dax->evicting_inodes) ||
-> +		     !list_empty(&dax->shared_refs) ||
-> +		     !list_empty(&dax->shared_revoking) ||
-> +		     !list_empty(&dax->shared_evicting));
-> +	kfree(dax);
-> +	kfree_rcu(fb, rcu);
-> +	module_put(THIS_MODULE);
-> +}
-
-[Severity: Low]
-Can waking fuse_dax_free_waitq before module_put(THIS_MODULE) cause an
-immediate rmmod fuse after final umount to fail transiently with -EBUSY?
-
-fuse_dax_flush_conn() returns as soon as dax->free_entry is removed, so
-umount can return to userspace before this worker drops its module
-reference.  Since fuse_fs_cleanup() drains fuse_dax_wq before
-rcu_barrier(), releasing the module reference after fs_put_dax() and
-fuse_conn_put() but before removing dax->free_entry avoids this race.
-
-> +
-> +static void fuse_backing_queue_dax_free(struct fuse_backing *fb,
-> +					bool revoke_dax)
-> +{
-> +	struct fuse_dax_backing *dax =3D fb->dax;
-> +
-> +	lockdep_assert_held(&fuse_dax_free_lock);
-> +
-> +	WRITE_ONCE(fb->dax_error, true);
-> +	if (revoke_dax && refcount_inc_not_zero(&dax->fc->count)) {
-> +		dax->revoke_fc =3D dax->fc;
-> +	} else {
-> +		dax->revoke_fc =3D NULL;
-> +		/*
-> +		 * fc->count is already 0 (e.g. fuse_backing_files_free()
-> +		 * prior to call_rcu(&fc->rcu, delayed_release)); clear
-> +		 * dax->fc before returning so a concurrent
-> +		 * fuse_dax_notify_failure() under rcu_read_lock() never
-> +		 * dereferences a freed fuse_conn.
-> +		 */
-> +		WRITE_ONCE(dax->fc, NULL);
-> +	}
-> +
-> +	INIT_WORK(&dax->free_work, fuse_backing_dax_free_work);
-> +	list_add_tail(&dax->free_entry, &fuse_dax_free_list);
-> +	atomic_inc(&fuse_dax_free_count);
-
-[Severity: Medium]
-Can fuse_dax_flush_conn() observe fuse_dax_free_count =3D=3D 0 and return
-early while fuse_backing_queue_dax_free() is still queuing work for the
-same connection?
-
-CPU0 (backing teardown)           CPU1 (final umount)
-fuse_backing_queue_dax_free()
-  refcount_inc_not_zero(&fc->count)
-                                  fuse_mount_destroy()
-                                    fuse_conn_put(fc)  /* count > 0 */
-                                  fuse_dax_flush_conn()
-                                    atomic_read(&fuse_dax_free_count) =3D=
-=3D 0
-                                    return;  <-- skips wait
-  list_add_tail(&dax->free_entry, ...)
-  atomic_inc(&fuse_dax_free_count)
-
-Even if atomic_inc(&fuse_dax_free_count) were moved above
-refcount_inc_not_zero(), fuse_dax_flush_conn() reads fuse_dax_free_count
-without fuse_dax_free_lock or a pairing barrier, so weakly ordered CPUs
-can still reorder the check.  umount can then return while fs_put_dax()
-and module_put(THIS_MODULE) are still pending, causing immediate DAX
-device reuse or rmmod to fail with -EBUSY.
-
-[ ... ]
-
-> @@ -106,21 +278,45 @@ int fuse_backing_close_64(struct fuse_conn *fc, u64=
- backing_id)
-> =20
->  		err =3D rhashtable_remove_fast(&fc->backing_64_ht, &fb->hash_node, fus=
-e_backing_prm);
->  		WARN_ON(err);
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +		if (fb->type =3D=3D FUSE_BACKING_DAXDEV && fb->dax)
-> +			dax_free_id =3D fb->dax->free_id;
-> +#endif
->  	}
->  	fuse_backing_put(fb);
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +	if (dax_free_id)
-> +		wait_event_interruptible(fuse_dax_free_waitq,
-> +					 !fuse_dax_free_id_pending(dax_free_id));
-> +#endif
-
-[Severity: Medium]
-Can this wait self-deadlock if the /dev/fuse write or splice buffer
-resides on a DAX page belonging to the backing being closed?
-
-fuse_notify_backing_remove() calls fuse_backing_close_64() without first
-calling fuse_copy_finish(cs), so cs->pg stays pinned from
-fuse_copy_fill() across wait_event_interruptible().  On the splice()
-path, fuse_dev_splice_write() also holds all pipe_buffer page references
-in bufs[] until fuse_dev_do_write() returns:
-
-/dev/fuse writer                  kworker (fuse_dax_wq)
-fuse_dev_do_write()
-  fuse_copy_fill()  /* pins DAX page in cs->pg */
-  fuse_notify_backing_remove()
-    fuse_backing_close_64()
-      fuse_backing_put(fb)  -----> fuse_backing_dax_free_work()
-      wait_event_interruptible()     fuse_ext_map_dax_revoke()
-                                       dax_break_layout()
-                                         wait_page_idle()  <-- waits on cs-=
->pg
-
-Until signaled, the writer stalls and holds up fuse_backing_dax_free_work(),
-any subsequent unmount in fuse_dax_flush_conn(), and device unbind in
-kill_dax().
-
-> diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-> index 0c55440a67085..4d5502c265415 100644
-> --- a/fs/fuse/ext_map.c
-> +++ b/fs/fuse/ext_map.c
-
-[ ... ]
-
-> @@ -376,3 +472,655 @@ int fuse_ext_map_populate(struct fuse_conn *fc, str=
-uct fuse_notify_backing_map_o
-
-[ ... ]
-
-> +bool fuse_ext_map_dax_need_attach(struct fuse_inode *fi,
-> +				  struct fuse_backing *fb)
-> +{
-> +	if (!fb || fb->type !=3D FUSE_BACKING_EXTMAP || !fb->nr_dax_devs)
-> +		return false;
-> +
-> +	if (!FUSE_IS_EXTMAP_DAX(&fi->inode))
-> +		return false;
-> +
-> +	/* O(1) lockless fast path for single-device extmap already owning @fi.=
- */
-> +	if (fb->nr_dax_devs =3D=3D 1 &&
-> +	    READ_ONCE(fi->dax_owner) =3D=3D fuse_ext_map_dax_dev(fb, 0))
-> +		return false;
-> +
-> +	return true;
-> +}
-
-[Severity: Medium]
-Does returning true whenever fb->nr_dax_devs > 1 regress every reopen of
-a striped extmap-DAX inode into heap churn and an O(D^2) scan under
-spinlocks?
-
-When the last fd on a striped inode closes, fuse_inode_uncached_io_end()
-clears fi->fb while keeping the fuse_dax_inode_ref entries on
-fi->dax_entry.  Every later reopen with the same fb drops fi->lock,
-allocates nr_dax_devs + 1 pool refs in fuse_ext_map_dax_prepare_attach(),
-re-acquires fi->lock and fc->dax_inodes_lock, runs
-fuse_dax_shared_has_ref() for each device (O(D^2) list visits, up to
-~930k visits at FUSE_MAX_EXTENTS), uses none of the pool, and frees all
-of the allocations.  First attach of a fresh multi-device inode hits the
-same O(D^2) scan even though fuse_ext_map_collect_dax_devs() already
-deduplicated fb->dax_devs[].
-
-[ ... ]
-
-> +void fuse_ext_map_dax_inode_detach_map(struct fuse_inode *fi)
-> +{
-> +	if (READ_ONCE(fi->dax_owner) =3D=3D FUSE_DAX_OWNER_SHARED &&
-> +	    !mapping_empty(&fi->inode.i_data))
-> +		set_bit(FUSE_I_DAX_STALE_MAP, &fi->state);
-> +}
-
-[Severity: High]
-Does unconditionally setting FUSE_I_DAX_STALE_MAP on last close permanently
-defeat selective per-range revocation and allow livelock on striped
-extmap-DAX inodes?
-
-fuse_open() skips invalidate_inode_pages2() for IS_DAX(inode), so DAX
-XArray entries remain in inode->i_data after close, and nothing clears
-FUSE_I_DAX_STALE_MAP when the inode is reopened with the exact same
-extent map.  When one device A fails or is removed,
-fuse_ext_map_dax_revoke_shared_inode() sees FUSE_I_DAX_STALE_MAP and
-falls back to fuse_ext_map_dax_break_range(inode, 0, LLONG_MAX, true).
-
-That unmaps healthy sibling device B extents and triggers cross-CPU TLB
-shootdowns on them.  Worse, while fuse_wait_dax_page() drops
-filemap_invalidate_lock(), concurrent faults on healthy device B succeed
-in fuse_ext_map_iomap_begin() because only device A has dax_error set,
-so continuous faults and GUP pins on device B can livelock
-dax_break_layout() and stall kill_dax() or fuse_dax_wq indefinitely.
-
-[ ... ]
-
-> +static void fuse_ext_map_dax_break_range(struct inode *inode,
-> +					 loff_t start, loff_t end,
-> +					 bool clear_stale_map)
-> +{
-> +	filemap_invalidate_lock(inode->i_mapping);
-> +	if (!mapping_empty(inode->i_mapping)) {
-> +		while (dax_break_layout(inode, start, end,
-> +					signal_pending(current) ?
-> +					NULL : fuse_wait_dax_page)) {
-> +			/*
-> +			 * dax_break_layout() only fails with -ERESTARTSYS when
-> +			 * signal_pending(current) is set while a page is still
-> +			 * pinned.  Device removal cannot abort with live DAX
-> +			 * entries, so drop invalidate_lock to let multi-page
-> +			 * GUP holders make progress and sleep uninterruptibly
-> +			 * before rechecking.
-> +			 */
-> +			filemap_invalidate_unlock(inode->i_mapping);
-> +			schedule_timeout_uninterruptible(1);
-> +			filemap_invalidate_lock(inode->i_mapping);
-> +		}
-> +	}
-> +	if (clear_stale_map)
-> +		clear_bit(FUSE_I_DAX_STALE_MAP, &get_fuse_inode(inode)->state);
-> +	filemap_invalidate_unlock(inode->i_mapping);
-> +}
-
-[Severity: High]
-Can an unprivileged local user permanently hang DAX device unbind, FUSE
-unmount, and backing close in D-state here?
-
-A user with read access to an extmap-DAX file can mmap() it and
-vmsplice() a mapped page into an unread pipe: iter_to_pipe() ->
-iov_iter_get_pages2() calls get_user_pages_fast() without FOLL_LONGTERM,
-which succeeds on FS-DAX pages and keeps folio_ref_count() elevated
-indefinitely even after munmap() and close().  Because
-fuse_ext_map_dax_break_range() has no timeout or abort path and loops
-uninterruptibly on signal_pending(), dax_break_layout() waits forever,
-hanging kill_dax() under device_lock(&dev_dax->dev), fuse_dax_wq with a
-THIS_MODULE reference, and unmount in fuse_ext_map_dax_wait_revoke() and
-fuse_dax_flush_conn().
-
-[ ... ]
-
-> +		if (fie->backing =3D=3D fb)
-> +			fuse_ext_map_dax_break_range(inode, start, end - 1,
-> +						     false);
-
-[ ... ]
-
-> +	for (i =3D 0; i < fb_extmap->nr_extents; i++) {
-> +		if (fb_extmap->extents[i].backing =3D=3D fb)
-> +			has_fb =3D true;
-> +		else
-> +			all_fb =3D false;
-> +	}
-> +
-> +	if (!has_fb) {
-> +		fuse_backing_put(fb_extmap);
-> +		return;
-> +	}
-> +
-> +	if (all_fb) {
-> +		fuse_ext_map_dax_break_range(inode, 0, LLONG_MAX, true);
-> +	} else if (fb_extmap->cycle_length) {
-> +		fuse_ext_map_dax_revoke_cyclic(inode, fb_extmap, fb);
-> +	} else {
-> +		for (i =3D 0; i < fb_extmap->nr_extents; i++) {
-> +			struct fuse_iext *fie =3D &fb_extmap->extents[i];
-> +
-> +			if (fie->backing !=3D fb)
-> +				continue;
-> +			fuse_ext_map_dax_break_range(inode, fie->start,
-> +						     fie->end - 1, false);
-> +			cond_resched();
-> +		}
-> +	}
-
-[Severity: Medium]
-Can calling fuse_ext_map_dax_break_range() once per stripe trigger a TLB
-shootdown IPI storm on large cyclic striped files?
-
-Each call acquires filemap_invalidate_lock() and runs
-unmap_mapping_pages() -> unmap_mapping_range_tree(), issuing a full
-tlb_gather_mmu() / tlb_finish_mmu() shootdown IPI per VMA.  On a 100 GB
-cyclic file with 2 MB stripes across two devices, revoking one device
-performs 25,000 unbatched lock cycles and TLB shootdowns per VMA per
-inode.
-
-In the non-cyclic loop above, fuse_ext_map_dax_break_range() is also
-called for every matching extent without checking whether that range has
-populated entries in i_pages.  The classification loop above can also
-break early once has_fb && !all_fb is established.
-
-> diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> index f2acbe44434dd..6dceaaf17dbaf 100644
-> --- a/fs/fuse/fuse_i.h
-> +++ b/fs/fuse/fuse_i.h
-
-[ ... ]
-
-> @@ -827,6 +872,16 @@ struct fuse_conn {
->  		/** @backing_64_ht: 64 bit ID lookup hash table */
->  		struct rhashtable backing_64_ht;
->  	};
-> +#if IS_ENABLED(CONFIG_FS_DAX)
-> +	/** @dax_conn_id: Monotonic connection ID for flushing DAX frees */
-> +	u64 dax_conn_id;
-> +
-> +	/** @dax_inodes_lock: Protects extmap-DAX inode tracking lists */
-> +	spinlock_t dax_inodes_lock ____cacheline_aligned_in_smp;
-> +
-> +	/** @dax_evict_waitq: Waitq for draining evicting/revoking DAX inodes */
-> +	wait_queue_head_t dax_evict_waitq ____cacheline_aligned_in_smp;
-> +#endif
-
-[Severity: Medium]
-Does a single connection-wide fc->dax_inodes_lock become a scalability
-bottleneck across independent DAX devices on multi-core hosts?
-
-Every first open of an extmap-DAX inode in
-fuse_ext_map_dax_commit_attach() and every eviction in
-fuse_ext_map_dax_inode_remove() now serializes on this lock, bouncing
-its cacheline across CPUs even for files backed by completely separate
-FUSE_BACKING_DAXDEV devices.  Moving the lock to struct fuse_dax_backing
-(or sharding the lists) would avoid cross-device contention.
-
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index 98af2bb405d69..594de954f8406 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-
-[ ... ]
-
-> @@ -2134,9 +2146,19 @@ EXPORT_SYMBOL(fuse_mount_destroy);
-> =20
->  static void fuse_kill_sb_anon(struct super_block *sb)
->  {
-> -	fuse_sb_destroy(sb);
-> +	struct fuse_mount *fm =3D get_fuse_mount_super(sb);
-> +#if IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) && IS_ENABLED(CONFIG_FS_DAX)
-> +	u64 conn_id =3D fm->fc->dax_conn_id;
-> +#else
-> +	u64 conn_id =3D 0;
-> +#endif
-> +	bool last;
-> +
-> +	last =3D fuse_sb_destroy(sb);
->  	kill_anon_super(sb);
-> -	fuse_mount_destroy(get_fuse_mount_super(sb));
-> +	fuse_mount_destroy(fm);
-> +	if (last)
-> +		fuse_dax_flush_conn(conn_id);
->  }
-
-[Severity: Medium]
-Does flushing only in fuse_kill_sb_anon() / fuse_kill_sb_blk() miss the
-standard case where the FUSE daemon still holds /dev/fuse open during
-umount?
-
-When /dev/fuse is still open, fc->count is at least 2 during umount, so
-fuse_mount_destroy() does not invoke fuse_backing_files_free() and
-fuse_dax_flush_conn() is a no-op; when the daemon later closes /dev/fuse,
-fuse_dev_release() drops the final fc->count and queues fs_put_dax()
-asynchronously without flushing, so close() returns 0 while the DAX
-device holder is still occupied and immediate reuse by another consumer
-fails with -EBUSY.
-
-The same asynchronous return happens in fuse_backing_close_64() when
-closing a FUSE_BACKING_EXTMAP that drops the last reference to an
-already-closed FUSE_BACKING_DAXDEV (dax_free_id stays 0), and when
-wait_event_interruptible() returns -ERESTARTSYS and is ignored.
-
-[ ... ]
-
-> @@ -2152,9 +2174,19 @@ MODULE_ALIAS_FS("fuse");
->  #ifdef CONFIG_BLOCK
->  static void fuse_kill_sb_blk(struct super_block *sb)
->  {
-> -	fuse_sb_destroy(sb);
-> +	struct fuse_mount *fm =3D get_fuse_mount_super(sb);
-> +#if IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) && IS_ENABLED(CONFIG_FS_DAX)
-> +	u64 conn_id =3D fm->fc->dax_conn_id;
-> +#else
-> +	u64 conn_id =3D 0;
-> +#endif
-> +	bool last;
-> +
-> +	last =3D fuse_sb_destroy(sb);
->  	kill_block_super(sb);
-> -	fuse_mount_destroy(get_fuse_mount_super(sb));
-> +	fuse_mount_destroy(fm);
-> +	if (last)
-> +		fuse_dax_flush_conn(conn_id);
->  }
-
-[Severity: Medium]
-Can concurrent unmount of a parent mount and a submount sharing the same
-fuse_conn skip fuse_dax_flush_conn() on both fuse_kill_sb_anon() and
-fuse_kill_sb_blk()?
-
-CPU0 (parent fm1)                 CPU1 (submount fm2)
-fuse_mount_remove(fm1) -> last=3Dfalse
-                                  fuse_mount_remove(fm2) -> last=3Dtrue
-                                  kill_anon_super(sb2)
-                                  fuse_mount_destroy(fm2) /* count 2->1 */
-                                  fuse_dax_flush_conn()   /* nothing queued=
- */
-kill_block_super(sb1)
-fuse_mount_destroy(fm1)           /* count 1->0, queues dax free work */
-if (last) /* false! */  <-- skips fuse_dax_flush_conn()
-
-Because last reflects fuse_mount_remove() order rather than which mount
-dropped the final fc->count reference, umount can return while
-fs_put_dax() and module_put(THIS_MODULE) are still pending on
-fuse_dax_wq, causing immediate DAX device reuse or rmmod to fail with
--EBUSY.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224115811.9189=
-5-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+David
