@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798568005;
-	b=VllHXxlOqAF+rAshl+/1wIgdv6DTiQkkwOvLeLPNQPRysUxgLrkUOg4Mn2pCIpNWODih
-	 cXFKkYy7ZVmy+BvTlMpiofpuyZ45jREWZcWeuxVd9o+ui9qv9id2snQaSBgbAzyh94JdM
-	 sHwQriQW7obJ9YPOGW7Dvza5naUvU3+TxyK6r7d0CoJ7aSWlehiMhfcLd98fdMAd4HY9R
-	 iANY2PwvHNrURxrx9FgHInMVbquWI0kWaeMNaN+JJ7ce4dKkX3P+wH1xn96Kh9u9ENHQI
-	 JQ8hHNOLfDZ24NCcMdrCQsOy3jXNOoc26YRbvn/CppkLERnVgNp4Wicc+43PsrbDVCw==
+	t=1798568010;
+	b=OqI7b1OSo/9s+7U9qHJzUVP3SclQCld50y6kGkN9DUXuC8PdpSpm0QApoU86PXXDhfdC
+	 /fiv7i/HlqW0RPYS9iAJrz7FABTNk4nkLsvU07Yhjav+f1SQ47x6pbcLAF7rzj/Lhlwil
+	 cpr7lD0V4RmjJnQKn0rslADj855tMjf3hyoOK1PQt6QBXA7aanxLQnGQnJRkYYm/B9qTQ
+	 rxolFb2RELW4tCYEklw5mXkAn97p+yqG6ZFsTiyvRENtd1ryd9Cj0p0MGm9WAzia3zzfr
+	 xMDaO+PB4kzii/fhhhhpKCw1SOtVpA0Am/TQPHV9g4DXR1mDFPGazerT5Fm6knQSjOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568010;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,54 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DcTkrZf8Plo/Bkdv6DGBKBzth77stGQ93e9gw8KtT6s=;
-	b=TB2x+h43rcXL8ltE9oKILJ30HAp2itp+swOEI7nv57Ni1/p2zFpHRBT5ZND2LhbhnGoC
-	 fTqR+Y9DGk1q1pdUudpu/mtg9HV9/jBW6R3pzfj+/wiX7ZhWezL+/47oBmjwa1hO+WEGd
-	 MJiglZuN8Mc7eV3NY0dRftylcTHcJq/Csi7y9FbX2pWlZgTI9SHtr2viKGlryk1M14VXl
-	 d3qcMqO6MSBrzVQ6To0n8z3TpYa8Yswcb+mN34cKZ37w628R+27PyrlQnWfEx4GXmHBnu
-	 hGF55z7mYQMtxDUrAO7KZhc4IGVzstxJwxLYq5786Gl9Q4aNz7ZYMjTxWyIR/FUhTPA==
+	bh=e1WnLEzwvnQERoPGcqgNHQ7xqwBmNI8fQKwWN8OZ4gU=;
+	b=RcjkDysupFxh2Uie+H1/F4T1dfHWNCSoafps4L1At7fDWtz2luFB2r+VUAfbsKwF7NNy
+	 qK7nMbyl9qKY0Pc0e5NNbm+XA3gEP4TdBRGr7XXpHzjy26KOykrrziV7I2ewOnTlRaUDa
+	 UP9ls5yLihgZb8uU4EfGKAlgV+JjXoZLOhbwWjNRPPe6546UqwdT2VM6k3zliWfmnU8fW
+	 Bwa1fMxfBSqKUM/WQQ5Lt4hnmDVR2Lm2BcPSC1xCeRiAgk1hU32RtBdUSJFhG7qPI35Dz
+	 XX6E46rYAo/Kp8sY2FapYAa60/pOaS5gpieJBcd9GYQnrv+FRptm1tkp9EjXrdyzC9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cnlKGbwK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.52
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013052.outbound.protection.outlook.com [40.93.196.52])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iLDrjYfJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.46
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012046.outbound.protection.outlook.com [40.93.195.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CE7606A31F
-	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 18:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CE7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623B5606A335
+	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 18:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623B5606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cnlKGbwK
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iLDrjYfJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xN5CyCF5YeJN76e5YrRxRci66h4Jgycw67e7JMWX0JIrIuhYKvHe4H5Q6/F8v4N1FF0STdAAr7KlBrdbj/qb1iG4LHEzUY5+AGUQSZYGP3sa4MrNW8NwN+q7OWzq52kEEKi59UapAEZ7Q+B64sWYqa0e3nRuOrtpcDrRXAUCBC0FH/qZvxKHwUADU+EGBqansQIzH9gKz1vht6WD3DyG2HmVobtT1KZ+yx3yjibX2ieTVBCwU+2ATk72pwWY16QBw37l5xciwM8UtqVghxY55qkmMq12SZ0uFXi0NSzRk/Q5ESGDJdmbkNJoWu4AiLPkcDFhX+r5u59XMdBH9JJeEA==
+ b=wpf2S+z29+vOlqvH2Qxo8cj/lfXaajQCFMnC2DOnRlcWJROI+Ba781GuaSzzDDrdhvQQ62SGZ99X/5zR2or+bwkJC/DFGaKNremDsC5znenTNkX/QfwUkdkdKhsJ3AH+07DaiYV8M1Qom9pFnBGXreQUxyn9BCvnqO09SEslUVjvYZ/inrgsh9pYwwBJ3arvLFuE7ERsVKwMrLxzSeuzkVbT/SNSGCh3On2RHXnmI/egKRnnYgVdPeJLUnMqfBLiOQxaFwKGlIKmkou0iQohV2qLT8vAuhjPrzXSvyn6fMr960+4Lt6W72I8ahQdHGKraKTIZOz8PnE7+yNtV2bXiQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DcTkrZf8Plo/Bkdv6DGBKBzth77stGQ93e9gw8KtT6s=;
- b=wxvK8/VzV62S7HH5vGZMCkZjQgkb8kW/mUznmBdG3UldvwKuNXbvMMc3mF6STk2+U9QUX8sLw6FzylnPVHdqMFl2nZRwYhLWheyIDtdi2EYZJNvsFJjem+PUxDiPZ34nP6236+pbC8gVqel6qFOZ/ZiknezCUb6JI7/XsEP9apfwm8LXLch/6BzCR48yriwXC+BkeaEG5Z+xRHikfzpWrAgvOYqyz0kiOVtu+TuG9zJEf6EhIDIQf+RvDPAuKCvB+zJm2qqpVAe/SWfAqTpbDymX5/pFBJZ9ykMneygfy53+diEd+lIv6KFZKy4jddCVgMyJICAE4mjmjYiqNyFb4g==
+ bh=e1WnLEzwvnQERoPGcqgNHQ7xqwBmNI8fQKwWN8OZ4gU=;
+ b=zHU2LjaXFwdeipOjZrPPv3KEWvATyH+5Q3ekzaMAfSAeJZvDBt6XTxX3Na42M/Jr2g9WzehGPFNSPH2G29/zX59/GBHzebGM6hmum6qZw9zEoBi5/ZRKFyUvJ2Da0l20ejTOpX1Rvc0tHf7N4KLsj9VMWV5rLvioFyUSt4Yp+1+Tpret9PhRSPFWgXts995J8GjQkos8GsBrYqAL+n5X08U9I83CALO81CBV99Iy9cGfP8Hzw2jEUQ2uFwE0KlXlUiOU/uXzxkOLDihuX35pX9Sj4Vr5yo/U+ozkmrj3EV/NI6jrVgUh58TUDoNjYNHv3yCk2toVb/zmo5Eguyb7RQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=valinux.co.jp smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=intel.com smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DcTkrZf8Plo/Bkdv6DGBKBzth77stGQ93e9gw8KtT6s=;
- b=cnlKGbwKiV3HwG/ZXxV5wl3b2UM0AMMdw+UOe8OsiW80Cmw4VBN+ooeL5J3oTCYjZzLSh0Ype4qIudygJuiPmZbBWtHS6wqRTzG5cbQkzJSuW8Dhwu5CREygBhkxdVU9lhc0rtgeJdSesZ++HhBvGemtZ0CszgKjzyYM865LXof2RO1ruIUAOymo1VqRYWJ4W8yD8Chh0p4A2A1AXSOWcWwym5WlPbqPeIPQkDS4bXrV7UxkoNRa4nIz3UQaOYBK2mZV3Jtd1mgu+S1Ttsv2kdAFnyN6xeYRiQn9uM3SMXFF2URY/QcZG/fk9fcUqzFJiimfsNBSC9HyR/PLPoWP7w==
-Received: from MW4PR04CA0366.namprd04.prod.outlook.com (2603:10b6:303:81::11)
- by LV2PR12MB5800.namprd12.prod.outlook.com (2603:10b6:408:178::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 18:13:20 +0000
-Received: from SJ1PEPF000037AA.namprd03.prod.outlook.com
- (2603:10b6:303:81:cafe::9e) by MW4PR04CA0366.outlook.office365.com
- (2603:10b6:303:81::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Tue, 29
- Dec 2026 18:13:20 +0000
+ bh=e1WnLEzwvnQERoPGcqgNHQ7xqwBmNI8fQKwWN8OZ4gU=;
+ b=iLDrjYfJHD44mzo8qADt6DfWCqaB8rTaFU+fxYwOe3nvOXjsTb3U9TznEmnINi2vtQmugLRJ/1XDLIMp2Q0zDF6xZQm0PHDjVvijLGLvaF5i/kTETo3alK4Pa7d+MCwAaQViMm9Ksz9117xyxUypR31y/bWwVXjzXetP/DiLbCUwJXJIVlM1fJvh8rlLErd0uuxrXtMcVH5vo5gK5nM58/zDpvYNUG2YKAN/ok325A6EAyG/EJ8cmLXtgvAkOZT+qXnSSp1znty6ih0x8HSdq2sA12wDhCdY98/og0KLQOzFwVm7ApgppOP+SlW87xkfBVr7Xdkux5UKBrHRB2upjA==
+Received: from BYAPR01CA0055.prod.exchangelabs.com (2603:10b6:a03:94::28) by
+ SN7PR12MB6768.namprd12.prod.outlook.com (2603:10b6:806:268::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Tue, 29 Dec 2026 18:13:26 +0000
+Received: from SJ1PEPF000037AE.namprd03.prod.outlook.com
+ (2603:10b6:a03:94:cafe::a7) by BYAPR01CA0055.outlook.office365.com
+ (2603:10b6:a03:94::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Tue, 29
+ Dec 2026 18:13:26 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,17 +80,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037AA.mail.protection.outlook.com (10.167.244.184) with Microsoft
+ SJ1PEPF000037AE.mail.protection.outlook.com (10.167.244.183) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 18:13:19 +0000
+ 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 18:13:26 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 29 Dec
- 2026 10:13:03 -0800
+ 2026 10:13:10 -0800
 Received: from nvidia-4028GR-scsim.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 10:12:56 -0800
+ 15.2.2562.58; Tue, 29 Dec 2026 10:13:03 -0800
 From: <mhonap@nvidia.com>
 To: <ankita@nvidia.com>, <alex@shazbot.org>, <dave@stgolabs.net>,
 	<jic23@kernel.org>, <dave.jiang@intel.com>, <alison.schofield@intel.com>,
@@ -100,10 +99,11 @@ CC: <kjaju@nvidia.com>, <iweiny@kernel.org>, <ming.li@zohomail.com>,
 	<icheng@nvidia.com>, <benjamin.cheatham@amd.com>, <alucerop@amd.com>,
 	<gourry@gourry.net>, <linux-cxl@vger.kernel.org>, <terry.bowman@amd.com>,
 	<kanie@linux.alibaba.com>, <den@valinux.co.jp>, <junjie.cao@intel.com>,
-	Manish Honap <mhonap@nvidia.com>
-Subject: [PATCH 3/5] cxl: Wait for active memory without the memdev registers
-Date: Tue, 29 Dec 2026 23:42:15 +0530
-Message-ID: <20261229181217.1604355-4-mhonap@nvidia.com>
+	Manish Honap <mhonap@nvidia.com>, Jonathan Cameron
+	<jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH 4/5] cxl/regs: Split the BAR block request and ioremap helpers
+Date: Tue, 29 Dec 2026 23:42:16 +0530
+Message-ID: <20261229181217.1604355-5-mhonap@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229181217.1604355-1-mhonap@nvidia.com>
 References: <20261229181217.1604355-1-mhonap@nvidia.com>
@@ -122,131 +122,90 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AA:EE_|LV2PR12MB5800:EE_
-X-MS-Office365-Filtering-Correlation-Id: 969d97ee-1eb5-47a5-982f-08df65d76b24
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AE:EE_|SN7PR12MB6768:EE_
+X-MS-Office365-Filtering-Correlation-Id: 09a613e4-2255-4569-4a08-08df65d76eeb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|7416014|82310400026|376014|23010399003|261223233116899003|22082099003|18002099003|261026121527099003|10067099003|261028144727099003|261022105027099003|261009223027099003|261021123027099003|261102123227099003|261021121427099003|261102130727099003|261026140227099003|11063799006|56012099006;
+	BCL:0;ARA:13230040|7416014|376014|261223233116899003|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|22082099003|18002099003|261026140227099003|261026121527099003|261102123227099003|261102130727099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	CK+6V5Pyxqx/dd21hK7OgJKJtz/kCNTleeM0hhd1+e96yIOjF1m/51wdbP6uEzufWTjiwSQJuS2F0FQfcpX2EJzQNZaXWvVGLxDvNyQ1FGfNDy49IwZ5rw0CXbAuKmk7HTADDH1JYuTn5XcJDEW5Xwl5OlBySdv0XUXQ2xFQkUtYbnNrEo+f7dAaKWdwdI52oFL6yntGspycAo+h/dt8HZxF/expKS9kM9mhY7NV6XCZEvgKGX93fsp/pARmGlsVynLcM0UUwXHcRhDXHm/e/CBFsUh+p9fRVvChqvQY3zjREa5AqFjyXUSGUHRZE0tDUx5t72l+brm4qMV4YrtIgfTl3rr5rOEcpT69k2xbMmdmDRKr3EJfawyhCNtdQeet4NSOct+AgI3Wpppo0arsN5hBcKw+JV77CXxsEREYyVv/Cu8oFRmy4gmD7whPYNpcs8DQt5YFAx7xBWLw+723+R2XUKucTrLOSsxp9a1Mgea4xP9R5Uz2hxydqJjvdPggw9NnUpe1jQDiIPl0/jKRxS/kRHIQoGA+wwWZ54wT8HjB+rBrGt6GpYhwDsaHEYwX0iW8XIQULUBcxHswDVeMvStDfapcIEr6CHQBYlM90Uzc/i2/+rBf/c50Y8so+++TDpI++lu7TLf1aHPYPHxiynZ7euiuLQP9Yv9DJ6o49EMvyIcty1NOAleVdDbttZzySP+q9lTKu/VQHd/lfgNMVg==
+	Qc63NjfItzS/WyiV5l3cUy/AXVWZ1dfljELWg5v7U5MupyuCc+lNOekZumy84kK2dWhD7xJT5qN/5kkbFjzK0LQ+pFO3JwdqiwctvGEBzbhX7u6M2WxRQfu+neeZDEA8SnmEGQ87pCRSRKmAFBH2Sc4lZSoBoi57uHKknjta+2M3PtOoiK1c5c+OwGbSdRVbw3KQluscn41QrUoB4eerafru7DshiWXQ5Zuw1ww0r6lmoZn2VTV/yCWg9ulXr/Rw4yVcCeY4TvYBSMga5TLgZPd2hoXQKEBLl6y0S5CulrnzOwj64K0y/MUlP2kXRShys7p/HCQibeKs7+b8xhu9omvYO/1iqNmobn+qe5M4xaRw1bMpKuZCYBPaRRsAsRsF+3Wspz86yqVTOPL1l/XrJ+N0BAWvixtV6KIbIaTJIWkHr4k52gXD8RqjDOW0MN7JIFdsnzc8llP3m3yT72rlc4SWj3l9DUdNrOre18tNfIruKdddQSq2fJ0mbTTlNsalsAPDTT5Hnxj46B8GfA9tHxDZT0aORP2tJSSVB1r4/536J2qJX1+UQJ9urWubKtkgJMxz+2d84IqgxDVLs++MIbMo14f+eXEMHPahKuT/4nEid0JnIkgmW6fRo9hT4kbAe+qq+ckcMEixLspuUqtKLU1CXQPE6o0ew7nayQPLhMWweRsOsf5bUjSFXS4kK2JzQgIBMrX0BDcoW1MxYbPSoQ==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(82310400026)(376014)(23010399003)(261223233116899003)(22082099003)(18002099003)(261026121527099003)(10067099003)(261028144727099003)(261022105027099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261102130727099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(261223233116899003)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	dZRdoIr7kheA+68Jm02MAez5bVxKIKCTQEYPayu07+fPJu9nuh4uOB63jZ75Sj6ZErKhwltPvUAoe1esHtvLFbR12G2ZIz0YeDd1dIXrDkjKBvRf2NIspKD/z+/8CCtvdjT2OcCN2SUy0Ui+uLpoRXaV69ZoQ8Gkv/3SEP26C8wYPIICR/OPjvFUH9HuTjIlFlpa5tAt0PEHksMwXs9yUVJf3tmoY7uRRn8lGvXbRVYvX5Pxrbq7xihMaTADbGlAposMage8NAdci7YVpj2vdvwVIGYtEIkjOc1TFwf8ctQI3lXan9rFtf1KbVp6Wjzu9UawZdhZo3JgzM6N/zwoG789I+wouiEYzPMai5AtECuQiHZe0x4dFDv00pKohPsdbG2sLLXwNYNLJU1Af8CP+tbLik4q4XN1rjiF8XcyESpx3EfTuA/xCnNGXQnhACOJ
+	RY+N+gD4aKx9qshe1AmBAmTcI1AS0ZIFRjRvf3VTlUbnR+oBdDiU4U3ZHuJMjp2Yc154HoRdey/mnK6aVCK61gtn1fvn8VR85euw32/6oXQgZV6XQIg56lXB8lNkqraX/UU5O5vDjAUK+0aSJ2QihdDZ4BXrXaAUs2CRIt2VscBPfHw6Ku9kHTLoUiJTsmzOKx+xM0Soj+o2l5VsnL/qi+ROCUsyqnQfrp7Mcr8vA1CJSCZmvZCTUmIWHr5q91GAZMPjNeh8RDD6kMB2GLg9Oqk/iYTd+KLHXN26UE8j4wrjGR1IEYprUj3guDZXdiK+gkuxJdWdMbr5sM+tJIKKs5VUwYIyixnG6IojW2oHLpH8FnGl/5YOH7yjZuOQNnA7bTHLIEttgxrPOGY8L3m3fWTYPAuMymbTV/PIBBO59CifZ8VBL/B8l6MUuNYDZglQ
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 18:13:19.9492
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 18:13:26.2865
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 969d97ee-1eb5-47a5-982f-08df65d76b24
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09a613e4-2255-4569-4a08-08df65d76eeb
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037AA.namprd03.prod.outlook.com
+	SJ1PEPF000037AE.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5800
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6768
 
 From: Manish Honap <mhonap@nvidia.com>
 
-cxl_await_media_ready() waits until the device reports its memory active
-(Memory_Active, CXL r4.0 sec 8.1.3.8.2). It then reads the Memory Device
-Status register. On a device without the memdev registers, regs.memdev
-is NULL and this read faults.
+devm_cxl_iomap_block() does two steps: it requests a register block and
+then maps it. A driver that already owns the whole BAR needs only the
+second step.
 
-Move the wait for Memory_Active to cxl_await_range_active(), and export
-it for vfio-cxl. vfio-cxl supports devices without the memdev registers.
-It waits before it creates the memdev, and each time before it opens the
-device memory to the user. cxl_await_media_ready() calls the new
-function.
+Split the steps into devm_cxl_request_block() and
+devm_cxl_ioremap_block(). devm_cxl_iomap_block() calls both, so its
+behavior stays the same.
 
-When the device stops responding, a config read returns all ones, and
-Memory_Active looks set. cxl_await_media_ready() then fails on the
-status register, which the new function does not read. Return -ENODEV
-when the read of Memory_Active returns all ones. For cxl_pci only the
-logged error code changes.
-
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Manish Honap <mhonap@nvidia.com>
 ---
- drivers/cxl/core/pci.c | 35 ++++++++++++++++++++++++++++++-----
- include/cxl/cxl.h      |  1 +
- 2 files changed, 31 insertions(+), 5 deletions(-)
+ drivers/cxl/core/regs.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/cxl/core/pci.c b/drivers/cxl/core/pci.c
-index 125abb36df7f..86696dd61d48 100644
---- a/drivers/cxl/core/pci.c
-+++ b/drivers/cxl/core/pci.c
-@@ -126,6 +126,9 @@ static int cxl_dvsec_mem_range_active(struct cxl_dev_state *cxlds, int id)
- 		if (rc)
- 			return pcibios_err_to_errno(rc);
- 
-+		if (PCI_POSSIBLE_ERROR(temp))
-+			return -ENODEV;
-+
- 		active = FIELD_GET(PCI_DVSEC_CXL_MEM_ACTIVE, temp);
- 		if (active)
- 			break;
-@@ -142,16 +145,21 @@ static int cxl_dvsec_mem_range_active(struct cxl_dev_state *cxlds, int id)
- 	return 0;
+diff --git a/drivers/cxl/core/regs.c b/drivers/cxl/core/regs.c
+index 41416fa2ce4a..4b24ce6225fa 100644
+--- a/drivers/cxl/core/regs.c
++++ b/drivers/cxl/core/regs.c
+@@ -177,6 +177,20 @@ void cxl_probe_device_regs(struct device *dev, void __iomem *base,
  }
+ EXPORT_SYMBOL_NS_GPL(cxl_probe_device_regs, "CXL");
  
--/*
-- * Wait up to @media_ready_timeout for the device to report memory
-- * active.
-+/**
-+ * cxl_await_range_active() - wait for the device memory to be active
-+ * @cxlds: CXL device state of a PCI device
-+ *
-+ * Wait for Memory_Info_Valid and Memory_Active of every range in the CXL
-+ * Device DVSEC (CXL r4.0 sec 8.1.3.8.2).
-+ *
-+ * Return: 0 when the memory is active, -ETIMEDOUT on a timeout, -ENODEV when
-+ * the device does not respond, or the error of a config read.
-  */
--int cxl_await_media_ready(struct cxl_dev_state *cxlds)
-+int cxl_await_range_active(struct cxl_dev_state *cxlds)
++static struct resource *devm_cxl_request_block(struct device *dev,
++					       resource_size_t addr,
++					       resource_size_t length)
++{
++	return devm_request_mem_region(dev, addr, length, dev_name(dev));
++}
++
++static void __iomem *devm_cxl_ioremap_block(struct device *dev,
++					    resource_size_t addr,
++					    resource_size_t length)
++{
++	return devm_ioremap(dev, addr, length);
++}
++
+ void __iomem *devm_cxl_iomap_block(struct device *dev, resource_size_t addr,
+ 				   resource_size_t length)
  {
- 	struct pci_dev *pdev = to_pci_dev(cxlds->dev);
- 	int d = cxlds->cxl_dvsec;
- 	int rc, i, hdm_count;
--	u64 md_status;
- 	u16 cap;
+@@ -186,7 +200,7 @@ void __iomem *devm_cxl_iomap_block(struct device *dev, resource_size_t addr,
+ 	if (WARN_ON_ONCE(addr == CXL_RESOURCE_NONE))
+ 		return NULL;
  
- 	rc = pci_read_config_word(pdev,
-@@ -172,6 +180,23 @@ int cxl_await_media_ready(struct cxl_dev_state *cxlds)
- 			return rc;
+-	res = devm_request_mem_region(dev, addr, length, dev_name(dev));
++	res = devm_cxl_request_block(dev, addr, length);
+ 	if (!res) {
+ 		resource_size_t end = addr + length - 1;
+ 
+@@ -194,7 +208,7 @@ void __iomem *devm_cxl_iomap_block(struct device *dev, resource_size_t addr,
+ 		return NULL;
  	}
  
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(cxl_await_range_active, "CXL");
-+
-+/*
-+ * Wait up to @media_ready_timeout for the device to report memory
-+ * active.
-+ */
-+int cxl_await_media_ready(struct cxl_dev_state *cxlds)
-+{
-+	u64 md_status;
-+	int rc;
-+
-+	rc = cxl_await_range_active(cxlds);
-+	if (rc)
-+		return rc;
-+
- 	md_status = readq(cxlds->regs.memdev + CXLMDEV_STATUS_OFFSET);
- 	if (!CXLMDEV_READY(md_status))
- 		return -EIO;
-diff --git a/include/cxl/cxl.h b/include/cxl/cxl.h
-index 1c04a7823f64..8163002f9b16 100644
---- a/include/cxl/cxl.h
-+++ b/include/cxl/cxl.h
-@@ -255,4 +255,5 @@ struct cxl_memdev *devm_cxl_probe_mem(struct cxl_dev_state *cxlds,
- 				      struct range *range);
+-	ret_val = devm_ioremap(dev, addr, length);
++	ret_val = devm_cxl_ioremap_block(dev, addr, length);
+ 	if (!ret_val)
+ 		dev_err(dev, "Failed to map region %pr\n", res);
  
- int cxl_set_capacity(struct cxl_dev_state *cxlds, u64 capacity);
-+int cxl_await_range_active(struct cxl_dev_state *cxlds);
- #endif /* __CXL_CXL_H__ */
 -- 
 2.53.0
 
