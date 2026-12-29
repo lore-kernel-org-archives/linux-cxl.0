@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553848;
-	b=4970emxfMWDuXtIMhN/AAlyHO6cpdnxHCV6Rq9MlNAkWJjTDqziKFMOgr2x47MfgXiOX
-	 CxNoVrQzImD57WEadln1tEOqXvmnW0/pKlTVG7qWORr8MLMgjEg1Vdx/7OlEuFdiAC/qw
-	 Jvv/lFd66PnxVs+DqDxcuP3XjnhpJ7yzAnQtDp0eERHd1T7kCrU8yTCOAM49A0QR8hgF6
-	 m4skaY21Vx3TzRCLe5tHFUN0hqog9boqSXGkrUqnscuXZzQpVQ0ziDIsTMPQIq7YN0fyJ
-	 SFu2KDkW8cSTd4wGbupSQc9cHk/UhKrzR7yr2cXpANudIIiGckflAIyRI9ZeaBKrFWQ==
+	t=1798557688;
+	b=N+cxEjztveerqUtbIszaAtrQYwO5AArPFuAmHPRWl0AAgAmjCYdqyWUqNx+YcLmU03xs
+	 c3r86DTJsX6xxUbpfFQLW2QcNeKWYY5bhLrjyWPA2BLePA7v5IpVEVyLsMGSNl8MFLzid
+	 kz1SUOye7i/wHk9JJ+rCd9p9srbJTqWetAts3ERedyqVIxk2NRtna8jcFSE4l2X/BgpnJ
+	 xoiMbyusBIplCz1kZvecSyh3wHVjua8rV/lAQsWwLP/XnbKKf6Q0raUO33gLBgeGjlr5d
+	 rn6W0D0DvpeVBHC6Pu244UdKmsvO/iFfLWtvSp7jkjG7qlQ8bzFRCcYznANf3p4jpzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553848;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798557688;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gMvpc5jnsA9bH+yu42YDdfNvmOEy0nvxeqEw22iBr9s=;
-	b=avmiTRXiXAEmmLUUsxKxWarbrYvVVlF4bepe1UYV5tnYmJ/nPcosOK16EQi/YT2LqhtG
-	 oxGNYERc7NhNajK9HDXhLBAvnE2vq8BeG7xJ611r8YD47J+XSwuhUCvI5F3+o4QBwbL6I
-	 hvbEEyz5h99IQJcW4hPjo0DGoOxLHVMTCBr7mG/HjvikIkv3TZNjjs6qg4H+2G1915qmn
-	 mtqLtHtbEBaW8awXLjX6lEGtuSNV2U7jRnhhVMqKRS+pbeIMcstlgqU9e2O4iAsyVXDuB
-	 qVT2oWM1QrMIVWrUKUqAnWNrs9rljjQUe7u/YeBYPRaL886QqfZh2P9b33S1e8l7Q5Q==
+	bh=N5r73ts8fV4cofP4DvE7c2xzGrlgVwiuqAmzDr2fZZA=;
+	b=iNR0qzUHEzgVwRBNLHHXoMe8DUwL4EQie7/LVT2Pl5Jp7MSTwp0rS2jcwPIL/QrxFjYT
+	 cCVSrdM5lJHzi2niOZlBGa2xjUtAnzjgeKEBCVE7CAnyYUEtbERH0Fk3rJR7oA3US8ANz
+	 wgEz3bE+ZkBxG6tBrSpYuoT0GZ/5fDgVUahg9NBzoGY9cv7FlJlYKKoPryT3mS9htAjZi
+	 T2jhnLQB5WSutX5rR5C7PgMsMmeXKLuDKvjmOTf4B8qDM6UGq+l7bwVyJVDJx8rEWXI1m
+	 eQP7WJlkHTd04SnNHpWHQX1O3P4LrKghRSqpy/zAvnaaNbF/jv3XqS+XZaPStqAClkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IN5m8Hmx;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui5CVtod;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90847606A31F
-	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 14:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90847606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42666606A31F
+	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 15:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42666606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IN5m8Hmx
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798553838; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=gMvpc5jnsA9bH+yu42YDdfNvmOEy0nvxeqEw22iBr9s=;
-	b=IN5m8Hmx32HMPCtYU/bSHPx8X9w+AeKQQY0593lp4x5RUqTUF7XOpyOK5ZFe10b+WSdN6C5R3Npu39R1XvhN8A19lJeYitDJZZ7U2srI3ZhqGGCkwQ6n5TniLfsJbozvzruHDUamw7ZQAiuYG1F5DQ/lc9TMkb9m797hB4JQxok=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=cp0613@linux.alibaba.com;NM=1;PH=DS;RN=3;SR=0;TI=SMTPD_---0XJ2fbbp_1798553817;
-Received: from DESKTOP-S9E58SO.localdomain(mailfrom:cp0613@linux.alibaba.com fp:SMTPD_---0XJ2fbbp_1798553817 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 22:17:17 +0800
-From: Chen Pei <cp0613@linux.alibaba.com>
-To: alison.schofield@intel.com,
-	nvdimm@lists.linux.dev
-Cc: linux-cxl@vger.kernel.org
-Subject: [PATCH] build: Probe byteswap.h and bswap_64 for ccan/endian
-Date: Tue, 29 Dec 2026 22:16:56 +0800
-Message-ID: <20261229141656.2462-1-cp0613@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui5CVtod
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f738ca2b60so33437685ad.2
+        for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 07:21:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798557688; x=1799162488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N5r73ts8fV4cofP4DvE7c2xzGrlgVwiuqAmzDr2fZZA=;
+        b=ui5CVtodMy9FN1noa/IQI3nsVyUawRU9lI5O5HlAaiR7ssu2SR5VnimetpjNqBv4kT
+         dp5uVgPGJ3vMuoGrrFAJlK3snXEr+VQ2jh5Ro5EzUiLUr5irz+QhmaHPDZ4YPOSB8cgD
+         2DJXAuKDbLzkxv3Du5u62ue9TnE/BbmyA3kfS4yICitcaIGUCceR8b10TW2k8UJXHCxZ
+         Jo9AAF77w2lpame3/hTpxJtLFcjwgH60ZwW4krJ0hacXbJFoSpHYvbkhx49p1jtXTn7U
+         JkxPdgzaS2zf3WO2nQZ0ljYzcqJ8d6wfzdR+/302ieaP3EQaUqfp3egfCAmeZt69jWmc
+         tDuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798557688; x=1799162488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N5r73ts8fV4cofP4DvE7c2xzGrlgVwiuqAmzDr2fZZA=;
+        b=tqdv6qzdIyYn36TiZ8ToV76+scDPqtETxNu6hChnc0R5YbPZ/bwMhQkKf9RnI/CaKX
+         MHX9GHVkXCLKY86LM5dpazlBxRGxS6c9n6GygakJnZiseYXUIWzmgoMM2wW8dAD84h0C
+         98EhGKHW1eai4wSV1oIJrka//3Kk8rVCIBwSM/vFY7LqzMKTUZ/DRC/+Y9Lqz6FhI3Ny
+         hRNAmSpRRzbC5L3TfgMvs/mRAF8FGSdCul7Q8/6kis8ffqmxEjdVEFyM8UMUvLiPxXWo
+         EUZKtLn8P6/T7d/orFDpcFq5I9UuamXvRhOjCEnFCT/RKra088bnNwS+giOvqqBE2VkI
+         +LgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFk73VLsuMOs/o61Iw8yaNDEYPCd+a4mmS+sWUNY8QBtJECHebhu/BBrCOfP6JeWDrPSgqaN6grEaw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOuRFpMbhY239bwKlzBXGFEG7Ykes/WGkE5HWKbxNK6xg6idZu
+	3IJM3l7QhkBjrhtT/Q7PpAqhICK1X6b6wuYHq4NrQW5vsay0YZXlPWf+
+X-Gm-Gg: AZFdTZcsLkyxgM8EnqL7GMlS9VQpOCJIxrnip6jSqt+WNPZzAZ3UttD6oWCWgc2YxhC
+	GYnX8EF3ylVU8AGXp+9F043HFUUlTuCqaSPredhfpZ/KJ5C29dHSuInGVgQ0tWngv8NpItvU1Bm
+	CcMiRrEHwtyrs7P/NXuw9HTerMsOgJ+kJWmvNmL0JMNQq4Rf41gy7ZjOr3T/yanvQtl+nJJQMjW
+	AtYwGzfVvkeqvzhfhhpXvV2Dd7zFpujwUAFSwamVChgjQxPN10we7M3YT4Uc9PZvzUTk2GpNhtA
+	8YOz6J7kMhbBaR4TDlOgbLyn6eiQ2tc5FgMtZKFHu07tHZ3fF4myGXijlwsT86SuhwcU7d6j6yi
+	VYtWdjsD2Z7c20E41MsIdyj3lVTsSccebotF4gFP9u+hV2BAhDU7zXMU8Ic0awyqwZ7yqVgVeOw
+	nhBpMARPg3E1eFnE9bxMmhvh82W6MvttSo2Mtfw85+V9G5aNLQmEKuZq/fFmfSiMJslzpzXV4mi
+	dC2oDYo2jsbbOhDOiW7Z1ZHqAHbWaV1A4o58o7ofUjZ1y1KWpKCb7MtuGx1j6nObGg+DgxKTPSp
+	cYxuw8TzMbj2Xvcw6g2JVl08BpDksagMSFMQdI0igNTUxg==
+X-Received: by 2002:a17:902:f687:b0:2f1:95c8:a70c with SMTP id d9443c01a7336-2f77237ad7emr168490015ad.17.1798557687574;
+        Tue, 29 Dec 2026 07:21:27 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ee188cafsm75996845ad.23.2026.12.29.07.21.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 07:21:27 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>
+Cc: Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] cxl/core: Remove cxl_debugfs on cxl_core_init() error paths
+Date: Tue, 29 Dec 2026 22:21:19 +0700
+Message-Id: <20261229152119.1555907-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -61,66 +103,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ccan/endian/endian.h gates its bswap_16/bswap_32 fallbacks on
-HAVE_BYTESWAP_H and its bswap_64 fallback on HAVE_BSWAP_64, but the
-meson build never defined either macro. The fallback inline functions
-were therefore always compiled, colliding with the glibc <byteswap.h>
-macros in any translation unit that includes both headers:
+cxl_core_init() creates the cxl_debugfs directory and its child entries
+before calling cxl_memdev_init(), alloc_ordered_workqueue(),
+bus_register(), and cxl_region_init(), but none of the error paths call
+debugfs_remove_recursive(cxl_debugfs).
 
-  ccan/endian/endian.h:71:24: error: redefinition of '__bswap_16'
+Add an err_memdev label to remove cxl_debugfs on all failure paths after
+debugfs initialization, matching cxl_core_exit().
 
-Probe byteswap.h in check_headers and bswap_64 with has_header_symbol()
-so the fallbacks are only used when libc does not provide them.
-
-Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>
+Fixes: 9b99ecf5a316 ("cxl/debug: Move debugfs init to cxl_core_init()")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Similar to f2fs-tools commits 936945a25d1b ("configure: also check for
-byteswap.h") and dc532e531648 ("configure: add check for bswap_64").
+ drivers/cxl/core/port.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- config.h.meson | 6 ++++++
- meson.build    | 3 +++
- 2 files changed, 9 insertions(+)
-
-diff --git a/config.h.meson b/config.h.meson
-index e8539f8..ec8286f 100644
---- a/config.h.meson
-+++ b/config.h.meson
-@@ -25,6 +25,12 @@
- /* Define to 1 if big-endian-arch */
- #mesondefine HAVE_BIG_ENDIAN
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index fffcb9954dde..86d65d3793ff 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -2645,7 +2645,7 @@ static __init int cxl_core_init(void)
  
-+/* Define to 1 if you have the `bswap_64' macro or function. */
-+#mesondefine HAVE_BSWAP_64
-+
-+/* Define to 1 if you have the <byteswap.h> header file. */
-+#mesondefine HAVE_BYTESWAP_H
-+
- /* Define to 1 if you have the declaration of `BUS_MCEERR_AR', and to 0 if you
-    don't. */
- #mesondefine HAVE_DECL_BUS_MCEERR_AR
-diff --git a/meson.build b/meson.build
-index deca89b..5af5e35 100644
---- a/meson.build
-+++ b/meson.build
-@@ -192,6 +192,7 @@ iniparser = declare_dependency(include_directories: iniparserdir, dependencies:i
+ 	rc = cxl_memdev_init();
+ 	if (rc)
+-		return rc;
++		goto err_memdev;
  
- conf = configuration_data()
- check_headers = [
-+  ['HAVE_BYTESWAP_H', 'byteswap.h'],
-   ['HAVE_DLFCN_H', 'dlfcn.h'],
-   ['HAVE_INTTYPES_H', 'inttypes.h'],
-   ['HAVE_KEYUTILS_H', 'keyutils.h'],
-@@ -212,6 +213,8 @@ foreach h : check_headers
-   endif
- endforeach
+ 	cxl_bus_wq = alloc_ordered_workqueue("cxl_port", 0);
+ 	if (!cxl_bus_wq) {
+@@ -2671,6 +2671,8 @@ static __init int cxl_core_init(void)
+ 	destroy_workqueue(cxl_bus_wq);
+ err_wq:
+ 	cxl_memdev_exit();
++err_memdev:
++	debugfs_remove_recursive(cxl_debugfs);
+ 	return rc;
+ }
  
-+conf.set10('HAVE_BSWAP_64', cc.has_header_symbol('byteswap.h', 'bswap_64'))
-+
- map_sync_symbols = [
-   [ 'signal.h', 'BUS_MCEERR_AR' ],
-   [ 'linux/mman.h', 'MAP_SHARED_VALIDATE' ],
-
-base-commit: 1a23dd595ab1398b227b9fa359a51a6a8f927984
 -- 
-2.50.1
+2.25.1
 
