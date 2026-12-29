@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798568886;
-	b=dwsvwH3ngqmW6TmyzOUO/aV8zaw3qepO82X6M54TrAD9n4+MN6rAeK66dNLtZeXrluZc
-	 k3T3QhuM8UTKEiTOaZmINTkjY5/vS8e6hPK0+fG9wlYbxaya1sNkQBBAHduzpSQaZMYv9
-	 1K67oJ6HuKIGu4Lu6RpQQB7TgWC5ND0eaVQfOVKDfhZuNBiQ2xmdXEfEzANKeZ40N4KFW
-	 8jwxxOhvZaW8TVEz7OM7ILabGExO/HV6/oGe7E02Vr+C3sc/eYx3Juatnd7f0B2a/b0dA
-	 k6LGwcS9lXr1SimPiMiiDF+clMR3tNa07RtUZxHK86Vb+fJxADvWFEvJOFoIlakVajA==
+	t=1798569356;
+	b=ZgpqGiOznEfRatfF+9Bgy93wq/VK2uVIPGMrcIQSJMWgEOt0RUmJhbYSYGC3epNyFh4R
+	 //wxeHC7XaZ08gik3nxlj9EP6JMkafDbK0apOtGznLHOy8wXWktjRUnfvDsyZEEk+/goz
+	 mJNHIUSZcgwDcLz0rNInC9VOs+s1EWYxSqP9Jr1rcMTgNqbR/SNncgxt2CneIkf/hYsRG
+	 CYmLzcouCgBX5/DV8QxhPh3igwz5AAcq1TBMBJ27jNtk9ZoXsu/oCMhf/quOSOC7QEzf0
+	 wHyOBLLEHN+8mtcmJPYoyLhOGMjeBGe16r7qkpyVduBdXehqhMBpXJnKrGF6HJqxEjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568886;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uGuw0lCb95u0EafM6SeG2UOq0HZ5ThQUx/ocFA7tnUc=;
-	b=3MvXRfiQPYzZciP/DIwV9ccmcL3SlQdMwpRVWhTCzlJbMevaXtHX6xXUhtHNh4NH2gm/
-	 TPl1+8f9Bpgc0kC0ugHEgV8gNiqZDc6iGxFouDxk2TUJycIi2/82hwk7gAO9MnwirIcu1
-	 oAEnUi4DdIzk+acQGRsrL9yUH1zyzyd2xqMn6j1Bt98ziyfvwcAT4O1m3gb8s+doMQnUB
-	 JvVlnqevwDNCQi/BCEHTj6m7jAI+1AzQbSqSeMhBHTxODKj1nH5UCYL4A7768g+NIj7RI
-	 BwUyugBt5d8yYo2wAfHnD5Bko6l7OEQfmdELUGl8OZQ1F6fUaSOdfoOpqnCYgyT9/Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569356;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NxGQjpAP49qnGQjVonsK01+XfDdIU3H11+ezGNr54Ns=;
+	b=0ScIthw4/FyU3iOKbDQYJXfi/yyZLVXyAyGqQzSfKlO71OcnO7ejjl6V5X/cjOQuOyZK
+	 n4saa0JgvxkJCNOiEvjVMcuHz4K0bD6D+3QdYTVGhZ5juRHeGj6Va1x6wfT3uP40/oZfr
+	 lXNEsuaW5BDHfCAevSkTWqvbZ63zCubt35iz/wCMZHq2AwUx6wE+d1JfCRbor1+RSpmqs
+	 4SKYYudF+vSOJdJB5KwFFEmfccHBCsVX+hijZB0dep5OIXj+dlxvOLjTSN73W+t5kjTl6
+	 wr/RVdynBvty/T6BdVF17zjB16onUPL/B/SbehOaN8aLPY2qz5oaXOEMgv6pIsapIcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVvpJWFo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="E+Xcr1Y/";
+	arc=none smtp.remote-ip=95.215.58.138
+Received: from out-138.mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66682606A682
-	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 18:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9829606A685
+	for <linux-cxl@vger.kernel.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9829606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVvpJWFo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C011F000D9;
-	Tue, 29 Dec 2026 18:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798568886;
-	bh=uGuw0lCb95u0EafM6SeG2UOq0HZ5ThQUx/ocFA7tnUc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gVvpJWFohJ2bAsy4HlIx/fnfvzFeg3TnQLaXkg9Cdd9HdcgFeZj7tm9qLxLHcUjAz
-	 QhZ9MnjjfdUhkH5uo9zue39pwvYwQvqvHxhn9jOWAhHM00BwzBre0dqxPg88QS8HrR
-	 X2FtMAFqaEZ9GqlQFNDX5H0Nw9+EJ8B9bas/A81ebMHexW11KUI4caxkQ5lfaYFmYQ
-	 DYX5drv89Y2ESRadTFfW/s+LoNh1LdMHmrdy1+2t3k8nE7UWsMaTwKegcS7ChIqH2c
-	 86Q0pkrUgI12GI60N6a0KoDLNM0pKFZO1KAueT95UIWAapqQbXfg6ZHI1I2cIaJW1S
-	 JGfUVtnVs/h7g==
-Message-ID: <sashiko-outbox-291945@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] cxl/regs: Map component registers in a BAR the
- driver already owns
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mhonap@nvidia.com
-Cc: linux-cxl@vger.kernel.org
-In-Reply-To: <20261229181217.1604355-6-mhonap@nvidia.com>
-References: <20261229181217.1604355-1-mhonap@nvidia.com>
- <20261229181217.1604355-6-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E+Xcr1Y/
+X-Envelope-To: linux-cxl@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798569354; v=1; x=1799174154;
+ b=E+Xcr1Y/hL0uYC8/TSzCvkrBoWAv9Y2Rf5exB5vSQDGQhsD51Av0gqgghJ4EG5anV6gU38oL
+ +p828uGlL953BdN2xXSKCqnIhr31lq6ZiDnHP5Dtby17tAawgF8wfawnmOeLueTPt7YeTZHrAeo
+ TptLKmkKfHaObbHjQjWfNcuw=
+X-Envelope-To: linux-cxl@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
+	Tue, 29 Dec 2026 18:35:53 +0000
+X-Mizu-Trace-ID: 626fb8cbd591fee9
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap behavior for non-rmappable pages
+Date: Tue, 29 Dec 2026 10:35:45 -0800
+Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -61,71 +115,123 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 18:28:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cxl: wraparound bypasses resource_contains() in
-  cxl_map_component_regs()
---
+On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-commit d47cb7ffa3da18b759e0a760305ad2100a94a87b
-Author: Manish Honap <mhonap@nvidia.com>
-
-cxl/regs: Map component registers in a BAR the driver already owns
-
-This commit adds cxl_reg_map_set_owned_resource() so a driver that
-already holds a component register BAR can record it on a
-cxl_register_map.  cxl_map_component_regs() then maps sub-blocks inside
-that BAR via devm_cxl_ioremap_block() without requesting them again, and
-rejects blocks outside it with -ENXIO.
-
-> diff --git a/drivers/cxl/core/regs.c b/drivers/cxl/core/regs.c
-> index 4b24ce6225fad..f70b609f0b936 100644
-> --- a/drivers/cxl/core/regs.c
-> +++ b/drivers/cxl/core/regs.c
-
-[ ... ]
-
-> @@ -240,7 +273,15 @@ int cxl_map_component_regs(const struct cxl_register=
-_map *map,
->  			continue;
->  		addr =3D map->resource + mi->rmap->offset;
->  		length =3D mi->rmap->size;
-> -		*(mi->addr) =3D devm_cxl_iomap_block(host, addr, length);
-> +		res =3D DEFINE_RES_MEM(addr, length);
+> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
+> or driver-allocated pages mapped into userspace) no longer maintain a
+> mapcount or contribute to NR_FILE_MAPPED.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: David Hildenbrand <david@kernel.org>
+> To: Jonathan Corbet <corbet@lwn.net>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Randy Dunlap <rdunlap@infradead.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-doc@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-fsdevel@vger.kernel.org
+> ---
+>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
+>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
+>  2 files changed, 20 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
+> index f000296e5ab37..b48960de5d272 100644
+> --- a/Documentation/admin-guide/mm/pagemap.rst
+> +++ b/Documentation/admin-guide/mm/pagemap.rst
+> @@ -50,7 +50,9 @@ There are four components to pagemap:
+>     process. Bit 56 is clear when any page page of the larger allocation
+>     is *maybe* mapped in a different process. In some cases, a large allocation
+>     might be treated as "maybe mapped by multiple processes" even though this
+> -   is no longer the case.
+> +   is no longer the case. For pages that are not tracked by reverse mapping
+> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
+> +   is always clear.
+>  
+>     Efficient users of this interface will use ``/proc/pid/maps`` to
+>     determine which areas of memory are actually mapped and llseek to
+> @@ -62,7 +64,9 @@ There are four components to pagemap:
+>     (e.g., THP) is mapped. In these configurations, the average number of
+>     mappings per page in this larger allocation is returned instead. However,
+>     if any page of the large allocation is mapped, the returned value will
+> -   be at least 1.
+> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
+> +   certain driver-allocated pages mapped into userspace) report 0 even when
+> +   mapped.
+>  
+>  The page-types tool in the tools/mm directory can be used to query the
+>  number of times a page is mapped.
+> @@ -183,7 +187,9 @@ LRU related page flags
+>  9 - RECLAIM
+>     The page will be reclaimed soon after its pageout IO completed.
+>  11 - MMAP
+> -   A memory mapped page.
+> +   A memory mapped page. Not set for pages that are not tracked by reverse
+> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +   userspace).
+>  12 - ANON
+>     A memory mapped page that is not part of a file.
+>  13 - SWAPCACHE
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index 8696359b06498..5c7c4c3337fd0 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
+>  as an approximation for the number of mappings of a page. The PSS calculation
+>  will be imprecise in this case.
+>  
+> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
+> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
+> +Such pages are accounted as "private" and contribute their full size to PSS
+> +even when mapped multiple times.
 > +
-> +		if (map->owned) {
-> +			if (!resource_contains(map->owned, &res))
-> +				return -ENXIO;
-> +			*mi->addr =3D devm_cxl_ioremap_block(host, addr, length);
-> +		} else {
-> +			*mi->addr =3D devm_cxl_iomap_block(host, addr, length);
-> +		}
->  		if (!*(mi->addr))
->  			return -ENOMEM;
->  	}
 
-[Severity: Medium]
-Can unsigned wraparound in DEFINE_RES_MEM(addr, length) bypass the
-resource_contains() check when map->owned is set?
+This makes the vDSO show up as Private_Clean in every process, so it looks
+like memory that only that process uses. Could we account these pages as
+shared instead, like smaps_account() already does for non-present entries
+("maybe shared, but not sure how often")? That would also match pagemap,
+which never reports them as exclusively mapped.
 
-resource_contains() only checks r1->start <=3D r2->start and
-r1->end >=3D r2->end without verifying r2->start <=3D r2->end.  When
-cxl_probe_component_regs() reads a reserved HDM decoder count (such as
-0xffffffff on link loss), cxl_hdm_decoder_count() returns -ENXIO and
-rmap->size is stored as 0xffffff50.
+>  "Referenced" indicates the amount of memory currently marked as referenced or
+>  accessed.
+>  
+> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
+>  Note that some kernel configurations do not track the precise number of times
+>  a page part of a larger allocation (e.g., THP) is mapped. In these
+>  configurations, "mapmax" might correspond to the average number of mappings
+> -per page in such a larger allocation instead.
+> +per page in such a larger allocation instead. Pages that are not tracked by
+> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
+>  
+>  1.2 Kernel data
+>  ---------------
+> @@ -1191,7 +1198,9 @@ Mapped
+>                files which have been mmapped, such as libraries. Note that some
+>                kernel configurations might consider all pages part of a larger
+>                allocation (e.g., THP) as "mapped", as soon as a single page is
+> -              mapped.
+> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
+> +              vDSO or certain driver-allocated pages mapped into userspace)
+> +              are not included.
 
-On a 32-bit resource_size_t build, DEFINE_RES_MEM(addr, 0xffffff50)
-wraps res.end below res.start while staying inside map->owned.  Unlike
-devm_cxl_iomap_block(), where __request_resource() rejects end < start,
-the owned path proceeds to devm_cxl_ioremap_block().
+Does Mlocked need the same note? mlock_pte_range() now skips these pages,
+so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
+longer in Mlocked.
 
-That returns -ENOMEM instead of -ENXIO on most architectures, and on
-32-bit powerpc __ioremap_caller() wraps addr + size into a valid mapping
-instead of failing.  Checking for offset overflow, length =3D=3D 0, and
-res.end < res.start before resource_contains() would close this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229181217.1604=
-355-1-mhonap@nvidia.com?part=3D5
+>  Shmem
+>                Total memory used by shared memory (shmem) and tmpfs
+>  KReclaimable
+> 
+> -- 
+> 2.53.0
+> 
+> 
