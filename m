@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660090;
-	b=Dq6DpxqsMuKpEdoOkyVMvsAmSATEEEi310GJLN4fCG/5sWNP6iPRO9emsXWs2jU8OjDn
-	 3B/BWZ0jb7onZCTn8P2tZ3N7lYQVJAmxSCO8BEvLhoMxLP4xLJfut7Zs3UYyDGHxVjKwK
-	 LGeqqCPsUKPX710y2XrKfRWit9wGwFdsWRPR6fXM1N7/Wj1z3RmDHQQnx4VYLJM+N8o5q
-	 jGql6waz5R82vE6O15jxurFQZzqH+4qFOlgfc5kBh1sgHnqoRKaeV1Dk3u8p+aBXtRSDi
-	 OfPYUTIerAnTfBjyZC0zRBDrXJnlGbR8mqJSTOeJLVIzGuzA1WeNiyDo/kW4XP1yN8w==
+	t=1798660098;
+	b=yh00+R909XD2KYA8xy0rXxpvtAHAbsd9FLP2p1lOcRmj2VhNghxfWOJVx97cytGZbNcV
+	 XTurp9SmcIYRc8XcVtjJL8tLTAyteYEq7jE4nB6p2C6Ktn5eo1c29P1PfZfGK4dtnhhLY
+	 4qM9yvxJCh2d4vRiTB1K7VQC/447KzqpSnta9tDTOOjlpCRi7OHcyGkFV4GDjywfnS9MA
+	 H2QW3Rr2QS7lyG1z5JHLnMsn2n/Jkb0oQLM5naYwAQl8cQMo9joMsPf0R95l2YFnbHF+9
+	 P06KxohQYgVWHBJRdLIVnxZNJ7eZN7Vd4dC+fqcmPIhDKh5OlLZcCMk0aoUz8tLCD1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660098;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=rGg/fpaGKZ/5RnlEsUXpq9/YJhWl67ptv012nw2/4Pc=;
-	b=Dot64k3E9TNvMTH6/RAv1pmI8LnFjV5Z25e6KfcmmMnzvb0gNfB51Y9e9z5Ae8CVHqCp
-	 kbsTmRmHYwPUGj/Gkx/QYQO14d4Os7fOMbLZcFjWXkDCDCbwUlNLjPM8d1Z9yA8uv6GDS
-	 Qq14g8yISQuwpSCazM2jRZw1CWxvsCkFYAwagH/Prso3eJeKaJb/hwPpmQ/rDtVLnQN7G
-	 Qf9jnuF41MHYVQXpj9dQ+Ulrh58LnrgOOekKfxi4RVh/YgAA6y+zdUdyYGway9DmRaK3M
-	 a3hWa74M6qCgRrMthJ1U5/fJ2fEU6ZqRWnNWgl0z0Ghuqq0tqLvbUzB3LoQoij7sGSg==
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
+	b=XuEyta3r++HhnxmRMOa2PDNauGEPfrwm2dVB9YNFsg2KTSCbPjmMIreOj6qqRfvYQgGz
+	 D1WAk/lhSaf4ZYAKo0sdZRFSeqLTvsVPq96zNLI3ZL+RIre3mbC8Q+2cee6FpHGCn5FM4
+	 6JmQGWTpw6Wc8sPPd1A9em8GBSyevGqz71IVzZYLjKHHgTcC8/B1pJfrBGH+5xFPajPxi
+	 aMNsBT51HdE89aXdER6lU/ZlRVf3mLcSPkm4gW1RTf7ce4yXC7Xcdr5oj84euWfe/mCss
+	 Bkzjdk9gfeeJwy7N3nIBizN72eAQ0yibJdgTv9dGxKLI9cvVFl3p4Yr62lDNC86RKxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMu8x15H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmFBzwGK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47453606A697;
-	Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7690E606A31F;
+	Wed, 30 Dec 2026 19:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMu8x15H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259641F000DB;
-	Wed, 30 Dec 2026 19:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmFBzwGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0881F000DE;
+	Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660089;
-	bh=rGg/fpaGKZ/5RnlEsUXpq9/YJhWl67ptv012nw2/4Pc=;
+	s=k20260515; t=1798660098;
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IMu8x15HxvCfhJmzrP31cE96mD9zQqYcv5BLPLvOOkJ/1O/fsLBrNcHp/l10Ww5Ad
-	 k82Vj2FmBSpCCZCjUC9jVm2Om4+ofNfT+s4LURAtL6Rf9qQPNhAF4i6EIAF3yUD5LL
-	 pLQdeaZ3Gr6RVE9+O0gx+QuwF/ak8j36zUE0rQMrlV3NVr3FPQz8uyMVYKcYJ46S4X
-	 /WUdizXj1oOPKrL77LfbcQBOPajK8VdGLbnqr7Vr0vLGxg2rDrhnHs/R8tScoZqLrJ
-	 JpqysdxtJ1iIqyLu8Dm4Pjs1iV/gC+0kz0oBXujOojjKeOWsj7C/pPIH6+nhlcWa33
-	 S1s2P2ZzYajow==
+	b=FmFBzwGKDENzI+2Ka0fN+00yVKySUD2JuYQhVRLQObwm/QDjLFI0PObMnzNb9awbV
+	 O1clHfCOHwfSLHaCng2Ea1GRySaQDAS6//eZAM5+ZXQUWtYKcXGMOL3xOYtH5mGVpw
+	 /0yN5eGyH+Pq9/HC3dU1wreW8pKT5pg6eWkzHIT0iM2ptgJyBosCkQW7aHpWcPTCIZ
+	 g8zvtWih7wYfy1UmJwF+liG3NKTFP+g+PJfzMRQWGcn4J5al71Q4426WB8Yxvp1xZo
+	 453hVzeQnTlPBeqNtA4I6vTwmtctgQO4xoodsnb4MCZIn23Y1dsoNAomHwPR7ssZVH
+	 Td1vjjPOu3WVg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:48 +0200
-Subject: [PATCH 34/39] mm/shmem: don't export shmem_mapping() to modules
+Date: Wed, 30 Dec 2026 21:43:49 +0200
+Subject: [PATCH 35/39] mm/util: don't export copy_remote_vm_str() to
+ modules
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-34-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-35-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,27 +83,26 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-shmem_mapping() was exported for udmabuf via shmem_file(), but
-CONFIG_UDMABUF was already bool. There have been no in-tree modular users.
+No in-tree module has ever used copy_remote_vm_str().
 
-Remove EXPORT_SYMBOL_GPL(shmem_mapping).
+Remove EXPORT_SYMBOL_GPL(copy_remote_vm_str).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/shmem.c | 1 -
+ mm/util.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 7eca9d89e8c3f..2248485515fd6 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -286,7 +286,6 @@ bool shmem_mapping(const struct address_space *mapping)
- {
- 	return mapping->a_ops == &shmem_aops;
- }
--EXPORT_SYMBOL_GPL(shmem_mapping);
+diff --git a/mm/util.c b/mm/util.c
+index 5e40f83966c69..009d8ff85b1b7 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1130,7 +1130,6 @@ int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
  
- bool vma_is_anon_shmem(const struct vm_area_struct *vma)
+ 	return ret;
+ }
+-EXPORT_SYMBOL_GPL(copy_remote_vm_str);
+ 
+ int __weak memcmp_pages(struct page *page1, struct page *page2)
  {
 
 -- 
