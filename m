@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798652570;
-	b=QCGxx89pUWFtN0NmfK0MAOtgrOqGejBIqwLrPGb1XEVkTTU8vJ8ah1QX+B0C22VFHl+S
-	 JmlLblM73xsYfDz8vae0/JwEmCfBQAYAzq3CL7XfSM8ixXA3dZbvzQ3K+21cEmwf9pXeA
-	 qJFdJpw9KBg7/RLM88Q74RQGTK4bVq9u/1U/KvMCr1B28t0Af3A+phHb+lY+CIDyubfC+
-	 R6ZPnQj1ZmcGPr1O7o08ihpSdymgi7qTLu66cRpm4myxj39jk/zqEqnTvSZnKP7oFIDLq
-	 ccA3CJ44d7Emc1NuK/KbydZK6kKsQ7XPVpS8qSivAKd9EHsZY8SdAGoNnVO/HQxz4XA==
+	t=1798654224;
+	b=E32AfRlRfgZvPuTdrM0QE3W8ID42bJXbpxNG8wUYXJ8EK1VBmu3fwMWyg0/wHu95soso
+	 uHZJUrldN3Xy7/Owvp0+3THIyeigfBZZaVKkxGbWjh6nPQOOouSmXSzE7PSXKNO0Ar++5
+	 wYkteP7WlBh8FPHSp1t/3GFAIsXcWhr/OoApSjRTkFkyrmWBUwDfAE84GLq00OE5oVjH5
+	 z7MbCWZ1N9NSrlF2V4P9bMhQMQkMKRqE73AsYh5BvhC/6w78pvD0MnEz1J8CxbOVC+1RS
+	 45fOS5GjigmE+0jNltERfcLbVdkl7GcRYz3T4u374iCU4ooerIGTGPrbQ0K1voLZQrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654224;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
@@ -27,69 +27,69 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
-	b=Am3DDH8xUQbflm8Jj0U7sc8jyRhtV1X98T1ovimHUvkmnyuEM6T/gXy8IOA9yw+6cCVe
-	 eLH8AfxvzaN18edbdY0ZqqXDhgoeo5ua/wDpOpEEDPxXzW56njq2EZxd8jw2YzYJ9VdyB
-	 tkmVE2CKCe6hPA0wp+Av4vf1n0RF+Fsrkyq7g2Vbl5nTZMUfwbhDOIQxZrKh0oUcMZwbN
-	 bY2GXmbTawlfpMX8sw7YFN0X7ocX/YcS4w/lVR/qGpxF69GxWXrItZfGsaIudMKgtLgoI
-	 IgmHx62/HGZMHd5o6XthWBkU75k1F9b+C9UOg/Xi1G4UMcJRUoc+VxBPgpRM8rzHEug==
+	bh=lE6GYkuk6IGDQMcb/zdijl0rHnxDxSsoY1q7juljav0=;
+	b=1/kA1qVpZJmsS7SPKwcgVCLTTIDygFp03TfMf200Yz4J17/gk0dSBe0YJ3pURl4+rBdU
+	 1M2sk65hnB5Q9Vw/8I/rZtS9PqZXluo16uSff3S89y7sALU9dzGcK961CXoj4vEvnuopE
+	 ITQw8IW8iA8HRAPDZf6sBsVx3ON/Na9eKBgj28tb6hHG90GMt6cWu9o9UaThL7I7WkO/+
+	 WW0dxSQJcnD9TLMDD1vwSIBUB//4gOmgqkU8Jns1qB0yxs7TQ5qRiuCDN+pjfezyRxLeG
+	 dXgHgrXdX19R7G+wrb78c2XKsGYVpZXFX8B+E4ypLfJ3tY6+X2nTTO8y5jZtw2T/ZMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAHLxlbJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012070.outbound.protection.outlook.com [52.101.48.70])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=a+nmHxo2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.27
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011027.outbound.protection.outlook.com [40.107.208.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B03606A31F;
-	Wed, 30 Dec 2026 17:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B03606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3724F606A31F;
+	Wed, 30 Dec 2026 18:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3724F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAHLxlbJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=a+nmHxo2
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EMc61gfY9owDfw8QkIRYPU14ZeZO9/7erQKfKM6ZL5HXICNSuIOeNy26qxMDP47ltITVXB40+RcNwfixjxMlChzU0qGzqz/pg7oVRCEpd3bjYcQ5eWvHct2CB5sYd94gcjPRobX05Db7CqcHjL0BuLLJwBY4SuoJuu3xgRhYq8lnSE4ZIjkv65YFsPPin1fPaAzSLE/clhIqGWBG92BoQ28tkQ8qowhMma+YPAHvedSIB9IbLKqSaDTDTCP/L6Aq3JHx/fWEhHuggZpVmDW227Z1CTNCA1YyASHtPIzk1vnAc5k/W1u79kF7THn86C+ecHQT7OCllhfJw7FIHUNirg==
+ b=j00aKxuYmAu/0WFr1V7a68P98cO/sLJuzoJSQ3B8zAX08xtxiRU7hvSmLy93cV3ciTlNhzb7tf1xktpaT/RUDFypiCJtGU+1nyxwncUwB9r+JA9BAOrwSaYB/dEPGwt8BK6m+VudjcG9jycv7Ejk/Mot5//HtAEYZ0rs7SqbfesSg3NTJxAMtCY4ClYVe3Cjrzm0R95FxxaeOELvy3ka9FrB+U5NfX4Anfq86lAtaRyGE4C+ecE2d9ayCU0OVn2OjaQuoz2nQPtQooluVKmXLeQPVvYar1rotT1WDKHsuwULYR12HnzG+ea/JGm3DoSaCE+74dPXEaUWLFFFiUIWzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
- b=tEg2EVhpsNeomP+CYr9E9Q5MEKm4+ugR/rUH9nwV7jNNgsLejAxn6Ys8E3c4n082N0orrhvkZB5EDHSaPiJ1jUDuMhhMfhnUmE4KZ0J8iZkGrAzUW/wJ4IO4ofKYz7aEaRPg5IoLBLCRhZtEwxW5ApK9S93ir6ANqOs+iUcgXCRr0Ri9EoFWIuqQLNDgJXXRFWNdrpmdgRAHJz81VtuY7Ej/YqmdcBgNLYXQQ6VlY6okt6ULLtNoud9ki86dgXiIEGiEI/LIBiSMtq+ymWIAPYFeP4RVoiYqnLWamcUwEj7MsF7blqdr5XzLDWDRXJZ/DGvFzptxNf9JaTuliJ/hHw==
+ bh=lE6GYkuk6IGDQMcb/zdijl0rHnxDxSsoY1q7juljav0=;
+ b=uTJqiocWK1VsImBotp5iD0x1Vk3hlybev+WMG9FgX4SJB3QsMrvE2pD9tZsIpdsbDXl7eUyZCo81trR+6mXk7YvE4LPJQ//vW1agruOxAHuGEvSqAX7iYX5CKRT7n7kdeI6zTFm6vSUf8+pO/UIoB4mlSnlHS41ZTArGkZfaxXhMGHGJeCiEffu9Th01wceExUkJVVCh3zUsnbfGiHPR3K/wwNmK/+1QSQn4R5VGL1gBk4/x43L6Egk2sGWbUcuVPDKgu7uHS4oW2rroN6w9+4QZGaVO9Ro5HO7mzf4CqzQc2nREY3NBxwx6R04nQx75nPorR7L7DOsa36LcrL78Aw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
- b=SAHLxlbJ054oFU+5ik/fmsNUTpMANJjNr00/Zvb+F7rthBn89VfI9M5d3CmU6yACPGjoXo8ckxW46UCW8YcwI+gnS/noWngvY3Jt2pzm1lw/tPfM7KEKxqxBLdNrKl0XMc/WuxDX3ieVvnqT5SqKwmwarjJJEOqVE3pNo94db+Q=
-Received: from CH5P222CA0012.NAMP222.PROD.OUTLOOK.COM (2603:10b6:610:1ee::7)
- by CH1PR12MB9573.namprd12.prod.outlook.com (2603:10b6:610:2ae::5) with
+ bh=lE6GYkuk6IGDQMcb/zdijl0rHnxDxSsoY1q7juljav0=;
+ b=a+nmHxo2uPNCWHjBKiY69LbCj5WhIvYGwoCCACCm3h0FtrLt387acmt9RevWyjNhGaAhU3tmdBvGwBTBXJsRNcnJZAkVkkuP/jR561r9F0Y/9mROww2HM1+7pV2Emx3vZrgZy1sp0nOpcg2DvI8M7nrGSYh4g7I2p/f1SJCoJ60=
+Received: from PH8P220CA0026.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:348::12)
+ by CH2PR12MB4117.namprd12.prod.outlook.com (2603:10b6:610:ae::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
- 2026 17:42:45 +0000
-Received: from CH2PEPF000166BA.namprd04.prod.outlook.com
- (2603:10b6:610:1ee:cafe::32) by CH5P222CA0012.outlook.office365.com
- (2603:10b6:610:1ee::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
+ 2026 18:10:17 +0000
+Received: from CY6PEPF00000049.namprd03.prod.outlook.com
+ (2603:10b6:510:348:cafe::a1) by PH8P220CA0026.outlook.office365.com
+ (2603:10b6:510:348::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 17:42:45 +0000
+ Dec 2026 18:10:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH2PEPF000166BA.mail.protection.outlook.com (10.167.252.4) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CY6PEPF00000049.mail.protection.outlook.com (10.167.247.134) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 17:42:45 +0000
-Received: from [10.236.176.235] (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 18:10:17 +0000
+Received: from [10.236.176.235] (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 30 Dec
- 2026 11:42:44 -0600
-Message-ID: <1c518cf0-5d3d-4e51-bb93-531095321614@amd.com>
-Date: Wed, 30 Dec 2026 11:42:31 -0600
+ 2026 12:10:16 -0600
+Message-ID: <7b55031a-36d8-4c1b-8947-f8575b9920a2@amd.com>
+Date: Wed, 30 Dec 2026 12:10:03 -0600
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -100,69 +100,111 @@ List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cxl/core: Remove cxl_debugfs on cxl_core_init() error
- paths
-To: Cong Nguyen <congnt264@gmail.com>, Davidlohr Bueso <dave@stgolabs.net>,
+Subject: Re: [PATCH] cxl/region: Don't read p->res after dropping the region
+ lock
+To: Alex Guo <alexguo1023@gmail.com>, Davidlohr Bueso <dave@stgolabs.net>,
 	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
 	Alison Schofield <alison.schofield@intel.com>, Vishal Verma
-	<vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>
-CC: Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
-	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261229152119.1555907-1-congnt264@gmail.com>
+	<vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
+	<ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>
+CC: <linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+References: <179810228961.3858999.16809764537767677485@gmail.com>
 Content-Language: en-US
 From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-In-Reply-To: <20261229152119.1555907-1-congnt264@gmail.com>
+In-Reply-To: <179810228961.3858999.16809764537767677485@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BA:EE_|CH1PR12MB9573:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04c713a1-7663-48d2-0ff6-08df669c5004
+X-MS-TrafficTypeDiagnostic: CY6PEPF00000049:EE_|CH2PR12MB4117:EE_
+X-MS-Office365-Filtering-Correlation-Id: d1d5ac04-e55d-46c4-b23c-08df66a028d4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261102123227099003|261022105027099003|261021121427099003|261009223027099003|261022075727099003|261028144727099003|261026140227099003|6133799003|11063799006|56012099006;
+	BCL:0;ARA:13230040|376014|7416014|82310400026|261223233116899003|36860700016|1800799024|23010399003|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261021121427099003|261021123027099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	/zkavsclxBmZvTZo+SsKEBAGVyzySjw3cULt8/A15NuMABw9Fmu5csCFRiki2tjzrDEpql/BJxhnsWqxU9qpX8I+RvHIzU3Cz6rO5EksXCS1MKEfAGYZ+TSLbZYrkOmaD3g+kC5PMkJRs3cDzkBAgCf/X5d0tWMjLABUYjOe8iT72BNZDSrAP9vBBGN5ITjoJjyXWqFW7pB0E+Xe6gfLf9LM7Hx2AGntdm/l2axTBR8lK7SaOBy/xUpE9yVX918F9L+UODt9BDoqS466z+SFyX6bdXTUwP9n94rbCQwzptCBnqkdZxcFsrjzvBN+OryGyAZC3FLH800Usnwpuw7q69b2w182njjOAeM+VUXnzpvohHN0tjR1J5DHzFi7xVM05dR5Y7d1JM4OA2SZ//B2h78MHCse1x7gdK44x+eq5PeeSo5GuNONnaxc+K/PYupDQh+XLT+c84ZhfiKtrp+izN93ofhnc77RXp8dGZhzCJ2UIFEsU5Okna8YnjR9S4xkNdPD3Wv+prpo1ffVjazwKgpIk/oCnn7O5mIa/FBETioU3yRyovaeUFafI3VdchcHC4RMdvkf73azG+5NAWm2iZ9mgSm0LmWG0Xk0AVW4lCra2duKR0c1rBadWnljJGLPDW12HdBu9V6bCfpVyEsZi/I8fbQ7NKFQz3NpzWqZYeVJyY1L62VVrx1HEOAgjxAdqBw2XRzP0JMCCzJORd7azw==
+	lZInj+yivvlRYeJqb3PQrXPM3zxHv/f4JqXC52FGe7vueTuBQHHj6zz6zaJ4ZTtFmjb5pyaInoRr1ZtBeu5Aq8HxCAjrvD9QzmFG5z1OJwt3yOA5RJxazg1P14Z/XW+arzOATIEv2h5JtWmYvljQTXP9qdr8ms/tOtokV1ZHUlKxzhhJvXOJonq++M6iO8VHanhgscVrMWz2Gk2cX9/v3uK6ei20XiEKYNuJjsVZj64kgX/fF3fVn7Ge8rWjoJdKNZo0j3vEGLM5ep6T7GCGmB4ybJTG2XuZ/u9xJ+Uyl7W8kE/idiW5o55tMJkR8Iwb6UuRBZCq/N5ibXarHa2E+o37GP+5ueH8l0nWtRhI+GYXPoMkT5XZGMlFEyDQHklKNqdbd6Vg+kmEPJDuqHnt1YsF/YF+d7kAUI2jhy7WTpSOTSDfJ4aGTbdgDO0kNF3KgdD2wh81WcDXMhinUprawdSxhwH1WHR8ayGPlGKEr0digCJkTWSUvMfQptICVWV6qXCtLNhs61c1kgBMJ9HN26s7no+Yg0XiYFCzGLjE4g1RKHx+lnbFcUx5o1Lm/STKvNFEaKR22ZD8ZTNnF7dcGyUH6xdTzJ9rN5joI9wzX9R/8viA8FDN484xanpXzdkOTsF9hgC6yQoV+7g0+dLMreYxYAPgluPj4b8e8oBnITu8EgnvezMJwPMIN/JSOTp/oqN1XsmyM4nfHCVLGx2eIg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261028144727099003)(261026140227099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(261223233116899003)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261021121427099003)(261021123027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	3m9n/CuGITJsgawN0tEm8eFBIEGL91Fkg0cggEfZSknsRh12pnD5JOug1aALK9lIM9oEeNwNbjoFH/dOsYdhS8yY2VoFHA/aX6HhxGKqltJMidgqRADJoWYdasU8y6JMrVIdfIFUiO0qpOL4G6KZlR292bvXymF21YgAOHWIeJc7zckv+aiBANStSzkBjRo0Wb4GvNoQNHoWFs3WaxRfAVY6Yjai/lqZL727viukyHuXIOCJj4MJj5AWVXRpVg+QrUD+nvS6unUqVhsM2PQi3C8PB4Rtsk4LETxU8rfQe1QQNC/LvctucfGv/gMsywlDGGp4X1IIxioeLHBPQlmJ77Xjr/IYXju0FX4Z1+9RnCYP/RVwn6+aHMoho8gYUgDTe6YIekPiAmqx1LEXGSA2xDCGQfJel6RnDBC9gUBbOT/O37DHNRFlhXjG+6fkppVs
+	f8WgAWYuvt7X4K4H5sRHyJhRUXu4vs7Hmu/DraOtroDuS3g7NXpwo62rZHEmX76ephGbCAKB6qSMds7BiX3UuOZTggrFRz01tUJDqaqYSFbwrPrzotY5upG+oiyzuPVOnKf8ndlRHGI/1aPaYPVXfuIlIPbnQedGVzXZJ+33ibNWPRpQtXhyR9GSH2S6KCqWmijasT2m0H9KCLOxqU98Aqq3IMXDQNgfODT+U7kVUAgU2h5IikN/L3gPDqIVToXjg4dYOAGbxe/nBajfex5+RkrcKBPvqO+l8iu9X2+pzTQZJ1kPB2K97L5m2iEqbX6/Nx7FcKMc+P6aMhBafqtl71oQKK+kcsMwcrflvS3EQlvTIMKk6Rz0zRK1OL5naiOP7BkHgd2A130RnU0+EuPdd1NbdqY23z0UbDIWmzeqUUdyvHbPt9C6EXIH8zHoevxV
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 17:42:45.2731
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 18:10:17.5097
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04c713a1-7663-48d2-0ff6-08df669c5004
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1d5ac04-e55d-46c4-b23c-08df66a028d4
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166BA.namprd04.prod.outlook.com
+	CY6PEPF00000049.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9573
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4117
 
-On 12/29/2026 9:21 AM, Cong Nguyen wrote:
-> cxl_core_init() creates the cxl_debugfs directory and its child entries
-> before calling cxl_memdev_init(), alloc_ordered_workqueue(),
-> bus_register(), and cxl_region_init(), but none of the error paths call
-> debugfs_remove_recursive(cxl_debugfs).
+On 12/24/2026 2:51 AM, Alex Guo wrote:
+> cxl_add_to_region() samples the region state under cxl_rwsem.region
+> and then, after the lock is released, passes p->res to dev_err() when
+> device_attach() fails. p->res is protected by cxl_rwsem.region: it is
+> freed by free_hpa()/size_store() under the region write lock.
+> If the region is decommitted and its size reset while device_attach()
+> is failing, dev_err() reads the freed resource. 
 > 
-> Add an err_memdev label to remove cxl_debugfs on all failure paths after
-> debugfs initialization, matching cxl_core_exit().
+> Copy the resource while the lock is held and print the copy. The lock
+> cannot simply be held across device_attach() because the region driver
+> probe takes it itself.
 > 
-> Fixes: 9b99ecf5a316 ("cxl/debug: Move debugfs init to cxl_core_init()")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> Fixes: a32320b71f08 ("cxl/region: Add region autodiscovery")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 > ---
 
-This is taken care of in cxl_core_exit(). The lifetime of the debugfs entry
-should match the module's, so that seems correct to me.
+I wish the range weren't useful information, then we could just delete the print
+instead of having to jump through hoops here :/. I can't think of a better way
+to get the info though, so:
 
-In any case, a failure in cxl_core_init() should result in a (somewhat) immediate
-call to cxl_core_exit(), at which point the debugfs entry will be removed. Are
-you seeing it stick around after a failure in cxl_core_init(), or was this
-found by code inspection?
+Reviewed-by: Ben Cheatham <benjamin.cheatham@amd.com>
+> 
+>     Evidence that the bug can trigger:
+>      cxl_add_to_region() region.c:3875-3889: p->res read after the 
+> 	 scoped_guard on cxl_rwsem.region ended (3878); only cxlrd->regions_lock 
+> 	 is held. p->res is freed in free_hpa()/size_store() (region.c:722, 748) 
+> 	 under the region write lock. Trigger: device_attach() fails while 
+> 	 userspace decommits the region and writes size=0; free_hpa refuses 
+> 	 while the region is active, so this needs root and a tight race. 
+>       
+>     Build: Compile-tested with x86_64 allmodconfig: drivers/cxl/core/region.c.
+>     
+>     How it was found: by an LLM-based static analysis tool that starts from
+>     existing bug fixes and looks for other code with a similar bug pattern,
+>     then confirmed by reading the code. It has not been reproduced at
+>     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+>     hardware.
+> 
+>  drivers/cxl/core/region.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index a048bd5c06cb..9deb414e1a5b 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -3839,6 +3839,7 @@ int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
+>  {
+>  	struct cxl_region_context ctx;
+>  	struct cxl_region_params *p;
+> +	struct resource res = {};
+>  	bool attach = false;
+>  	int rc;
+>  
+> @@ -3875,6 +3876,8 @@ int cxl_add_to_region(struct cxl_endpoint_decoder *cxled)
+>  	scoped_guard(rwsem_read, &cxl_rwsem.region) {
+>  		p = &cxlr->params;
+>  		attach = p->state == CXL_CONFIG_COMMIT;
+> +		if (attach)
+> +			res = *p->res;
+
+Tiny nit: I'd just copy this unconditionally. The extra if statement looks ugly to me, but
+it's not worth another revision IMO :)
 
 Thanks,
 Ben
