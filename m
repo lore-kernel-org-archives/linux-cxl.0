@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618610;
-	b=lCxDwKzfCLSfWcnJf4kuaFr3PsKqlcOj3IQsl9j6VrWqtI2Hi7z41byZRgVLqn/ZLEyC
-	 0Go6YMIigrwCyb63qsoxTP90PtziMZzmhCyzShX4/+ALb7Yozjfc2MQrZugpZKIJmSc1H
-	 G4zCpxc1xi6L4FUuVKSMAAxNbnIOZUy/mNWLoIlKTM1C1fGxQYXH8oEa19Aa0CAGauPFv
-	 HddNOOmG1goWAXJaDHFT1+jeWRIhLHtoxeo7kGeVegO9y18BoknRrEq0aIWxqY9bcfEJB
-	 Df/UrS4ExnDFBukZMd72jYEPHiOr9me++nVxJY3WVWpeRWrGbnxJBhugwl0xoX4ceTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618610;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rqEC3Cj4XYMg7OsMbZgeowXb+/E7ZUQ4DwOG6u/XktU=;
-	b=oXe55hP+GX4uxJqv1ToIMLhIwvu6+wsTXAQcRJMw3nNh+NBJ11BIN2sI6Od5HRKZu1hS
-	 Kc53lhz6wF+scBss/y4eotjd5Cy49y4e1cFpyoDtokUInBBJH8ZyEGhDwhwutLubQ8bA9
-	 tVMLhO8BDdi1kK9bgaOBgX77CjeY7Jw0QzX0fWoIjRin8bKXu66aEYX62Tj08vNwrXgRi
-	 1aTR7tIbYIv+UQ5k3d6PeQZK5P6hLDue+//wZ++rlbOF4lt0DKunZyhHl/HBiKnUg3DLj
-	 3ixPC6bWp34GIKeVrZFQqOUZAGz+33gNRmXGy5avJWh7IF9ZwvqlKFDUnlh9E5QFB9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blEa3iHU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798619046;
+	b=UXcZqkCX+jXsf6kK6NCGaBgOeN99QXvd6rZe5WCtXW8rZGlsqdMyk8/ruDeOueAxMUqd
+	 nwKgeW5SXCq52UGWY1CuIATLR8s/frOfty7VtQhJGBGqetAIWQzpkc+mcT2TkO+qrx/ia
+	 1PUmfU409rjCSOR1LiNtfSVrDWDKZS6nc/2972b9DvAhWHqXuEgMnQxiDfeL/y36g+iW7
+	 Y2dfGZJtq5sn6aHSekjZYSRmhvypKFyqgUzM4i5/OOPB152AO23zIvwmGmjMn2fBTT+7j
+	 Qax+i8f0adf3ZjrF1AIYIiyVzKRYLb0zvTajZFqDj5u80FV0kTIXfnmAJF3tc/q5GLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619046;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Feedback-ID:X-Zoho-CM-AccountID:X-ZohoMailClient;
+	bh=KlZ4FGH3z3ZfXNOb7ZFYajsCDajoKn/f70JMjffwC8E=;
+	b=DbsfVlsyUXgn/EG16a0LpWQfMoiao6e8y13b8w8/VDVKRza/DMFG9ZYNQZaHpnb7QV2h
+	 0P5Ni9tYH8gFMj0aXL8/zQ5/LBj0ElhnWcEtGxZcsGoM2pXhYJvlPHl47U+a5LN4ddMP9
+	 JuzoPMm27+6wqc8Dz9H1fy7cUP+PSeq4IwTXq1n6yk2kZJSgCVZlfkZIj/5vfryX8mp+n
+	 ghWJTt8osQJaaIksE0YnmHt7dSpAPBm3Dx9VnjKkoH9CxYaIzLB3WfTpoy5jv29/0RUbY
+	 KLmCUGR/xMkhDP2UXWzVMYRReCxkehXlOEOkDlWHM/ud4dB3aVHrirhthhQfLWXH8yQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zohomail.com;
+	spf=pass smtp.mailfrom=zohomail.com;
+	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=U1q8BlkQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.91
+Received: from sender5-pp-o91.zoho.com (sender5-pp-o91.zoho.com [165.173.182.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFD2606A31F
-	for <linux-cxl@vger.kernel.org>; Wed, 30 Dec 2026 08:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60BE0606A335
+	for <linux-cxl@vger.kernel.org>; Wed, 30 Dec 2026 08:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60BE0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blEa3iHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA4A1F000D9;
-	Wed, 30 Dec 2026 08:16:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798618610;
-	bh=rqEC3Cj4XYMg7OsMbZgeowXb+/E7ZUQ4DwOG6u/XktU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=blEa3iHU/DDfaRFS/gq221X7bP33CndxX1q0+v9ecGgCv0gTTH15BFCUX2em+fOJd
-	 5XPqbF4eorZPK1Rro3iEHoEnVgfaod24q/5c+pGEP0RrGmq93m/WgnzwSfZ2EakdGB
-	 EPSZo8S6quz6+rtbD5I5FJisz1U/kKttk6Y0Vv5hSbaVoUatTT5poxvX5MlKElu5ZF
-	 /Ae8xs8zoBAR2OerZvjEutWTtaOf9+r/wCxijHzCKruake1NiSvY1w3LyyNmHSMzuZ
-	 Mq/2LsJx4g5G5SgXpnk1+5CoJfFJ+yHot1WGxA8o0nk6BaxImKqjrqR0H3NZZhNEeB
-	 cyIx592MADVdw==
-Message-ID: <sashiko-outbox-292466@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] cxl/port: Fix missing parent port lock during dport
- probing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Li Ming" <ming.li@zohomail.com>
-Cc: linux-cxl@vger.kernel.org
-In-Reply-To: <20261230-cxl_test_supports_l2_switches-v1-1-2e4dcc811b55@zohomail.com>
-References: <20261230-cxl_test_supports_l2_switches-v1-0-2e4dcc811b55@zohomail.com>
- <20261230-cxl_test_supports_l2_switches-v1-1-2e4dcc811b55@zohomail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=U1q8BlkQ
+ARC-Seal: i=1; a=rsa-sha256; t=1798619039; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HoibAGQVYM/U59FJpbQkEvUIu8gdNDsh9gNyt6Q4v/Vi93aJBPgTBTuFMIR6IXt4rtZuquAqY7hFG8F7ZcDce43SlEKdSlVYoe+k8JkZAmhKCAZQVw6g/qMw9TXpkeemHcWza2P8ZNmnXOBeStqPyZiK2rbqskZSjDiNlvoJZ7w=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798619039; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=KlZ4FGH3z3ZfXNOb7ZFYajsCDajoKn/f70JMjffwC8E=; 
+	b=XANfxfCz6XnzV60Z0NvGYf3y+SrNx3/2ouyfszZuXiIA7+AA6s+goUWwlB+cyOp+1wC5Rbi9ITqMAiQ6X0r+I8iqYaHxJx7Ut8c+hrLND2p9Nu+PON3ipAWZb0usyDuIheXoE4tU8+T0QOHGy0kmKkbxaRRnQnJ92tXJf3sPQX4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=zohomail.com;
+	spf=pass  smtp.mailfrom=ming.li@zohomail.com;
+	dmarc=pass header.from=<ming.li@zohomail.com>
+DKIM-Signature: a=rsa-sha256; b=U1q8BlkQMINJSMAlv1myJbUV/mgxWdKz5rh5WXXHXAR84I/Ozya8MB9ZJMc69F1rsKdFQCXRdHlmaObM8AJdPOY29rnED6DsRCupByFy6qxG+W9BqtWeHg+27J5Icz6REcZkDuWK12FWqX8balMxnzBQ7ErPE5mNLNGDj9WH1uU=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=KlZ4FGH3z3ZfXNOb7ZFYajsCDajoKn/f70JMjffwC8E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179861903875027.893058075875274;
+	Wed, 30 Dec 2026 00:23:58 -0800 (PST)
+From: Li Ming <ming.li@zohomail.com>
+To: dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com
+Cc: linux-cxl@vger.kernel.org,
+	nvdimm@lists.linux.dev
+Subject: [PATCH 1/1] test/cxl-topology.sh: add support of 2-level switch topology
+Date: Wed, 30 Dec 2026 16:23:54 +0800
+Message-ID: <20261230082355.4161237-1-ming.li@zohomail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -61,87 +67,65 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:16:50 +0000
+Content-Transfer-Encoding: 8bit
+Feedback-ID: zu0801122726b73873db27733899a210ba0000f33e5e68de2fbf1d4d934c135d4cd2b3050c49630f5eddd2e4:ZohoMail
+X-Zoho-CM-AccountID: abd763e7b9fa23acf4f42a44f9876d2d993e05abdb9290f9ccb1008c977bf7f0
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] cxl/port: UAF locking unpinned cxl_root uport_dev in
-  add_port_attach_ep()
-- [Medium] cxl/port: port_to_host() lock scope serializes async CXL
-  switch probing
---
+The CXL mock infrastructure now supports a 2-level switch topology,
+but cxl-topology.sh does not cover the new topology.
 
-commit 84b108f425fedb87437fe27192d0098cc0b31368
-Author: Li Ming <ming.li@zohomail.com>
+Update cxl-topology.sh to support the 2-level switch topology and
+extend the test coverage to devices behind second-level switches.
 
-cxl/port: Fix missing parent port lock during dport probing
+Signed-off-by: Li Ming <ming.li@zohomail.com>
+---
+ test/cxl-topology.sh | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-This commit acquires the grandparent device lock via port_to_host() in
-add_port_attach_ep() around probing parent_dport and creating the child
-port, so dport probing is serialized with parent_port driver binding.
+diff --git a/test/cxl-topology.sh b/test/cxl-topology.sh
+index 7d4e4eb..c475591 100644
+--- a/test/cxl-topology.sh
++++ b/test/cxl-topology.sh
+@@ -48,10 +48,10 @@ count=$(jq "length" <<< $json)
+ root=$(jq -r ".[] | .bus" <<< $json)
+ 
+ 
+-# validate 2 or 3 host bridges under a root port
++# validate 2, 3 or 4 host bridges under a root port
+ json=$($CXL list -b cxl_test -BP)
+ count=$(jq ".[] | .[\"ports:$root\"] | length" <<< $json)
+-((count == 2)) || ((count == 3)) || err "$LINENO"
++((count == 2)) || ((count == 3)) || ((count == 4)) || err "$LINENO"
+ bridges=$count
+ 
+ bridge_filter()
+@@ -92,6 +92,7 @@ check_host_bridge()
+ check_host_bridge ${bridge[0]} 2 $LINENO
+ check_host_bridge ${bridge[1]} 2 $LINENO
+ ((bridges > 2)) && check_host_bridge ${bridge[2]} 1 $LINENO
++((bridges > 3)) && check_host_bridge ${bridge[3]} 1 $LINENO
+ 
+ # validate 2 switches per root-port
+ json=$($CXL list -b cxl_test -P -p ${bridge[0]})
+@@ -148,7 +149,7 @@ count=$(jq "[ $decoder_sort | .[3] |
+ 	select(.nr_targets == 2) ] | length" <<< $json)
+ ((count == 1)) || err "$LINENO"
+ 
+-if (( bridges == 3 )); then
++if (( bridges == 4 )); then
+ 	count=$(jq "[ $decoder_sort | .[4] |
+ 		select(.pmem_capable == true) |
+ 		select(.size == $decoder_base_size) |
+@@ -161,7 +162,7 @@ fi
+ json=$($CXL list -b cxl_test -M)
+ count=$(jq "map(select(.pmem_size == $pmem_size)) | length" <<< $json)
+ ((bridges == 2 && count == 8 || bridges == 3 && count == 10 ||
+-  bridges == 4 && count == 11)) || err "$LINENO"
++  bridges == 4 && count == 14)) || err "$LINENO"
+ 
+ # Test that switch port decoders have complete target list enumeration
+ # Validates a fix for multiple decoders sharing the same dport.
+-- 
+2.43.0
 
-> diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-> index fffcb9954dde5..a5650c16f0480 100644
-> --- a/drivers/cxl/core/port.c
-> +++ b/drivers/cxl/core/port.c
-> @@ -1841,7 +1841,14 @@ static int add_port_attach_ep(struct cxl_memdev *c=
-xlmd,
->  		return -EAGAIN;
->  	}
-> =20
-> -	scoped_guard(device, &parent_port->dev) {
-> +	/*
-> +	 * Hold grandparent port lock to ensure the parent port
-> +	 * probing has been done before adding the parent dport
-> +	 * of the parent port.
-> +	 */
-> +	scoped_guard(device, port_to_host(parent_port)) {
-> +		guard(device)(&parent_port->dev);
-> +
->  		parent_dport =3D cxl_find_dport_by_dev(parent_port, dparent);
->  		if (!parent_dport) {
->  			parent_dport =3D probe_dport(parent_port, dparent);
-
-[Severity: Medium]
-Can port_to_host(parent_port) return a freed uport_dev here?
-
-For a depth-1 host-bridge port, port_to_host() returns
-cxl_root->port.uport_dev.  Unlike non-root ports, cxl_port_alloc() does
-not pin dev->parent for cxl_root, so its only references on uport_dev are
-dropped during device_del(&cxl_root->port.dev).
-
-CPU0                                  CPU1
-add_port_attach_ep()
-  find_cxl_port_by_uport()
-    /* pins &parent_port->dev */
-                                      platform_device_unregister(pdev)
-                                        device_del(&pdev->dev)
-                                          device_del(&cxl_root->port.dev)
-                                            /* drops uport_dev refs */
-                                        platform_device_put(pdev)
-                                          /* frees uport_dev */
-  scoped_guard(device,
-               port_to_host(...))     <-- use-after-free
-
-Even though parent_port keeps cxl_root allocated, a concurrent ACPI0017
-unregistration can free uport_dev before device_lock() runs, causing a
-use-after-free.  Pinning dev->parent for cxl_root in cxl_port_alloc() and
-releasing it in cxl_port_release() would close this lifetime gap.
-
-[Severity: Medium]
-Does holding port_to_host(parent_port) across devm_cxl_create_port()
-serialize asynchronous CXL switch probing across host bridges?
-
-cxl_pci_driver probes asynchronously, and for depth-1 host-bridge ports
-port_to_host() returns the single global cxl_root->uport_dev device.
-devm_cxl_create_port() synchronously runs cxl_switch_port_probe() ->
-read_cdat_data() -> pci_doe(), sleeping on DOE responses under that lock.
-
-port_to_host(parent_port) is only needed around probe_dport() to serialize
-with parent_port binding, as devm_cxl_create_port() only requires
-&parent_port->dev.  Restricting the lock to the missing parent_dport probe
-avoids serializing switch creation during boot and hotplug.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-cxl_test_s=
-upports_l2_switches-v1-0-2e4dcc811b55@zohomail.com?part=3D1
