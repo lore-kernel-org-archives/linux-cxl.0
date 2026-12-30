@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660106;
-	b=3WBrZxooCSTKdfbeAZ30fvfc1p9kVxGgbIbznf1gOrP8LLfuawNvDl4B9ue4xYFRv0zy
-	 EKSidOLTRey5s5NlPRRoL4P9wzYSe/JvTPyUpWhCVHkzFmgfGqFqvKelveSvCQYNg7r4N
-	 shp1Bqtsn4fWwEDJ9aUUAxVd1FoFZwlQUDk9jW6pJb+o+an8t/zQGdlfjP7ijIsadQ9Sq
-	 ZP1JuSz6qzcs83hwTOO6PXrHIdlWj8fKSj0xmwAyW455DfDyJZF2QmE4Gjf+c6cpXpFPU
-	 Gr+EygVJbHFV7yQprwUGgzkFUeQVMLKXI/xdsgQwRdKjkDEae6DWM/qmzAd5WIAZU3w==
+	t=1798660114;
+	b=JgE8GEIYn0s9hD3kyZvr+bvjnYy6NIzvMS17gQkYrzEhEzDbIPpf5FfdBoZbJhs7mHG1
+	 0o5nX4ZEyxU0/pbUi+mfuYWlvLgwkryV7K4kUj/4b3pTGxABU7pwVFWjjBrAvSF1q+39H
+	 nvjFyU+kwfkxCxRYmgb5NSg7AdXMxpKqAo2YOR9isTtLrVyf2NbJOl3qri8jNtzw5JMZW
+	 umP65gIqKLoqa3PvFZPA6Bx0jqbrqT2Pajm4E0a/ccJXWjbAO8YcTLrXEAOLvp+XSK4KY
+	 HrZnOLGztJe8HtdPBbEe68o9jGAoBIFRBghI0xcZ6+AD2Tjrfnih4KMDLBjyvLsm98g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660114;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=H4Db8Ng9wNuU4mw9luIv6wHsb9kMK2YCnu/LOw0fiWE=;
-	b=HJA86n/dNu+ND/XWRN5iB7gNx/QPKj8qHmkNmpVbbw/IRJ6brAIsIeRe7dW/ACkZXYXD
-	 rzXPZ+06u2cn3sXhHv3Jr57URK75M1K0p1q+rezw+pKCznGWZlyor/kezHyL9BS8jwyOT
-	 13wZa3G5kWxW66BiZASU4Dk5lzir/ay6+y55fPRMqxqW7ymmJYj4h9EaE7451btE9Efx7
-	 3fagNR14IrrOVUM2lIc4Ij+j7wXOjaThlnT+nqIsjRBg0T0YuRdoRl08Uzkc65X1+xoYY
-	 kTsV8YDi41juZ0QJ1eB310nOFxABU9aFcIebOeB5bEIiw5avH1kPI/Cx06t6MKZu2kw==
+	bh=h/XlNdesk9l1Sbukcgs+Yd8ihZ2QqYyUbKNY9Lk1uT8=;
+	b=Kk/A1SyRE0JL22XoJICwYnhW01Cwz3bCXMtt8wA8bMkoVYCImHIvlYg/ZWbTtNA/zzU/
+	 YQ5zLgGEU6nQMiOPELvzU2z+8eqJ1IeZtG+wd7Vo3rVwrJUkvSgOe1+hcgX0bcdL4LxcI
+	 B5E0zwGKSGFn02Bc8oboc9U125qbHbz1r1ARBGKx1ib/3EfD3uybj2mNrtCjbsJVJXb0O
+	 kNuXysjZx19xuDnYR7fj7EWkZl+zcy9nK6Sc16+gdPLoA/T95Vu6sRZRfBv4Drg0HLWQz
+	 fE7gPQlzDARyZ9GV0Firj6TePPp1DQ5P1KQcrLVCHx54zsPRrY8f1mQIWfphSqyG/1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsvR+mYf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyOAOg0u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26F1606A68B;
-	Wed, 30 Dec 2026 19:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54B9606A31F;
+	Wed, 30 Dec 2026 19:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsvR+mYf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972891F000DC;
-	Wed, 30 Dec 2026 19:48:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyOAOg0u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00661F000DE;
+	Wed, 30 Dec 2026 19:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660106;
-	bh=H4Db8Ng9wNuU4mw9luIv6wHsb9kMK2YCnu/LOw0fiWE=;
+	s=k20260515; t=1798660114;
+	bh=h/XlNdesk9l1Sbukcgs+Yd8ihZ2QqYyUbKNY9Lk1uT8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=DsvR+mYfKoZutEGen8ayZRU/V/MBa1+JMMD9bACfaj80E3POpVXh8I8iMKg2mzFmv
-	 qwtN8rM16wv+A85F8M21BdaI3U0LlvGH61GQuE4FJWe/sVvMOVNS9xK5Hrd+KuMdw6
-	 qmCCPkM9XamU6yKTdyKJHW18CjYQnXFa1mxTj4EXAKVtNIP/2Rk5PZ2js0jZP/GavZ
-	 enGZI/oopeDt5yw6/GUuJj5qe93KAS2RsNBNbw/3X6Qu5jDSzD4eMVrO5FgHgaV7L9
-	 e2YrfqrcRwuzm/+6fFOWPYUaub5PKjUri2Sh1ewDKLBZBoT4WruR7BbUuEngeadmkC
-	 jbwVrfLdbTdJw==
+	b=TyOAOg0uMyO6qOg56+3sj+ibjNyUmgGB5nhbEW8b44epsWN/pLvHFUqZ2+BuG0pna
+	 VWUihnRXSshTBGI6fKCLB+j9wzZZkizVQmMpsc7CDWUCPLTjyrIRDtL1PSKn3Rtufl
+	 KUQ4E/dWY0/rOMumrSgq1VdGo1vu8GzwTwnNhWekKW4BmvRw5T9QeZq7grTGaQM2g4
+	 sKbzMi77YbWB/xibXrH9Ct3ujDPI4A1wYRxAgFJLMNAkAX3ZHvZSpqS/vy/ILzHmy0
+	 y/nZP/h73/SYdRnE1j8YMbBy9S/CnW3foD1oPoQn3sovAjSMRXqi4zuJdSiiIDwrJN
+	 xX24NO/E3TYgw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:50 +0200
-Subject: [PATCH 36/39] mm/vma: move mmap_action_complete() to the VMA
- header
+Date: Wed, 30 Dec 2026 21:43:51 +0200
+Subject: [PATCH 37/39] mm/vma: don't export mmap_action_complete() to
+ modules
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-36-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-37-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,43 +83,35 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-Only mm/util.c and mm/vma.c use mmap_action_complete(). Move its
-prototype to mm/vma.h, which both already see. Keep it available for
-both MMU and NOMMU builds.
+No in-tree module has ever used mmap_action_complete().
+
+Remove EXPORT_SYMBOL(mmap_action_complete).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- include/linux/mm.h | 2 --
- mm/vma.h           | 3 +++
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ mm/util.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index f5c95195de03e..2ee8f4b6ed2fb 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -4923,8 +4923,6 @@ void mmap_action_map_discontig_kernel_pages(struct vm_area_desc *desc,
+diff --git a/mm/util.c b/mm/util.c
+index 009d8ff85b1b7..563d88d1e202a 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1597,7 +1597,6 @@ int mmap_action_complete(struct vm_area_struct *vma,
+ 
+ 	return mmap_action_finish(vma, action, err, is_compat);
  }
+-EXPORT_SYMBOL(mmap_action_complete);
+ #else
+ int mmap_action_prepare(struct vm_area_desc *desc)
+ {
+@@ -1639,7 +1638,6 @@ int mmap_action_complete(struct vm_area_struct *vma,
  
- int mmap_action_prepare(struct vm_area_desc *desc);
--int mmap_action_complete(struct vm_area_struct *vma,
--			 struct mmap_action *action, bool is_compat);
+ 	return mmap_action_finish(vma, action, err, is_compat);
+ }
+-EXPORT_SYMBOL(mmap_action_complete);
+ #endif
  
- static inline void
- discontig_kernel_map_abort(struct discontig_kernel_page_state *state)
-diff --git a/mm/vma.h b/mm/vma.h
-index f6168ad29490d..2ae1478db3110 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -817,6 +817,9 @@ struct vm_area_struct *vm_area_alloc(struct mm_struct *mm);
- struct vm_area_struct *vm_area_dup(struct vm_area_struct *orig);
- void vm_area_free(struct vm_area_struct *vma);
- 
-+int mmap_action_complete(struct vm_area_struct *vma,
-+			 struct mmap_action *action, bool is_compat);
-+
  #ifdef CONFIG_MMU
- int mmap_prepare_validate(const struct vm_area_desc *orig_desc,
- 			  const struct vm_area_desc *desc);
 
 -- 
 2.53.0
