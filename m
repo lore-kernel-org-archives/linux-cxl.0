@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618534;
-	b=jqGUwYlrrhZ+cqD95YqeBqoGNscdni7pruz9Autv77eFtcFqaEfBru3on9EAUiuWbStt
-	 kJBJmDP+kyfhTVXlXPf4scMs3aFU7QNAG9UFriClETHBKIJOrmyiPdX5RHICbpVTnIZOw
-	 avY9wmoCFHx1pk1AtIwkAj8q4ysnz3SMiN8X+EdvOFpllm6NhPXoKnYefTzdZLF9BYDws
-	 CUVmmXbi20EJ420quCy/cTF5B9J+SpuQ4am5lToX3FgfIBNKsABSf7QRXEhAzSdHAlKCb
-	 YMhkv3FSPddox1LpTldiKbv0KenCv2sGFdSRWxvbWjofl/DkI5qWI+AILIQvWsY+8hA==
+	t=1798618610;
+	b=lCxDwKzfCLSfWcnJf4kuaFr3PsKqlcOj3IQsl9j6VrWqtI2Hi7z41byZRgVLqn/ZLEyC
+	 0Go6YMIigrwCyb63qsoxTP90PtziMZzmhCyzShX4/+ALb7Yozjfc2MQrZugpZKIJmSc1H
+	 G4zCpxc1xi6L4FUuVKSMAAxNbnIOZUy/mNWLoIlKTM1C1fGxQYXH8oEa19Aa0CAGauPFv
+	 HddNOOmG1goWAXJaDHFT1+jeWRIhLHtoxeo7kGeVegO9y18BoknRrEq0aIWxqY9bcfEJB
+	 Df/UrS4ExnDFBukZMd72jYEPHiOr9me++nVxJY3WVWpeRWrGbnxJBhugwl0xoX4ceTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618610;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UUt8Smlb16rA6bCMLVmp3jdpLNIcpiQNJx40pH+CcEE=;
-	b=qybMzvOuc6zDWQIbbZKinFXsMg3079g6SGGYNutXoHTQgF96gAmiY4uw0yNsTzq5IxSv
-	 oWrkYo4twiRtEJIeBvPl7bXsnqrNMN+W2BNUEsmzbL1eQ5p5aPzBBpwCq6/JthvzjCy6p
-	 zAWBOPegv8KLMpTdCsKdyaVif2YSsrB67+WqFPTnqtkQdBlKocQfCxgJEy3ZZZDDd+PtH
-	 YAFm/4+V5BbB4NM9uX6zPg+wbDzOZ8aVFp4WqUjM7UeH6GWs/MzQWea+XM/8sXi+hKD60
-	 iy6wXWCr7UY47Od+DaFCBa4g1feusKe7hveSoWMD+IzWeCdae+1QS9lihhAAVMOqxww==
+	bh=rqEC3Cj4XYMg7OsMbZgeowXb+/E7ZUQ4DwOG6u/XktU=;
+	b=oXe55hP+GX4uxJqv1ToIMLhIwvu6+wsTXAQcRJMw3nNh+NBJ11BIN2sI6Od5HRKZu1hS
+	 Kc53lhz6wF+scBss/y4eotjd5Cy49y4e1cFpyoDtokUInBBJH8ZyEGhDwhwutLubQ8bA9
+	 tVMLhO8BDdi1kK9bgaOBgX77CjeY7Jw0QzX0fWoIjRin8bKXu66aEYX62Tj08vNwrXgRi
+	 1aTR7tIbYIv+UQ5k3d6PeQZK5P6hLDue+//wZ++rlbOF4lt0DKunZyhHl/HBiKnUg3DLj
+	 3ixPC6bWp34GIKeVrZFQqOUZAGz+33gNRmXGy5avJWh7IF9ZwvqlKFDUnlh9E5QFB9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsAQk3cq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blEa3iHU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042EB606A686
-	for <linux-cxl@vger.kernel.org>; Wed, 30 Dec 2026 08:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFD2606A31F
+	for <linux-cxl@vger.kernel.org>; Wed, 30 Dec 2026 08:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsAQk3cq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38E41F000DA;
-	Wed, 30 Dec 2026 08:15:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blEa3iHU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA4A1F000D9;
+	Wed, 30 Dec 2026 08:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798618533;
-	bh=UUt8Smlb16rA6bCMLVmp3jdpLNIcpiQNJx40pH+CcEE=;
+	s=k20260515; t=1798618610;
+	bh=rqEC3Cj4XYMg7OsMbZgeowXb+/E7ZUQ4DwOG6u/XktU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OsAQk3cqKi2pYFwmNJZzUzopKAlKppQh7ZkqMrGMekJueQYuFjCc5fE1pwpJpFh0S
-	 dtaYw4lBvfKuRDHRl/Ym1E6Hc/cvLW7B40Ndjl3Ji5HuFcji9qlg/nDJAX+pQz8nl9
-	 zkrnvT/D1HqsbX3+BCKEQ5Hy1rXVYCX5L+ktWiIDPQcK4ArHKfnvH91QVs100+JdlY
-	 USF6qAPwrCha6MdMApf3w20NgGvvfqhUVhFvz1F503LgLto9YAxvjeOEuTWbg5HvOS
-	 DWpwKF4hAItMV49WUyQaOvJfGsDieDLUPZ1nWP14fkNJ+Na7rdM2uTUcoz40K5wLmS
-	 v4iJQrUebWJ3Q==
-Message-ID: <sashiko-outbox-292463@kernel.org>
+	b=blEa3iHU/DDfaRFS/gq221X7bP33CndxX1q0+v9ecGgCv0gTTH15BFCUX2em+fOJd
+	 5XPqbF4eorZPK1Rro3iEHoEnVgfaod24q/5c+pGEP0RrGmq93m/WgnzwSfZ2EakdGB
+	 EPSZo8S6quz6+rtbD5I5FJisz1U/kKttk6Y0Vv5hSbaVoUatTT5poxvX5MlKElu5ZF
+	 /Ae8xs8zoBAR2OerZvjEutWTtaOf9+r/wCxijHzCKruake1NiSvY1w3LyyNmHSMzuZ
+	 Mq/2LsJx4g5G5SgXpnk1+5CoJfFJ+yHot1WGxA8o0nk6BaxImKqjrqR0H3NZZhNEeB
+	 cyIx592MADVdw==
+Message-ID: <sashiko-outbox-292466@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] cxl/test: Add 2-level switch topology
+Subject: Re: [PATCH 1/2] cxl/port: Fix missing parent port lock during dport
+ probing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Li Ming" <ming.li@zohomail.com>
 Cc: linux-cxl@vger.kernel.org
-In-Reply-To: <20261230-cxl_test_supports_l2_switches-v1-2-2e4dcc811b55@zohomail.com>
+In-Reply-To: <20261230-cxl_test_supports_l2_switches-v1-1-2e4dcc811b55@zohomail.com>
 References: <20261230-cxl_test_supports_l2_switches-v1-0-2e4dcc811b55@zohomail.com>
- <20261230-cxl_test_supports_l2_switches-v1-2-2e4dcc811b55@zohomail.com>
+ <20261230-cxl_test_supports_l2_switches-v1-1-2e4dcc811b55@zohomail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cxl@vger.kernel.org
@@ -60,151 +61,87 @@ List-Unsubscribe: <mailto:linux-cxl+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cxl+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:15:33 +0000
+Date: Wed, 30 Dec 2026 08:16:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] cxl/test: cxl_type3_mem_init() attaches memdev to L2 switch
-  parent dport
-- [Low] cxl/test: is_mock_port() omits cxl_l2_swd_single downstream port
-  array
-- [Low] cxl/test: 2-level switch shifts existing bridge, decoder, and
-  memdev IDs
+- [Medium] cxl/port: UAF locking unpinned cxl_root uport_dev in
+  add_port_attach_ep()
+- [Medium] cxl/port: port_to_host() lock scope serializes async CXL
+  switch probing
 --
 
-commit 80cf2aaf851c107d3d0a93ce966d6049d9f0cf96
+commit 84b108f425fedb87437fe27192d0098cc0b31368
 Author: Li Ming <ming.li@zohomail.com>
 
-cxl/test: Add 2-level switch topology
+cxl/port: Fix missing parent port lock during dport probing
 
-This commit adds a second single-host bridge with a two-level cascaded
-switch hierarchy and a corresponding CFMWS window to the cxl_test mock
-topology.
+This commit acquires the grandparent device lock via port_to_host() in
+add_port_attach_ep() around probing parent_dport and creating the child
+port, so dport probing is serialized with parent_port driver binding.
 
-> diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
-> index fb9b81f5b0f45..af8f9b8297d0d 100644
-> --- a/tools/testing/cxl/test/cxl.c
-> +++ b/tools/testing/cxl/test/cxl.c
-
-[ ... ]
-
-> @@ -304,17 +326,17 @@ static struct {
->  			.length =3D sizeof(mock_cedt.chbs[0]),
->  		},
->  		.uid =3D 3,
-> -		.cxl_version =3D ACPI_CEDT_CHBS_VERSION_CXL11,
-> +		.cxl_version =3D ACPI_CEDT_CHBS_VERSION_CXL20,
->  	},
-> -	/* Dedicated finer-than-root granularity topology */
->  	.chbs[4] =3D {
->  		.header =3D {
->  			.type =3D ACPI_CEDT_TYPE_CHBS,
->  			.length =3D sizeof(mock_cedt.chbs[0]),
->  		},
->  		.uid =3D 4,
-> -		.cxl_version =3D ACPI_CEDT_CHBS_VERSION_CXL20,
-> +		.cxl_version =3D ACPI_CEDT_CHBS_VERSION_CXL11,
->  	},
-> +	/* Dedicated finer-than-root granularity topology */
-
-[ ... ]
-
-> @@ -597,24 +642,25 @@ struct acpi_cedt_cfmws *mock_cfmws[] =3D {
->  	[5] =3D &mock_cedt.cfmws5.cfmws,
->  	[6] =3D &mock_cedt.cfmws6.cfmws,
->  	[7] =3D &mock_cedt.cfmws7.cfmws,
-> +	[8] =3D &mock_cedt.cfmws14.cfmws,
->  	/* Modulo Math above, XOR Math below */
-> -	[8] =3D &mock_cedt.cfmws8.cfmws,
-> -	[9] =3D &mock_cedt.cfmws9.cfmws,
-> -	[10] =3D &mock_cedt.cfmws10.cfmws,
-> +	[9] =3D &mock_cedt.cfmws8.cfmws,
-> +	[10] =3D &mock_cedt.cfmws9.cfmws,
-> +	[11] =3D &mock_cedt.cfmws10.cfmws,
->  	/* Dedicated finer-than-root granularity topology */
-> -	[11] =3D &mock_cedt.cfmws11.cfmws,
-> -	[12] =3D &mock_cedt.cfmws12.cfmws,
-> -	[13] =3D &mock_cedt.cfmws13.cfmws,
-> +	[12] =3D &mock_cedt.cfmws11.cfmws,
-> +	[13] =3D &mock_cedt.cfmws12.cfmws,
-> +	[14] =3D &mock_cedt.cfmws13.cfmws,
->  };
-
-[Severity: Low]
-Is it intentional that inserting the second single-host bridge and cfmws14
-shifts existing mock device and decoder IDs?
-
-Increasing NR_CXL_SINGLE_HOST and NR_MEM_SINGLE moves RCH from
-cxl_host_bridge.3 / cxl_rcd.10 to cxl_host_bridge.4 / cxl_rcd.14, and
-shifts finer_gran_regions host bridges and memdevs.  Adding cfmws14 inside
-the modulo range before cfmws_bi also shifts the BI root decoder from
-decoder0.8 to decoder0.9, which can break ndctl cxl_test scripts that rely
-on stable mock IDs and is not mentioned in the commit message.
-
-FINER_GRAN_USP_ID_BASE and FINER_GRAN_DSP_ID_BASE were also left out of
-sync with the default topology's 8 switch uports and 16 switch dports.
-
-[ ... ]
-
-> @@ -873,12 +919,16 @@ static bool is_mock_port(struct device *dev)
->  		if (cxl_root_single[i] && dev =3D=3D &cxl_root_single[i]->dev)
->  			return true;
-> =20
-> -	for (i =3D 0; i < ARRAY_SIZE(cxl_swu_single); i++)
-> -		if (cxl_swu_single[i] && dev =3D=3D &cxl_swu_single[i]->dev)
-> +	for (i =3D 0; i < ARRAY_SIZE(cxl_l1_swu_single); i++)
-> +		if (cxl_l1_swu_single[i] && dev =3D=3D &cxl_l1_swu_single[i]->dev)
->  			return true;
-> =20
-> -	for (i =3D 0; i < ARRAY_SIZE(cxl_swd_single); i++)
-> -		if (cxl_swd_single[i] && dev =3D=3D &cxl_swd_single[i]->dev)
-> +	for (i =3D 0; i < ARRAY_SIZE(cxl_l1_swd_single); i++)
-> +		if (cxl_l1_swd_single[i] && dev =3D=3D &cxl_l1_swd_single[i]->dev)
-> +			return true;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(cxl_l2_swu_single); i++)
-> +		if (cxl_l2_swu_single[i] && dev =3D=3D &cxl_l2_swu_single[i]->dev)
->  			return true;
-
-[Severity: Low]
-Should is_mock_port() also check cxl_l2_swd_single?
-
-Every other mock switch downstream port array (cxl_switch_dport,
-cxl_l1_swd_single, and cxl_finer_gran_dport) is checked here, so omitting
-cxl_l2_swd_single makes is_mock_port() return false for L2 downstream
-ports.
-
-[ ... ]
-
-> @@ -2635,9 +2737,13 @@ static int cxl_type3_mem_init(void)
+> diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+> index fffcb9954dde5..a5650c16f0480 100644
+> --- a/drivers/cxl/core/port.c
+> +++ b/drivers/cxl/core/port.c
+> @@ -1841,7 +1841,14 @@ static int add_port_attach_ep(struct cxl_memdev *c=
+xlmd,
+>  		return -EAGAIN;
 >  	}
 > =20
->  	for (i =3D 0; i < ARRAY_SIZE(cxl_mem_single); i++) {
-> -		struct platform_device *dport =3D cxl_swd_single[i];
-> +		struct platform_device *dport;
->  		struct platform_device *pdev;
-> =20
-> +		if (i < NR_CXL_SWITCH_DPORTS)
-> +			dport =3D cxl_l1_swd_single[i];
-> +		else
-> +			dport =3D cxl_l2_swd_single[i - NR_CXL_SWITCH_DPORTS];
->  		pdev =3D platform_device_alloc("cxl_mem", NR_MEM_MULTI + i);
+> -	scoped_guard(device, &parent_port->dev) {
+> +	/*
+> +	 * Hold grandparent port lock to ensure the parent port
+> +	 * probing has been done before adding the parent dport
+> +	 * of the parent port.
+> +	 */
+> +	scoped_guard(device, port_to_host(parent_port)) {
+> +		guard(device)(&parent_port->dev);
+> +
+>  		parent_dport =3D cxl_find_dport_by_dev(parent_port, dparent);
+>  		if (!parent_dport) {
+>  			parent_dport =3D probe_dport(parent_port, dparent);
 
 [Severity: Medium]
-Does this attach cxl_mem_single[1] to the same L1 downstream port that
-already parents an L2 switch?
+Can port_to_host(parent_port) return a freed uport_dev here?
 
-In cxl_single_topo_init(), cxl_l1_swd_single[] is assigned round-robin
-across cxl_l1_swu_single[], so host bridge 0 owns even indices (0, 2) and
-host bridge 1 owns odd indices (1, 3), which also parent
-cxl_l2_swu_single[].  Indexing cxl_l1_swd_single[i] for i =3D 0, 1 therefore
-attaches cxl_mem_single[1] to cxl_l1_swd_single[1] alongside
-cxl_l2_swu_single[0] under host bridge 1, leaving cxl_l1_swd_single[2]
-under host bridge 0 without a memdev.
+For a depth-1 host-bridge port, port_to_host() returns
+cxl_root->port.uport_dev.  Unlike non-root ports, cxl_port_alloc() does
+not pin dev->parent for cxl_root, so its only references on uport_dev are
+dropped during device_del(&cxl_root->port.dev).
 
-Using cxl_l1_swd_single[i * NR_CXL_SINGLE_HOST] would place both L1
-memdevs under host bridge 0 as described in the topology comment.
+CPU0                                  CPU1
+add_port_attach_ep()
+  find_cxl_port_by_uport()
+    /* pins &parent_port->dev */
+                                      platform_device_unregister(pdev)
+                                        device_del(&pdev->dev)
+                                          device_del(&cxl_root->port.dev)
+                                            /* drops uport_dev refs */
+                                        platform_device_put(pdev)
+                                          /* frees uport_dev */
+  scoped_guard(device,
+               port_to_host(...))     <-- use-after-free
+
+Even though parent_port keeps cxl_root allocated, a concurrent ACPI0017
+unregistration can free uport_dev before device_lock() runs, causing a
+use-after-free.  Pinning dev->parent for cxl_root in cxl_port_alloc() and
+releasing it in cxl_port_release() would close this lifetime gap.
+
+[Severity: Medium]
+Does holding port_to_host(parent_port) across devm_cxl_create_port()
+serialize asynchronous CXL switch probing across host bridges?
+
+cxl_pci_driver probes asynchronously, and for depth-1 host-bridge ports
+port_to_host() returns the single global cxl_root->uport_dev device.
+devm_cxl_create_port() synchronously runs cxl_switch_port_probe() ->
+read_cdat_data() -> pci_doe(), sleeping on DOE responses under that lock.
+
+port_to_host(parent_port) is only needed around probe_dport() to serialize
+with parent_port binding, as devm_cxl_create_port() only requires
+&parent_port->dev.  Restricting the lock to the missing parent_dport probe
+avoids serializing switch creation during boot and hotplug.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-cxl_test_s=
-upports_l2_switches-v1-0-2e4dcc811b55@zohomail.com?part=3D2
+upports_l2_switches-v1-0-2e4dcc811b55@zohomail.com?part=3D1
