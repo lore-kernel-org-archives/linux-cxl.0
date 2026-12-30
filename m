@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659974;
-	b=vC6QrjXBoJUfGMkWcptrkAVX3V5YFflf8gSuhc7DDEDC+/OauviT1erjEDeI/ypYfTSZ
-	 BeXaDzodvSbh3cjIQDLcWfEZiF87AkLKzmM04+LccVjnB9JBJNbq17gS1lRsft+dwWHu5
-	 cljK01DA2ix8T3vxC59rs/5+vqG4E/1btXyUqiwcU4awZiiGJCPjqLQCk0hXUNV3pwkqt
-	 m8RXgZMS/B3XhZ/CuA8HCsjtkQiiuh36P/RTXcatei0BwI0lPXKYs852tlP56WQUgacWY
-	 9KRF7ez4ACzOPWunky2zvRouE3W0rE60RIRtcKiajQgCQgrc9TcB/R8qmQ6n9lVSZlg==
+	t=1798659983;
+	b=uS1UsPicgsVcPm5nliM1wE/ryHlDq2UDqocK9cFFYOjQMJdUkmMFoAzgHg0IqLvgVk7z
+	 z+UCHL4kSsV2x+m7j9w0eGpPBuFZTzQ1zkHTaxsCHiYlhXytTgYaN4R5OEl9kcIr2L4bY
+	 RIsFy953P8wHtlbg9kYhVLDmSEBBSJ2OYgcWQ4fimCKxMFm5c34wJk2tq0Xtr1/jfszQb
+	 +0Q0G8tgSlS82lfnBYPsw2f4IaH7METw8TReZx8kJEeqIKaLyX9tD9vNjW8wDTgQDA7Bx
+	 cEuA+k8QCJ63wvyut8Xdy9t3qshiJ439cDhZbHlHJssyM2/udLe2Ai527ciHSgrm4Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659983;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=jjBjFZXgClyWbb6x5X0hbv0Ow3P+vSuRRpUoBxPnZyU=;
-	b=iU5a+6+WP30Xre3Dne5VAKVRD1n35LBtHIPWwTedTBHnYCcvC25JBwk4KEQR9qNhGWoB
-	 Kng3cOD7uhi6JICwzWKLuWLggU2xMSWtNwhfF1E+/0fmFXlIeVUgnUFF5KNEixmyRCe0c
-	 YY1ExMe/5tpOjiS3WELE6JuXLHIU4gZ0F1Jc1Jecq9U8YnRecny0Vs8KTmsXkbTDE2O0e
-	 Z9UgbubIhPe8m9rh/lV8zq217+m3OhrPrw0OnF71OGHwdxcL2YCEDc0Ixqm4y1rxpBtdF
-	 mL2GEqUm9iReDerng/RwksIvkwxPRHJozOWLAdewkQxPBbq2P1vrA3XxLg2Bki9m9vg==
+	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
+	b=ntSZg+0O0I7tXaj0kF3fQ4an3z+JynJLzTTTqOUE2oBgRhHKZKtLWo/7iElmauwe56Q2
+	 5Selqbh+QK7LXtwzwNjOUSHFIVF+YMjx88o4J5bPljbDYFf4sw1NOIVL99vRXNyyEOAIW
+	 Yx7sGK26fVToXErFD+XTWs01n8WnRdUFno3eZS/vIVbgPi7F6kue5kzvbIYrEjSPNupyL
+	 ilAWP8fjwrKkiaXRpQpKB7lD0NoFWda2chTZ/jjCgei79MEkqLQRArDQbO2gpCdZ0tmGj
+	 hJBgd3k5eorKk19HNI2OQmf238BrEM16qNgTk1vKOETiRxyzl3MySoq1N3Pfj+8yTqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce9JVMhO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D5B606A683;
-	Wed, 30 Dec 2026 19:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00030606A31F;
+	Wed, 30 Dec 2026 19:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce9JVMhO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49881F008B3;
-	Wed, 30 Dec 2026 19:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F991F000DA;
+	Wed, 30 Dec 2026 19:46:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659974;
-	bh=jjBjFZXgClyWbb6x5X0hbv0Ow3P+vSuRRpUoBxPnZyU=;
+	s=k20260515; t=1798659982;
+	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ce9JVMhOLr22aklvPnObdVn3A8Eb9Wgh0Z1CSwa90wXzd0I6pbv+TYpSKlyzRZnGu
-	 8zjOwOF+sSv9jANiD1wY3hZt6yGPPS04jYwTOJ37l+0OPQz7zvNeUzOX7t3xD6fZYI
-	 41XNE5tZV1BuhYXechefKk+pJPYxRRXhSMmmuIAfD78Q8PqgxtqbanvXf9HtBZO8Kl
-	 jqvusI6KdYmW0lAjbnaxET0AAYbGHfWVsUzj131v3K8MIQzjLXNpO8tKE8kL+SEdZk
-	 79m5KX9wy06qose2xYN+xWmx7hCWrA0/pZFtxXfrjeH408ithcyYUDNzxB/7np5xCs
-	 ryA5YmKlnHEQg==
+	b=ibaZDMmczdOrzbVK6NermcZbYwWd9zmWaM3kBdSlqlOocjcpRJqmnK9NsONOwwMME
+	 1U+cmWAor6/zYVLodxfReVYzn0L7HfUaMRpIFcvedOMzcG6kwfve4x4g2qKNBmiVNn
+	 7YWMh+uHpigz/sPvPgfpaHDM4yp8Hni3nSRPm5zr7OSSJZ4Ar3lWbO/v4zUMHUm7Kw
+	 hugF6WzwtTLGnSgwegQIYiV25vsOf0m/CYRsmwsq7nGNC6eYNoQyIg0A1Hcy/od87X
+	 Q4tMwjCa5AJxkSM8QyGyAfsS3Oivk0393A/mqoBshw0Dhh1nHfxfjDI2jsM94WdoLJ
+	 2tWdXp5uFNbiw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:34 +0200
-Subject: [PATCH 20/39] kmsan: remove unused kmsan_poison_memory()
+Date: Wed, 30 Dec 2026 21:43:35 +0200
+Subject: [PATCH 21/39] mm/lru: don't export folio_add_lru() to modules
 X-Mailing-List: linux-cxl@vger.kernel.org
 List-Id: <linux-cxl.vger.kernel.org>
 List-Post: <mailto:linux-cxl@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-20-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-21-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,84 +82,29 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-kmsan_poison_memory() has had no in-tree callers since it was introduced
-in commit f80be4571b19b ("kmsan: add KMSAN runtime core").
+FUSE was the last modular user of folio_add_lru(). It stopped calling the
+helper in commit 80beb226de50b ("fuse: don't move pipe buffers into the
+page cache").
 
-KMSAN uses kmsan_internal_poison_memory() directly. Remove the unused
-wrapper, export, declaration and !KMSAN stub.
+Remove EXPORT_SYMBOL(folio_add_lru).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- include/linux/kmsan-checks.h | 16 ----------------
- mm/kmsan/hooks.c             | 21 ++-------------------
- 2 files changed, 2 insertions(+), 35 deletions(-)
+ mm/folio.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/include/linux/kmsan-checks.h b/include/linux/kmsan-checks.h
-index e1082dc40abc2..557c3c848cc93 100644
---- a/include/linux/kmsan-checks.h
-+++ b/include/linux/kmsan-checks.h
-@@ -14,18 +14,6 @@
+diff --git a/mm/folio.c b/mm/folio.c
+index 9a995c209012b..76ca20fc7685a 100644
+--- a/mm/folio.c
++++ b/mm/folio.c
+@@ -503,7 +503,6 @@ void folio_add_lru(struct folio *folio)
  
- #ifdef CONFIG_KMSAN
- 
--/**
-- * kmsan_poison_memory() - Mark the memory range as uninitialized.
-- * @address: address to start with.
-- * @size:    size of buffer to poison.
-- * @flags:   GFP flags for allocations done by this function.
-- *
-- * Until other data is written to this range, KMSAN will treat it as
-- * uninitialized. Error reports for this memory will reference the call site of
-- * kmsan_poison_memory() as origin.
-- */
--void kmsan_poison_memory(const void *address, size_t size, gfp_t flags);
--
- /**
-  * kmsan_unpoison_memory() -  Mark the memory range as initialized.
-  * @address: address to start with.
-@@ -74,10 +62,6 @@ void kmsan_memmove(void *to, const void *from, size_t to_copy);
- 
- #else
- 
--static inline void kmsan_poison_memory(const void *address, size_t size,
--				       gfp_t flags)
--{
--}
- static inline void kmsan_unpoison_memory(const void *address, size_t size)
- {
+ 	folio_batch_add_and_move(folio, lru_add);
  }
-diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
-index a706666db0973..278f0f909df79 100644
---- a/mm/kmsan/hooks.c
-+++ b/mm/kmsan/hooks.c
-@@ -380,25 +380,8 @@ void kmsan_handle_dma_sg(struct scatterlist *sg, int nents,
- /* Functions from kmsan-checks.h follow. */
+-EXPORT_SYMBOL(folio_add_lru);
  
- /*
-- * To create an origin, kmsan_poison_memory() unwinds the stacks and stores it
-- * into the stack depot. This may cause deadlocks if done from within KMSAN
-- * runtime, therefore we bail out if kmsan_in_runtime().
-- */
--void kmsan_poison_memory(const void *address, size_t size, gfp_t flags)
--{
--	if (!kmsan_enabled || kmsan_in_runtime())
--		return;
--	kmsan_enter_runtime();
--	/* The users may want to poison/unpoison random memory. */
--	kmsan_internal_poison_memory((void *)address, size, flags,
--				     KMSAN_POISON_NOCHECK);
--	kmsan_leave_runtime();
--}
--EXPORT_SYMBOL(kmsan_poison_memory);
--
--/*
-- * Unlike kmsan_poison_memory(), this function can be used from within KMSAN
-- * runtime, because it does not trigger allocations or call instrumented code.
-+ * This function can be used from within KMSAN runtime, because it does not
-+ * trigger allocations or call instrumented code.
-  */
- void kmsan_unpoison_memory(const void *address, size_t size)
- {
+ /**
+  * folio_add_lru_vma() - Add a folio to the appropriate LRU list for this VMA.
 
 -- 
 2.53.0
